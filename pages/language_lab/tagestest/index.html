@@ -96,7 +96,9 @@
       const kurz = (v, teil) => { if (v.startsWith("✗")) return "✗"; let x = (v.split(" · ")[teil] || "").split(";")[0]; if (x.includes(" – ")) x = x.split(" – ").pop(); return x.split(",")[0].replace(/\(.*?\)/g, "").trim(); };
       // Übersetzung einer Antwort: ein Wort → ganzer Eintrag; mehrere Wörter → Wort für Wort
       function antwortUe(t, q, ok) {
-        if (q.l === "de" || /[а-яё]/i.test(t)) return "";
+        if (/[а-яё]/i.test(t)) return "";
+        const d = deUe(t); if (d) return d;
+        if (q.l === "de") return "";
         const roh = String(t).match(/[A-Za-z][A-Za-z']*/g) || [];
         if (!roh.length) return "";
         const ws = woerter(t);
@@ -108,6 +110,10 @@
         return de.join(" ") + (ru.every((r) => r && r !== "✗") ? " · " + ru.join(" ") : "");
       }
       function wortliste(ws) { return ws.map((w) => `<b>${esc(w)}</b> = ${esc(WB()[w])}`); }
+      // deutsche Grammatik-Wörter (das Fürwort, das Verhältniswort …) → Russisch
+      const WBD = () => window.TT_WB_DE || {};
+      const deWoerter = (t) => { const s = []; (String(t).match(/[A-Za-zÄÖÜäöüß]+/g) || []).forEach((w) => { w = w.toLowerCase(); if (WBD()[w] && !s.includes(w)) s.push(w); }); return s; };
+      const deUe = (t) => { const ws = deWoerter(t); return ws.length ? ws.map((w) => WBD()[w].split(" – ")[1].split(" · ")[0]).filter((x, i, a) => a.indexOf(x) === i).join(" / ") : ""; };
 
       function aktuelleLektion(T) {
         return T.find((l) => !(st.fertig[l.id] >= BESTANDEN)) || null;
@@ -182,6 +188,7 @@
           const opt = mische(q.a.map((t, k) => ({ t, ok: k === 0 })));
           const glF = q.l === "de" ? [] : woerter(q.f);
           const hatUe = opt.some((o) => antwortUe(o.t, q, o.ok));
+          const glD = deWoerter(q.f + " " + q.a.join(" "));
           const glA = q.l === "de" ? [] : woerter(q.a.join(" ")).filter((w) => !glF.includes(w));
           app.innerHTML = `<div class="tt-stand"><span>${lektion ? esc(lektion.titel) : "🔀 Mischtest / Wiederholung"}</span><span>Frage ${i + 1} von ${fr.length}</span></div>
             ${x.wdh ? `<span class="tt-wdh">🔁 Wiederholung · ${esc(x.l.titel)}</span>` : ""}
@@ -203,7 +210,8 @@
             const satz = q.l ? vorlesetext(q) : "";
             const link = x.l.regel ? REGEL + x.l.regel : LESE + x.l.lese;
             document.getElementById("ttNach").innerHTML = `<div class="tt-erkl">${o.ok ? "✅ <b>Richtig!</b>" : "❌ <b>Nicht ganz.</b> Richtig: <b>" + esc(q.a[0]) + "</b>"}<br>${esc(q.e)}
-              ${glA.length ? `<details class="tt-wl-d"><summary>📖 die Wörter / слова (${glA.length})</summary><ul class="tt-wl">${wortliste(glA).map((x) => `<li>${x}</li>`).join("")}</ul></details>` : "<br>"}
+              ${glD.length ? `<div class="tt-wl-d">📖 <b>die Fachwörter / термины:</b><ul class="tt-wl">${glD.map((w) => `<li>${esc(WBD()[w])}</li>`).join("")}</ul></div>` : ""}
+            ${glA.length ? `<details class="tt-wl-d"><summary>📖 die Wörter / слова (${glA.length})</summary><ul class="tt-wl">${wortliste(glA).map((x) => `<li>${x}</li>`).join("")}</ul></details>` : "<br>"}
               <a href="${link}" target="quantura_regel">${x.l.regel ? "📐 zur Regel" : "📏 zur Leseregel"} ↗</a></div>
               ${satz ? `<button class="tt-knopf leicht" id="ttHoer">🔊 anhören</button>` : ""}
               <button class="tt-knopf" id="ttWeiter">Weiter ➜</button>`;

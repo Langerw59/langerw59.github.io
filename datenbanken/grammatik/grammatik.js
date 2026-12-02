@@ -82,6 +82,46 @@ window.GRAMMATIK = {
       merke: "Bekommt das Wort vor einem Nomen eine Endung (das schnelle Auto)? → das Adjektiv. Nie eine Endung möglich (morgens, hier, gern)? → das Adverb."
     },
     {
+      // 2026-12-02: mit Claude – die deutschen (alten) Namen der Wortarten: das Fürwort, das Verhältniswort …
+      id: "de-wortarten-namen",
+      thema: "grundbegriffe",
+      sprache: "de",
+      datum: "2026-12-02",
+      titel: "die deutschen Namen der Wortarten – das Fürwort, das Verhältniswort, das Bindewort",
+      titel_ru: "немецкие названия частей речи – что они значат дословно",
+      formel: "jede Wortart hat zwei Namen: den lateinischen (das Pronomen) und den deutschen (das Fürwort) – der deutsche Name sagt, WAS das Wort TUT",
+      erklaerung: [
+        "ДВА НАЗВАНИЯ. У каждой части речи в немецком два имени: латинское (das Pronomen, die Präposition) и старое немецкое (das Fürwort, das Verhältniswort). Немецкие названия – это дословные переводы латинских. Их и сегодня употребляют в начальной школе. Если перевести немецкое название по частям, оно само объясняет, что делает слово.",
+        "das Fürwort = das Pronomen = МЕСТОИМЕНИЕ. für + das Wort. Здесь für значит не «для», а «вместо»: das Fürwort steht FÜR ein Nomen – стоит ВМЕСТО существительного. Mein Sohn ist müde. → Er ist müde. (er стоит вместо mein Sohn.) Латынь: pro = вместо, nomen = имя → pro-nomen. По-русски точно так же: место-имение = «вместо имени». Все три названия значат одно и то же.",
+        "das Verhältniswort = die Präposition = ПРЕДЛОГ. das Verhältnis = отношение, соотношение. Предлог показывает, в каком отношении стоят два предмета друг к другу: где, куда, с кем, для кого. Die Tasche liegt AUF dem Tisch / UNTER dem Tisch / NEBEN dem Tisch – предметы те же, меняется только их отношение. Ich fahre MIT dem Bus (отношение: средство), Er kommt AUS dem Haus (откуда), Das ist FÜR den Sohn (для кого). Латынь: prae = перед, ponere = ставить → praepositio = «поставленное перед» (перед существительным). Русское «пред-лог» – тоже «положенное перед».",
+        "ЛОВУШКА: für. Слово für встречается в обоих терминах, но в разной роли. В слове das Fürwort оно часть названия («вместо»). А в предложении «Das ist für dich» само für – это die Präposition (Verhältniswort), «для». То есть: für является Verhältniswort, а в названии Fürwort оно просто означает «вместо».",
+        "das Bindewort = die Konjunktion = СОЮЗ. binden = связывать. Союз связывает слова и предложения: und, aber, weil, dass. Латынь: con = вместе, iungere = соединять. Русское «союз» = «соединение».",
+        "das Umstandswort = das Adverb = НАРЕЧИЕ. der Umstand = обстоятельство: когда? где? как? (heute, hier, gern). das Eigenschaftswort = das Adjektiv = ПРИЛАГАТЕЛЬНОЕ. die Eigenschaft = свойство: какой? (schnell, alt). das Hauptwort = das Substantiv / das Nomen = СУЩЕСТВИТЕЛЬНОЕ: «главное слово» предложения. das Zeitwort / das Tätigkeitswort = das Verb = ГЛАГОЛ: у глагола есть время (die Zeit), он показывает действие (die Tätigkeit). das Geschlechtswort = der Artikel = АРТИКЛЬ: показывает род (das Geschlecht): der, die, das.",
+        "КАК ЗАПОМНИТЬ. Переводи немецкое название по частям: Für-wort → «вместо-слово» → местоимение. Verhältnis-wort → «слово отношения» → предлог. Binde-wort → «связывающее слово» → союз. Umstands-wort → «слово обстоятельства» → наречие. Eigenschafts-wort → «слово свойства» → прилагательное."
+      ],
+      tabelle: {
+        kopf: ["der lateinische Name", "der deutsche Name", "дословно", "по-русски", "Beispiele"],
+        sprechen: false,
+        zeilen: [
+          ["das Pronomen", "das Fürwort", "слово вместо (имени)", "местоимение", "ich, er, sie, mein, dieser"],
+          ["die Präposition", "das Verhältniswort", "слово отношения", "предлог", "mit, aus, für, auf, in"],
+          ["die Konjunktion", "das Bindewort", "связывающее слово", "союз", "und, aber, weil, dass"],
+          ["das Adverb", "das Umstandswort", "слово обстоятельства", "наречие", "heute, hier, gern, oft"],
+          ["das Adjektiv", "das Eigenschaftswort", "слово свойства", "прилагательное", "schnell, alt, schön"],
+          ["das Substantiv (das Nomen)", "das Hauptwort", "главное слово", "существительное", "der Garten, die Sonne"],
+          ["das Verb", "das Zeitwort (das Tätigkeitswort)", "слово времени (действия)", "глагол", "gehen, arbeiten"],
+          ["der Artikel", "das Geschlechtswort (der Begleiter)", "слово рода", "артикль", "der, die, das, ein"]
+        ]
+      },
+      beispiele: [
+        { de: "Mein Sohn ist müde. → Er ist müde.", en: "My son is tired. → He is tired.", ru: "Мой сын устал. → Он устал.", hinweis: "er – das Fürwort (das Pronomen): steht für „mein Sohn“" },
+        { de: "Die Tasche liegt auf dem Tisch.", en: "The bag is on the table.", ru: "Сумка лежит на столе.", hinweis: "auf – das Verhältniswort (die Präposition): das Verhältnis Tasche ↔ Tisch" },
+        { de: "Das ist für dich.", en: "This is for you.", ru: "Это для тебя.", hinweis: "für – hier das Verhältniswort (die Präposition), nicht das Fürwort!" },
+        { de: "Ich bleibe zu Hause, weil es regnet.", en: "I stay at home because it is raining.", ru: "Я остаюсь дома, потому что идёт дождь.", hinweis: "weil – das Bindewort (die Konjunktion): verbindet zwei Sätze" }
+      ],
+      merke: "Fürwort = steht FÜR ein Nomen (местоимение). Verhältniswort = zeigt das VERHÄLTNIS zwischen Dingen (предлог). Bindewort = BINDET Sätze (союз)."
+    },
+    {
       // 2026-11-18: mit Claude – die Wortart und das Satzglied (zwei verschiedene Ebenen)
       id: "de-wortart-satzglied",
       thema: "grundbegriffe",

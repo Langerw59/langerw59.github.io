@@ -57,7 +57,7 @@ window.TAGESTEST = [
 ]},
 
 // ---------------- 2. die Wortarten ----------------
-{ id: "wortarten", titel: "die Wortarten", ru: "части речи (и их старые названия)", regel: "de-wortarten",
+{ id: "wortarten", titel: "die Wortarten", ru: "части речи (и их старые названия)", regel: "de-wortarten-namen",
   fragen: [
   { f: "«schnell» в «Er fährt schnell» – это …", a: ["das Adverb (Umstandswort)", "das Adjektiv", "das Verb", "das Substantiv"], e: "Как едет? – schnell описывает глагол → das Adverb." },
   { f: "«schnell» в «das schnelle Auto» – это …", a: ["das Adjektiv (Eigenschaftswort)", "das Adverb", "das Verb", "die Präposition"], e: "Какая машина? – описывает существительное → das Adjektiv." },

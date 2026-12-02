@@ -74,3 +74,25 @@ window.TT_WB = {
   "there": "dort · там", "here": "hier · здесь", "because": "weil · потому что", "until": "bis · до", "nine": "neun · девять",
   "yesterday": "gestern · вчера", "today": "heute · сегодня", "last": "letzte · прошлый", "down": "nach unten · вниз"
 };
+
+// ============================================================
+// die deutschen Grammatik-Wörter / немецкие грамматические термины
+// 2026-12-02 · mit Claude: „Fachwort · по-русски · дословно“
+// Die Seite zeigt sie erst NACH der Antwort (sonst wäre die Antwort verraten).
+// ============================================================
+window.TT_WB_DE = {
+  "substantiv": "das Substantiv – существительное", "substantive": "die Substantive – существительные",
+  "nomen": "das Nomen – существительное (лат. nomen = имя)", "hauptwort": "das Hauptwort – существительное · дословно «главное слово»",
+  "verb": "das Verb – глагол", "verben": "die Verben – глаголы", "zeitwort": "das Zeitwort – глагол · дословно «слово времени» (у глагола есть время)",
+  "tätigkeitswort": "das Tätigkeitswort – глагол · дословно «слово действия»",
+  "adjektiv": "das Adjektiv – прилагательное", "eigenschaftswort": "das Eigenschaftswort – прилагательное · дословно «слово свойства» (какой?)",
+  "adverb": "das Adverb – наречие", "adverbien": "die Adverbien – наречия", "umstandswort": "das Umstandswort – наречие · дословно «слово обстоятельства» (как? где? когда?)",
+  "pronomen": "das Pronomen – местоимение", "fürwort": "das Fürwort – местоимение · дословно «слово вместо» (für = вместо: steht für ein Nomen)",
+  "präposition": "die Präposition – предлог", "präpositionen": "die Präpositionen – предлоги",
+  "verhältniswort": "das Verhältniswort – предлог · дословно «слово отношения» (показывает, как предметы относятся друг к другу)",
+  "verhältniswörter": "die Verhältniswörter – предлоги · дословно «слова отношения»",
+  "konjunktion": "die Konjunktion – союз", "konjunktionen": "die Konjunktionen – союзы",
+  "bindewort": "das Bindewort – союз · дословно «связывающее слово»", "bindewörter": "die Bindewörter – союзы · дословно «связывающие слова»",
+  "artikel": "der Artikel – артикль", "geschlechtswort": "das Geschlechtswort – артикль · дословно «слово рода» (der/die/das)",
+  "begleiter": "der Begleiter – артикль и т. п. · дословно «сопровождающий» (идёт перед существительным)"
+};
