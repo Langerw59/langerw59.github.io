@@ -35,7 +35,8 @@ window.Q_ETAGEN = [
     { t:"die Wörter", info:"Nachschlagen: Bedeutung, Herkunft, Geschichte", r:[
       ["📖 das Glossar Englisch","/pages/language_lab/glossar/index.html","Wörter mit Herkunft"],
       ["📖 das Glossar Deutsch","/pages/language_lab/glossar/de.html","Fachwörter der Grammatik"],
-      ["📜 die Etymologie – Wortgeschichte","/pages/language_lab/wortdetektiv/index.html","mit der Toponymie"]]}
+      ["📜 die Etymologie – Wortgeschichte","/pages/language_lab/wortdetektiv/index.html","mit der Toponymie"],
+      ["🔁 das Synonym-Spiel","/pages/language_lab/synonym-spiel/index.html","gleich oder Gegenteil? DE und EN"]]}
    ]},
  { id:"e2", kurz:"2", nr:"2. Etage", name:"die Fächer", motto:"Wissen entdecken und vertiefen", farbe:"#2f8a5b", eingang:"/pages/faecher/index.html",
    gruppen:[

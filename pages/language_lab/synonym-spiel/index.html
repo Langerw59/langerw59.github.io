@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Synonym-Spiel – gleich oder Gegenteil?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-02: Synonym-/Antonym-Spiel (DE, EN) – mit Claude. Daten: /datenbanken/synonyme/synonyme.js -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <script src="/datenbanken/synonyme/synonyme.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .sy { max-width: 760px; margin: 0 auto; padding: 8px 14px 30px; text-align: center; }
+      .sy h1 { font-size: clamp(1.3rem, 4vw, 2rem); margin: 6px 0; }
+      .wahl { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+      .wahl button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; font-size: 1rem; }
+      .wahl button.an { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .start { margin-top: 12px; padding: 14px 30px; font-size: 1.3rem; font-weight: 700; border: none; border-radius: 14px; background: #2f8a5b; color: #fff; cursor: pointer; }
+      .karte { border: 1px solid var(--border-subtle); border-radius: 18px; padding: 16px; background: var(--bg-surface); margin-top: 10px; }
+      .aufgabe { font-size: 1.1rem; color: var(--text-muted); }
+      .aufgabe b.syn { color: #2f8a5b; } .aufgabe b.ant { color: #d9534f; }
+      .wort { font-size: clamp(2rem, 8vw, 3.2rem); font-weight: 800; margin: 6px 0; }
+      .hilfe { font-size: .95rem; color: var(--text-muted); min-height: 1.3em; }
+      .zeit { height: 8px; border-radius: 4px; background: var(--border-subtle); overflow: hidden; margin: 10px 0; }
+      .zeit i { display: block; height: 100%; width: 100%; background: #f0a020; }
+      .optionen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 480px) { .optionen { grid-template-columns: 1fr; } }
+      .optionen button { padding: 14px 8px; font-size: 1.2rem; border-radius: 14px; border: 2px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .optionen button.ja { background: #2e8b57; border-color: #2e8b57; color: #fff; }
+      .optionen button.nein { background: #d9534f; border-color: #d9534f; color: #fff; }
+      .stand { display: flex; justify-content: space-between; font-weight: 700; margin-top: 10px; }
+      .erkl { min-height: 2.6em; margin-top: 10px; font-size: 1rem; }
+      .klein { font-size: .9rem; color: var(--text-muted); }
+      .liste { text-align: left; margin: 10px auto; max-width: 560px; }
+      .liste li { margin: 4px 0; }
+      .sterne { font-size: 2.4rem; }
+    </style>
+  </head>
+  <body>
+    <main class="sy">
+      <h1>🔁 Das Synonym-Spiel – gleich oder Gegenteil?</h1>
+      <p class="klein">das Synonym = ein Wort mit <b>gleicher</b> Bedeutung · das Antonym = das <b>Gegenteil</b></p>
+
+      <div id="menue">
+        <div class="wahl" id="sprache"><button type="button" data-v="de" class="an">🇩🇪 Deutsch</button><button type="button" data-v="en">🇬🇧 English</button></div>
+        <div class="wahl" id="art"><button type="button" data-v="mix" class="an">gemischt</button><button type="button" data-v="syn">nur Synonyme</button><button type="button" data-v="ant">nur Antonyme</button></div>
+        <div class="wahl" id="tempo"><button type="button" data-v="0">ohne Uhr</button><button type="button" data-v="10" class="an">10 Sekunden</button><button type="button" data-v="6">6 Sekunden ⚡</button></div>
+        <button type="button" class="start" id="start">▶ Los geht's – 10 Fragen</button>
+        <p class="klein" id="rekord"></p>
+      </div>
+
+      <div id="spiel" hidden>
+        <div class="karte">
+          <div class="aufgabe" id="aufgabe"></div>
+          <div class="wort" id="wort"></div>
+          <div class="hilfe"><button type="button" id="hilfeKnopf" class="klein" style="border:none;background:none;cursor:pointer;text-decoration:underline">💡 Übersetzung zeigen</button><span id="hilfe"></span></div>
+          <div class="zeit"><i id="uhr"></i></div>
+          <div class="optionen" id="optionen"></div>
+          <div class="erkl" id="erkl"></div>
+          <div class="stand"><span id="frageNr"></span><span id="punkte"></span></div>
+        </div>
+      </div>
+
+      <div id="ende" hidden>
+        <div class="karte">
+          <div class="sterne" id="sterne"></div>
+          <div class="wort" id="endPunkte"></div>
+          <p id="endText"></p>
+          <ul class="liste" id="nachlernen"></ul>
+          <button type="button" class="start" id="nochmal">↻ Noch einmal</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const D = window.SYNONYME || { de: [], en: [] };
+        let sprache = "de", art = "mix", tempo = 10;
+        let runde = [], nr = 0, punkte = 0, richtig = 0, falsch = [], timer = null, t0 = 0, gesperrt = false, frage = null;
+        const misch = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+        const KEY = "q_synonym_rekord";
+        const rekord = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
+        function zeigeRekord() { const r = rekord()[sprache]; $("rekord").textContent = r ? `🏆 dein Rekord (${sprache.toUpperCase()}): ${r} Punkte` : ""; }
+
+        function knoepfe(id, cb) {
+          $(id).addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return;
+            [...$(id).children].forEach((x) => x.classList.toggle("an", x === b)); cb(b.dataset.v); });
+        }
+        knoepfe("sprache", (v) => { sprache = v; zeigeRekord(); });
+        knoepfe("art", (v) => (art = v));
+        knoepfe("tempo", (v) => (tempo = +v));
+
+        function baueFrage(x) {
+          let typ = art === "mix" ? (Math.random() < 0.5 ? "syn" : "ant") : art;
+          if (!x[typ].length) typ = typ === "syn" ? "ant" : "syn";
+          if (!x[typ].length) return null;
+          const loesung = misch(x[typ])[0];
+          const verboten = new Set([x.w, ...x.syn, ...x.ant].map((s) => s.toLowerCase()));
+          const falle = typ === "syn" ? x.ant : x.syn;          // die Falle: das Gegenteil bzw. das Synonym
+          let falsche = falle.length ? [misch(falle)[0]] : [];
+          const pool = misch(D[sprache].filter((y) => y !== x).flatMap((y) => [y.w, ...y.syn, ...y.ant]))
+            .filter((s) => !verboten.has(s.toLowerCase()));
+          for (const s of pool) { if (falsche.length >= 3) break; if (!falsche.includes(s)) falsche.push(s); }
+          return { x, typ, loesung, optionen: misch([loesung, ...falsche]) };
+        }
+
+        function start() {
+          runde = misch(D[sprache]).map(baueFrage).filter(Boolean).slice(0, 10);
+          nr = 0; punkte = 0; richtig = 0; falsch = [];
+          $("menue").hidden = true; $("ende").hidden = true; $("spiel").hidden = false;
+          zeige();
+        }
+
+        function zeige() {
+          frage = runde[nr]; gesperrt = false;
+          $("aufgabe").innerHTML = frage.typ === "syn" ? 'Finde das <b class="syn">Synonym</b> (gleiche Bedeutung) zu:' : 'Finde das <b class="ant">Antonym</b> (das Gegenteil) zu:';
+          $("wort").textContent = frage.x.w;
+          $("hilfe").textContent = ""; $("hilfeKnopf").hidden = false;
+          $("erkl").textContent = "";
+          $("optionen").innerHTML = frage.optionen.map((o) => `<button type="button">${o}</button>`).join("");
+          $("frageNr").textContent = `Frage ${nr + 1} von ${runde.length}`;
+          $("punkte").textContent = `⭐ ${punkte}`;
+          clearInterval(timer); $("uhr").style.width = "100%";
+          if (tempo) { t0 = Date.now(); timer = setInterval(() => {
+            const rest = 1 - (Date.now() - t0) / (tempo * 1000);
+            $("uhr").style.width = Math.max(0, rest * 100) + "%";
+            if (rest <= 0) antwort(null);
+          }, 50); }
+        }
+
+        $("hilfeKnopf").onclick = () => { $("hilfe").textContent = " " + frage.x.ru + " (−5)"; $("hilfeKnopf").hidden = true; punkte -= 5; $("punkte").textContent = `⭐ ${punkte}`; };
+
+        $("optionen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) antwort(b); });
+
+        function antwort(b) {
+          if (gesperrt) return; gesperrt = true; clearInterval(timer);
+          const ok = b && b.textContent === frage.loesung;
+          [...$("optionen").children].forEach((x) => { if (x.textContent === frage.loesung) x.classList.add("ja"); });
+          if (b && !ok) b.classList.add("nein");
+          if (ok) {
+            richtig++;
+            const bonus = tempo ? Math.round(10 * Math.max(0, 1 - (Date.now() - t0) / (tempo * 1000))) : 0;
+            punkte += 10 + bonus;
+          } else falsch.push(frage);
+          $("punkte").textContent = `⭐ ${punkte}`;
+          const x = frage.x;
+          $("erkl").innerHTML = (ok ? "✅ Richtig! " : b ? "❌ Leider nicht. " : "⏰ Die Zeit ist um. ") +
+            `<b>${x.w}</b>` + (x.syn.length ? ` = ${x.syn.join(", ")}` : "") + (x.ant.length ? ` ≠ ${x.ant.join(", ")}` : "") +
+            (x.hin ? `<br><span class="klein">💡 ${x.hin}</span>` : "");
+          setTimeout(() => { nr++; nr < runde.length ? zeige() : ende(); }, ok ? 1600 : 3200);
+        }
+
+        function ende() {
+          $("spiel").hidden = true; $("ende").hidden = false;
+          const st = richtig >= 9 ? 3 : richtig >= 7 ? 2 : richtig >= 5 ? 1 : 0;
+          $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
+          $("endPunkte").textContent = punkte + " Punkte";
+          const r = rekord(); let neu = false;
+          if (!r[sprache] || punkte > r[sprache]) { r[sprache] = punkte; neu = true; try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} }
+          $("endText").textContent = `${richtig} von ${runde.length} richtig` + (neu ? " – 🏆 neuer Rekord!" : "");
+          $("nachlernen").innerHTML = falsch.length ? "<b>Diese Wörter noch einmal ansehen:</b>" + falsch.map((f) =>
+            `<li><b>${f.x.w}</b> <span class="klein">(${f.x.ru})</span>: ${f.x.syn.length ? "= " + f.x.syn.join(", ") : ""} ${f.x.ant.length ? " ≠ " + f.x.ant.join(", ") : ""}</li>`).join("") : "<li>Alles gewusst! 🎉</li>";
+        }
+
+        $("start").onclick = start;
+        $("nochmal").onclick = () => { $("ende").hidden = true; $("menue").hidden = false; zeigeRekord(); };
+        zeigeRekord();
+      })();
+    </script>
+  </body>
+</html>
