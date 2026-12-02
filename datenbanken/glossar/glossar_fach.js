@@ -2642,5 +2642,34 @@ window.GLOSSAR_FACH = [
   "aus": "re-FLUX [ʁeˈflʊks]",
   "en": "the reflux",
   "aus_en": "[ˈriːflʌks]"
+ },
+ {
+  "w": "der Windbeutel",
+  "fach": "Ernährung",
+  "ru": "заварное пирожное, профитроль",
+  "auch": "das Profiterol",
+  "h": "germ",
+  "k": [
+   "Windbeutel",
+   "Profiterole",
+   "Brandteig"
+  ],
+  "her": "der Wind «ветер» + der Beutel «мешочек» → «мешочек с ветром»: тесто (der Brandteig) в духовке раздувается паром и внутри становится пустым",
+  "erk": "Пустой шарик из заварного теста, наполненный сливочным кремом. Мало теста, много крема: жир + сахар. Целая пачка (250 г) – это несколько сотен ккал, вечером – типичный повод для изжоги.",
+  "ver": "В переносном смысле der Windbeutel – «пустой, ненадёжный человек, болтун» (внутри только воздух). Русское «профитроль» ← франц. profiterole «маленькая прибыль, угощение».",
+  "bsp": [
+   [
+    "Gestern Abend habe ich zu viele Windbeutel gegessen.",
+    ""
+   ],
+   [
+    "Er ist ein Windbeutel – er verspricht viel und tut nichts.",
+    "переносный смысл"
+   ]
+  ],
+  "lek": "../ernaehrung/spiel-magen.html",
+  "aus": "WIND-boi-tel [ˈvɪntˌbɔɪ̯tl̩]",
+  "en": "the cream puff",
+  "aus_en": "[kriːm pʌf]"
  }
 ];
