@@ -60,12 +60,18 @@ window.Q_ETAGEN = [
       ["Lektion 1 – der Stoff, das Gemisch","/pages/faecher/chemie/01-stoffe.html"],
       ["Lektion 2 – das Atom","/pages/faecher/chemie/02-atom.html","der Atom-Baukasten"],
       ["Lektion 3 – das Periodensystem","/pages/faecher/chemie/03-periodensystem.html"]]},
+    { t:"die Ernährungswissenschaft", info:"die Ökotrophologie – Chemie und Anatomie der Ernährung", r:[
+      ["🍎 die Ernährungswissenschaft – Übersicht","/pages/faecher/ernaehrung/index.html","der Körper von innen"],
+      ["Lektion 1 – die Nährstoffe","/pages/faecher/ernaehrung/01-naehrstoffe.html","Kohlenhydrate, Eiweiße, Fette, C₆H₁₂O₆"],
+      ["Lektion 2 – der Magen und das Sodbrennen","/pages/faecher/ernaehrung/02-magen-sodbrennen.html","die Salzsäure, der pH-Wert, der Reflux"]]},
+    { t:"die Anatomie", r:[
+      ["🫀 die Anatomie – Übersicht","/pages/faecher/anatomie/index.html","der Körper des Menschen, das Verdauungssystem"]]},
     { t:"die Technik", r:[
       ["⚙️ die Technik – Übersicht","/pages/faecher/technik/index.html","wie Maschinen funktionieren"],
       ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer"]]},
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
-      ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik"],
+      ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],
       ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"]]},
     { t:"Ideen und ruhende Fächer", r:[
       ["die Überlebenskunst","/pages/faecher/ueberlebenskunst/index.html","noch leer","idee"],

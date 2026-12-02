@@ -5,7 +5,7 @@
 // RU: Термины курсов математики и электротехники – с артиклем, происхождением, примером.
 //
 // Felder / поля:
-//   w    – Begriff mit Artikel            fach – Mathematik | Elektrotechnik | Chemie | Technik
+//   w    – Begriff mit Artikel            fach – Mathematik | Elektrotechnik | Chemie | Technik | Ernährung | Anatomie
 //   auch – gleichbedeutende Namen (z. B. das Vertauschungsgesetz)
 //   k    – weitere Suchformen             ru   – по-русски
 //   h    – Herkunft-Gruppe: lat, griech, arab, germ
@@ -2115,5 +2115,532 @@ window.GLOSSAR_FACH = [
   "aus": "am-PÄR-stun-de [amˈpɛːɐ̯ˌʃtʊndə]",
   "en": "the ampere-hour",
   "aus_en": "[ˈæmpeər aʊə]"
+ },
+ {
+  "w": "die Ernährungswissenschaft",
+  "fach": "Ernährung",
+  "ru": "наука о питании",
+  "auch": "die Ökotrophologie (Studienfach)",
+  "h": "germ",
+  "her": "die Ernährung (от nähren «кормить») + die Wissenschaft «наука»",
+  "erk": "Наука о том, из чего состоит еда и что с ней происходит в теле. Объединяет химию, биохимию, анатомию, физиологию и микробиологию.",
+  "bsp": [
+   [
+    "Die Ernährungswissenschaft erklärt, warum Fett satt macht.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/index.html",
+  "aus": "er-NÄ-rungs-wis-sen-schaft [ɛɐ̯ˈnɛːʁʊŋsˌvɪsn̩ʃaft]",
+  "en": "the nutrition science",
+  "aus_en": "[njuːˈtrɪʃn ˈsaɪəns]"
+ },
+ {
+  "w": "die Ökotrophologie",
+  "fach": "Ernährung",
+  "ru": "экотрофология (наука о питании и домашнем хозяйстве)",
+  "auch": "die Ernährungswissenschaft",
+  "h": "griech",
+  "k": [
+   "Ökotrophologie",
+   "Oekotrophologie",
+   "Ökotrophologe"
+  ],
+  "her": "греч. oíkos «дом, хозяйство» + trophḗ «питание, корм» + lógos «учение» → «учение о питании в домашнем хозяйстве»",
+  "erk": "Так в Германии называется учебная специальность в университетах: питание + ведение хозяйства. Специалист – der Ökotrophologe / die Ökotrophologin.",
+  "ver": "oíkos – тот же корень в die Ökonomie (экономика, «законы хозяйства»), die Ökologie («учение о доме-природе»). trophḗ – в die Atrophie (атрофия, «без питания»).",
+  "bsp": [
+   [
+    "Sie hat Ökotrophologie studiert.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/index.html",
+  "aus": "ö-ko-tro-fo-lo-GIE [økotʁofoloˈɡiː]",
+  "en": "the home economics and nutrition science",
+  "aus_en": "[həʊm ˌiːkəˈnɒmɪks]"
+ },
+ {
+  "w": "der Nährstoff",
+  "fach": "Ernährung",
+  "ru": "питательное вещество",
+  "h": "germ",
+  "k": [
+   "Nährstoffe",
+   "Makronährstoff",
+   "Mikronährstoff"
+  ],
+  "her": "nähren «кормить» + der Stoff «вещество»",
+  "erk": "Вещество из еды, которое нужно телу: углеводы, белки, жиры, витамины, минералы, вода.",
+  "bsp": [
+   [
+    "Eiweiß ist ein wichtiger Nährstoff.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "NÄR-stoff [ˈnɛːɐ̯ʃtɔf]",
+  "en": "the nutrient",
+  "aus_en": "[ˈnjuːtriənt]"
+ },
+ {
+  "w": "das Kohlenhydrat",
+  "fach": [
+   "Ernährung",
+   "Chemie"
+  ],
+  "ru": "углевод",
+  "h": "griech",
+  "k": [
+   "Kohlenhydrate"
+  ],
+  "her": "die Kohle (углерод C) + греч. hýdor «вода» (H₂O) → «уголь + вода»",
+  "erk": "Формула похожа на Cₙ(H₂O)ₘ – как будто углерод с водой. Сахар, крахмал, клетчатка. Даёт 4 ккал на грамм.",
+  "ver": "Русское «угле-вод» – точная калька (Lehnübersetzung) немецкого слова!",
+  "bsp": [
+   [
+    "Brot enthält viele Kohlenhydrate.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "KO-len-hy-drat [ˈkoːlənhyˌdʁaːt]",
+  "en": "the carbohydrate",
+  "aus_en": "[ˌkɑːbəʊˈhaɪdreɪt]"
+ },
+ {
+  "w": "das Eiweiß",
+  "fach": "Ernährung",
+  "ru": "белок",
+  "auch": "das Protein",
+  "h": "germ",
+  "k": [
+   "Eiweiße",
+   "Protein",
+   "Proteine"
+  ],
+  "her": "das Ei + weiß → «белое в яйце» (яичный белок)",
+  "erk": "Белки состоят из аминокислот и содержат азот N. Строительный материал мышц, органов, ферментов. 4 ккал на грамм.",
+  "ver": "Русское «белок» тоже от «белый» – как немецкое Ei-weiß.",
+  "bsp": [
+   [
+    "Quark hat viel Eiweiß.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "EI-weiß [ˈaɪ̯vaɪ̯s]",
+  "en": "the protein",
+  "aus_en": "[ˈprəʊtiːn]"
+ },
+ {
+  "w": "das Protein",
+  "fach": [
+   "Ernährung",
+   "Chemie"
+  ],
+  "ru": "белок (протеин)",
+  "auch": "das Eiweiß",
+  "h": "griech",
+  "k": [
+   "Proteine"
+  ],
+  "her": "греч. prōteîos «первый, главнейший» ← prôtos «первый»",
+  "erk": "Название дал в 1838 году голландский химик Мульдер (по совету Берцелиуса): белок считали главным веществом жизни.",
+  "ver": "prôtos – тот же корень в der Prototyp (прототип), das Protokoll, das Proton («первая» частица атома).",
+  "bsp": [
+   [
+    "Proteine bestehen aus Aminosäuren.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "pro-te-IN [pʁoteˈiːn]",
+  "en": "the protein",
+  "aus_en": "[ˈprəʊtiːn]"
+ },
+ {
+  "w": "das Fett",
+  "fach": "Ernährung",
+  "ru": "жир",
+  "h": "germ",
+  "k": [
+   "Fette"
+  ],
+  "her": "древнегерм. *faita- «жирный, откормленный»",
+  "erk": "Запас энергии: 9 ккал на грамм – больше чем вдвое больше, чем углеводы или белки.",
+  "ver": "Англ. fat – то же слово.",
+  "bsp": [
+   [
+    "Butter besteht zu 82 % aus Fett.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "FETT [fɛt]",
+  "en": "the fat",
+  "aus_en": "[fæt]"
+ },
+ {
+  "w": "der Ballaststoff",
+  "fach": "Ernährung",
+  "ru": "пищевое волокно (клетчатка)",
+  "h": "germ",
+  "k": [
+   "Ballaststoffe"
+  ],
+  "her": "der Ballast «балласт, лишний груз» + der Stoff",
+  "erk": "Часть растений, которую человек сам не переваривает. Раньше считали «балластом» – сегодня знают: это корм для бактерий кишечника.",
+  "bsp": [
+   [
+    "Vollkornbrot hat viele Ballaststoffe.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "BAL-last-stoff [ˈbalastˌʃtɔf]",
+  "en": "the dietary fibre",
+  "aus_en": "[ˈdaɪətəri ˈfaɪbə]"
+ },
+ {
+  "w": "die Glukose",
+  "fach": [
+   "Ernährung",
+   "Chemie"
+  ],
+  "ru": "глюкоза",
+  "auch": "der Traubenzucker",
+  "h": "griech",
+  "k": [
+   "Glucose",
+   "Traubenzucker"
+  ],
+  "her": "греч. glykýs «сладкий» + -ose (окончание химиков для сахаров)",
+  "erk": "Главный сахар в крови, C₆H₁₂O₆. Из него клетки получают энергию: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O.",
+  "ver": "glykýs – в слове das Glykogen (запасной сахар в печени) и das Glyzerin.",
+  "bsp": [
+   [
+    "Die Glukose geht ins Blut.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "glu-KO-se [ɡluˈkoːzə]",
+  "en": "the glucose",
+  "aus_en": "[ˈɡluːkəʊs]"
+ },
+ {
+  "w": "die Stärke",
+  "fach": "Ernährung",
+  "ru": "крахмал",
+  "h": "germ",
+  "her": "stark «сильный» – крахмалом «укрепляли» (крахмалили) бельё",
+  "erk": "Длинная цепочка из множества молекул глюкозы. Есть в хлебе, картофеле, макаронах.",
+  "bsp": [
+   [
+    "Kartoffeln enthalten viel Stärke.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "SCHTER-ke [ˈʃtɛʁkə]",
+  "en": "the starch",
+  "aus_en": "[stɑːtʃ]"
+ },
+ {
+  "w": "das Enzym",
+  "fach": [
+   "Ernährung",
+   "Chemie"
+  ],
+  "ru": "фермент (энзим)",
+  "h": "griech",
+  "k": [
+   "Enzyme"
+  ],
+  "her": "греч. en «в» + zýmē «закваска» → «то, что в закваске»",
+  "erk": "Белок-ускоритель: заставляет реакцию в теле идти быстро и при 37 °C. Например, das Pepsin в желудке режет белки.",
+  "ver": "Русское «фермент» ← лат. fermentum «закваска, брожение». Оба слова – про тесто и брожение!",
+  "bsp": [
+   [
+    "Enzyme zerlegen die Nahrung.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "en-TSÜM [ɛnˈt͡syːm]",
+  "en": "the enzyme",
+  "aus_en": "[ˈenzaɪm]"
+ },
+ {
+  "w": "die Kalorie",
+  "fach": "Ernährung",
+  "ru": "калория",
+  "h": "lat",
+  "k": [
+   "Kalorien",
+   "Kilokalorie",
+   "kcal"
+  ],
+  "her": "лат. calor «тепло»",
+  "erk": "Мера энергии: 1 ккал нагревает 1 литр воды на 1 °C. 1 kcal = 4,184 kJ; 1 kWh = 860 kcal.",
+  "bsp": [
+   [
+    "Ein Apfel hat etwa 80 Kalorien.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/01-naehrstoffe.html",
+  "aus": "ka-lo-RIE [kaloˈʁiː]",
+  "en": "the calorie",
+  "aus_en": "[ˈkæləri]"
+ },
+ {
+  "w": "der Stoffwechsel",
+  "fach": "Ernährung",
+  "ru": "обмен веществ (метаболизм)",
+  "auch": "der Metabolismus",
+  "h": "germ",
+  "her": "der Stoff «вещество» + der Wechsel «смена, обмен»",
+  "erk": "Все химические реакции в теле: еда разбирается, из неё строится новое, остаток выводится.",
+  "ver": "der Metabolismus ← греч. metabolḗ «перемена». Русское «обмен веществ» – калька немецкого.",
+  "bsp": [
+   [
+    "Im Alter wird der Stoffwechsel langsamer.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/index.html",
+  "aus": "SCHTOF-wech-sel [ˈʃtɔfˌvɛksl̩]",
+  "en": "the metabolism",
+  "aus_en": "[məˈtæbəlɪzəm]"
+ },
+ {
+  "w": "die Verdauung",
+  "fach": [
+   "Ernährung",
+   "Anatomie"
+  ],
+  "ru": "пищеварение",
+  "h": "germ",
+  "k": [
+   "verdauen"
+  ],
+  "her": "verdauen ← древневерхненем. firdouwen «размягчать, растворять»",
+  "erk": "Разложение еды на маленькие молекулы, которые могут пройти в кровь.",
+  "bsp": [
+   [
+    "Die Verdauung beginnt schon im Mund.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/index.html",
+  "aus": "fer-DAU-ung [fɛɐ̯ˈdaʊ̯ʊŋ]",
+  "en": "the digestion",
+  "aus_en": "[daɪˈdʒestʃən]"
+ },
+ {
+  "w": "die Anatomie",
+  "fach": "Anatomie",
+  "ru": "анатомия",
+  "h": "griech",
+  "her": "греч. anatomḗ «рассечение» ← ana- «вверх, по» + témnein «резать»",
+  "erk": "Наука о строении тела. Её изучали, вскрывая тело – отсюда название.",
+  "ver": "témnein «резать» – и в das Atom: a-tomos «неразрезаемый».",
+  "bsp": [
+   [
+    "In der Anatomie lernt man die Organe kennen.",
+    ""
+   ]
+  ],
+  "lek": "../anatomie/index.html",
+  "aus": "a-na-to-MIE [anatoˈmiː]",
+  "en": "the anatomy",
+  "aus_en": "[əˈnætəmi]"
+ },
+ {
+  "w": "die Physiologie",
+  "fach": "Anatomie",
+  "ru": "физиология",
+  "h": "griech",
+  "her": "греч. phýsis «природа» + lógos «учение»",
+  "erk": "Наука о том, как работают органы. Анатомия – «схема», физиология – «как схема работает».",
+  "ver": "phýsis – и в die Physik.",
+  "bsp": [
+   [
+    "Die Physiologie erklärt, wie das Herz arbeitet.",
+    ""
+   ]
+  ],
+  "lek": "../anatomie/index.html",
+  "aus": "fü-zi-o-lo-GIE [fyzioloˈɡiː]",
+  "en": "the physiology",
+  "aus_en": "[ˌfɪziˈɒlədʒi]"
+ },
+ {
+  "w": "die Speiseröhre",
+  "fach": [
+   "Anatomie",
+   "Ernährung"
+  ],
+  "ru": "пищевод",
+  "auch": "der Ösophagus",
+  "h": "germ",
+  "k": [
+   "Ösophagus"
+  ],
+  "her": "die Speise «пища» + die Röhre «труба» → «пищевая труба»",
+  "erk": "Трубка ок. 25 см от глотки до желудка. Не защищена от кислоты.",
+  "ver": "der Ösophagus ← греч. oisophágos «несущий съеденное». Русское «пище-вод» – того же типа: «то, что ведёт пищу».",
+  "bsp": [
+   [
+    "Die Speiseröhre führt zum Magen.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "SCHPAI-ze-rö-re [ˈʃpaɪ̯zəˌʁøːʁə]",
+  "en": "the oesophagus",
+  "aus_en": "[iˈsɒfəɡəs]"
+ },
+ {
+  "w": "der Magen",
+  "fach": [
+   "Anatomie",
+   "Ernährung"
+  ],
+  "ru": "желудок",
+  "h": "germ",
+  "her": "древнегерм. *magō «мешок, желудок»",
+  "erk": "Мешок из мышц объёмом ок. 1,5 л. Выделяет соляную кислоту и пепсин.",
+  "ver": "Англ. maw (пасть, утроба животного) – родственное слово.",
+  "bsp": [
+   [
+    "Mir tut der Magen weh.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "MA-gen [ˈmaːɡn̩]",
+  "en": "the stomach",
+  "aus_en": "[ˈstʌmək]"
+ },
+ {
+  "w": "der Schließmuskel",
+  "fach": [
+   "Anatomie",
+   "Ernährung"
+  ],
+  "ru": "сфинктер (мышца-замыкатель)",
+  "auch": "der Sphinkter",
+  "h": "griech",
+  "k": [
+   "Sphinkter",
+   "Ösophagussphinkter"
+  ],
+  "her": "schließen «закрывать» + der Muskel; der Sphinkter ← греч. sphíngein «стягивать, душить»",
+  "erk": "Кольцевая мышца-«клапан». Нижний сфинктер пищевода не даёт желудочному соку подниматься вверх.",
+  "ver": "От sphíngein – и die Sphinx (Сфинкс, «душительница»). der Muskel ← лат. musculus «мышонок» – мышца под кожей бегает, как мышка.",
+  "bsp": [
+   [
+    "Der Schließmuskel funktioniert wie ein Rückschlagventil.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "SCHLIS-mus-kel [ˈʃliːsˌmʊskl̩]",
+  "en": "the sphincter",
+  "aus_en": "[ˈsfɪŋktə]"
+ },
+ {
+  "w": "die Salzsäure",
+  "fach": [
+   "Chemie",
+   "Ernährung"
+  ],
+  "ru": "соляная кислота",
+  "h": "germ",
+  "k": [
+   "HCl",
+   "Magensäure"
+  ],
+  "her": "das Salz + die Säure: раньше её получали из поваренной соли",
+  "erk": "HCl. В воде: HCl → H⁺ + Cl⁻. Желудочный сок с ней имеет pH 1–2.",
+  "bsp": [
+   [
+    "Der Magen bildet Salzsäure.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "ZALTS-zoi-re [ˈzalt͡sˌzɔɪ̯ʁə]",
+  "en": "the hydrochloric acid",
+  "aus_en": "[ˌhaɪdrəˈklɒrɪk ˈæsɪd]"
+ },
+ {
+  "w": "der pH-Wert",
+  "fach": [
+   "Chemie",
+   "Ernährung"
+  ],
+  "ru": "водородный показатель pH",
+  "h": "lat",
+  "k": [
+   "pH",
+   "pH-Wert"
+  ],
+  "her": "лат. potentia hydrogenii «сила водорода»; ввёл датский химик Сёренсен (1909)",
+  "erk": "Шкала кислотности 0–14: 7 – нейтрально, меньше – кислое, больше – щелочное. Шаг 1 = в 10 раз (логарифм).",
+  "bsp": [
+   [
+    "Der Magensaft hat einen pH-Wert von 1 bis 2.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "pe-HA-wert [peːˈhaːˌveːɐ̯t]",
+  "en": "the pH value",
+  "aus_en": "[ˌpiː ˈeɪtʃ ˈvæljuː]"
+ },
+ {
+  "w": "das Sodbrennen",
+  "fach": "Ernährung",
+  "ru": "изжога",
+  "h": "germ",
+  "her": "средневерхненем. sōt «кипение» (как sieden, der Sud) + brennen «жечь»",
+  "erk": "Жжение за грудиной, когда желудочный сок попадает в пищевод.",
+  "ver": "Англ. heartburn – «жжение в сердце», потому что болит на уровне сердца.",
+  "bsp": [
+   [
+    "Nach fettem Essen bekomme ich Sodbrennen.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "ZOT-bren-nen [ˈzoːtˌbʁɛnən]",
+  "en": "the heartburn",
+  "aus_en": "[ˈhɑːtbɜːn]"
+ },
+ {
+  "w": "der Reflux",
+  "fach": "Ernährung",
+  "ru": "рефлюкс (обратный заброс)",
+  "h": "lat",
+  "k": [
+   "Refluxkrankheit"
+  ],
+  "her": "лат. re- «назад» + fluxus «течение» ← fluere «течь»",
+  "erk": "Обратное течение желудочного содержимого в пищевод. Если часто – die Refluxkrankheit (рефлюксная болезнь).",
+  "ver": "Лат. fluere «течь» – и в das Fluid, der Einfluss/die Influenz (in-fluere «втекать»), англ. fluent «беглый (о речи)». А der Fluss – германское слово, не родственное.",
+  "bsp": [
+   [
+    "Reflux kommt oft nachts im Liegen.",
+    ""
+   ]
+  ],
+  "lek": "../ernaehrung/02-magen-sodbrennen.html",
+  "aus": "re-FLUX [ʁeˈflʊks]",
+  "en": "the reflux",
+  "aus_en": "[ˈriːflʌks]"
  }
 ];

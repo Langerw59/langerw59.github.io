@@ -650,7 +650,46 @@ window.WORTDETEKTIV = [
     { t: "TECHNOSEUM Mannheim", url: "https://www.technoseum.de", art: "karte", sp: "DE", info: "Музей техники в Мангейме – там есть Laufmaschine. Недалеко от Willich (ок. 3 ч)." }
   ],
   raetsel: { frage: "Какая единица измерения из Вашей профессии – тоже чья-то фамилия, как Draisine? (их несколько)", antwort: "das Volt (Volta), das Ampere (Ampère), das Ohm (Georg Simon Ohm), das Watt (James Watt), das Hertz (Heinrich Hertz) – всё это эпонимы." }
+},
+// 2026-12-02: Ökotrophologie – zum neuen Fach „die Ernährungswissenschaft“
+{
+  id: "oekotrophologie",
+  titel: "Ökotrophologie – die Lehre vom „Haus“ und vom „Futter“",
+  ru: "Экотрофология: «дом» + «питание» + «учение» – и почему рядом стоят экономика, экология и диета",
+  wort: "die Ökotrophologie / экотрофология",
+  h: "griech",
+  thema: "woerter",
+  kurz: "Длинное немецкое название науки о питании собрано из трёх греческих слов. А рядом – ещё несколько «пищевых» слов с интересной историей: Diät, koscher, Kalorie.",
+  text: [
+    "**die [[ton:de|Ökotrophologie]]** – так в немецких университетах называется специальность «наука о питании и домашнем хозяйстве». Слово искусственное, его составили учёные в XX веке из трёх [[lex:altgriechisch|древнегреческих]] кирпичиков:",
+    "**[[ton:el|οἶκος]]** (oíkos) – «дом, хозяйство» · **[[ton:el|τροφή]]** (trophḗ) – «питание, корм» · **[[ton:el|λόγος]]** (lógos) – «слово, учение». Вместе: **«учение о питании в доме»**.",
+    "**oíkos** Вы уже знаете из двух других слов: **die Ökonomie** – oíkos + nómos «закон»: «законы ведения хозяйства» (у древних греков это было именно домашнее хозяйство, а не государство!). И **die Ökologie** – «учение о доме», только дом здесь – вся природа.",
+    "**trophḗ** тоже прячется в медицине: **die Atrophie** (атрофия) – a- «без» + trophḗ: мышца «без питания» становится тоньше. А **die Hypertrophie** – «сверх-питание», увеличение органа.",
+    "Научная химия питания родилась в Германии: **[[lex:liebig|Justus von Liebig]]** в [[ort:giessen|Gießen]] (1824–1852) первым стал измерять, из каких веществ состоит еда и что из неё нужно растениям и людям. Именно в Гиссенском университете в 1960-х годах одними из первых в Германии открыли учёбу по «науке о питании и хозяйстве» – отсюда и пошло слово Ökotrophologie.",
+    "**die [[ton:de|Diät]]** – тоже греческое: **díaita** значило вовсе не «есть меньше», а **«образ жизни, распорядок дня»**. Врачи [[ort:athen|Древней Греции]] (Гиппократ) лечили «диетой» – то есть правильным режимом: еда, сон, движение. Ловушка: депутатские **die Diäten** (жалованье) – совсем другое слово! Оно от лат. **dies** «день» (средневек. dieta – «день заседания»). Пишутся похоже, корни разные.",
+    "А **[[ton:de|koscher]]** (кошерный) – слово из иврита: **kašer** – «пригодный, правильный, подходящий». В иудаизме – еда, приготовленная по религиозным правилам (например, мясное и молочное отдельно). Через идиш слово пришло в немецкий разговорный язык: **„Das ist nicht ganz koscher“** = «что-то тут нечисто, подозрительно». Научной химии в нём нет – это правила веры, а не реакции веществ. Химией займёмся в нашем предмете."
+  ],
+  spuren: [
+    ["die Ökonomie · die Ökologie · die Ökumene", "oíkos «дом»: хозяйство, природа как дом, весь «обитаемый мир» (экумена)."],
+    ["die Atrophie · die Hypertrophie", "trophḗ «питание»: атрофия – «без питания», гипертрофия – «сверх-питания»."],
+    ["die Diät ≠ die Diäten", "die Diät ← греч. díaita «образ жизни»; die Diäten (жалованье депутатов) ← лат. dies «день». Похожи, но не родственники."],
+    ["koscher · nicht ganz koscher", "иврит kašer «пригодный» → идиш → немецкий: «нечисто, подозрительно»."],
+    ["die Kalorie", "лат. calor «тепло»: энергию еды мерили, сжигая её и нагревая воду."]
+  ],
+  orte: {
+    athen:  { name: "Athen", lat: 37.98, lng: 23.73, info: "oíkos, trophḗ, díaita – греческие корни. Гиппократ лечил «диетой» – режимом жизни.", wiki: "Diät", wikiRu: "Диета" },
+    giessen:{ name: "Gießen", lat: 50.584, lng: 8.678, info: "Justus von Liebig – отец химии питания (1824–1852). Здесь же в 1960-х одна из первых учёб по Ökotrophologie.", wiki: "Justus von Liebig", wikiRu: "Либих, Юстус фон" }
+  },
+  wege: [ ["athen", "giessen", "oíkos + trophḗ → Ökotrophologie"] ],
+  links: [
+    { t: "Ökotrophologie – Wikipedia", url: "https://de.wikipedia.org/wiki/Ökotrophologie", art: "lexikon", sp: "DE", info: "Что это за специальность и откуда слово." },
+    { t: "„Diät“ im DWDS", url: "https://www.dwds.de/wb/Diät", art: "woerterbuch", sp: "DE", info: "Немецкий словарь: история слова." },
+    { t: "„koscher“ im DWDS", url: "https://www.dwds.de/wb/koscher", art: "woerterbuch", sp: "DE", info: "Значение и путь через идиш." },
+    { t: "Justus von Liebig – Wikipedia", url: "https://de.wikipedia.org/wiki/Justus_von_Liebig", art: "lexikon", sp: "DE", info: "Химик из Гиссена." }
+  ],
+  raetsel: { frage: "Что общего у слов Ökonomie, Ökologie и Ökotrophologie?", antwort: "Греческое **oíkos** – «дом, хозяйство». Экономика – законы хозяйства, экология – учение о доме-природе, экотрофология – учение о питании в доме." }
 }
+
 ];
 
 // ------------------------------------------------------------
@@ -734,5 +773,7 @@ window.WORTDETEKTIV_LEXIKON = {
   isidor:       { de: "Isidor von Sevilla", ru: "Исидор Севильский" },
   grimm:        { de: "Brüder Grimm", ru: "Братья Гримм" },
   bopp:         { de: "Franz Bopp", ru: "Бопп, Франц" },
-  grimmsches_gesetz:{ de: "Erste Lautverschiebung", ru: "Закон Гримма" }
+  grimmsches_gesetz:{ de: "Erste Lautverschiebung", ru: "Закон Гримма" },
+  // 2026-12-02: Ökotrophologie
+  liebig:       { de: "Justus von Liebig", ru: "Либих, Юстус фон" }
 };
