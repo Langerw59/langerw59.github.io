@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Film: Warum brennt es? – das Sodbrennen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-02: animierter Film (Folien wie PowerPoint) zu Lektion 2 – mit Claude.
+         Blättern: ← → Tasten, Wischen, Knöpfe unten. Querformat (Fernseher) ohne Scrollen. -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+    <style>
+      body { overflow: hidden; }
+      .film { position: fixed; inset: 64px 0 0 0; display: flex; flex-direction: column; }
+      .folien { position: relative; flex: 1; overflow: hidden; }
+      .folie { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 10px 18px; text-align: center; opacity: 0; transform: translateX(40px); transition: opacity .5s, transform .5s; pointer-events: none; }
+      .folie.aktiv { opacity: 1; transform: none; pointer-events: auto; }
+      .folie h2 { margin: 0 0 6px; font-size: clamp(1.3rem, 4.2vw, 2.4rem); }
+      .folie p { margin: 6px auto; max-width: 760px; font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.4; }
+      .folie .ru { color: var(--text-muted); font-style: italic; font-size: clamp(.9rem, 2.2vw, 1.1rem); }
+      .folie svg { width: min(92vw, 640px); height: auto; max-height: 52vh; }
+      svg text { fill: var(--text-main); font-family: system-ui, sans-serif; }
+      .leiste { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 8px 14px; }
+      .leiste button { font-size: 1.3rem; padding: 8px 18px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .punkte { display: flex; gap: 6px; }
+      .punkte i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-subtle); display: block; }
+      .punkte i.an { background: var(--accent); }
+      .gross { font-size: clamp(3rem, 12vw, 6rem); line-height: 1; }
+      /* Animationen – starten erst, wenn die Folie aktiv ist */
+      .aktiv .bissen { animation: fallen 3s ease-in infinite; }
+      @keyframes fallen { 0% { transform: translateY(0); opacity: 1; } 55% { transform: translateY(150px); } 75% { transform: translate(40px, 205px); opacity: 1; } 100% { transform: translate(40px, 215px); opacity: 0; } }
+      .aktiv .blase { animation: blub 2.4s ease-in infinite; }
+      .aktiv .blase:nth-of-type(2) { animation-delay: .6s; } .aktiv .blase:nth-of-type(3) { animation-delay: 1.2s; } .aktiv .blase:nth-of-type(4) { animation-delay: 1.8s; }
+      @keyframes blub { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+      .aktiv .ph-zeiger { animation: zeigen 4s ease-in-out infinite alternate; }
+      @keyframes zeigen { 0% { transform: translateX(0); } 100% { transform: translateX(-380px); } }
+      .aktiv .klappe-l { transform-origin: 140px 150px; animation: klappeL 3s ease-in-out infinite; }
+      .aktiv .klappe-r { transform-origin: 188px 150px; animation: klappeR 3s ease-in-out infinite; }
+      @keyframes klappeL { 0%, 30%, 100% { transform: rotate(0); } 45%, 70% { transform: rotate(55deg); } }
+      @keyframes klappeR { 0%, 30%, 100% { transform: rotate(0); } 45%, 70% { transform: rotate(-55deg); } }
+      .aktiv .bissen2 { animation: durch 3s ease-in infinite; }
+      @keyframes durch { 0%, 20% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(95px); opacity: 1; } 75%, 100% { transform: translateY(110px); opacity: 0; } }
+      .aktiv .koerper { transform-origin: 320px 170px; animation: hinlegen 6s ease-in-out infinite; }
+      @keyframes hinlegen { 0%, 20% { transform: rotate(0); } 45%, 100% { transform: rotate(-90deg); } }
+      .aktiv .saeure-hoch { animation: hoch 6s ease-in-out infinite; }
+      @keyframes hoch { 0%, 50% { opacity: 0; transform: translateY(0); } 70% { opacity: .9; } 100% { opacity: .9; transform: translateY(-70px); } }
+      .aktiv .eins { animation: rein .6s .3s both; } .aktiv .zwei { animation: rein .6s 1.3s both; }
+      .aktiv .drei { animation: rein .6s 2.3s both; } .aktiv .vier { animation: rein .6s 3.3s both; } .aktiv .fuenf { animation: rein .6s 4.3s both; }
+      @keyframes rein { from { opacity: 0; transform: translateY(20px) scale(.9); } to { opacity: 1; transform: none; } }
+      .karten { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; width: min(94vw, 860px); margin-top: 8px; }
+      .karten div { border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px; background: var(--bg-surface); font-size: clamp(.95rem, 2.3vw, 1.15rem); }
+      .karten b { display: block; font-size: 2rem; }
+      .quiz button { display: block; width: min(90vw, 520px); margin: 8px auto; padding: 12px; font-size: 1.1rem; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .quiz button.ja { background: #2e8b57; color: #fff; } .quiz button.nein { background: #d9534f; color: #fff; }
+      @media (prefers-reduced-motion: reduce) { .folie * { animation: none !important; } }
+    </style>
+  </head>
+  <body data-keine-navi>
+    <div class="film">
+      <div class="folien" id="folien">
+
+        <section class="folie">
+          <div class="gross">🔥</div>
+          <h2>Warum brennt es? – das Sodbrennen</h2>
+          <p>Ein kurzer Film in 8 Bildern. Blättern mit → oder Wischen.</p>
+          <p class="ru">Почему жжёт? Изжога за 8 картинок. Листайте стрелкой или пальцем.</p>
+        </section>
+
+        <section class="folie">
+          <h2>1. Der Weg nach unten</h2>
+          <svg viewBox="0 0 400 300" aria-label="Bissen fällt durch die Speiseröhre in den Magen">
+            <g fill="none" stroke="var(--text-muted)" stroke-width="4">
+              <path d="M150 0 L150 150 M178 0 L178 150" />
+              <path d="M150 160 C 90 175, 80 260, 160 290 C 240 315, 330 290, 350 235 C 365 190, 320 150, 260 160 C 220 166, 195 165, 178 160" />
+            </g>
+            <circle class="bissen" cx="164" cy="20" r="11" fill="#e0a040" />
+            <text x="190" y="60" font-size="16">die Speiseröhre</text>
+            <text x="250" y="230" font-size="16">der Magen</text>
+          </svg>
+          <p>Der Bissen rutscht durch <b>die Speiseröhre</b> (ca. 25 cm) in <b>den Magen</b>.</p>
+          <p class="ru">Кусочек скользит по пищеводу в желудок.</p>
+        </section>
+
+        <section class="folie">
+          <h2>2. Im Magen: die Salzsäure</h2>
+          <svg viewBox="0 0 400 230" aria-label="Magen mit Säure-Bläschen">
+            <path d="M120 40 C 60 55, 50 150, 130 190 C 210 225, 320 200, 340 140 C 355 90, 300 40, 230 45 Z" fill="#f7e08a" opacity=".55" stroke="var(--text-muted)" stroke-width="4" />
+            <g fill="#e8a33a"><circle class="blase" cx="150" cy="160" r="7" /><circle class="blase" cx="200" cy="170" r="5" /><circle class="blase" cx="250" cy="160" r="8" /><circle class="blase" cx="290" cy="150" r="5" /></g>
+            <text x="200" y="120" font-size="22" text-anchor="middle" font-weight="700">HCl → H⁺ + Cl⁻</text>
+          </svg>
+          <p>Der Magen macht <b>die Salzsäure</b> – sie tötet Bakterien und zerlegt das Eiweiß.</p>
+          <p class="ru">Желудок сам вырабатывает соляную кислоту.</p>
+        </section>
+
+        <section class="folie">
+          <h2>3. Wie sauer? – der pH-Wert</h2>
+          <svg viewBox="0 0 440 150" aria-label="pH-Skala">
+            <defs><linearGradient id="ph" x1="0" x2="1"><stop offset="0" stop-color="#d9534f" /><stop offset=".5" stop-color="#4caf50" /><stop offset="1" stop-color="#3f51b5" /></linearGradient></defs>
+            <rect x="20" y="60" width="400" height="28" rx="14" fill="url(#ph)" />
+            <g font-size="14" text-anchor="middle"><text x="40" y="110">1</text><text x="220" y="110">7</text><text x="405" y="110">13</text>
+              <text x="45" y="135">der Magen</text><text x="120" y="135">der Essig</text><text x="220" y="135">das Wasser</text><text x="390" y="135">die Seife</text></g>
+            <g class="ph-zeiger"><path d="M410 30 L400 52 L420 52 Z" fill="var(--text-main)" /></g>
+            <text x="220" y="25" font-size="15" text-anchor="middle">Der Pfeil wandert: neutral → sehr sauer</text>
+          </svg>
+          <p>Der Magensaft hat pH <b>1–2</b> – etwa <b>100-mal saurer als Essig</b>.</p>
+          <p class="ru">Желудочный сок примерно в 100 раз кислее уксуса.</p>
+        </section>
+
+        <section class="folie">
+          <h2>4. Das Ventil: der Schließmuskel</h2>
+          <svg viewBox="0 0 330 260" aria-label="Schließmuskel öffnet sich wie ein Ventil">
+            <g fill="none" stroke="var(--text-muted)" stroke-width="4"><path d="M140 0 L140 150 M188 0 L188 150" /><path d="M110 150 L140 150 M188 150 L218 150" /></g>
+            <circle class="bissen2" cx="164" cy="60" r="11" fill="#e0a040" />
+            <rect class="klappe-l" x="140" y="146" width="24" height="9" rx="4" fill="#d9534f" />
+            <rect class="klappe-r" x="164" y="146" width="24" height="9" rx="4" fill="#d9534f" />
+            <text x="200" y="110" font-size="15">der Schließmuskel</text>
+            <text x="200" y="128" font-size="13">öffnet – Bissen durch – zu</text>
+            <rect x="110" y="200" width="110" height="40" rx="10" fill="#f7e08a" opacity=".55" /><text x="165" y="226" font-size="14" text-anchor="middle">der Magen</text>
+          </svg>
+          <p>Wie <b>das Rückschlagventil</b> in der Pumpe: nur <b>nach unten</b> auf, dann wieder zu.</p>
+          <p class="ru">Как обратный клапан: открывается только вниз и сразу закрывается.</p>
+        </section>
+
+        <section class="folie">
+          <h2>5. Spät essen und hinlegen …</h2>
+          <svg style="max-height:64vh" viewBox="150 0 340 340" aria-label="Körper legt sich hin, Säure läuft in die Speiseröhre">
+            <g class="koerper">
+              <circle cx="320" cy="40" r="24" fill="none" stroke="var(--text-muted)" stroke-width="4" />
+              <rect x="285" y="70" width="70" height="200" rx="30" fill="none" stroke="var(--text-muted)" stroke-width="4" />
+              <path d="M314 72 L314 165 M326 72 L326 165" stroke="var(--text-muted)" stroke-width="3" />
+              <ellipse cx="330" cy="190" rx="28" ry="22" fill="#f7e08a" stroke="var(--text-muted)" stroke-width="3" />
+              <rect class="saeure-hoch" x="315" y="165" width="10" height="55" fill="#e8a33a" opacity="0" />
+            </g>
+            <text x="320" y="330" font-size="17" text-anchor="middle">voller Magen + liegen = Säure nach oben</text>
+          </svg>
+          <p>Im Liegen hilft <b>die Schwerkraft</b> nicht mehr – der Magensaft läuft in die Speiseröhre: <b>der Reflux</b>.</p>
+          <p class="ru">Лёжа сила тяжести больше не держит кислоту внизу – это и есть рефлюкс.</p>
+        </section>
+
+        <section class="folie">
+          <h2>6. Was öffnet das Ventil?</h2>
+          <div class="karten">
+            <div class="eins"><b>🧈</b>das Fett<br /><small>Muskel wird schlaff</small></div>
+            <div class="zwei"><b>🍨</b>viel auf einmal<br /><small>Druck von unten</small></div>
+            <div class="drei"><b>🌙</b>spät + liegen<br /><small>keine Schwerkraft</small></div>
+            <div class="vier"><b>🍫☕</b>Schokolade, Kaffee, Alkohol<br /><small>lockern den Muskel</small></div>
+            <div class="fuenf"><b>🫧</b>die Kohlensäure<br /><small>Gas bläht den Magen</small></div>
+          </div>
+          <p class="ru">Эскимо поздно вечером = жир + сахар + много + лёжа: сразу четыре причины.</p>
+        </section>
+
+        <section class="folie">
+          <h2>7. Was hilft?</h2>
+          <div class="karten">
+            <div class="eins"><b>⏰</b>3 Stunden vor dem Schlafen nichts mehr essen</div>
+            <div class="zwei"><b>🍽️</b>abends kleiner und weniger fett</div>
+            <div class="drei"><b>🛏️</b>Kopfende 10–15 cm höher</div>
+            <div class="vier"><b>⬅️</b>auf der linken Seite schlafen</div>
+            <div class="fuenf"><b>🩺</b>oft Sodbrennen? → zum Hausarzt</div>
+          </div>
+          <p class="ru">Что помогает. Частая изжога – повод сходить к врачу.</p>
+        </section>
+
+        <section class="folie quiz" id="quiz">
+          <h2>8. Die Frage</h2>
+          <p>Warum ist ein Eis spät am Abend schlimmer als am Mittag?</p>
+          <button type="button" data-r="0">Weil Eis kalt ist</button>
+          <button type="button" data-r="1">Fett + viel + liegen – das Ventil geht auf, die Säure läuft nach oben</button>
+          <button type="button" data-r="0">Weil der Magen nachts keine Säure macht</button>
+          <p id="quizText"></p>
+          <p><a href="02-magen-sodbrennen.html">📚 Alles zum Nachlesen</a> · <a href="index.html">↩ Übersicht</a></p>
+        </section>
+
+      </div>
+      <div class="leiste">
+        <button type="button" id="zurueck" aria-label="zurück">◀</button>
+        <div class="punkte" id="punkte"></div>
+        <button type="button" id="vor" aria-label="vor">▶</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const F = [...document.querySelectorAll(".folie")];
+        const P = document.getElementById("punkte");
+        let i = 0;
+        P.innerHTML = F.map(() => "<i></i>").join("");
+        function zeige(n) {
+          i = Math.max(0, Math.min(F.length - 1, n));
+          F.forEach((f, k) => f.classList.toggle("aktiv", k === i));
+          [...P.children].forEach((p, k) => p.classList.toggle("an", k === i));
+        }
+        document.getElementById("vor").onclick = () => zeige(i + 1);
+        document.getElementById("zurueck").onclick = () => zeige(i - 1);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); zeige(i + 1); }
+          if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); zeige(i - 1); }
+        });
+        let x0 = null;
+        document.getElementById("folien").addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        document.getElementById("folien").addEventListener("touchend", (e) => {
+          if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 50) zeige(i + (dx < 0 ? 1 : -1));
+        });
+        document.querySelectorAll("#quiz button").forEach((b) => b.addEventListener("click", () => {
+          const ok = b.dataset.r === "1";
+          b.classList.add(ok ? "ja" : "nein");
+          document.getElementById("quizText").textContent = ok ? "Richtig! 🎉 Genau so." : "Nicht ganz – versuch es noch einmal.";
+        }));
+        zeige(0);
+      })();
+    </script>
+  </body>
+</html>

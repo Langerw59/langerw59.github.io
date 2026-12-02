@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Abendessen-Spiel – der Magen-Simulator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-02: Lernspiel zu Lektion 2 (das Sodbrennen) – mit Claude.
+         Vereinfachtes Modell zum Ausprobieren, keine medizinische Berechnung. -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+    <style>
+      .sp { max-width: 1100px; margin: 0 auto; padding: 8px 12px 30px; }
+      .sp h1 { font-size: clamp(1.3rem, 4vw, 2rem); margin: 4px 0; }
+      .mission { border: 2px solid var(--accent); border-radius: 14px; padding: 10px 14px; background: var(--accent-soft); margin: 8px 0 12px; }
+      .mission b { font-size: 1.1em; }
+      .mission select { font-size: 1em; padding: 4px 8px; border-radius: 8px; margin-left: 6px; }
+      .raster { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; }
+      @media (max-width: 760px) { .raster { grid-template-columns: 1fr; } }
+      .kasten { border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px 12px; background: var(--bg-surface); }
+      .kasten h2 { font-size: 1.05rem; margin: 0 0 8px; }
+      .speisen { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+      .speisen button { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 8px 4px; background: var(--bg-surface); color: var(--text-main); cursor: pointer; font-size: .9rem; line-height: 1.2; }
+      .speisen button span { display: block; font-size: 1.9rem; }
+      .speisen button:active { transform: scale(.95); }
+      .teller { min-height: 56px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border: 2px dashed var(--border-subtle); border-radius: 50px; margin-top: 10px; }
+      .teller button { font-size: 1.6rem; border: none; background: none; cursor: pointer; padding: 0 2px; }
+      .teller em { color: var(--text-muted); font-size: .9rem; }
+      .regler label { display: block; margin: 8px 0 2px; font-weight: 600; }
+      .regler input[type=range] { width: 100%; }
+      .regler .wert { float: right; font-weight: 700; color: var(--accent); }
+      .lage { display: flex; gap: 6px; flex-wrap: wrap; }
+      .lage button { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .lage button.an { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .los { display: block; width: 100%; margin-top: 12px; padding: 14px; font-size: 1.25rem; font-weight: 700; border: none; border-radius: 14px; background: #2f8a5b; color: #fff; cursor: pointer; }
+      .los:disabled { opacity: .5; }
+      svg.koerper { width: 100%; max-height: 330px; }
+      svg text { fill: var(--text-main); font-family: system-ui, sans-serif; }
+      .meter { margin: 6px 0; }
+      .meter .name { display: flex; justify-content: space-between; font-weight: 600; }
+      .meter .balken { height: 18px; border-radius: 9px; background: var(--border-subtle); overflow: hidden; }
+      .meter .balken i { display: block; height: 100%; width: 0; transition: width 1s; }
+      .ergebnis { font-size: 1.1rem; margin-top: 8px; min-height: 3em; }
+      .sterne { font-size: 2rem; letter-spacing: 4px; }
+      .warum { margin-top: 6px; font-size: .95rem; }
+      .warum li { margin: 3px 0; }
+      .fuss { font-size: .85rem; color: var(--text-muted); margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <main class="sp">
+      <p class="hint-text"><a href="index.html">Ernährungswissenschaft</a> › das Spiel zu Lektion 2</p>
+      <h1>🍽️ Das Abendessen-Spiel – der Magen-Simulator</h1>
+
+      <div class="mission">
+        <b>🎯 die Mission:</b>
+        <select id="missionWahl"></select>
+        <div id="missionText" style="margin-top:6px"></div>
+      </div>
+
+      <div class="raster">
+        <div>
+          <div class="kasten">
+            <h2>1. Was kommt auf den Teller? <small>(antippen = dazu, auf dem Teller antippen = weg)</small></h2>
+            <div class="speisen" id="speisen"></div>
+            <div class="teller" id="teller"><em>Der Teller ist leer.</em></div>
+          </div>
+          <div class="kasten regler" style="margin-top:12px">
+            <h2>2. Wann und wie?</h2>
+            <label>🍴 Abendessen um <span class="wert" id="wEssen"></span></label>
+            <input type="range" id="essen" min="17" max="23" step="0.5" value="20" />
+            <label>🛏️ Hinlegen um <span class="wert" id="wLiegen"></span></label>
+            <input type="range" id="liegen" min="20" max="25" step="0.5" value="22.5" />
+            <label>Schlafen auf …</label>
+            <div class="lage" id="lage">
+              <button type="button" data-l="ruecken" class="an">dem Rücken</button>
+              <button type="button" data-l="links">der linken Seite</button>
+              <button type="button" data-l="rechts">der rechten Seite</button>
+            </div>
+            <label><input type="checkbox" id="kopf" /> das Kopfende 15 cm höher</label>
+            <button type="button" class="los" id="los">🌙 Essen und schlafen gehen!</button>
+          </div>
+        </div>
+
+        <div class="kasten">
+          <h2>3. Was passiert in der Nacht?</h2>
+          <svg class="koerper" viewBox="0 0 360 300" aria-label="Speiseröhre und Magen">
+            <rect id="fuell" x="0" y="300" width="360" height="0" fill="#f2c94c" opacity=".7" clip-path="url(#mclip)" />
+            <g id="kg" style="transition: transform 1.2s; transform-origin: 180px 170px">
+              <path d="M165 10 L165 140 M195 10 L195 140" stroke="var(--text-muted)" stroke-width="4" fill="none" />
+              <rect id="saeule" x="168" y="140" width="24" height="0" fill="#e8a33a" opacity=".85" />
+              <clipPath id="mclip"><path id="mpfad" style="transition: transform 1.2s; transform-origin: 180px 170px" d="M165 150 C 100 165, 90 255, 175 285 C 260 310, 345 280, 350 220 C 355 170, 300 140, 245 150 C 220 155, 205 152, 195 150 Z" /></clipPath>
+              <path d="M165 150 C 100 165, 90 255, 175 285 C 260 310, 345 280, 350 220 C 355 170, 300 140, 245 150 C 220 155, 205 152, 195 150" stroke="var(--text-muted)" stroke-width="4" fill="none" />
+              <rect id="klL" x="160" y="144" width="20" height="9" rx="4" fill="#d9534f" style="transition: transform 1s; transform-origin: 160px 148px" />
+              <rect id="klR" x="180" y="144" width="20" height="9" rx="4" fill="#d9534f" style="transition: transform 1s; transform-origin: 200px 148px" />
+            </g>
+            <text x="12" y="24" font-size="18" id="uhr">🕗 --:--</text>
+            <text x="12" y="46" font-size="13" id="uhrText"></text>
+          </svg>
+          <div class="meter"><div class="name"><span>🔥 das Sodbrennen</span><span id="nBrennen">–</span></div><div class="balken"><i id="bBrennen" style="background:#d9534f"></i></div></div>
+          <div class="meter"><div class="name"><span>😋 satt</span><span id="nSatt">–</span></div><div class="balken"><i id="bSatt" style="background:#2f8a5b"></i></div></div>
+          <div class="meter"><div class="name"><span>⚡ die Energie</span><span id="nKcal">–</span></div><div class="balken"><i id="bKcal" style="background:#f0a020"></i></div></div>
+          <div class="ergebnis" id="ergebnis">Stell dein Abendessen zusammen und drück auf 🌙.</div>
+          <ul class="warum" id="warum"></ul>
+        </div>
+      </div>
+
+      <p class="fuss">Ein vereinfachtes Modell zum Ausprobieren – es zeigt die Zusammenhänge aus <a href="02-magen-sodbrennen.html">Lektion 2</a>,
+        keine genaue Rechnung für einen echten Menschen. Jeder Körper reagiert anders. · <a href="film-02-sodbrennen.html">🎬 der Film</a> · <a href="index.html">↩ Übersicht</a></p>
+    </main>
+
+    <script>
+      (function () {
+        // m = die Menge (Portionen), f = das Fett (0–4), s = satt, k = kcal, t = Auslöser (Zucker, Kaffee, Alkohol, Kohlensäure)
+        const S = [
+          { id: "suppe", e: "🍲", n: "die Gemüsesuppe", m: 2, f: 0, s: 20, k: 150, t: 0 },
+          { id: "salat", e: "🥗", n: "der Salat", m: 1, f: 0, s: 10, k: 90, t: 0 },
+          { id: "huhn", e: "🍗", n: "das Hähnchen (gegrillt)", m: 2, f: 1, s: 30, k: 250, t: 0 },
+          { id: "fisch", e: "🐟", n: "der Fisch (gedünstet)", m: 2, f: 1, s: 28, k: 200, t: 0 },
+          { id: "quark", e: "🥣", n: "der Quark (mager)", m: 1, f: 0, s: 15, k: 120, t: 0 },
+          { id: "brot", e: "🥪", n: "das Käsebrot", m: 2, f: 2, s: 25, k: 350, t: 0 },
+          { id: "brat", e: "🥓", n: "die Bratkartoffeln mit Speck", m: 3, f: 4, s: 30, k: 520, t: 0 },
+          { id: "pizza", e: "🍕", n: "die Pizza", m: 4, f: 4, s: 40, k: 800, t: 0 },
+          { id: "apfel", e: "🍎", n: "der Apfel", m: 1, f: 0, s: 8, k: 80, t: 0 },
+          { id: "eis", e: "🍨", n: "das Eis", m: 2, f: 3, s: 10, k: 300, t: 1 },
+          { id: "schoko", e: "🍫", n: "die Schokolade", m: 1, f: 3, s: 5, k: 270, t: 1 },
+          { id: "kaffee", e: "☕", n: "der Kaffee", m: 1, f: 0, s: 0, k: 5, t: 1 },
+          { id: "bier", e: "🍺", n: "das Bier", m: 2, f: 0, s: 5, k: 210, t: 2 },
+          { id: "sprudel", e: "🫧", n: "das Sprudelwasser", m: 1, f: 0, s: 0, k: 0, t: 1 },
+          { id: "tee", e: "🍵", n: "der Kräutertee", m: 1, f: 0, s: 0, k: 0, t: 0 }
+        ];
+        const M = [
+          { t: "Level 1 – satt ohne Feuer", z: "Werde satt (😋 mindestens 60) – und das Sodbrennen bleibt unter 25.", ok: (r) => r.satt >= 60 && r.brennen < 25 },
+          { t: "Level 2 – das Eis muss dabei sein! 🍨", z: "Das Eis kommt auf den Teller. Werde satt (mindestens 60) – Sodbrennen unter 25. Geht das?", ok: (r, t) => t.includes("eis") && r.satt >= 60 && r.brennen < 25 },
+          { t: "Level 3 – der Fernsehabend 📺", z: "Du isst erst um 20:30 Uhr und legst dich schon um 22:30 hin. Werde satt (mindestens 50), Sodbrennen unter 30.", fest: { essen: 20.5, liegen: 22.5 }, ok: (r) => r.satt >= 50 && r.brennen < 30 },
+          { t: "Level 4 – die Pizza-Party 🍕", z: "Die Pizza ist Pflicht und du isst um 21 Uhr. Finde alles andere (Uhrzeit Hinlegen, Seite, Kopfende), damit das Sodbrennen unter 40 bleibt.", fest: { essen: 21 }, ok: (r, t) => t.includes("pizza") && r.brennen < 40 },
+          { t: "Freies Spiel", z: "Probier alles aus: Was passiert, wenn …?", ok: () => false }
+        ];
+        const $ = (id) => document.getElementById(id);
+        let teller = [], lage = "ruecken", mission = 0, laeuft = false;
+        const zeit = (h) => { const hh = Math.floor(h) % 24, mm = Math.round((h % 1) * 60); return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
+
+        $("speisen").innerHTML = S.map((x) => `<button type="button" data-id="${x.id}"><span>${x.e}</span>${x.n}</button>`).join("");
+        $("speisen").addEventListener("click", (e) => { const b = e.target.closest("[data-id]"); if (!b || teller.length >= 8) return; teller.push(b.dataset.id); zeichneTeller(); });
+        $("teller").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; teller.splice(+b.dataset.i, 1); zeichneTeller(); });
+        function zeichneTeller() {
+          $("teller").innerHTML = teller.length ? teller.map((id, i) => `<button type="button" data-i="${i}" title="${S.find((x) => x.id === id).n}">${S.find((x) => x.id === id).e}</button>`).join("") : "<em>Der Teller ist leer.</em>";
+        }
+        $("lage").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (!b) return; lage = b.dataset.l; [...$("lage").children].forEach((x) => x.classList.toggle("an", x === b)); });
+        function regler() { $("wEssen").textContent = zeit(+$("essen").value) + " Uhr"; $("wLiegen").textContent = zeit(+$("liegen").value) + " Uhr"; }
+        $("essen").oninput = $("liegen").oninput = regler;
+
+        $("missionWahl").innerHTML = M.map((m, i) => `<option value="${i}">${m.t}</option>`).join("");
+        $("missionWahl").onchange = () => setzeMission(+$("missionWahl").value);
+        function setzeMission(n) {
+          mission = n; const m = M[n]; $("missionText").textContent = m.z;
+          $("essen").disabled = !!(m.fest && m.fest.essen); $("liegen").disabled = !!(m.fest && m.fest.liegen);
+          if (m.fest) { if (m.fest.essen) $("essen").value = m.fest.essen; if (m.fest.liegen) $("liegen").value = m.fest.liegen; }
+          regler();
+        }
+
+        function rechne() {
+          const L = teller.map((id) => S.find((x) => x.id === id));
+          const sum = (k) => L.reduce((a, x) => a + x[k], 0);
+          const menge = sum("m"), fett = sum("f"), trig = sum("t"), satt = Math.min(100, sum("s")), kcal = sum("k");
+          const dt = Math.max(0, +$("liegen").value - +$("essen").value);
+          const leerZeit = 2 + 0.3 * fett;                    // das Fett hält das Essen länger im Magen
+          const rest = Math.max(0, 1 - dt / leerZeit);         // wie voll ist der Magen beim Hinlegen?
+          const voll = menge * rest;
+          const schlaff = fett * 6 + trig * 12;                // Fett und Auslöser lockern den Schließmuskel
+          let brennen = voll * 8 + schlaff * (rest > 0 ? 1 : 0.3);
+          brennen *= { ruecken: 1, links: 0.6, rechts: 1.25 }[lage];
+          if ($("kopf").checked) brennen *= 0.6;
+          brennen = Math.round(Math.min(100, brennen));
+          return { menge, fett, trig, satt, kcal, dt, leerZeit, rest, voll, schlaff, brennen };
+        }
+
+        function erklaere(r) {
+          const w = [];
+          if (!teller.length) return ["Ohne Essen kein Sodbrennen – aber auch nicht satt. 😉"];
+          if (r.rest > 0) w.push(`Beim Hinlegen war der Magen noch zu <b>${Math.round(r.rest * 100)} %</b> voll – er braucht hier ca. <b>${r.leerZeit.toFixed(1).replace(".", ",")} Stunden</b> zum Leeren, du hast dich aber schon nach ${String(r.dt).replace(".", ",")} Stunden hingelegt.`);
+          else w.push(`Der Magen war beim Hinlegen <b>schon leer</b> (${String(r.dt).replace(".", ",")} Stunden Pause) – sehr gut! ✅`);
+          if (r.fett >= 5) w.push("Viel <b>das Fett</b> (🧈): es macht den Schließmuskel schlaff und bleibt lange im Magen.");
+          if (r.trig >= 1) w.push("<b>Zucker, Kaffee, Alkohol oder Kohlensäure</b> lockern den Schließmuskel bzw. blähen den Magen.");
+          if (r.menge >= 7) w.push("<b>Sehr viel auf einmal</b> – der volle Magen drückt nach oben.");
+          if (lage === "links") w.push("<b>Die linke Seite</b> hilft: der Magen liegt tiefer als die Speiseröhre. ✅");
+          if (lage === "rechts") w.push("<b>Die rechte Seite</b> ist am ungünstigsten: der Magen liegt höher als der Eingang.");
+          if ($("kopf").checked) w.push("<b>Das hohe Kopfende</b> – die Schwerkraft hilft auch im Liegen. ✅");
+          if (r.satt < 40) w.push("Kaum satt 😕 – mit Eiweiß (das Hähnchen, der Fisch, der Quark) wird man lange satt, ohne viel Fett.");
+          return w;
+        }
+
+        $("los").onclick = () => {
+          if (laeuft) return; laeuft = true; $("los").disabled = true;
+          const r = rechne();
+          // Animation: Essen – Zeit vergeht – Hinlegen – Nacht
+          $("kg").style.transform = "rotate(0)"; $("klL").style.transform = $("klR").style.transform = ""; $("saeule").setAttribute("height", 0); $("saeule").setAttribute("y", 140);
+          ["bBrennen", "bSatt", "bKcal"].forEach((b) => ($(b).style.width = "0"));
+          $("ergebnis").textContent = ""; $("warum").innerHTML = "";
+          const hVoll = Math.min(150, r.menge * 17);
+          let boden = 300;
+          const setzeFuell = (h) => { $("fuell").setAttribute("height", h); $("fuell").setAttribute("y", boden - h); };
+          $("mpfad").style.transform = "rotate(0)";
+          setzeFuell(0);
+          $("uhr").textContent = "🍴 " + zeit(+$("essen").value); $("uhrText").textContent = "das Abendessen";
+          setTimeout(() => setzeFuell(hVoll), 100);
+          const t0 = +$("essen").value, t1 = +$("liegen").value, schritte = 20; let k = 0;
+          setTimeout(function tick() {
+            k++; const h = t0 + (t1 - t0) * (k / schritte);
+            const restJetzt = Math.max(0, 1 - (h - t0) / r.leerZeit);
+            setzeFuell(hVoll * restJetzt);
+            $("uhr").textContent = "🕗 " + zeit(h); $("uhrText").textContent = "der Magen arbeitet …";
+            if (k < schritte) return setTimeout(tick, 90);
+            // Hinlegen
+            $("uhr").textContent = "🛏️ " + zeit(t1); $("uhrText").textContent = "hinlegen …";
+            const winkel = $("kopf").checked ? -70 : -90;
+            $("kg").style.transform = `rotate(${winkel}deg)`; $("mpfad").style.transform = `rotate(${winkel}deg)`;
+            setzeFuell(Math.max(10, hVoll * r.rest * 1.8));
+            const offen = Math.min(55, r.schlaff * 1.2);
+            $("klL").style.transform = `rotate(${-offen}deg)`; $("klR").style.transform = `rotate(${offen}deg)`;
+            setTimeout(() => {
+              const s = Math.round(r.brennen * 1.3);
+              $("saeule").setAttribute("height", s); $("saeule").setAttribute("y", 140 - s);
+              $("uhr").textContent = "🌙 " + zeit(t1 + 1.5); $("uhrText").textContent = "die Nacht";
+              $("bBrennen").style.width = r.brennen + "%"; $("nBrennen").textContent = r.brennen;
+              $("bSatt").style.width = r.satt + "%"; $("nSatt").textContent = r.satt;
+              $("bKcal").style.width = Math.min(100, r.kcal / 12) + "%"; $("nKcal").textContent = r.kcal + " kcal";
+              const m = M[mission], geschafft = m.ok(r, teller);
+              const sterne = r.brennen < 15 && r.satt >= 60 ? 3 : r.brennen < 30 && r.satt >= 40 ? 2 : r.brennen < 50 ? 1 : 0;
+              $("ergebnis").innerHTML = `<div class="sterne">${"⭐".repeat(sterne)}${"☆".repeat(3 - sterne)}</div>` +
+                (mission < M.length - 1 ? (geschafft ? "🎉 <b>Mission geschafft!</b>" : "❌ Mission noch nicht geschafft – probier es anders!") :
+                  (r.brennen < 25 ? "😴 Ruhige Nacht!" : r.brennen < 50 ? "😐 Es brennt ein bisschen." : "🔥 Schlimme Nacht – kaum geschlafen!"));
+              $("warum").innerHTML = erklaere(r).map((x) => `<li>${x}</li>`).join("");
+              laeuft = false; $("los").disabled = false;
+            }, 1300);
+          }, 900);
+        };
+
+        setzeMission(0); zeichneTeller();
+      })();
+    </script>
+  </body>
+</html>
