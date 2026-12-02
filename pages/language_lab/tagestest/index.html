@@ -45,6 +45,9 @@
       .tt-gl b { color: inherit; }
       .tt-uebtn { font: inherit; font-size: 14px; cursor: pointer; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-subtle, #d0d7de); background: transparent; color: inherit; }
       .tt-wl { margin: 6px 0 0; padding-left: 18px; font-size: 15px; }
+      .tt-satzue { font-size: 18px; margin: 4px 0 8px; padding: 6px 12px; border-left: 4px solid #1f6feb; background: rgba(31,111,235,.07); border-radius: 6px; }
+      .tt-satzue[hidden] { display: none; }
+      .tt-uebtns { display: flex; flex-wrap: wrap; gap: 6px; }
       @media (max-width: 600px) { .tt-wahl { grid-template-columns: 1fr; } .tt-frage { font-size: 22px; } }
       @media (orientation: landscape) and (max-height: 560px) { .tt-frage { font-size: 22px; margin: 4px 0; } .tt-wahl button { padding: 8px; font-size: 17px; } }
     </style>
@@ -194,11 +197,14 @@
             ${x.wdh ? `<span class="tt-wdh">🔁 Wiederholung · ${esc(x.l.titel)}</span>` : ""}
             <div class="tt-frage">${esc(q.f)}</div>
             ${glF.length ? `<div class="tt-gl">📖 ${wortliste(glF).join(" &nbsp;·&nbsp; ")}</div>` : ""}
+            ${q.u ? `<div class="tt-satzue" id="ttSatzUe" hidden>🌐 ${esc(q.u)}</div>` : ""}
             <div class="tt-wahl">${opt.map((o, k) => { const u = antwortUe(o.t, q, o.ok); return `<button data-k="${k}">${esc(o.t)}${u ? `<span class="tt-ue" hidden>${esc(u)}</span>` : ""}</button>`; }).join("")}</div>
-            ${hatUe ? `<button class="tt-uebtn" id="ttUeZeig">📖 die Übersetzung der Antworten zeigen</button>` : ""}
+            <div class="tt-uebtns">${q.u ? `<button class="tt-uebtn" id="ttSatzZeig">🌐 die Übersetzung des Satzes zeigen</button>` : ""}${hatUe ? `<button class="tt-uebtn" id="ttUeZeig">📖 die Übersetzung der Antworten zeigen</button>` : ""}</div>
             <div id="ttNach"></div>`;
           const zeigUe = () => { app.querySelectorAll(".tt-ue").forEach((e) => e.hidden = false); const ub = document.getElementById("ttUeZeig"); if (ub) ub.remove(); };
           const ub = document.getElementById("ttUeZeig"); if (ub) ub.onclick = zeigUe;
+          const zeigSatz = () => { const s = document.getElementById("ttSatzUe"); if (s) s.hidden = false; const sb = document.getElementById("ttSatzZeig"); if (sb) sb.remove(); };
+          const sb = document.getElementById("ttSatzZeig"); if (sb) sb.onclick = zeigSatz;
           app.querySelectorAll(".tt-wahl button").forEach((b) => b.onclick = () => {
             const o = opt[+b.dataset.k];
             app.querySelectorAll(".tt-wahl button").forEach((bb) => { bb.disabled = true; if (opt[+bb.dataset.k].ok) bb.classList.add("richtig"); });
@@ -206,7 +212,7 @@
             if (o.ok) { richtig++; delete st.fehler[key]; } else { b.classList.add("falsch"); st.fehler[key] = true; }
             if (lektion && x.l === lektion && !x.wdh) { gesamtL++; if (o.ok) richtigL++; }
             speichern();
-            zeigUe();
+            zeigUe(); zeigSatz();
             const satz = q.l ? vorlesetext(q) : "";
             const link = x.l.regel ? REGEL + x.l.regel : LESE + x.l.lese;
             document.getElementById("ttNach").innerHTML = `<div class="tt-erkl">${o.ok ? "✅ <b>Richtig!</b>" : "❌ <b>Nicht ganz.</b> Richtig: <b>" + esc(q.a[0]) + "</b>"}<br>${esc(q.e)}
