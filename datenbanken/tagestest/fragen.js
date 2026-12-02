@@ -59,7 +59,9 @@ window.TAGESTEST = [
 // ---------------- 2. die Wortarten ----------------
 { id: "wortarten", titel: "die Wortarten", ru: "части речи (и их старые названия)", regel: "de-wortarten-namen",
   fragen: [
-  { f: "«schnell» в «Er fährt schnell» – это …", a: ["das Adverb (Umstandswort)", "das Adjektiv", "das Verb", "das Substantiv"], e: "Как едет? – schnell описывает глагол → das Adverb." },
+  { f: "«schnell» в «Er fährt schnell» – какая это часть речи (die Wortart)?", a: ["das Adjektiv, adverbial gebraucht", "das Verb", "das Substantiv", "die Präposition"], e: "По словарю schnell – Eigenschaftswort (das schnelle Auto, schneller). В «Er fährt schnell» оно описывает действие (Wie?) – в предложении это die Umstandsbestimmung, но часть речи остаётся das Adjektiv." },
+  { f: "«heute» в «Er fährt heute» – это …", a: ["das Adverb (das Umstandswort)", "das Adjektiv", "das Verb", "das Substantiv"], e: "Wann? – heute. Окончания не бывает никогда (нельзя «der heute Tag») → настоящее Umstandswort." },
+  { f: "der Umstand = um + stehen. Что это значит?", a: ["то, что стоит вокруг действия (когда, где, как, почему)", "свойство предмета", "главное слово предложения", "слово вместо существительного"], e: "um = вокруг, stehen = стоять. Отсюда и umständlich – «со множеством обстоятельств», сложно." },
   { f: "«schnell» в «das schnelle Auto» – это …", a: ["das Adjektiv (Eigenschaftswort)", "das Adverb", "das Verb", "die Präposition"], e: "Какая машина? – описывает существительное → das Adjektiv." },
   { f: "das Hauptwort = ?", a: ["das Substantiv (das Nomen)", "das Verb", "das Adjektiv", "das Pronomen"], e: "Hauptwort = Substantiv = Nomen = существительное." },
   { f: "das Zeitwort = ?", a: ["das Verb", "das Adverb", "der Artikel", "die Konjunktion"], e: "Zeitwort / Tätigkeitswort = das Verb." },

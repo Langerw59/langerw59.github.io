@@ -122,6 +122,45 @@ window.GRAMMATIK = {
       merke: "Fürwort = steht FÜR ein Nomen (местоимение). Verhältniswort = zeigt das VERHÄLTNIS zwischen Dingen (предлог). Bindewort = BINDET Sätze (союз)."
     },
     {
+      // 2026-12-02: mit Claude – warum heißt es das Umstandswort und das Eigenschaftswort? (Frage aus dem Tagestest)
+      id: "de-umstandswort",
+      thema: "grundbegriffe",
+      sprache: "de",
+      datum: "2026-12-02",
+      titel: "das Umstandswort und das Eigenschaftswort – was steckt in den Namen?",
+      titel_ru: "Umstandswort и Eigenschaftswort – что спрятано в названиях (и почему русские термины ничего не говорят)",
+      formel: "das Eigenschaftswort sagt, WIE ein DING ist (das schnelle Auto) · das Umstandswort sagt, WANN, WO, WIE, WARUM etwas GESCHIEHT (heute, hier, gern, deshalb)",
+      erklaerung: [
+        "КАРТИНКА: СЦЕНА. Представьте предложение как сцену в театре. В центре – действие (das Verb): Er fährt. Вокруг действия стоят «декорации»: когда? (heute), где? (hier), как? (gern), почему? (deshalb). Вот эти декорации и есть die Umstände – обстоятельства.",
+        "der Umstand = um + stehen. um = вокруг, stehen = стоять. der Umstand – дословно «то, что стоит вокруг» действия. Ср.: die Umstehenden – люди, стоящие вокруг (зеваки). unter diesen Umständen – при этих обстоятельствах. Значит, das Umstandswort = «слово про то, что стоит вокруг действия»: heute, morgen, hier, dort, gern, oft, deshalb.",
+        "umständlich – ТО ЖЕ САМОЕ СЛОВО! umständlich = «со множеством обстоятельств вокруг», т. е. длинно, сложно, с лишними церемониями. Das ist mir zu umständlich = для меня это слишком сложно, слишком много всего вокруг. Machen Sie keine Umstände! = не утруждайтесь, не устраивайте церемоний. Запомнить: Umstandswort звучит «umständlich», потому что оно описывает Umstände.",
+        "die Eigenschaft = свойство. eigen = собственный, свой (mein eigenes Auto – моя собственная машина). die Eigenschaft – то, что предмету «своё», его свойство: schnell, alt, rot, schön. das Eigenschaftswort – «слово свойства», отвечает на вопрос: какой предмет? Wie ist das Auto? Was für ein Auto? → das schnelle Auto.",
+        "ГЛАВНОЕ ОТЛИЧИЕ ОДНОЙ ФРАЗОЙ. das Eigenschaftswort говорит про ПРЕДМЕТ (какой он). das Umstandswort говорит про ДЕЙСТВИЕ или всё предложение (когда, где, как, почему оно происходит). Предмет → Eigenschaft. Действие → Umstand.",
+        "ЛОВУШКА: «Er fährt schnell». Здесь schnell по смыслу описывает действие (как едет?) – это ОБСТОЯТЕЛЬСТВО, die Umstandsbestimmung (= die Adverbialbestimmung der Art und Weise). Но в словаре schnell остаётся Eigenschaftswort: оно может стоять перед существительным с окончанием (das schnelle Auto) и сравниваться (schneller, am schnellsten). Поэтому точно говорят: schnell ist ein Adjektiv, adverbial gebraucht. Настоящее Umstandswort (heute, hier, gern) НИКОГДА не получает окончания: «das gerne Auto», «der hiere Mann» – невозможно. (das heutige Wetter – можно, но heutig – это уже другое слово, das Adjektiv, сделанное из heute.)",
+        "ДВА СЛОВА «UMSTAND» – ОТСЮДА ПУТАНИЦА. В немецкой грамматике слово Umstand встречается дважды: 1) das Umstandswort = часть речи (die Wortart) – что за слово по словарю; 2) die Umstandsbestimmung = член предложения (das Satzglied) – какую роль слово играет в предложении. В «Er fährt schnell»: Wortart – das Adjektiv, Satzglied – die Umstandsbestimmung. В «Er fährt heute»: Wortart – das Adverb, Satzglied – тоже die Umstandsbestimmung. Роль одна, части речи разные.",
+        "ПОЧЕМУ РУССКИЕ ТЕРМИНЫ НИЧЕГО НЕ ГОВОРЯТ. Русские названия – это дословные переводы (die Lehnübersetzung, калька) с латыни, сделанные очень давно, из старых церковнославянских слов, которыми сегодня никто не пользуется: наречие = на + речие («при слове») ← лат. ad-verbium (ad = при, verbum = слово, глагол) – «то, что стоит при глаголе». прилагательное ← лат. ad-iectivum (ad-icere = прибавлять, прикладывать) – «прилагаемое к существительному». существительное ← лат. substantivum (die Substanz – сущность, существо). глагол ← старославянское «глаголъ» = слово, речь (глаголить = говорить) ← лат. verbum = слово. Немецкие названия – тоже кальки с латыни, но из ЖИВЫХ слов, которые и сегодня употребляют каждый день: die Eigenschaft, der Umstand, die Zeit, die Tätigkeit, das Haupt (голова → главное). Поэтому Eigenschaftswort понятнее, чем «прилагательное».",
+        "КАК ЗАПОМНИТЬ. Задайте вопрос: Wie ist das DING? → das Eigenschaftswort (das schnelle Auto, das Auto ist schnell). Wann? Wo? Wie? Warum GESCHIEHT es? → der Umstand (heute, hier, gern, deshalb). Проверка: может ли слово получить окончание перед существительным? Может (das schnelle Auto) → Eigenschaftswort. Не может никогда (heute, hier, gern) → Umstandswort."
+      ],
+      tabelle: {
+        kopf: ["die Frage", "der Umstand", "das Umstandswort (das Adverb)", "по-русски"],
+        sprechen: false,
+        zeilen: [
+          ["Wann? Wie oft?", "die Zeit", "heute, morgen, jetzt, oft, immer, morgens", "когда? как часто?"],
+          ["Wo? Wohin? Woher?", "der Ort", "hier, dort, oben, draußen, irgendwo", "где? куда? откуда?"],
+          ["Wie?", "die Art und Weise", "gern, so, anders, kaum", "как? каким образом?"],
+          ["Warum?", "der Grund", "deshalb, darum, trotzdem", "почему?"]
+        ]
+      },
+      beispiele: [
+        { de: "Das schnelle Auto steht vor dem Haus.", en: "The fast car is in front of the house.", ru: "Быстрая машина стоит перед домом.", hinweis: "schnelle – das Eigenschaftswort: Wie ist das Auto? (mit Endung -e)" },
+        { de: "Das Auto ist schnell.", en: "The car is fast.", ru: "Машина быстрая.", hinweis: "schnell – das Eigenschaftswort: eine Eigenschaft des Autos (ohne Endung, nach „ist“)" },
+        { de: "Er fährt schnell.", en: "He drives fast.", ru: "Он едет быстро.", hinweis: "schnell – die Wortart: das Adjektiv (adverbial gebraucht); im Satz: die Umstandsbestimmung (Wie fährt er?)" },
+        { de: "Heute fährt er gern nach Krefeld.", en: "Today he likes driving to Krefeld.", ru: "Сегодня он охотно едет в Krefeld.", hinweis: "heute (Wann?), gern (Wie?) – zwei echte Umstandswörter: nie eine Endung" },
+        { de: "Das ist mir zu umständlich.", en: "That is too complicated for me.", ru: "Для меня это слишком сложно.", hinweis: "umständlich ← der Umstand: „mit zu vielen Umständen“" }
+      ],
+      merke: "der Umstand = um + stehen: was UM die Handlung herum STEHT (wann, wo, wie, warum). die Eigenschaft = was einem DING eigen ist (wie es ist). Ding → Eigenschaftswort. Handlung → Umstandswort."
+    },
+    {
       // 2026-11-18: mit Claude – die Wortart und das Satzglied (zwei verschiedene Ebenen)
       id: "de-wortart-satzglied",
       thema: "grundbegriffe",
