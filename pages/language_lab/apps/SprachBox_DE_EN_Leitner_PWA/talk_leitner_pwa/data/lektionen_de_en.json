@@ -2373,6 +2373,78 @@
    "mnemo": "EN: vor because meist kein Komma; DE: vor weil immer",
    "wort": "Я остался дома, потому что я был уставший.",
    "ru": "Я остался дома, потому что устал."
+  },
+  {
+   "id": "lek-T-08-1",
+   "order": 192,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Was machst du gerade?",
+   "en": "What are you doing?",
+   "mnemo": "am / is / are + -ing → doing",
+   "wort": "Что есть ты делающий?",
+   "ru": "Что ты (сейчас) делаешь?"
+  },
+  {
+   "id": "lek-T-08-2",
+   "order": 193,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Ich gehe gerade nach Hause.",
+   "en": "I am going home.",
+   "mnemo": "am + going: jetzt im Gang (Present Continuous)",
+   "wort": "Я есть идущий домой.",
+   "ru": "Я (сейчас) иду домой."
+  },
+  {
+   "id": "lek-T-08-3",
+   "order": 194,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Sie liest gerade.",
+   "en": "She is reading.",
+   "mnemo": "is + reading: DE „gerade“ = EN -ing",
+   "wort": "Она есть читающая.",
+   "ru": "Она (сейчас) читает."
+  },
+  {
+   "id": "lek-T-08-4",
+   "order": 195,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Er macht jeden Tag seine Hausaufgaben.",
+   "en": "He does his homework every day.",
+   "mnemo": "he / she / it → does (+ -s)",
+   "wort": "Он делает его домашнюю работу каждый день.",
+   "ru": "Он каждый день делает домашнее задание."
+  },
+  {
+   "id": "lek-T-08-5",
+   "order": 196,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Ich habe es gemacht.",
+   "en": "I have done it.",
+   "mnemo": "have / has + done (das Partizip II)",
+   "wort": "Я имею сделанным это.",
+   "ru": "Я это сделал."
+  },
+  {
+   "id": "lek-T-08-6",
+   "order": 197,
+   "lesson": "T-08",
+   "topic": "T-08 Test: die Formen von to do – doing · does · did · done",
+   "stufe": "Test",
+   "de": "Was machst du beruflich?",
+   "en": "What do you do?",
+   "mnemo": "do (Hilfsverb, Frage) + do (Vollverb)",
+   "wort": "Что делаешь (вопрос) ты делать?",
+   "ru": "Чем ты занимаешься? (Кем работаешь?)"
   }
  ]
 }
