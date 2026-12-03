@@ -75,7 +75,8 @@ window.Q_ETAGEN = [
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
       ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],
-      ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"]]},
+      ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"],
+      ["🎮 das Spielzimmer","/pages/spielzimmer.html","alle Spiele aus allen Etagen"]]},
     { t:"Ideen und ruhende Fächer", r:[
       ["die Überlebenskunst","/pages/faecher/ueberlebenskunst/index.html","noch leer","idee"],
       ["die Informatik (HTML, CSS, JavaScript)","/pages/faecher/informatik/index.html","ruht – 10 Web-Lektionen","idee"]]}
@@ -101,6 +102,7 @@ window.Q_ETAGEN = [
    gruppen:[
     { t:"Start", r:[
       ["🏠 die Startseite – was ist Quantura?","/index.html"],
+      ["🎮 das Spielzimmer – alle Spiele an einem Ort","/pages/spielzimmer.html","Spiele, Filme, Baukästen, Quiz"],
       ["🗓️ der Stundenplan","/pages/language_lab/stundenplan/index.html","was heute dran ist","privat"],
       ["🏢 der Etagenplan – alles auf einer Seite","/etagen.html"]]}
    ]}

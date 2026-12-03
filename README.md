@@ -19,3 +19,11 @@ Links zu fremden Seiten (Wikipedia, YouTube …) öffnen im selben Fenster, dami
 Ausschalten pro Seite: `<body data-keine-navi>` (z. B. in den SprachBox-Karteikarten).
 
 На каждой странице справа автоматически: вверх, вниз, назад, вперёд. Отключить: `<body data-keine-navi>`.
+
+## Kompass 🧭 und Begriff-Erklärer (2026-12-03)
+
+- **🧭 der Kompass** (Knopf in der Kopfleiste): 📍 Wo bin ich? (Etage › Bereich › Raum, ◀ ▶ Nachbarräume) · 📝 der Merkzettel (Notiz zur Seite – beim nächsten Besuch erinnert ein gelber Zettel; „📋 kopieren“ für Claude) · 🕘 zuletzt besucht · 🎮 das Spielzimmer. Datei: `core/js/kompass.js`.
+- **Begriff-Erklärer**: auf allen Seiten unter `/pages/faecher/` werden Fachwörter und Formeln (HCl, H⁺, der pH-Wert …) gepunktet unterstrichen – Maus darüber / antippen → Aussprache 🔊, Russisch, Erklärung. Daten: `datenbanken/begriffe/begriffe.js` (neues Wort = ein Eintrag). Andere Seiten: `<body data-erklaerer>`, aus: `<body data-kein-erklaerer>`.
+- **🎮 das Spielzimmer**: `/pages/spielzimmer.html` – alle Spiele, Filme, Baukästen an einem Ort.
+
+Компас (где я, заметки «зачем я здесь», недавние страницы), объяснялка терминов при наведении и комната игр.

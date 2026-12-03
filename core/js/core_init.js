@@ -334,3 +334,18 @@
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+// ------------------------------------------------------------
+// 2026-12-03: der Kompass 🧭 (Wo bin ich? · der Merkzettel · zuletzt besucht · das Spielzimmer)
+//             und der Begriff-Erklärer (Fachwörter/Formeln: Maus darüber → Erklärung)
+// RU: компас (где я, заметки, недавние) и объяснялка терминов при наведении
+// ------------------------------------------------------------
+(function loadKompassUndErklaerer() {
+  [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"]].forEach(([src, flag]) => {
+    if (window[flag] || document.querySelector(`script[src^="${src}"]`)) return;
+    const s = document.createElement("script");
+    s.src = src + "?v=20261203";
+    s.defer = true;
+    document.head.appendChild(s);
+  });
+})();

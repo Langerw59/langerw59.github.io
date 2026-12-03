@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Spielzimmer – Quantura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-03: das Spielzimmer – alle Spiele, Filme, Baukästen und Quiz an EINEM Ort (mit Claude).
+         Neues Spiel = eine Zeile in SPIELE unten. RU: комната игр – все игры в одном месте. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      main { max-width: 1040px; margin: 0 auto; padding: 18px 14px 60px; }
+      h1 { margin: 0 0 2px; }
+      .ru { color: var(--text-muted); font-style: italic; }
+      .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+      .filter button { border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main);
+        border-radius: 20px; padding: 7px 14px; font-size: 15px; cursor: pointer; }
+      .filter button.an { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+      .spiel { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--text-main);
+        background: var(--bg-surface); border: 1px solid var(--border-subtle); border-top: 5px solid var(--f, #2f6fb3);
+        border-radius: 14px; padding: 12px 14px; transition: transform .12s, box-shadow .12s; }
+      .spiel:hover, .spiel:focus { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.12); outline: none; }
+      .spiel .ico { font-size: 2.2rem; line-height: 1; }
+      .spiel b { font-size: 1.05rem; }
+      .spiel small { color: var(--text-muted); }
+      .spiel .fach { font-size: 12px; color: var(--f, #2f6fb3); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+      .art { display: inline-block; font-size: 12px; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0 7px; margin-top: 4px; align-self: flex-start; }
+    </style>
+  </head>
+  <body data-lernzeit="das Spielzimmer">
+    <main>
+      <h1>🎮 Das Spielzimmer</h1>
+      <p class="ru">Комната игр: всё, где можно играть, смотреть и пробовать руками – из всех этажей сразу. Без длинных текстов.</p>
+      <div class="filter" id="filter"></div>
+      <div class="gitter" id="gitter"></div>
+    </main>
+    <script>
+      // [Symbol, Name, Fach, Art, Pfad, Hinweis, neues Fenster?]
+      const SPIELE = [
+        ["🍽️", "das Abendessen-Spiel", "die Ernährung", "das Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level"],
+        ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],
+        ["⚛️", "der Atom-Baukasten", "die Chemie", "der Baukasten", "/pages/faecher/chemie/02-atom.html#baukasten", "Protonen, Neutronen, Elektronen zusammenbauen"],
+        ["🧪", "das Periodensystem", "die Chemie", "zum Ausprobieren", "/pages/faecher/chemie/03-periodensystem.html", "Elemente antippen"],
+        ["⚙️", "der Zahnrad-Trainer", "die Technik", "das Spiel", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung – Aufgaben"],
+        ["💥", "die Kanonenkugel", "die Physik", "die Simulation", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf"],
+        ["🐯", "Mathe-Spaß", "die Mathematik", "das Spiel", "/math_module/index.html", "das Level-System, mit Sternen", true],
+        ["♞", "Schach-Spaß", "die Mathematik", "das Spiel", "/schach_module/index.html", "Figuren, Springer-Rundreise, Blindschach", true],
+        ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"],
+        ["🔁", "das Synonym-Spiel", "die Sprachen", "das Spiel", "/pages/language_lab/synonym-spiel/index.html", "gleich oder Gegenteil? DE und EN"],
+        ["🐭", "die Mausefalle", "die Sprachen", "die Geschichte", "/stories/maus/maus_index.html", "mit Bildern und Sprachausgabe"],
+        ["✍️", "das Diktat Deutsch", "die Sprachen", "das Training", "/pages/language_lab/diktat-trainer.html#de", "hören und schreiben"],
+        ["📝", "der Tagestest", "die Sprachen", "das Quiz", "/pages/language_lab/tagestest/index.html", "15 Minuten am Tag"]
+      ];
+      const FARBE = { "die Ernährung": "#c0563a", "die Chemie": "#7b4fb3", "die Technik": "#6b6b6b", "die Physik": "#2f6fb3",
+        "die Mathematik": "#2f8a5b", "für alle Fächer": "#b0742a", "die Sprachen": "#2f6fb3" };
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const faecher = ["alle", ...new Set(SPIELE.map((s) => s[2]))];
+      let wahl = "alle";
+      function zeigen() {
+        document.getElementById("filter").innerHTML = faecher.map((f) =>
+          `<button type="button" data-f="${esc(f)}" class="${f === wahl ? "an" : ""}">${f === "alle" ? "🎲 alle" : esc(f)}</button>`).join("");
+        document.getElementById("gitter").innerHTML = SPIELE.filter((s) => wahl === "alle" || s[2] === wahl).map((s) =>
+          `<a class="spiel" href="${esc(s[4])}" style="--f:${FARBE[s[2]] || "#2f6fb3"}"${s[6] ? ' target="_blank" rel="noopener" data-neues-fenster' : ""}>
+             <span class="ico">${s[0]}</span><span class="fach">${esc(s[2])}</span><b>${esc(s[1])}${s[6] ? " ↗" : ""}</b>
+             <small>${esc(s[5])}</small><span class="art">${esc(s[3])}</span></a>`).join("");
+      }
+      document.getElementById("filter").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-f]"); if (!b) return; wahl = b.dataset.f; zeigen();
+      });
+      zeigen();
+    </script>
+  </body>
+</html>
