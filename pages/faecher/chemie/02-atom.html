@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../elektrotechnik/et.css" />
     <script src="../../../core/js/core_init.js" defer></script>
     <script src="elemente.js"></script>
+    <script src="elemente_alle.js?v=20261203"></script>
     <style>
       .ab-zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
       .ab-zahlen div { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px; text-align: center; background: var(--bg-surface); }
@@ -16,6 +17,9 @@
       .ab-steuer { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
       .ab-steuer button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); font-size: 1.1em; cursor: pointer; }
       .ab-steuer select { padding: 8px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); font-size: 1em; }
+      .ab-regel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+      .ab-regel span{border:1px solid var(--border-subtle);border-radius:10px;padding:2px 9px;font-size:.95rem}
+      .ab-regel span.voll{background:#d8f2df;border-color:#4caf50;color:#1d4d2a}
     </style>
   </head>
   <body>
@@ -64,7 +68,7 @@
         <h3>Die Elektronenhülle – das Schalenmodell</h3>
         <p>Die Elektronen sitzen auf <b>Schalen</b> (Energiestufen), von innen nach außen K, L, M, N …
           Jede Schale fasst nur eine bestimmte Zahl von Elektronen: <b>max. 2 · n²</b> (K: 2, L: 8, M: 18 …).
-          Für die ersten 20 Elemente gilt die einfache Regel: <b>2 – 8 – 8 – 2</b>.
+          Für die ersten 20 Elemente gilt die einfache Regel: <b>2 – 8 – 8 – 2</b>. Danach füllt sich die innere Schale weiter bis 18 und 32 – im Atom-Baukasten unten sind jetzt alle 118 Elemente.
           <span class="ru">Электроны расположены по оболочкам (слоям): 2, потом 8, потом 8 …</span></p>
         <p><b>Am wichtigsten</b> sind die Elektronen auf der <b>äußersten</b> Schale – <b>die Außenelektronen</b> (= die Valenzelektronen).
           Sie bestimmen, wie ein Element <b>reagiert</b> und welche <b>Wertigkeit</b> es hat (→ Lektion 4).
@@ -96,8 +100,10 @@
             <select id="abWahl" aria-label="das Element wählen"></select>
             <button type="button" id="abPlus" aria-label="ein Proton mehr">+</button>
           </div>
-          <svg class="et-bild" id="abBild" viewBox="0 0 360 360" width="360" aria-label="das Schalenmodell"></svg>
+          <svg class="et-bild" id="abBild" viewBox="0 0 360 384" width="360" aria-label="das Schalenmodell"></svg>
           <div class="ab-zahlen" id="abZahlen"></div>
+          <p class="ab-regel" id="abRegel" title="max. 2 · n² Elektronen pro Schale"></p>
+          <p class="hint-text" style="text-align:center">Jede Schale: <b>max. 2 · n²</b> (K 2 · L 8 · M 18 · N 32) – aber die <b>äußerste</b> Schale hat nie mehr als <b>8</b>. Grün = die Schale ist voll.<br>Каждый слой – максимум 2·n², но внешний – не больше 8. Зелёный = слой заполнен.</p>
           <p class="hint-text" id="abInfo" style="text-align:center"></p>
         </div>
 
@@ -206,46 +212,49 @@
 
     <script>
       (function () {
-        const E = window.CHEMIE_ELEMENTE, $ = (id) => document.getElementById(id);
-        const SCH = ["K", "L", "M", "N"];
+        const E = window.CHEMIE_ALLE || window.CHEMIE_ELEMENTE, $ = (id) => document.getElementById(id);
+        const SCH = ["K", "L", "M", "N", "O", "P", "Q"];   // 2026-12-03: alle 118 Elemente, bis zu 7 Schalen
         $("abWahl").innerHTML = E.map((e) => `<option value="${e.z}">${e.z} · ${e.s} · ${e.n}</option>`).join("");
         let z = 6;
         function zeichne() {
-          const e = E[z - 1], sch = window.chemieSchalen(z), n = e.a - e.z, cx = 180, cy = 180;
+          const e = E[z - 1], sch = (window.chemieSchalenAlle || window.chemieSchalen)(z), n = e.a - e.z, cx = 180, cy = 180;
+          const schritt = sch.length > 1 ? Math.min(36, (152 - (sch.length > 4 ? 44 : 55)) / (sch.length - 1)) : 38, r0 = sch.length > 4 ? 44 : 55;
           let s = "";
           sch.forEach((anz, k) => {
-            const r = 55 + k * 38;
+            const r = r0 + k * schritt;
             s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--text-muted)" stroke-dasharray="4 4"/>`;
             s += `<text x="${cx + r - 4}" y="${cy - 6}" font-size="11">${SCH[k]}</text>`;
+            const rp = Math.max(2.2, Math.min(7, (Math.PI * r / Math.max(anz, 1)) * 0.42));
             for (let j = 0; j < anz; j++) {
               const w = (2 * Math.PI * j) / anz - Math.PI / 2;
               const aussen = k === sch.length - 1;
-              s += `<circle cx="${(cx + r * Math.cos(w)).toFixed(1)}" cy="${(cy + r * Math.sin(w)).toFixed(1)}" r="7" fill="${aussen ? "#e0a030" : "#3a86c8"}"/>`;
+              s += `<circle cx="${(cx + r * Math.cos(w)).toFixed(1)}" cy="${(cy + r * Math.sin(w)).toFixed(1)}" r="${rp.toFixed(1)}" fill="${aussen ? "#e0a030" : "#3a86c8"}"/>`;
             }
           });
           // Kern
           const kern = [];
           for (let i = 0; i < e.z; i++) kern.push("p"); for (let i = 0; i < n; i++) kern.push("n");
           kern.sort(() => Math.random() - 0.5);
-          const rk = Math.min(36, 8 + Math.sqrt(kern.length) * 4.6);
+          const rk = Math.min(r0 - 10, 8 + Math.sqrt(kern.length) * 4.6), rkp = kern.length > 60 ? 3 : 5.5;
           kern.forEach((t, i) => {
             const w = i * 2.4, r = rk * Math.sqrt((i + 0.5) / kern.length);
-            s += `<circle cx="${(cx + r * Math.cos(w)).toFixed(1)}" cy="${(cy + r * Math.sin(w)).toFixed(1)}" r="5.5" fill="${t === "p" ? "#d9534f" : "#999"}" stroke="#fff" stroke-width=".6"/>`;
+            s += `<circle cx="${(cx + r * Math.cos(w)).toFixed(1)}" cy="${(cy + r * Math.sin(w)).toFixed(1)}" r="${rkp}" fill="${t === "p" ? "#d9534f" : "#999"}" stroke="#fff" stroke-width=".6"/>`;
           });
           $("abBild").innerHTML = s +
-            `<g font-size="12"><circle cx="14" cy="336" r="5" fill="#d9534f"/><text x="24" y="340">das Proton</text>
-             <circle cx="114" cy="336" r="5" fill="#999"/><text x="124" y="340">das Neutron</text>
-             <circle cx="214" cy="336" r="5" fill="#3a86c8"/><text x="224" y="340">das Elektron</text>
-             <circle cx="214" cy="352" r="5" fill="#e0a030"/><text x="224" y="356">das Außenelektron</text></g>`;
+            `<g font-size="12"><circle cx="14" cy="360" r="5" fill="#d9534f"/><text x="24" y="364">das Proton</text>
+             <circle cx="114" cy="360" r="5" fill="#999"/><text x="124" y="364">das Neutron</text>
+             <circle cx="214" cy="360" r="5" fill="#3a86c8"/><text x="224" y="364">das Elektron</text>
+             <circle cx="214" cy="376" r="5" fill="#e0a030"/><text x="224" y="380">das Außenelektron</text></g>`;
           $("abZahlen").innerHTML =
             `<div>die Ordnungszahl Z<b>${e.z}</b></div><div>die Protonen<b>${e.z}</b></div><div>die Neutronen<b>${n}</b><small>${e.a} − ${e.z}</small></div>` +
             `<div>die Elektronen<b>${e.z}</b></div><div>die Massenzahl A<b>${e.a}</b></div><div>die Schalen<b>${sch.join(" – ")}</b></div>` +
             `<div>die Außenelektronen<b>${sch[sch.length - 1]}</b></div>`;
-          $("abInfo").innerHTML = `<b>${e.n}</b> (${e.s}) – ${e.ru} · ${e.art}<br>${e.info}<br><i>${e.lat}</i>`;
+          $("abRegel").innerHTML = sch.map((anz, k) => `<span class="${anz === 2 * (k + 1) * (k + 1) ? "voll" : ""}">${SCH[k]}: <b>${anz}</b> / ${2 * (k + 1) * (k + 1)}</span>`).join("");
+          $("abInfo").innerHTML = `<b>${e.n}</b> (${e.s}) – ${e.ru} · ${e.art}${e.info ? `<br>${e.info}` : ""}${e.lat ? `<br><i>${e.lat}</i>` : ""}`;
           $("abWahl").value = z;
         }
         $("abWahl").addEventListener("change", (ev) => { z = +ev.target.value; zeichne(); });
-        $("abPlus").addEventListener("click", () => { if (z < 20) { z++; zeichne(); } });
+        $("abPlus").addEventListener("click", () => { if (z < E.length) { z++; zeichne(); } });
         $("abMinus").addEventListener("click", () => { if (z > 1) { z--; zeichne(); } });
         zeichne();
       })();

@@ -100,7 +100,7 @@ window.Q_BEGRIFFE = [
     auch:"= der Grundstoff" },
   { f:["Periodensystem"], t:"das Periodensystem", sp:"das pe-ri-O-den-züs-tem", sag:"das Periodensystem",
     ru:"периодическая система (таблица Менделеева)", e:"Таблица всех элементов по порядку номеров.",
-    auch:"= das Periodensystem der Elemente (PSE)" },
+    auch:"= das Periodensystem der Elemente (PSE); в России – «таблица Менделеева». В Германии её не называют по имени, потому что в 1869 г. почти одновременно с Д. Менделеевым похожую таблицу сделал немец Лотар Мейер (Lothar Meyer). Имя Менделеева носит элемент 101 – das Mendelevium" },
   { f:["Ordnungszahl"], t:"die Ordnungszahl", sp:"die ORD-nungs-tsal", sag:"die Ordnungszahl",
     ru:"порядковый номер (атомный номер)", e:"Номер элемента в таблице = число протонов в ядре.", auch:"= die Kernladungszahl" },
   { f:["Molekül", "Moleküle", "Moleküls"], t:"das Molekül", sp:"das mo-le-KÜL", sag:"das Molekül",
