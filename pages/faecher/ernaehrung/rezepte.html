@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>die Küche – unsere Rezepte (Thermomix)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-03: das Kapitel „die Küche – unsere Rezepte“ (Mein Körper – die Praxis), mit Claude.
+         Kategorien: die Aufstriche · das Fladenbrot · die Smoothies · das Eingemachte · unsere Familienrezepte.
+         Alles selbst gemacht (Thermomix), ohne Essig, ohne Farbstoffe, ohne Geschmacksverstärker.
+         Videos: Knopf „▶ das Video“ öffnet die passende YouTube-Suche in einem neuen Tab
+         (keine fremden Bilder/Videos kopieren – Quantura ist ein Wegweiser).
+         Für das Tablet in der Küche: große Schrift, Zutaten abhaken, der Bildschirm bleibt an.
+         Neue Rezepte: im Chat „в рецепты: …“ sagen – Claude trägt sie hier ein (Liste REZEPTE unten).
+         Vorher: rezepte-gemuese.html (leitet jetzt hierher weiter). -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .kue-held { border-radius: 18px; padding: 22px 22px 18px; margin: 6px 0 14px; color: #fff;
+        background: linear-gradient(135deg, #2f8a5b 0%, #4aa36f 45%, #e0a526 100%); }
+      .kue-held h1 { margin: 0 0 6px; color: #fff; font-size: 30px; }
+      .kue-held p { margin: 0; opacity: .95; font-size: 17px; }
+      .kue-held .emo { font-size: 34px; letter-spacing: 6px; margin-bottom: 4px; }
+
+      .kue-kat { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+      .kue-kat button { font-size: 17px; padding: 9px 14px; border-radius: 12px; border: 1px solid #cfd6e2; background: #f6f8fb; cursor: pointer; }
+      .kue-kat button.an { background: #2f8a5b; color: #fff; border-color: #2f8a5b; }
+      .kue-wahl { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+      .kue-wahl button { font-size: 15px; padding: 6px 10px; border-radius: 9px; border: 1px solid #d9dee7; background: transparent; cursor: pointer; }
+      .kue-wahl button.an { background: #e8f3ec; border-color: #2f8a5b; font-weight: 700; }
+
+      .rz { border: 1px solid var(--border-subtle, #d9dee7); border-radius: 16px; margin: 18px 0; background: var(--bg-surface, #fff); font-size: 18px; line-height: 1.5; overflow: hidden; }
+      .rz-kopf { display: flex; align-items: center; gap: 16px; padding: 16px 18px; color: #fff; }
+      .rz-kopf .bild { font-size: 54px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+      .rz-kopf h2 { margin: 0; font-size: 25px; color: #fff; }
+      .rz-kopf .rz-ru { margin: 2px 0 0; font-style: italic; opacity: .92; }
+      .rz-innen { padding: 12px 18px 16px; }
+      .rz-info { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; color: var(--text-muted, #5b6475); margin-bottom: 6px; align-items: center; }
+      .rz-video { display: inline-block; font-size: 15px; padding: 5px 11px; border-radius: 9px; background: #c4302b; color: #fff !important; text-decoration: none; font-weight: 600; }
+      .rz h3 { font-size: 18px; margin: 12px 0 6px; }
+      .rz ul.zut { list-style: none; padding: 0; margin: 0; columns: 2 260px; }
+      .rz ul.zut li { break-inside: avoid; padding: 3px 0; }
+      .rz ul.zut label { cursor: pointer; }
+      .rz ul.zut input { width: 20px; height: 20px; vertical-align: -3px; margin-right: 6px; }
+      .rz ul.zut input:checked + span { text-decoration: line-through; opacity: .5; }
+      .rz ol.schritte { margin: 0; padding-left: 26px; }
+      .rz ol.schritte li { margin-bottom: 8px; }
+      .tm { display: inline-block; background: #e8f3ec; color: #1f5c3d; border-radius: 8px; padding: 0 7px; font-weight: 700; white-space: nowrap; }
+      .rz-tipp { margin: 10px 0 0; font-size: 15px; color: var(--text-muted, #5b6475); }
+      .rz-leer { border: 2px dashed #cfd6e2; border-radius: 14px; padding: 14px 16px; margin: 14px 0; color: var(--text-muted, #5b6475); }
+      .rz-leer b { color: var(--text-main, #111827); }
+
+      .tt { position: relative; border-bottom: 1px dotted #8a93a5; cursor: help; }
+      .tt:hover::after, .tt:focus::after, .tt.auf::after {
+        content: attr(data-ru); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 50;
+        background: #111827; color: #fff; font-size: 14px; font-style: normal; font-weight: 400; padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+      }
+      .rz-wach { font-size: 15px; padding: 8px 12px; border-radius: 10px; border: 1px solid #cfd6e2; background: #f6f8fb; cursor: pointer; }
+      .rz-wach.an { background: #fef3c7; border-color: #f59e0b; }
+      html[data-theme="dark"] .kue-kat button, html[data-theme="dark"] .rz-wach { background: #262c36; color: #e5e7eb; border-color: #3a4250; }
+      html[data-theme="dark"] .kue-kat button.an { background: #2f8a5b; }
+      html[data-theme="dark"] .kue-wahl button { color: #e5e7eb; border-color: #3a4250; }
+      html[data-theme="dark"] .kue-wahl button.an { background: #1f3a2c; }
+      html[data-theme="dark"] .tm { background: #1f3a2c; color: #b9e6cb; }
+      @media (max-width: 600px) { .rz-kopf .bild { font-size: 42px; } .rz-kopf h2 { font-size: 21px; } }
+    </style>
+  </head>
+  <body>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> ›
+          <a href="index.html">die Ernährungswissenschaft</a> › Mein Körper – die Praxis</p>
+
+        <div class="kue-held">
+          <div class="emo">🍆🥕🫑🥬🫐</div>
+          <h1>die Küche – unsere Rezepte</h1>
+          <p>Alles selbst gemacht mit dem Thermomix – ohne Essig, ohne Farbstoffe, ohne Geschmacksverstärker.<br>
+            <i>Всё своими руками: намазки, лепёшки, смузи, заготовки и наши семейные рецепты.</i></p>
+        </div>
+
+        <details class="et-box">
+          <summary><b>Gut zu wissen / Полезно знать</b> (aufklappen)</summary>
+          <ul class="et-list">
+            <li><b>die Haltbarkeit:</b> ohne Essig im Kühlschrank 4–5 Tage. <span class="ru">Без уксуса – 4–5 дней в холодильнике.</span></li>
+            <li><b>das Einfrieren:</b> in kleine Gläser oder in die Eiswürfelform – 2–3 Monate. <span class="ru">Заморозить порциями.</span></li>
+            <li><b>der Thermomix:</b> Zeiten und Stufen sind ungefähr (TM5/TM6) – beim ersten Mal durch das Deckelloch schauen.
+              <span class="ru">Время и скорости примерные.</span></li>
+            <li><b>▶ das Video:</b> öffnet passende Videos bei YouTube in einem neuen Tab. <span class="ru">Видео – поиск на YouTube в новой вкладке.</span></li>
+            <li><b>neue Rezepte:</b> im Chat sagen „в рецепты: …“ – Claude trägt sie hier ein. <span class="ru">Новые рецепты – через чат.</span></li>
+          </ul>
+        </details>
+        <p><button type="button" class="rz-wach" id="wach">💡 der Bildschirm bleibt an</button>
+          <span class="hint-text">– damit das Tablet beim Kochen nicht ausgeht</span></p>
+
+        <div class="kue-kat" id="kat"></div>
+        <div class="kue-wahl" id="wahl"></div>
+        <div id="rezepte"></div>
+
+        <div class="et-nav"><a href="index.html">← die Ernährungswissenschaft</a><a href="tagebuch.html">📓 das Ernährungstagebuch →</a></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        // Übersetzung beim Darüberfahren / Antippen
+        const RU = {
+          "die Zwiebel": "лук", "die Möhre": "морковь", "die Aubergine": "баклажан", "die Zucchini": "кабачок",
+          "die Paprika": "сладкий перец", "die Tomate": "помидор", "das Tomatenmark": "томатная паста",
+          "das Öl": "растительное масло", "das Olivenöl": "оливковое масло", "das Salz": "соль", "der Pfeffer": "перец (молотый)",
+          "der Zitronensaft": "лимонный сок", "der Knoblauch": "чеснок", "das Paprikapulver": "молотая паприка",
+          "die Rote Bete": "свёкла", "der Meerrettich": "хрен", "die Sonnenblumenkerne": "подсолнечные семечки",
+          "der Ingwer": "имбирь", "die roten Linsen": "красная чечевица", "der Kreuzkümmel": "зира, кумин",
+          "das Wasser": "вода", "der Dill": "укроп", "die Minze": "мята",
+          "der Gareinsatz": "корзина-вставка Thermomix", "der Messbecher": "мерный стаканчик", "der Spatel": "лопатка",
+          "der Backofen": "духовка", "die Haut": "кожица", "das Mehl": "мука", "das Vollkornmehl": "цельнозерновая мука",
+          "die Pfanne": "сковорода", "das Geschirrtuch": "кухонное полотенце", "die Teigstufe": "режим замеса (колос)",
+          "die Gurke": "огурец", "der Spinat": "шпинат", "der Apfel": "яблоко", "der Staudensellerie": "черешковый сельдерей",
+          "die Beeren": "ягоды", "der Naturjoghurt": "натуральный йогурт", "die Milch": "молоко", "die Haferflocken": "овсяные хлопья",
+          "der Kefir": "кефир", "die Äpfel": "яблоки", "die Birnen": "груши", "die Kirschen": "вишня/черешня",
+          "die Zimtstange": "палочка корицы", "die Nelke": "гвоздика (пряность)"
+        };
+        const w = (de, anzeige) => `<span class="tt" tabindex="0" data-ru="${de} – ${RU[de] || ""}">${anzeige || de}</span>`;
+        const tm = (t) => `<span class="tm">${t}</span>`;
+
+        const KATEGORIEN = [
+          { id: "aufstrich", name: "🥕 die Aufstriche", farbe: "#2f8a5b" },
+          { id: "brot", name: "🫓 das Fladenbrot", farbe: "#b7791f" },
+          { id: "smoothie", name: "🥤 die Smoothies", farbe: "#7c3aed" },
+          { id: "eingemacht", name: "🫙 das Eingemachte", farbe: "#c2410c" },
+          { id: "familie", name: "🏠 unsere Familienrezepte", farbe: "#2f6fb3" }
+        ];
+
+        const REZEPTE = [
+          // ---------- die Aufstriche ----------
+          { kat: "aufstrich", id: "auberginen", bild: "🍆", farbe: "linear-gradient(135deg,#5b2a86,#8e44ad)",
+            name: "der Auberginen-Kaviar", ru: "баклажанная икра", menge: "≈ 600 g", zeit: "≈ 40 Min.", kcal: "≈ 30 kcal / 2 EL",
+            video: "Auberginenkaviar Thermomix",
+            zutaten: [`${w("die Zwiebel")} – 1`, `${w("die Möhre")} – 1`, `${w("das Öl")} – 1 EL`, `${w("die Aubergine")} – 1 (groß)`, `${w("die Paprika")} – 1 (rot)`, `${w("das Tomatenmark")} – 2 EL`, `${w("das Salz")}, ${w("der Pfeffer")}`, `${w("der Zitronensaft")} – 1 TL`],
+            schritte: [
+              `Zwiebel und Möhre in Stücken: ${tm("5 Sek. / Stufe 5")}, mit dem ${w("der Spatel","Spatel")} nach unten schieben.`,
+              `Öl dazu: ${tm("5 Min. / Varoma / Stufe 1")} andünsten.`,
+              `Aubergine und Paprika in Stücken dazu: ${tm("4 Sek. / Stufe 5")}.`,
+              `Tomatenmark, Salz, Pfeffer dazu: ${tm("25 Min. / Varoma / Linkslauf / Stufe 1")} – statt des ${w("der Messbecher","Messbechers")} den ${w("der Gareinsatz","Gareinsatz")} auf den Deckel stellen, damit das Wasser verdampft.`,
+              `Wer es glatt mag: ${tm("3–5 Sek. / Stufe 4")}. Zitronensaft unterrühren, abkühlen lassen.`],
+            tipp: "Stückig schmeckt es wie früher – nicht zu lange pürieren. / Кусочками – как раньше." },
+          { kat: "aufstrich", id: "zucchini", bild: "🥒", farbe: "linear-gradient(135deg,#3f7d20,#7cb342)",
+            name: "der Zucchini-Kaviar", ru: "кабачковая икра", menge: "≈ 600 g", zeit: "≈ 45 Min.", kcal: "≈ 25 kcal / 2 EL",
+            video: "Kabachkovaya ikra Zucchini Kaviar Thermomix",
+            zutaten: [`${w("die Zwiebel")} – 1`, `${w("die Möhre")} – 1`, `${w("das Öl")} – 1 EL`, `${w("die Zucchini")} – 2 (≈ 600 g)`, `${w("das Tomatenmark")} – 2 EL`, `${w("das Salz")}, ${w("der Pfeffer")}`, `${w("der Zitronensaft")} – 1 TL`],
+            schritte: [
+              `Zwiebel und Möhre: ${tm("5 Sek. / Stufe 5")}.`,
+              `Öl dazu: ${tm("5 Min. / 120 °C / Stufe 1")}.`,
+              `Zucchini in Stücken dazu: ${tm("4 Sek. / Stufe 5")}.`,
+              `Tomatenmark, Salz, Pfeffer: ${tm("25–30 Min. / Varoma / Linkslauf / Stufe 1")} – den ${w("der Gareinsatz","Gareinsatz")} statt des ${w("der Messbecher","Messbechers")} auf den Deckel.`,
+              `Glatt pürieren: ${tm("10 Sek. / Stufe 5")}, Zitronensaft dazu.`],
+            tipp: "Zucchini sind wässrig – wenn es noch flüssig ist, 5–10 Min. länger ohne Messbecher kochen. / Если жидко – доварить." },
+          { kat: "aufstrich", id: "letscho", bild: "🫑", farbe: "linear-gradient(135deg,#c0392b,#e67e22)",
+            name: "das Letscho", ru: "лечо", menge: "≈ 800 g", zeit: "≈ 30 Min.", kcal: "≈ 20 kcal / 2 EL",
+            video: "Letscho Thermomix",
+            zutaten: [`${w("die Zwiebel")} – 1`, `${w("das Öl")} – 1 EL`, `${w("die Paprika")} – 3 (rot)`, `${w("die Tomate")} – 3`, `${w("das Paprikapulver")} – 1 TL (edelsüß)`, `${w("das Salz")}, ${w("der Pfeffer")}`],
+            schritte: [
+              `Zwiebel: ${tm("4 Sek. / Stufe 5")}.`,
+              `Öl dazu: ${tm("3 Min. / 120 °C / Stufe 1")}.`,
+              `Paprika in Streifen, Tomaten in Stücken, Paprikapulver, Salz dazu: ${tm("20 Min. / 100 °C / Linkslauf / Stufe 1")}.`,
+              `Nicht pürieren – das Letscho bleibt stückig.`],
+            tipp: "Ohne Essig nicht zum Einmachen, sondern für den Kühlschrank oder zum Einfrieren. / Без уксуса не консервировать." },
+          { kat: "aufstrich", id: "ajvar", bild: "🌶️", farbe: "linear-gradient(135deg,#a93226,#d35400)",
+            name: "der Ajvar", ru: "айвар (паприка + баклажан)", menge: "≈ 450 g", zeit: "≈ 60 Min. (davon 40 im Backofen)", kcal: "≈ 35 kcal / 2 EL",
+            video: "Ajvar selber machen",
+            zutaten: [`${w("die Paprika")} – 3 (rot)`, `${w("die Aubergine")} – 1`, `${w("der Knoblauch")} – 1 Zehe`, `${w("das Olivenöl")} – 2 EL`, `${w("das Salz")}`, `${w("der Zitronensaft")} – 1 TL`],
+            schritte: [
+              `Paprika und Aubergine ganz im ${w("der Backofen","Backofen")}: 40 Min. / 220 °C, bis ${w("die Haut")} schwarz wird. 10 Min. abgedeckt ruhen lassen, Haut und Kerne entfernen.`,
+              `Knoblauch in den Thermomix: ${tm("3 Sek. / Stufe 7")}.`,
+              `Gemüse, Olivenöl, Salz, Zitronensaft dazu: ${tm("10 Sek. / Stufe 5")}.`,
+              `Für dicken Ajvar: ${tm("5 Min. / Varoma / Stufe 2")} ohne Messbecher.`],
+            tipp: "Unter dem Deckel lässt sich die Haut leichter abziehen. / Под крышкой кожица снимается легче." },
+          { kat: "aufstrich", id: "rotebete", bild: "🟣", farbe: "linear-gradient(135deg,#7b1e3a,#b03060)",
+            name: "der Rote-Bete-Aufstrich", ru: "свекольная намазка", menge: "≈ 350 g", zeit: "≈ 2 Min.", kcal: "≈ 25 kcal / 2 EL",
+            video: "Rote Bete Aufstrich Thermomix",
+            zutaten: [`${w("die Rote Bete")} – 300 g (gekocht)`, `${w("der Meerrettich")} – 1 TL (frisch gerieben)`, `${w("die Sonnenblumenkerne")} – 2 EL`, `${w("das Salz")}`, `${w("der Zitronensaft")} – 1 TL`],
+            schritte: [`Alles in den Thermomix: ${tm("15 Sek. / Stufe 6")}.`, `Abschmecken – fertig. Ohne Kochen.`],
+            tipp: "Rote Bete färbt stark – Schürze anziehen. / Свёкла сильно красит." },
+          { kat: "aufstrich", id: "moehren", bild: "🥕", farbe: "linear-gradient(135deg,#d35400,#f39c12)",
+            name: "der Möhren-Aufstrich", ru: "морковная намазка", menge: "≈ 400 g", zeit: "≈ 20 Min.", kcal: "≈ 40 kcal / 2 EL",
+            video: "Möhren Ingwer Aufstrich Thermomix",
+            zutaten: [`${w("die Möhre")} – 400 g`, `${w("das Öl")} – 1 EL`, `${w("der Ingwer")} – 1 kleines Stück`, `${w("die Sonnenblumenkerne")} – 2 EL (geröstet)`, `${w("das Salz")}`],
+            schritte: [
+              `Möhren in Stücken: ${tm("5 Sek. / Stufe 5")}.`,
+              `Öl und Ingwer dazu: ${tm("15 Min. / 100 °C / Linkslauf / Stufe 1")}.`,
+              `Sonnenblumenkerne und Salz dazu: ${tm("20 Sek. / Stufe 7")}.`],
+            tipp: "Die Kerne vorher ohne Öl in der Pfanne rösten – schmeckt nussiger. / Семечки обжарить без масла." },
+          { kat: "aufstrich", id: "linsen", bild: "🫘", farbe: "linear-gradient(135deg,#a0522d,#cd853f)",
+            name: "der Linsen-Aufstrich", ru: "чечевичная паста", menge: "≈ 450 g", zeit: "≈ 25 Min.", kcal: "≈ 45 kcal / 2 EL",
+            video: "rote Linsen Aufstrich Thermomix",
+            zutaten: [`${w("die Zwiebel")} – 1`, `${w("das Öl")} – 1 EL`, `${w("die roten Linsen")} – 150 g`, `${w("das Wasser")} – 300 ml`, `${w("der Kreuzkümmel")} – ½ TL`, `${w("das Paprikapulver")} – 1 TL`, `${w("das Salz")}`, `${w("der Zitronensaft")} – 1 TL`],
+            schritte: [
+              `Zwiebel: ${tm("4 Sek. / Stufe 5")}.`,
+              `Öl dazu: ${tm("3 Min. / 120 °C / Stufe 1")}.`,
+              `Linsen, Wasser, Kreuzkümmel, Paprikapulver: ${tm("15 Min. / 100 °C / Stufe 1")}.`,
+              `Salz und Zitronensaft: ${tm("20 Sek. / Stufe 6")}. Beim Abkühlen wird es dicker.`],
+            tipp: "Rote Linsen muss man nicht einweichen. / Красную чечевицу не нужно замачивать." },
+
+          // ---------- das Fladenbrot ----------
+          { kat: "brot", id: "lavash", bild: "🫓", farbe: "linear-gradient(135deg,#8d6e63,#d4a373)",
+            name: "der Lavash", ru: "лаваш – без дрожжей и без закваски", menge: "6–8 Stück", zeit: "≈ 50 Min. (davon 30 Ruhe)", kcal: "≈ 160 kcal / Stück",
+            video: "Lavash selber machen Pfanne",
+            zutaten: [`${w("das Mehl")} – 300 g (Type 550 oder halb ${w("das Vollkornmehl","Vollkornmehl")})`, `${w("das Wasser")} – 170 ml (warm)`, `${w("das Salz")} – 1 TL`, `${w("das Öl")} – 1 EL`],
+            schritte: [
+              `Alles in den Thermomix: ${tm("2 Min. / Teigstufe")} (${w("die Teigstufe")}).`,
+              `Zugedeckt 30 Min. ruhen lassen – der Teig wird elastisch.`,
+              `In 6–8 Kugeln teilen und mit etwas Mehl <b>sehr dünn</b> ausrollen (fast durchsichtig).`,
+              `Trockene ${w("die Pfanne","Pfanne")} ohne Öl, starke Hitze: 30–40 Sek. pro Seite, bis Blasen und helle Flecken kommen.`,
+              `Sofort stapeln und mit einem feuchten ${w("das Geschirrtuch","Geschirrtuch")} zudecken – so bleibt der Lavash weich.`],
+            tipp: "Im Beutel 2–3 Tage; zum Einfrieren mit Backpapier dazwischen. / Хранить в пакете, морозить с бумагой." },
+          { kat: "brot", id: "chapati", bild: "🥙", farbe: "linear-gradient(135deg,#795548,#a1887f)",
+            name: "das Chapati", ru: "чапати – индийская лепёшка из цельнозерновой муки", menge: "8 Stück", zeit: "≈ 45 Min.", kcal: "≈ 120 kcal / Stück",
+            video: "Chapati selber machen",
+            zutaten: [`${w("das Vollkornmehl")} – 250 g (Weizen)`, `${w("das Wasser")} – ≈ 160 ml (warm)`, `${w("das Salz")} – ½ TL`, `${w("das Öl")} – 1 EL`],
+            schritte: [
+              `Alles in den Thermomix: ${tm("2 Min. / Teigstufe")}.`,
+              `20–30 Min. zugedeckt ruhen lassen.`,
+              `8 Kugeln, dünn rund ausrollen (≈ 18 cm).`,
+              `Trockene, heiße ${w("die Pfanne","Pfanne")}: zuerst 30 Sek., wenden, bis Blasen kommen, nochmal wenden und mit einem Tuch leicht andrücken – das Chapati bläht sich auf.`],
+            tipp: "Mehr Ballaststoffe als Lavash – passt gut zu Linsen-Aufstrich. / Больше клетчатки, хорошо с чечевичной пастой." },
+
+          // ---------- die Smoothies ----------
+          { kat: "smoothie", id: "gruen", bild: "🥬", farbe: "linear-gradient(135deg,#2e7d32,#66bb6a)",
+            name: "der Grüne Smoothie", ru: "зелёный смузи", menge: "1 großes Glas (≈ 400 ml)", zeit: "≈ 3 Min.", kcal: "≈ 80 kcal",
+            video: "grüner Smoothie Thermomix",
+            zutaten: [`${w("die Gurke")} – ½`, `${w("der Spinat")} – 1 Handvoll`, `${w("der Apfel")} – ½`, `${w("der Staudensellerie")} – 1 Stange`, `${w("der Ingwer")} – 1 kleines Stück`, `${w("das Wasser")} – 150 ml`],
+            schritte: [
+              `Ingwer und Sellerie: ${tm("10 Sek. / Stufe 8")}.`,
+              `Alles andere dazu: ${tm("1 Min. / Stufe 10")} (langsam hochdrehen).`,
+              `Zu dick? Etwas Wasser dazu: ${tm("10 Sek. / Stufe 10")}.`],
+            tipp: "Regel: ⅔ Gemüse, ⅓ Obst – ohne Saft und ohne Honig. / Правило: ⅔ овощей, ⅓ фруктов." },
+          { kat: "smoothie", id: "beeren", bild: "🫐", farbe: "linear-gradient(135deg,#4a148c,#ab47bc)",
+            name: "der Beeren-Smoothie", ru: "ягодный смузи с йогуртом – может заменить завтрак", menge: "1 großes Glas", zeit: "≈ 2 Min.", kcal: "≈ 200 kcal",
+            video: "Beeren Smoothie Joghurt Thermomix",
+            zutaten: [`${w("die Beeren")} – 100 g (auch tiefgekühlt)`, `${w("der Naturjoghurt")} – 150 g (1,5 %)`, `${w("die Milch")} (1,5 %) oder ${w("der Kefir")} – 100 ml`, `${w("die Haferflocken")} – 1 EL`],
+            schritte: [`Alles in den Thermomix: ${tm("40 Sek. / Stufe 10")}.`],
+            tipp: "Erdbeeren, Himbeeren, Heidelbeeren – alles erlaubt. / Клубника, малина, черника – всё можно." },
+          { kat: "smoothie", id: "rotebete-s", bild: "❤️", farbe: "linear-gradient(135deg,#880e4f,#d81b60)",
+            name: "der Rote-Bete-Smoothie", ru: "свекольный смузи", menge: "1 großes Glas", zeit: "≈ 3 Min.", kcal: "≈ 100 kcal",
+            video: "Rote Bete Smoothie",
+            zutaten: [`${w("die Rote Bete")} – 1 (klein, gekocht)`, `${w("der Apfel")} – ½`, `${w("die Möhre")} – ½`, `${w("der Ingwer")} – 1 kleines Stück`, `${w("das Wasser")} – 200 ml`],
+            schritte: [`Rote Bete, Möhre, Ingwer: ${tm("10 Sek. / Stufe 8")}.`, `Apfel und Wasser dazu: ${tm("1 Min. / Stufe 10")}.`],
+            tipp: "Gleich trinken – die Vitamine gehen mit der Zeit verloren. / Пить сразу." },
+          { kat: "smoothie", id: "gurke", bild: "🥒", farbe: "linear-gradient(135deg,#00796b,#4db6ac)",
+            name: "der Gurken-Joghurt-Smoothie", ru: "огуречный смузи – мягкий, некислый", menge: "1 großes Glas", zeit: "≈ 2 Min.", kcal: "≈ 110 kcal",
+            video: "Gurken Joghurt Smoothie",
+            zutaten: [`${w("die Gurke")} – ½`, `${w("der Naturjoghurt")} – 150 g`, `${w("der Dill")} oder ${w("die Minze")} – etwas`, `${w("das Salz")} – 1 Prise`, `${w("das Wasser")} – etwas`],
+            schritte: [`Alles in den Thermomix: ${tm("40 Sek. / Stufe 10")}.`],
+            tipp: "Wie ein kalter Ayran – gut im Sommer. / Как холодный айран." },
+
+          // ---------- das Eingemachte ----------
+          { kat: "eingemacht", id: "kompott", bild: "🍒", farbe: "linear-gradient(135deg,#b71c1c,#ef5350)",
+            name: "das Kompott ohne Zucker", ru: "компот без сахара", menge: "≈ 2 l", zeit: "≈ 20 Min.", kcal: "≈ 40 kcal / Glas",
+            video: "Kompott ohne Zucker kochen",
+            zutaten: [`das Obst – 500 g: ${w("die Äpfel")}, ${w("die Birnen")}, ${w("die Kirschen")} oder ${w("die Beeren")}`, `${w("das Wasser")} – 2 l`, `${w("die Zimtstange")} – 1 oder ${w("die Nelke","die Nelken")} – 2`],
+            schritte: [
+              `Wasser im Topf aufkochen (der Thermomix fasst nur ≈ 2 l – lieber im Topf).`,
+              `Obst in Stücken und Gewürze dazu, 5–10 Min. leise kochen.`,
+              `Zugedeckt abkühlen lassen – dabei zieht der Geschmack. Ohne Zucker!`],
+            tipp: "Das Obst aus dem Kompott essen, nicht nur das Getränk literweise trinken. / Фрукты из компота есть, а не только пить." }
+        ];
+
+        const kat = document.getElementById("kat");
+        const wahl = document.getElementById("wahl");
+        const box = document.getElementById("rezepte");
+        let aktKat = "aufstrich", aktRez = "alle";
+        try { aktKat = localStorage.getItem("q_kueche_kat") || "aufstrich"; aktRez = localStorage.getItem("q_kueche_rez") || "alle"; } catch (e) {}
+        const merken = () => { try { localStorage.setItem("q_kueche_kat", aktKat); localStorage.setItem("q_kueche_rez", aktRez); } catch (e) {} };
+
+        function zeichnen() {
+          kat.innerHTML = KATEGORIEN.map((k) => `<button type="button" data-kat="${k.id}" class="${k.id === aktKat ? "an" : ""}">${k.name}</button>`).join("");
+          const liste = REZEPTE.filter((r) => r.kat === aktKat);
+          if (aktRez !== "alle" && !liste.some((r) => r.id === aktRez)) aktRez = "alle";
+          wahl.innerHTML = liste.length > 1
+            ? [["alle", "alle"]].concat(liste.map((r) => [r.id, r.bild + " " + r.name])).map(([id, n]) => `<button type="button" data-rez="${id}" class="${id === aktRez ? "an" : ""}">${n}</button>`).join("")
+            : "";
+          const zeigen = aktRez === "alle" ? liste : liste.filter((r) => r.id === aktRez);
+
+          if (aktKat === "familie") {
+            box.innerHTML = `<div class="rz-leer">
+              <p>🏠 <b>Unsere Familienrezepte</b> – das Sauerkraut nach unserem Rezept aus Kasachstan, die Salate, das Eingelegte …</p>
+              <p>Einfach im Chat erzählen („в рецепты: наша квашеная капуста …“) – Claude schreibt das Rezept sauber auf, mit Thermomix-Schritten, wo es passt.</p>
+              <p class="ru"><i>Наши семейные рецепты: квашеная капуста по-нашему, салаты, соленья. Просто расскажите в чате – Claude запишет.</i></p>
+            </div>` + zeigen.map(karte).join("");
+            return;
+          }
+          box.innerHTML = zeigen.map(karte).join("") || `<div class="rz-leer">Noch keine Rezepte.</div>`;
+        }
+
+        function karte(r) {
+          const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent(r.video || r.name);
+          return `<section class="rz" id="${r.id}">
+            <div class="rz-kopf" style="background:${r.farbe}">
+              <div class="bild">${r.bild}</div>
+              <div><h2>${r.name}</h2><p class="rz-ru">${r.ru}</p></div>
+            </div>
+            <div class="rz-innen">
+              <div class="rz-info"><span>🫙 ${r.menge}</span><span>⏱️ ${r.zeit}</span><span>🔥 ${r.kcal}</span>
+                <a class="rz-video" href="${yt}" target="_blank" rel="noopener">▶ das Video</a></div>
+              <h3>die Zutaten</h3>
+              <ul class="zut">${r.zutaten.map((z) => `<li><label><input type="checkbox"><span>${z}</span></label></li>`).join("")}</ul>
+              <h3>die Zubereitung</h3>
+              <ol class="schritte">${r.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
+              <p class="rz-tipp">💡 ${r.tipp}</p>
+            </div>
+          </section>`;
+        }
+
+        kat.addEventListener("click", (ev) => {
+          const b = ev.target.closest("button"); if (!b) return;
+          aktKat = b.dataset.kat; aktRez = "alle"; merken(); zeichnen();
+        });
+        wahl.addEventListener("click", (ev) => {
+          const b = ev.target.closest("button"); if (!b) return;
+          aktRez = b.dataset.rez; merken(); zeichnen();
+          window.scrollTo({ top: wahl.offsetTop - 70, behavior: "smooth" });
+        });
+        document.addEventListener("click", (ev) => {
+          document.querySelectorAll(".tt.auf").forEach((t) => t !== ev.target && t.classList.remove("auf"));
+          if (ev.target.classList && ev.target.classList.contains("tt")) ev.target.classList.toggle("auf");
+        });
+
+        // der Bildschirm bleibt an (Wake Lock)
+        const wach = document.getElementById("wach");
+        let sperre = null;
+        async function wachAn() {
+          try { sperre = await navigator.wakeLock.request("screen"); wach.classList.add("an"); wach.textContent = "💡 der Bildschirm bleibt an – AN";
+            sperre.addEventListener("release", () => { wach.classList.remove("an"); wach.textContent = "💡 der Bildschirm bleibt an"; });
+          } catch (e) { wach.textContent = "💡 auf diesem Gerät nicht möglich"; }
+        }
+        wach.addEventListener("click", () => { if (sperre) { sperre.release(); sperre = null; } else wachAn(); });
+        document.addEventListener("visibilitychange", () => { if (sperre && document.visibilityState === "visible") wachAn(); });
+        if (!("wakeLock" in navigator)) wach.hidden = true;
+
+        zeichnen();
+      })();
+    </script>
+  </body>
+</html>
