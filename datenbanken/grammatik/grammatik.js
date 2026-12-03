@@ -1732,6 +1732,49 @@ window.GRAMMATIK = {
         { de: "Ich bin zu Hause, aber im Garten.", en: "I'm at home, but in the garden.", ru: "Я дома, но в саду.", hinweis: "zu Hause ≠ im Haus" }
       ],
       merke: "домой → nach Hause · дома → zu Hause · в дом (внутрь) → ins Haus · в доме (внутри) → im Haus · к дому → zum Haus. Auf der Terrasse: Ich gehe ins Haus / Ich gehe rein."
+    },
+    {
+      // 2026-12-03: mit Claude – Frage: „What are you doing tomorrow?“ – warum doing? Was sind does, did, doing, done, don't?
+      id: "en-do-formen",
+      thema: "verb",
+      sprache: "en",
+      datum: "2026-12-03",
+      titel: "das Verb to do und seine Formen: do · does · did · doing · done · don't",
+      titel_ru: "глагол to do (делать) и его формы: какая форма для чего",
+      formel: "do (V1) · does (he / she / it) · did (V2, das Präteritum) · doing (V-ing, das Partizip I) · done (V3, das Partizip II) · don't = do not (die Verneinung)  ·  What are you doing tomorrow? = are + doing = Present Continuous",
+      erklaerung: [
+        "ПЕРЕВОД. What are you doing tomorrow? = Was machst du morgen? = Что ты делаешь (будешь делать) завтра? Дословно: «Что есть ты делающий завтра?»",
+        "ПОЧЕМУ doing. Перед ним стоит are – это das Hilfsverb be. Формула: am / is / are + V-ing = das Present Continuous (die Verlaufsform). А с указанием времени в будущем (tomorrow) Present Continuous означает ДОГОВОРЁННОСТЬ, уже запланированное дело: «Какие у тебя на завтра планы?». По-немецки так же – настоящим временем: Was machst du morgen? Подробно: правила «die Endung -ing» и «die Zukunft im Englischen».",
+        "ФОРМЫ ГЛАГОЛА to do (das unregelmäßige Verb). do – V1, der Infinitiv и настоящее время для I / you / we / they (I do – ich tue / mache). does [dʌz] – настоящее время только для he / she / it: к глаголу добавляется -s (-es), как he goes, she watches. did – V2, das Präteritum (Past Simple) – одна форма для всех лиц: I did, he did. doing [ˈduːɪŋ] – V-ing, das Partizip I: «делающий» – работает только с am / is / are / was / were. done [dʌn] – V3, das Partizip II: «сделано» – с have / has (I have done = ich habe gemacht). don't = do not, doesn't = does not, didn't = did not – отрицание.",
+        "ДВЕ РАБОТЫ ГЛАГОЛА do. 1) das Vollverb (смысловой глагол) = tun / machen / делать: I do my homework. 2) das Hilfsverb (вспомогательный) – ничего не значит, только строит вопрос и отрицание в Present Simple и Past Simple: Do you like tea? · I don't like tea · Did you sleep? По-немецки и по-русски такого помощника нет: Magst du Tee? – Ты любишь чай?",
+        "ОБА СРАЗУ. What do you do? – первое do = Hilfsverb (вопрос), второе do = Vollverb (делать). Значит: «Чем ты занимаешься? Кем работаешь?» (Was machst du beruflich?). А What are you doing? – «Что ты делаешь сейчас / в эти дни?» – здесь помощник are, а не do.",
+        "КАК ЗАПОМНИТЬ. Форма зависит от того, кто стоит перед ней: am / is / are → doing · have / has → done · he / she / it (без помощника) → does · вчера / прошлое → did · отрицание → don't / doesn't / didn't + V1 (He doesn't go – не «doesn't goes»: -s уже забрал does)."
+      ],
+      tabelle: {
+        kopf: ["English", "die Form · форма", "wann? · когда", "Deutsch", "по-русски"],
+        sprechen: 0,
+        zeilen: [
+          ["I do", "V1 – der Infinitiv / Present Simple", "I, you, we, they", "ich tue / mache", "я делаю"],
+          ["he does", "Present Simple, 3. Person (+ -s)", "he, she, it", "er tut / macht", "он делает"],
+          ["I did", "V2 – das Präteritum (Past Simple)", "alle Personen, Vergangenheit", "ich tat / machte", "я делал / сделал"],
+          ["I am doing", "V-ing – das Partizip I (Present Continuous)", "nach am / is / are / was / were", "ich mache gerade", "я (сейчас) делаю"],
+          ["I have done", "V3 – das Partizip II (Present Perfect)", "nach have / has / had", "ich habe gemacht", "я сделал"],
+          ["I don't", "do not – die Verneinung", "I, you, we, they", "ich mache nicht", "я не делаю"],
+          ["he doesn't", "does not – die Verneinung", "he, she, it", "er macht nicht", "он не делает"],
+          ["I didn't", "did not – die Verneinung, Vergangenheit", "alle Personen", "ich machte nicht", "я не делал"]
+        ]
+      },
+      beispiele: [
+        { en: "What are you doing tomorrow?", de: "Was machst du morgen?", ru: "Что ты делаешь завтра?", hinweis: "are + doing: geplant (Present Continuous)" },
+        { en: "What are you doing?", de: "Was machst du gerade?", ru: "Что ты (сейчас) делаешь?", hinweis: "jetzt im Gang" },
+        { en: "What do you do?", de: "Was machst du beruflich?", ru: "Чем ты занимаешься?", hinweis: "do (Hilfsverb) + do (Vollverb)" },
+        { en: "She does her homework.", de: "Sie macht ihre Hausaufgaben.", ru: "Она делает домашнее задание.", hinweis: "she → does" },
+        { en: "I did it yesterday.", de: "Ich habe es gestern gemacht.", ru: "Я сделал это вчера.", hinweis: "yesterday → did" },
+        { en: "I have done it.", de: "Ich habe es gemacht.", ru: "Я это сделал (готово).", hinweis: "have → done" },
+        { en: "I don't know.", de: "Ich weiß nicht.", ru: "Я не знаю.", hinweis: "don't + V1" }
+      ],
+      merke: "am / is / are + doing · have / has + done · he / she / it → does · gestern → did · nicht → don't / doesn't / didn't + V1. What are you doing tomorrow? = Was machst du morgen?"
     }
   ]
 };
+

@@ -69,4 +69,7 @@ window.GRAMMATIK_SYNONYME = [
   ,{ namen: "das Verb mit fester Präposition = das präpositionale Verb = das Präpositionalverb ≈ prepositional verb (warten auf, wait for)", ru: "глагол с постоянным предлогом (с управлением)", such: ["fester Präposition", "präpositionale Verb", "Präpositionalverb"] }
   ,{ namen: "das Präpositionalobjekt = das Objekt mit Präposition (Worauf? Woran?)", ru: "предложное дополнение", such: ["Präpositionalobjekt"] }
   ,{ namen: "die Vorsilbe = das Präfix (beim trennbaren Verb: an-, auf-, aus- …)", ru: "приставка", such: ["Vorsilbe", "Präfix"] }
+  ,{ namen: "das Gerundium = gerund = das substantivierte Verb (-ing als Nomen: reading = das Lesen)", ru: "герундий", such: ["Gerundium", "gerund"] }
+  ,{ namen: "das Vollverb = das Hauptverb = main verb (≠ das Hilfsverb)", ru: "смысловой (полнозначный) глагол", such: ["Vollverb", "Hauptverb", "main verb"] }
+  ,{ namen: "V2 = das Präteritum = past simple = die 2. Form", ru: "вторая форма глагола", such: ["V2"] }
 ];
