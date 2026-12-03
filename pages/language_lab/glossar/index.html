@@ -442,6 +442,8 @@
             <div><b>Herkunft / происхождение:</b> ${herkunftHtml(e)}</div>
             ${e.ver ? `<div style="margin-top:4px"><b>Verwandt / родственные:</b> ${verwandtHtml(e)}</div>` : ""}
             ${e.f && e.f.length ? `<div style="margin-top:4px"><b>Formen:</b> ${esc(e.f.join(", "))}</div>` : ""}
+            ${e.fm ? `<div class="gl-tip">🔑 ${esc(e.fm)}</div>` : ""}
+            ${e.gr ? `<div style="margin-top:4px"><a href="../grammatik/index.html#${esc(e.gr)}" target="quantura_grammatik" rel="noopener">📐 Regel in der Grammatik – welche Form wann?</a></div>` : ""}
             ${e.tip ? `<div class="gl-tip">💡 ${esc(e.tip)}</div>` : ""}
             ${e.bsp ? `<div class="gl-bsp">„${esc(e.bsp[0])}“ – <i>${esc(e.bsp[1])}</i></div>` : ""}
             ${satz ? `<div class="gl-satz">Gefunden in / встретилось: „${esc(satz)}“</div>` : ""}
