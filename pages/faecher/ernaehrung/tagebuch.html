@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>das Ernährungstagebuch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 2026-12-03: das Ernährungstagebuch (Mein Körper – die Praxis) – private Seite, nur mit PIN.
+         Die Einträge stehen in tagebuch-daten.js; Claude trägt sie aus dem Chat ein.
+         RU: дневник питания, личная страница (PIN). -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <script src="tagebuch-daten.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <script src="/core/js/privat.js" defer></script>
+    <style>
+      .tb-tag { border: 1px solid var(--border-subtle, #d9dee7); border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--bg-surface, #fff); }
+      .tb-tag h2 { margin: 0 0 8px; font-size: 20px; }
+      .tb-mz { margin: 10px 0 4px; font-weight: 700; }
+      table.tb { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .tb th, .tb td { padding: 6px 6px; border-bottom: 1px solid #e3e7ee; text-align: right; }
+      .tb th:first-child, .tb td:first-child, .tb th:nth-child(2), .tb td:nth-child(2) { text-align: left; }
+      .tb tr.summe td { font-weight: 700; border-top: 2px solid #9aa4b5; }
+      .tb small { color: var(--text-muted, #5b6475); }
+      .tb-notiz { color: var(--text-muted, #5b6475); font-size: 14px; margin: 6px 0 0; }
+      .tb-balken { height: 16px; background: #eef1f6; border-radius: 99px; overflow: hidden; margin: 8px 0 2px; }
+      .tb-balken i { display: block; height: 100%; background: #2f8a5b; border-radius: 99px; }
+      .tb-verteilung { display: flex; height: 12px; border-radius: 99px; overflow: hidden; margin: 6px 0 2px; }
+      .tb-verteilung span { display: block; height: 100%; }
+      .tb-leg { font-size: 13px; color: var(--text-muted, #5b6475); }
+      .tb-leg b { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; }
+      html[data-theme="dark"] .tb-balken { background: #2a313c; }
+      html[data-theme="dark"] .tb th, html[data-theme="dark"] .tb td { border-color: #353c48; }
+      @media (max-width: 640px) { .tb .weg { display: none; } }
+    </style>
+  </head>
+  <body data-privat-seite>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper" hidden>
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> ›
+          <a href="index.html">die Ernährungswissenschaft</a> › Mein Körper – die Praxis</p>
+        <h1>📓 das Ernährungstagebuch</h1>
+        <p class="hint-text">Дневник питания: что съел, сколько калорий и из чего они состоят.
+          Записи вносит Claude из чата – достаточно написать «в дневник питания: …».</p>
+
+        <div class="et-box">
+          <h3>So wird gerechnet / Как считается</h3>
+          <p><b>die Atwater-Faktoren:</b> 1 g die Kohlenhydrate = 4 kcal · 1 g das Eiweiß = 4 kcal · 1 g das Fett = 9 kcal.
+            <span class="ru">Граммы × коэффициент = калории. Точнее всего – по die Nährwerttabelle на упаковке («pro 100 g») и с весами.</span></p>
+          <p><b>der Tagesbedarf</b> (Richtwert): ca. 2000–2200 kcal für einen Mann über 65, der sich wenig bewegt.
+            <span class="ru">Ориентир суточной нормы; полоса ниже считается от 2100 ккал.</span></p>
+          <p>Mehr dazu: <a href="01-naehrstoffe.html">Lektion 1 – die Nährstoffe</a> (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + die Energie).</p>
+        </div>
+
+        <div id="tage"></div>
+
+        <div class="et-nav"><a href="index.html">← die Ernährungswissenschaft</a></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const BEDARF = 2100;
+        const FARBE = { kh: "#e0a526", eiw: "#2f6fb3", fett: "#c2410c" };
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const r = (x) => Math.round(x);
+        const daten = (window.Q_TAGEBUCH || []).slice();
+        const tageNamen = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+
+        // nach Tag gruppieren (neuester Tag oben)
+        const proTag = {};
+        daten.forEach((m) => (proTag[m.datum] = proTag[m.datum] || []).push(m));
+        const tage = Object.keys(proTag).sort().reverse();
+
+        function summe(liste) {
+          const s = { g: 0, kh: 0, eiw: 0, fett: 0, kcal: 0 };
+          liste.forEach((e) => ["kh", "eiw", "fett", "kcal"].forEach((k) => (s[k] += Number(e[k]) || 0)));
+          return s;
+        }
+
+        function zeilen(essen) {
+          return essen.map((e) => `<tr><td>${esc(e.name)}</td><td><small>${esc(e.menge || "")}</small></td>
+            <td class="weg">${r(e.kh)}</td><td class="weg">${r(e.eiw)}</td><td class="weg">${r(e.fett)}</td><td>${r(e.kcal)}</td></tr>`).join("");
+        }
+
+        const html = tage.map((tag) => {
+          const mahlzeiten = proTag[tag].sort((a, b) => (a.zeit || "").localeCompare(b.zeit || ""));
+          const alle = [].concat(...mahlzeiten.map((m) => m.essen));
+          const s = summe(alle);
+          const d = new Date(tag + "T12:00:00");
+          const titel = `${tageNamen[d.getDay()]}, ${d.toLocaleDateString("de-DE")}`;
+          const energie = s.kh * 4 + s.eiw * 4 + s.fett * 9 || 1;
+          const anteil = { kh: (s.kh * 4) / energie * 100, eiw: (s.eiw * 4) / energie * 100, fett: (s.fett * 9) / energie * 100 };
+
+          const teile = mahlzeiten.map((m) => {
+            const ms = summe(m.essen);
+            return `<div class="tb-mz">${esc(m.zeit || "")} – ${esc(m.mahlzeit || "die Mahlzeit")}</div>
+              <table class="tb">
+                <tr><th>das Lebensmittel</th><th>die Menge</th><th class="weg">KH (g)</th><th class="weg">Eiweiß (g)</th><th class="weg">Fett (g)</th><th>kcal</th></tr>
+                ${zeilen(m.essen)}
+                <tr class="summe"><td colspan="2">die Summe</td><td class="weg">${r(ms.kh)}</td><td class="weg">${r(ms.eiw)}</td><td class="weg">${r(ms.fett)}</td><td>${r(ms.kcal)}</td></tr>
+              </table>
+              ${m.notiz ? `<p class="tb-notiz">📝 ${esc(m.notiz)}</p>` : ""}`;
+          }).join("");
+
+          return `<section class="tb-tag">
+            <h2>${titel}</h2>
+            <div><b>${r(s.kcal)} kcal</b> von ca. ${BEDARF} kcal (${r(s.kcal / BEDARF * 100)} %)</div>
+            <div class="tb-balken"><i style="width:${Math.min(100, s.kcal / BEDARF * 100)}%"></i></div>
+            <div class="tb-verteilung">
+              <span style="width:${anteil.kh}%;background:${FARBE.kh}"></span>
+              <span style="width:${anteil.eiw}%;background:${FARBE.eiw}"></span>
+              <span style="width:${anteil.fett}%;background:${FARBE.fett}"></span>
+            </div>
+            <div class="tb-leg">die Energie kommt aus:
+              <b style="background:${FARBE.kh}"></b>die Kohlenhydrate ${r(anteil.kh)} %
+              <b style="background:${FARBE.eiw}"></b>das Eiweiß ${r(anteil.eiw)} %
+              <b style="background:${FARBE.fett}"></b>das Fett ${r(anteil.fett)} %</div>
+            ${teile}
+          </section>`;
+        }).join("");
+
+        document.getElementById("tage").innerHTML = html || "<p>Noch keine Einträge.</p>";
+      })();
+    </script>
+  </body>
+</html>
