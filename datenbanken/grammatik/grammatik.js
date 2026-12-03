@@ -1774,6 +1774,47 @@ window.GRAMMATIK = {
         { en: "I don't know.", de: "Ich weiß nicht.", ru: "Я не знаю.", hinweis: "don't + V1" }
       ],
       merke: "am / is / are + doing · have / has + done · he / she / it → does · gestern → did · nicht → don't / doesn't / didn't + V1. What are you doing tomorrow? = Was machst du morgen?"
+    },
+    {
+      // 2026-12-03: mit Claude – das Zeitwort / das Tätigkeitswort; Nomen aus Verben und ihr Artikel
+      id: "de-nominalisierung",
+      thema: "artikel",
+      sprache: "de",
+      datum: "2026-12-03",
+      titel: "Nomen aus Verben – die Nominalisierung (ordnen → die Ordnung, laufen → der Lauf)",
+      titel_ru: "существительные от глаголов: как образуются и какой у них артикль",
+      formel: "der Infinitiv → immer das (das Leben) · -ung → immer die (die Ordnung) · der Verbstamm → meistens der (der Lauf) · -er (die Person) → der (der Lehrer)",
+      erklaerung: [
+        "НАЗВАНИЯ ГЛАГОЛА. das Verb = das Zeitwort = das Tätigkeitswort (в начальной школе ещё das Tuwort). das Zeitwort – «слово времени»: глагол – единственная часть речи, которая изменяется по временам (die Zeitform): ich gehe – ich ging – ich bin gegangen – ich werde gehen. Это изменение называется die Konjugation. das Tätigkeitswort – «слово действия» – школьное название, но неточное: многие глаголы никакого действия не означают: sein, bleiben, schlafen, gehören. Поэтому точнее говорить das Verb или das Zeitwort. (См. также правило «die deutschen Namen der Wortarten».)",
+        "БОГАЧЕ ЛИ ЯЗЫК С БОЛЬШИМ ЧИСЛОМ ГЛАГОЛОВ? Такое мнение встречается, но в лингвистике такого правила нет: глаголы трудно даже сосчитать, всё зависит от словаря. Немецкий образует массу глаголов приставками (das Präfix): stehen → verstehen, bestehen, entstehen, aufstehen, gestehen. Русский делает то же самое: писать → написать, переписать, подписать – и вдобавок различает вид глагола (делать / сделать), которого в немецком нет. Языки устроены по-разному, а не «богаче» или «беднее».",
+        "ЧТО ТАКОЕ NOMINALISIERUNG. die Nominalisierung (≈ die Substantivierung) – образование существительного (das Nomen / das Substantiv) от другой части речи, чаще всего от глагола. Таких слов в немецком очень много. Главная польза: по способу образования сразу виден артикль.",
+        "1) ВЕСЬ ИНФИНИТИВ → ВСЕГДА das. Берём глагол целиком и пишем с большой буквы: leben → das Leben, essen → das Essen, lernen → das Lernen, schwimmen → das Schwimmen. Означает сам процесс: Das Lernen macht Spaß. Здесь исключений нет.",
+        "2) ОКОНЧАНИЕ -ung → ВСЕГДА die. Основа глагола + -ung: ordnen → die Ordnung, lösen → die Lösung, erfinden → die Erfindung, wohnen → die Wohnung, üben → die Übung. Тоже без исключений.",
+        "3) ОСНОВА ГЛАГОЛА БЕЗ ОКОНЧАНИЯ → ОБЫЧНО der. laufen → der Lauf, springen → der Sprung, gehen → der Gang, schlagen → der Schlag, rufen → der Ruf, besuchen → der Besuch. Часто гласная меняется (springen → der Sprung). Исключения есть (das Spiel – от spielen).",
+        "4) ОКОНЧАНИЕ -er (КТО ДЕЛАЕТ) → der. lehren → der Lehrer, fahren → der Fahrer, backen → der Bäcker. Женщина: + -in → die Lehrerin, die Fahrerin. Так же и предметы-«делатели»: der Rechner (от rechnen), der Wecker (от wecken)."
+      ],
+      tabelle: {
+        kopf: ["das Verb", "das Nomen", "die Regel · правило", "по-русски"],
+        sprechen: false,
+        zeilen: [
+          ["leben", "das Leben", "der Infinitiv → immer das", "жизнь"],
+          ["lernen", "das Lernen", "der Infinitiv → immer das", "учёба, процесс учения"],
+          ["ordnen", "die Ordnung", "-ung → immer die", "порядок"],
+          ["lösen", "die Lösung", "-ung → immer die", "решение"],
+          ["erfinden", "die Erfindung", "-ung → immer die", "изобретение"],
+          ["laufen", "der Lauf", "der Stamm → meistens der", "бег"],
+          ["springen", "der Sprung", "der Stamm → meistens der", "прыжок"],
+          ["lehren", "der Lehrer", "-er (die Person) → der", "учитель"],
+          ["wecken", "der Wecker", "-er (das Gerät) → der", "будильник"]
+        ]
+      },
+      beispiele: [
+        { de: "Das Lernen macht mir Spaß.", en: "I enjoy learning.", ru: "Учиться мне нравится.", hinweis: "lernen → das Lernen (der Infinitiv → das)" },
+        { de: "In der Garage herrscht Ordnung.", en: "The garage is tidy.", ru: "В гараже порядок.", hinweis: "ordnen → die Ordnung (-ung → die)" },
+        { de: "Der Sprung war weit.", en: "The jump was long.", ru: "Прыжок был далёким.", hinweis: "springen → der Sprung (der Stamm → der)" },
+        { de: "Der Lehrer erklärt die Lösung.", en: "The teacher explains the solution.", ru: "Учитель объясняет решение.", hinweis: "lehren → der Lehrer · lösen → die Lösung" }
+      ],
+      merke: "Verb ganz → das (das Leben) · -ung → die (die Ordnung) · nur der Stamm → meistens der (der Lauf) · -er → der (der Lehrer). das Verb = das Zeitwort ≈ das Tätigkeitswort ≈ das Tuwort"
     }
   ]
 };
