@@ -32,6 +32,17 @@
       html[data-theme="dark"] .tb-balken { background: #2a313c; }
       html[data-theme="dark"] .tb th, html[data-theme="dark"] .tb td { border-color: #353c48; }
       @media (max-width: 640px) { .tb .weg { display: none; } }
+      .tb-ru { display:block; font-size: 12px; font-weight: 400; color: var(--text-muted, #5b6475); }
+      table.tb-begriffe { width:100%; border-collapse:collapse; font-size:15px; }
+      .tb-begriffe th, .tb-begriffe td { padding:7px 6px; border-bottom:1px solid #e3e7ee; text-align:left; vertical-align:top; }
+      .tb-begriffe td:last-child { white-space:nowrap; }
+      html[data-theme="dark"] .tb-begriffe th, html[data-theme="dark"] .tb-begriffe td { border-color:#353c48; }
+      @media (max-width: 640px) { .tb-begriffe .erkl { display:none; } }
+      .tt { border-bottom: 1px dotted currentColor; cursor: help; position: relative; }
+      .tt:hover::after, .tt:focus::after, .tt.auf::after {
+        content: attr(data-ru); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 50;
+        background: #1f2937; color: #fff; font-size: 14px; font-weight: 400; font-style: normal;
+        padding: 4px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
     </style>
   </head>
   <body data-privat-seite>
@@ -47,12 +58,30 @@
 
         <div class="et-box">
           <h3>So wird gerechnet / Как считается</h3>
-          <p><b>die Atwater-Faktoren:</b> 1 g die Kohlenhydrate = 4 kcal · 1 g das Eiweiß = 4 kcal · 1 g das Fett = 9 kcal.
+          <p><b>die Atwater-Faktoren</b> <i>(коэффициенты Этуотера)</i>: 1 g die Kohlenhydrate <i>(углеводы)</i> = 4 kcal · 1 g das Eiweiß <i>(белки)</i> = 4 kcal · 1 g das Fett <i>(жиры)</i> = 9 kcal.
             <span class="ru">Граммы × коэффициент = калории. Точнее всего – по die Nährwerttabelle на упаковке («pro 100 g») и с весами.</span></p>
           <p><b>der Tagesbedarf</b> (Richtwert): ca. 2000–2200 kcal für einen Mann über 65, der sich wenig bewegt.
             <span class="ru">Ориентир суточной нормы; полоса ниже считается от 2100 ккал.</span></p>
           <p>Mehr dazu: <a href="01-naehrstoffe.html">Lektion 1 – die Nährstoffe</a> (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + die Energie).</p>
         </div>
+
+
+        <details class="et-box" open>
+          <summary><b>die Begriffe / Словарик</b> – что значат эти слова (ссылки на Википедию)</summary>
+          <table class="tb-begriffe">
+            <tr><th>Deutsch</th><th>по-русски</th><th class="erkl">что это</th><th>Wikipedia</th></tr>
+            <tr><td><b>die Kohlenhydrate <small>(KH)</small></b></td><td>углеводы</td><td class="erkl">Сахар, крахмал (хлеб, картошка, макароны, рис, сладкое). Главное «топливо» организма. 1 г = 4 ккал.</td><td><a href="https://de.wikipedia.org/wiki/Kohlenhydrate" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Углеводы" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>das Eiweiß = das Protein</b></td><td>белки (белок)</td><td class="erkl">Строительный материал: мышцы, кожа, ферменты. Мясо, рыба, яйца, сыр, творог, бобовые. 1 г = 4 ккал.</td><td><a href="https://de.wikipedia.org/wiki/Proteine" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Белки" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>das Fett</b></td><td>жиры</td><td class="erkl">Масло, сало, сыр, колбаса, орехи. Самый «калорийный»: 1 г = 9 ккал – вдвое больше, чем углеводы.</td><td><a href="https://de.wikipedia.org/wiki/Fette" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Жиры" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>die Kilokalorie <small>(kcal)</small></b></td><td>килокалория (ккал)</td><td class="erkl">Единица энергии из еды. На упаковке пишут «Brennwert … kcal».</td><td><a href="https://de.wikipedia.org/wiki/Kalorie" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Калория" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>der Nährstoff</b></td><td>питательное вещество</td><td class="erkl">Общее слово: углеводы, белки, жиры, витамины, минералы.</td><td><a href="https://de.wikipedia.org/wiki/Nährstoff" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Питательные_вещества" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>der Ballaststoff</b></td><td>пищевые волокна, клетчатка</td><td class="erkl">Не переваривается, но нужен кишечнику (овощи, цельнозерновой хлеб).</td><td><a href="https://de.wikipedia.org/wiki/Ballaststoff" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Пищевые_волокна" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>die Nährwerttabelle</b></td><td>таблица пищевой ценности</td><td class="erkl">Табличка на упаковке: сколько всего «pro 100 g».</td><td><a href="https://de.wikipedia.org/wiki/Nährwertangabe" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Пищевая_ценность" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>die Atwater-Faktoren</b></td><td>коэффициенты Этуотера</td><td class="erkl">Правило 4 – 4 – 9 (ккал на грамм), по имени американского химика У. Этуотера.</td><td><a href="https://de.wikipedia.org/wiki/Physiologischer_Brennwert" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Энергетическая_ценность" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>der Tagesbedarf</b></td><td>суточная потребность</td><td class="erkl">Сколько энергии нужно человеку в день (зависит от возраста, веса, движения).</td><td><a href="https://de.wikipedia.org/wiki/Energiebedarf" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Основной_обмен" target="_blank" rel="noopener">RU</a></td></tr>
+            <tr><td><b>das Lebensmittel · die Mahlzeit · die Menge</b></td><td>продукт · приём пищи · количество</td><td class="erkl">Слова из заголовков таблицы.</td><td><a href="https://de.wikipedia.org/wiki/Lebensmittel" target="_blank" rel="noopener">DE</a> · <a href="https://ru.wikipedia.org/wiki/Пищевые_продукты" target="_blank" rel="noopener">RU</a></td></tr>
+          </table>
+        </details>
 
         <div id="tage"></div>
 
@@ -98,31 +127,73 @@
             const ms = summe(m.essen);
             return `<div class="tb-mz">${esc(m.zeit || "")} – ${esc(m.mahlzeit || "die Mahlzeit")}</div>
               <table class="tb">
-                <tr><th>das Lebensmittel</th><th>die Menge</th><th class="weg">KH (g)</th><th class="weg">Eiweiß (g)</th><th class="weg">Fett (g)</th><th>kcal</th></tr>
+                <tr><th>das Lebensmittel<span class="tb-ru">продукт</span></th><th>die Menge<span class="tb-ru">количество</span></th><th class="weg">KH (g)<span class="tb-ru">углеводы</span></th><th class="weg">Eiweiß (g)<span class="tb-ru">белки</span></th><th class="weg">Fett (g)<span class="tb-ru">жиры</span></th><th>kcal<span class="tb-ru">ккал</span></th></tr>
                 ${zeilen(m.essen)}
-                <tr class="summe"><td colspan="2">die Summe</td><td class="weg">${r(ms.kh)}</td><td class="weg">${r(ms.eiw)}</td><td class="weg">${r(ms.fett)}</td><td>${r(ms.kcal)}</td></tr>
+                <tr class="summe"><td colspan="2">die Summe <small>(итого)</small></td><td class="weg">${r(ms.kh)}</td><td class="weg">${r(ms.eiw)}</td><td class="weg">${r(ms.fett)}</td><td>${r(ms.kcal)}</td></tr>
               </table>
               ${m.notiz ? `<p class="tb-notiz">📝 ${esc(m.notiz)}</p>` : ""}`;
           }).join("");
 
           return `<section class="tb-tag">
             <h2>${titel}</h2>
-            <div><b>${r(s.kcal)} kcal</b> von ca. ${BEDARF} kcal (${r(s.kcal / BEDARF * 100)} %)</div>
+            <div><b>${r(s.kcal)} kcal</b> von ca. ${BEDARF} kcal <small>(из суточной нормы)</small> (${r(s.kcal / BEDARF * 100)} %)</div>
             <div class="tb-balken"><i style="width:${Math.min(100, s.kcal / BEDARF * 100)}%"></i></div>
             <div class="tb-verteilung">
               <span style="width:${anteil.kh}%;background:${FARBE.kh}"></span>
               <span style="width:${anteil.eiw}%;background:${FARBE.eiw}"></span>
               <span style="width:${anteil.fett}%;background:${FARBE.fett}"></span>
             </div>
-            <div class="tb-leg">die Energie kommt aus:
-              <b style="background:${FARBE.kh}"></b>die Kohlenhydrate ${r(anteil.kh)} %
-              <b style="background:${FARBE.eiw}"></b>das Eiweiß ${r(anteil.eiw)} %
-              <b style="background:${FARBE.fett}"></b>das Fett ${r(anteil.fett)} %</div>
+            <div class="tb-leg">die Energie kommt aus <i>(энергия из)</i>:
+              <b style="background:${FARBE.kh}"></b>die Kohlenhydrate <i>(углеводы)</i> ${r(anteil.kh)} %
+              <b style="background:${FARBE.eiw}"></b>das Eiweiß <i>(белки)</i> ${r(anteil.eiw)} %
+              <b style="background:${FARBE.fett}"></b>das Fett <i>(жиры)</i> ${r(anteil.fett)} %</div>
             ${teile}
           </section>`;
         }).join("");
 
         document.getElementById("tage").innerHTML = html || "<p>Noch keine Einträge.</p>";
+      })();
+    </script>
+
+    <script>
+      // Hover-Übersetzung: deutsche Begriffe zeigen beim Darüberfahren (oder Antippen) ein kleines Fenster auf Russisch.
+      (function () {
+        const RU = {
+          "die Kohlenhydrate": "углеводы", "Kohlenhydrate": "углеводы", "KH": "углеводы",
+          "das Eiweiß": "белки (белок)", "Eiweiß": "белки (белок)", "das Protein": "белок",
+          "das Fett": "жиры", "Fett": "жиры", "die Kilokalorie": "килокалория", "kcal": "килокалории (ккал)",
+          "der Nährstoff": "питательное вещество", "die Nährstoffe": "питательные вещества",
+          "der Ballaststoff": "пищевые волокна, клетчатка", "die Nährwerttabelle": "таблица пищевой ценности",
+          "die Atwater-Faktoren": "коэффициенты Этуотера (4–4–9)", "der Tagesbedarf": "суточная потребность",
+          "die Energie": "энергия", "die Summe": "итого, сумма", "das Lebensmittel": "продукт питания",
+          "die Mahlzeit": "приём пищи", "die Menge": "количество", "das Frühstück": "завтрак",
+          "das Mittagessen": "обед", "das Abendessen": "ужин", "der Snack": "перекус",
+          "der Sandwich-Toast": "тостовый хлеб", "der Käse": "сыр", "der Grüntee": "зелёный чай",
+          "die Butter": "сливочное масло", "der Zucker": "сахар", "der Richtwert": "ориентир, примерная норма",
+          "die Ernährungswissenschaft": "наука о питании (нутрициология)", "das Ernährungstagebuch": "дневник питания",
+          "die Praxis": "практика", "Mein Körper": "моё тело", "die Fächer": "предметы", "Fächer": "предметы"
+        };
+        const keys = Object.keys(RU).sort((a, b) => b.length - a.length);
+        const esc = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp("(^|[^A-Za-zÄÖÜäöüß-])(" + keys.map(esc).join("|") + ")(?![A-Za-zÄÖÜäöüß-])", "g");
+        function wrap(root) {
+          const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: (n) => n.parentElement.closest(".tt, .tb-begriffe, script, style, a, .tb-ru") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+          const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+          nodes.forEach((n) => {
+            if (!re.test(n.nodeValue)) return; re.lastIndex = 0;
+            const span = document.createElement("span");
+            span.innerHTML = n.nodeValue.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))
+              .replace(re, (m, vor, k) => `${vor}<span class="tt" tabindex="0" data-ru="${RU[k]}">${k}</span>`);
+            n.replaceWith(...span.childNodes);
+          });
+        }
+        wrap(document.querySelector("main"));
+        // Antippen auf iPhone/Tablet: Fenster bleibt offen, bis man woanders tippt
+        document.addEventListener("click", (e) => {
+          document.querySelectorAll(".tt.auf").forEach((x) => x !== e.target && x.classList.remove("auf"));
+          if (e.target.classList.contains("tt")) e.target.classList.toggle("auf");
+        });
       })();
     </script>
   </body>
