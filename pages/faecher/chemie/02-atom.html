@@ -20,6 +20,9 @@
       .ab-regel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
       .ab-regel span{border:1px solid var(--border-subtle);border-radius:10px;padding:2px 9px;font-size:.95rem}
       .ab-regel span.voll{background:#d8f2df;border-color:#4caf50;color:#1d4d2a}
+      .ab-familie{margin:8px auto 4px;max-width:720px;border:2px solid var(--fam,#ccc);border-left-width:10px;border-radius:12px;padding:8px 12px;background:color-mix(in srgb,var(--fam,#ccc) 22%,var(--bg-surface,#fff));text-align:left}
+      .ab-fam-titel{font-size:1.15rem}.ab-fam-titel small{color:var(--text-muted)}
+      .ab-fam-lage{font-size:.95rem;margin:3px 0}.ab-fam-e{font-size:.92rem;color:var(--text-main)}
     </style>
   </head>
   <body>
@@ -100,6 +103,7 @@
             <select id="abWahl" aria-label="das Element wählen"></select>
             <button type="button" id="abPlus" aria-label="ein Proton mehr">+</button>
           </div>
+          <div class="ab-familie" id="abFamilie"></div>
           <svg class="et-bild" id="abBild" viewBox="0 0 360 384" width="360" aria-label="das Schalenmodell"></svg>
           <div class="ab-zahlen" id="abZahlen"></div>
           <p class="ab-regel" id="abRegel" title="max. 2 · n² Elektronen pro Schale"></p>
@@ -252,6 +256,15 @@
           $("abRegel").innerHTML = sch.map((anz, k) => `<span class="${anz === 2 * (k + 1) * (k + 1) ? "voll" : ""}">${SCH[k]}: <b>${anz}</b> / ${2 * (k + 1) * (k + 1)}</span>`).join("");
           $("abInfo").innerHTML = `<b>${e.n}</b> (${e.s}) – ${e.ru} · ${e.art}${e.info ? `<br>${e.info}` : ""}${e.lat ? `<br><i>${e.lat}</i>` : ""}`;
           $("abWahl").value = z;
+          // 2026-12-03: die Familie / категория элемента
+          if (window.chemieFamilie) {
+            const f = window.chemieFamilie(z);
+            $("abFamilie").style.setProperty("--fam", f.kat.f);
+            $("abFamilie").innerHTML =
+              `<div class="ab-fam-titel">${e.s} · ${e.n} ist <b>${f.kat.t}</b> <small>· ${f.kat.ru}</small></div>
+               <div class="ab-fam-lage">die Periode <b>${f.periode}</b>${f.hauptgruppe ? ` · die Hauptgruppe <b>${f.hauptgruppe}</b>` : ""}${f.gruppe ? ` · die Gruppe <b>${f.gruppe}</b> (von 18)` : " · im f-Block (unten extra)"}${f.familie ? ` · die Familie: <b>${f.familie}</b>${f.familieRu ? ` <small>(${f.familieRu})</small>` : ""}` : ""}</div>
+               <div class="ab-fam-e">${f.kat.e}</div>${f.sonder ? `<div class="ab-fam-e"><b>⚠ ${f.sonder}</b></div>` : ""}`;
+          }
         }
         $("abWahl").addEventListener("change", (ev) => { z = +ev.target.value; zeichne(); });
         $("abPlus").addEventListener("click", () => { if (z < E.length) { z++; zeichne(); } });

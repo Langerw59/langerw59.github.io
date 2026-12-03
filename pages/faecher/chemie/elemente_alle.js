@@ -133,3 +133,61 @@
     return Array.from(s, (x) => x || 0).filter((x, i, a) => x > 0 || i < a.length - 1);
   };
 })();
+
+// ============================================================
+// 2026-12-03: die Familie (Kategorie) jedes Elements – für den Atom-Baukasten
+// RU: к какой категории/семейству относится элемент
+// ============================================================
+(function () {
+  const ENDE = [2, 10, 18, 36, 54, 86, 118];
+  const KAT = {
+    alkali:   { t: "das Alkalimetall", pl: "die Alkalimetalle", ru: "щелочной металл", f: "#f4a261", e: "Мягкий металл, режется ножом, бурно реагирует с водой. 1 внешний электрон – очень хочет его отдать." },
+    erdalk:   { t: "das Erdalkalimetall", pl: "die Erdalkalimetalle", ru: "щёлочноземельный металл", f: "#e9c46a", e: "2 внешних электрона. Встречается в камнях, известняке, костях (кальций, магний)." },
+    ueberg:   { t: "das Übergangsmetall", pl: "die Übergangsmetalle (die Nebengruppen)", ru: "переходный металл (побочная подгруппа)", f: "#8ab6d6", e: "Твёрдые блестящие металлы, хорошо проводят ток. У них заполняется не внешний, а предпоследний слой – поэтому снаружи почти всегда 1–2 электрона." },
+    lanth:    { t: "das Lanthanoid", pl: "die Lanthanoide (die Seltenen Erden)", ru: "лантаноид (редкоземельный металл)", f: "#c9a0dc", e: "15 очень похожих металлов: заполняется глубокий слой N. Нужны для магнитов, экранов, лазеров." },
+    actin:    { t: "das Actinoid", pl: "die Actinoide", ru: "актиноид", f: "#e5989b", e: "Все радиоактивны. После урана – только искусственные, сделанные в лаборатории." },
+    metall:   { t: "das Metall (Hauptgruppe)", pl: "die Metalle der Hauptgruppen", ru: "металл главной подгруппы", f: "#9fc5e8", e: "Обычный металл: блестит, проводит ток и тепло, гнётся." },
+    halb:     { t: "das Halbmetall", pl: "die Halbmetalle", ru: "полуметалл", f: "#b6d7a8", e: "Немного металл, немного неметалл. Многие – полупроводники (der Halbleiter): кремний и германий в транзисторах и микросхемах." },
+    nicht:    { t: "das Nichtmetall", pl: "die Nichtmetalle", ru: "неметалл", f: "#ffe599", e: "Не блестит и (почти) не проводит ток. Часто газы: водород, азот, кислород." },
+    halogen:  { t: "das Halogen", pl: "die Halogene", ru: "галоген", f: "#a8e6cf", e: "«Солеобразователь» (griech. hals = соль): 7 внешних электронов, не хватает одного – поэтому очень активны. Na + Cl → NaCl, соль." },
+    edelgas:  { t: "das Edelgas", pl: "die Edelgase", ru: "благородный (инертный) газ", f: "#d5a6f0", e: "Внешний слой полный (8, у гелия 2) – почти ни с чем не реагируют. Светятся в рекламных трубках." }
+  };
+  const FAM = { 13: ["die Borgruppe (die Erdmetalle)", "подгруппа бора"], 14: ["die Kohlenstoffgruppe", "подгруппа углерода"],
+    15: ["die Stickstoffgruppe", "подгруппа азота"], 16: ["die Chalkogene (die Sauerstoffgruppe)", "халькогены, подгруппа кислорода"],
+    11: ["die Kupfergruppe (die Münzmetalle)", "подгруппа меди: медь, серебро, золото"], 8: ["die Eisengruppe", "подгруппа железа"],
+    10: ["die Nickelgruppe", "подгруппа никеля"], 12: ["die Zinkgruppe", "подгруппа цинка"] };
+  const ROEM = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+
+  function lage(z) {
+    const p = ENDE.findIndex((e) => z <= e) + 1;
+    const start = p === 1 ? 1 : ENDE[p - 2] + 1, o = z - start;
+    let g = null;
+    if (p === 1) g = z === 1 ? 1 : 18;
+    else if (p <= 3) g = o < 2 ? o + 1 : o + 11;
+    else if (p <= 5) g = o + 1;
+    else g = o < 2 ? o + 1 : o <= 16 ? 3 : o - 13;   // o 2–16 = La…Lu / Ac…Lr
+    return { p, g, fBlock: p >= 6 && o >= 2 && o <= 16 };
+  }
+
+  window.chemieFamilie = function (z) {
+    const { p, g, fBlock } = lage(z);
+    let k;
+    if ([3, 11, 19, 37, 55, 87].includes(z)) k = "alkali";
+    else if ([4, 12, 20, 38, 56, 88].includes(z)) k = "erdalk";
+    else if (fBlock) k = p === 6 ? "lanth" : "actin";
+    else if (g >= 3 && g <= 12) k = "ueberg";
+    else if ([9, 17, 35, 53, 85, 117].includes(z)) k = "halogen";
+    else if (g === 18) k = "edelgas";
+    else if ([5, 14, 32, 33, 51, 52].includes(z)) k = "halb";
+    else if ([1, 6, 7, 8, 15, 16, 34].includes(z)) k = "nicht";
+    else k = "metall";
+    const haupt = g <= 2 || g >= 13;
+    const fam = k === "alkali" || k === "erdalk" || k === "halogen" || k === "edelgas" ? [KAT[k].pl, ""] : FAM[g] || null;
+    return {
+      kat: KAT[k], schluessel: k, periode: p, gruppe: fBlock ? null : g,
+      hauptgruppe: haupt && !fBlock ? ROEM[g <= 2 ? g - 1 : g - 11] : null,
+      familie: fam ? fam[0] : null, familieRu: fam ? fam[1] : "",
+      sonder: z === 1 ? "Steht über den Alkalimetallen, ist aber KEIN Metall, sondern ein Gas (ein Nichtmetall). / Стоит над щелочными металлами, но это газ, а не металл." : ""
+    };
+  };
+})();
