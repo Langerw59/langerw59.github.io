@@ -59,7 +59,9 @@ window.Q_TAGEBUCH = [
     mahlzeit: "das Abendessen (früh)",
     essen: [
       { name: "der Erbsenbrei (гороховая каша)", menge: "1 Teller (≈ 300 g)", g: 300, kh: 40, eiw: 15, fett: 3, kcal: 250 },
-      { name: "das Gulasch, fast nur die Soße", menge: "2 EL (≈ 40 g)", g: 40, kh: 2, eiw: 2, fett: 4, kcal: 50 }
+      { name: "das Gulasch, fast nur die Soße", menge: "2 EL (≈ 40 g)", g: 40, kh: 2, eiw: 2, fett: 4, kcal: 50 },
+      { name: "die Pfannkuchen (оладьи)", menge: "2 Stück (≈ 90 g)", g: 90, kh: 27, eiw: 5, fett: 7, kcal: 200 },
+      { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
     notiz: "Ohne Butter/Öl im Erbsenbrei gerechnet. Erbsen können Blähungen machen. / Без масла в каше; горох может давать вздутие."
   }
