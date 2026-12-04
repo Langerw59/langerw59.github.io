@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>das Training – Mein Körper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 2026-12-04: das Training (Mein Körper – die Praxis) – private Seite, nur mit PIN.
+         Die Sport-Einträge kommen aus tagebuch-daten.js (Einträge mit "sport").
+         RU: зарядка и спорт, личная страница. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <script src="tagebuch-daten.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <script src="/core/js/privat.js" defer></script>
+    <style>
+      .sp-box { border: 1px solid var(--border-subtle, #d9dee7); border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--bg-surface, #fff); }
+      table.sp { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .sp th, .sp td { padding: 7px 6px; border-bottom: 1px solid #e3e7ee; text-align: left; vertical-align: top; }
+      .sp td.z { text-align: right; white-space: nowrap; font-weight: 700; }
+      .ru { color: var(--text-muted, #5b6475); font-size: 13px; display: block; }
+      html[data-theme="dark"] .sp th, html[data-theme="dark"] .sp td { border-color: #353c48; }
+      .sp-tag { border-left: 4px solid #22a05a; background: rgba(34,160,90,.10); padding: 8px 12px; border-radius: 8px; margin: 8px 0; }
+      .sp-zahl { font-size: 28px; font-weight: 800; }
+      .sp-woche { display: flex; gap: 6px; margin: 8px 0; }
+      .sp-woche span { flex: 1; text-align: center; padding: 6px 0; border-radius: 8px; background: #eef1f6; font-size: 13px; }
+      .sp-woche span.ja { background: #22a05a; color: #fff; font-weight: 700; }
+      html[data-theme="dark"] .sp-woche span { background: #2a313c; }
+      html[data-theme="dark"] .sp-woche span.ja { background: #22a05a; }
+    </style>
+  </head>
+  <body data-privat-seite>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper" hidden>
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> ›
+          <a href="index.html">die Ernährungswissenschaft</a> › Mein Körper – die Praxis</p>
+        <h1>🏃 das Training</h1>
+        <p class="hint-text">Зарядка и движение. Записи вносит Claude из чата («в дневник: зарядка …»).
+          Питание – в <a href="tagebuch.html">📓 das Ernährungstagebuch</a>.</p>
+
+        <div class="sp-box">
+          <h2>die letzten 7 Tage <small>(последние 7 дней)</small></h2>
+          <div class="sp-woche" id="woche"></div>
+          <div id="woche-summe"></div>
+        </div>
+
+        <div class="sp-box">
+          <h2>📋 meine Morgengymnastik <small>(моя зарядка)</small></h2>
+          <p>Etwa jeden zweiten Tag, zu Hause. <span class="ru">Примерно через день, дома.</span></p>
+          <table class="sp">
+            <tr><th>die Übung <span class="ru">упражнение</span></th><th>wofür <span class="ru">для чего</span></th><th style="text-align:right">×</th></tr>
+            <tr><td><b>die Kniebeuge</b><span class="ru">приседание</span></td><td>die Beine, das Gesäß<span class="ru">ноги, ягодицы</span></td><td class="z">50</td></tr>
+            <tr><td><b>das Wadenheben</b><span class="ru">подъём на носки</span></td><td>die Waden, der Kreislauf in den Beinen<span class="ru">икры, кровообращение в ногах</span></td><td class="z">55</td></tr>
+            <tr><td><b>die Bauchpresse</b> (der Crunch)<span class="ru">пресс</span></td><td>die Bauchmuskeln<span class="ru">мышцы живота</span></td><td class="z">2 × 50</td></tr>
+            <tr><td><b>der Liegestütz</b><span class="ru">отжимание</span></td><td>die Brust, die Arme<span class="ru">грудь, руки</span></td><td class="z">45 + 30</td></tr>
+            <tr><td><b>das Hüftheben</b> (rückwärts, an der Badewanne)<span class="ru">подъём таза упором сзади</span></td><td>der Rücken, das Gesäß<span class="ru">спина, ягодицы</span></td><td class="z">30</td></tr>
+            <tr><td><b>der Dip</b> (an der Badewanne)<span class="ru">обратные отжимания</span></td><td>der Trizeps (hinten am Oberarm)<span class="ru">трицепс</span></td><td class="z">30</td></tr>
+          </table>
+          <p class="hint-text">≈ 150–250 kcal pro Mal. <span class="ru">Мышцы важнее калорий: чем больше мышц, тем больше энергии тело тратит даже в покое.</span></p>
+        </div>
+
+        <div class="sp-box">
+          <h2>💡 gut zu wissen <small>(полезно знать)</small></h2>
+          <ul>
+            <li><b>der Bauch</b>: Fett geht nicht gezielt am Bauch weg, sondern überall gleichzeitig – durch Bewegung + weniger Kalorien.
+              <span class="ru">Жир не уходит «точечно» с живота от пресса – он уходит со всего тела, когда тратишь больше, чем ешь. Пресс укрепляет мышцы под жиром.</span></li>
+            <li><b>das Gehen</b> (der Spaziergang): täglich 30–45 Minuten zügig – schont die Gelenke, gut bei der Gicht.
+              <span class="ru">Ежедневная быстрая ходьба – лучшее дополнение к зарядке, бережёт суставы.</span></li>
+            <li><b>das Trinken</b>: über den Tag verteilt Wasser oder Tee – wichtig bei der Gicht und nach der Sauna.
+              <span class="ru">Пить воду в течение дня – при подагре особенно важно.</span></li>
+            <li><b>der Rehasport</b>: sobald die DAK ihn genehmigt – angeleitetes Training in der Gruppe.
+              <span class="ru">Реабилитационный спорт – как только DAK одобрит.</span></li>
+          </ul>
+        </div>
+
+        <div class="sp-box">
+          <h2>📅 die Einträge <small>(записи)</small></h2>
+          <div id="liste"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const sport = (window.Q_TAGEBUCH || []).filter((m) => m.sport)
+          .sort((a, b) => (b.datum + b.zeit).localeCompare(a.datum + a.zeit));
+        const tageNamen = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+        const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+        // die letzten 7 Tage
+        const heute = new Date();
+        let tageMit = 0, kcal7 = 0, w = "";
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(heute); d.setDate(heute.getDate() - i);
+          const t = iso(d);
+          const am = sport.filter((m) => m.datum === t);
+          if (am.length) { tageMit++; am.forEach((m) => (kcal7 += Number(m.sport.kcal) || 0)); }
+          w += `<span class="${am.length ? "ja" : ""}">${tageNamen[d.getDay()]}<br>${d.getDate()}.</span>`;
+        }
+        document.getElementById("woche").innerHTML = w;
+        document.getElementById("woche-summe").innerHTML =
+          `<span class="sp-zahl">${tageMit}</span> Trainingstage · <b>− ${Math.round(kcal7)} kcal</b>
+           <span class="ru">дней с зарядкой · сожжено ккал (цель: 3–4 дня в неделю + ходьба)</span>`;
+
+        document.getElementById("liste").innerHTML = sport.length ? sport.map((m) => {
+          const d = new Date(m.datum + "T12:00:00");
+          return `<div class="sp-tag"><b>${d.toLocaleDateString("de-DE", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" })}</b>
+            ${m.zeit ? " · " + esc(m.zeit) : ""} · <b>− ${Math.round(m.sport.kcal)} kcal</b><br>
+            ${esc(m.sport.art || "")}
+            ${m.notiz ? `<div class="ru">📝 ${esc(m.notiz)}</div>` : ""}</div>`;
+        }).join("") : "<p>Noch keine Einträge.</p>";
+      })();
+    </script>
+  </body>
+</html>
