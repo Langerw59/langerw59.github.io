@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>das Gesundheitstagebuch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- 2026-12-04: das Gesundheitstagebuch (Mein Körper – die Praxis) – private Seite, nur mit PIN.
+         Die Einträge stehen in gesundheit-daten.js; Claude trägt sie aus dem Chat ein.
+         RU: дневник самочувствия, личная страница (PIN). -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <script src="gesundheit-daten.js"></script>
+    <script src="tagebuch-daten.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <script src="/core/js/privat.js" defer></script>
+    <style>
+      .gt-shorts { border-radius: 16px; padding: 16px 18px; margin: 14px 0; color: #fff;
+        background: linear-gradient(135deg, #2f8a5b, #3aa3c9); }
+      .gt-shorts h2 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+      .gt-shorts .gross { font-size: 30px; font-weight: 800; margin: 6px 0; }
+      .gt-shorts small { opacity: .9; }
+      .gt-wo { border: 2px dashed #b0742a; border-radius: 14px; padding: 10px 14px; margin: 14px 0; }
+      .gt-tag { border: 1px solid var(--border-subtle, #d9dee7); border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--bg-surface, #fff); }
+      .gt-tag h3 { margin: 0 0 8px; font-size: 19px; }
+      .gt-reihe { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+      .gt-chip { border-radius: 99px; padding: 4px 10px; font-size: 15px; background: #eef1f6; }
+      .gt-chip.gut { background: rgba(34,160,90,.15); }
+      .gt-chip.mittel { background: rgba(224,165,38,.20); }
+      .gt-chip.schlecht { background: rgba(220,60,40,.15); }
+      .gt-gut { background: rgba(34,160,90,.12); border-left: 4px solid #22a05a; padding: 6px 10px; border-radius: 6px; }
+      .gt-notiz { color: var(--text-muted, #5b6475); font-size: 14px; margin: 6px 0 0; }
+      .gt-ru { display: block; font-size: 12px; color: var(--text-muted, #5b6475); }
+      table.gt-muster { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .gt-muster th, .gt-muster td { padding: 6px; border-bottom: 1px solid #e3e7ee; text-align: left; }
+      html[data-theme="dark"] .gt-chip { background: #2a313c; }
+      html[data-theme="dark"] .gt-muster th, html[data-theme="dark"] .gt-muster td { border-color: #353c48; }
+    </style>
+  </head>
+  <body data-privat-seite>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper" hidden>
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> ›
+          <a href="index.html">die Ernährungswissenschaft</a> › Mein Körper – die Praxis</p>
+        <h1>🩺 das Gesundheitstagebuch</h1>
+        <p class="hint-text">Дневник самочувствия: как я спал, как живот, была ли изжога, что помогло.
+          Записи вносит Claude из чата – достаточно сказать «в дневник здоровья: …».</p>
+        <p><a href="tagebuch.html">📓 das Ernährungstagebuch</a> · <a href="sport.html">🏃 das Training</a></p>
+
+        <div class="gt-wo">
+          📍 <b>Wo liegt mein Tagebuch?</b> <small>(где мой дневник?)</small> – immer hier:
+          Menü → <b>die Fächer</b> → <b>die Ernährungswissenschaft</b> → <b>🩺 das Gesundheitstagebuch</b>.
+          <span class="gt-ru">Больше не теряется: одно место, а записи делает Claude.</span>
+        </div>
+
+        <div class="gt-shorts" id="shorts"></div>
+
+        <h2>die Muster <small>(закономерности)</small></h2>
+        <p class="hint-text">Что связано с хорошими и плохими днями. Становится понятно примерно через 2–3 недели записей.</p>
+        <div id="muster"></div>
+
+        <h2>die Tage <small>(дни)</small></h2>
+        <div id="tage"></div>
+
+        <details class="et-box">
+          <summary><b>die Begriffe / Словарик</b></summary>
+          <ul>
+            <li><b>das Befinden</b> – самочувствие</li>
+            <li><b>das Sodbrennen</b> – изжога</li>
+            <li><b>der Bauch</b> – живот · <b>weich</b> – мягкий · <b>gebläht</b> – вздутый · <b>die Blähungen</b> – газы, вздутие</li>
+            <li><b>der Schlaf</b> – сон · <b>die Schlafdauer</b> – продолжительность сна</li>
+            <li><b>nachts aufstehen</b> – вставать ночью · <b>die Toilette</b> – туалет</li>
+            <li><b>das Muster</b> – закономерность, образец</li>
+            <li><b>die Sauna</b> – сауна · <b>der Kaffee</b> – кофе</li>
+          </ul>
+        </details>
+
+        <div class="et-box">
+          Это дневник для себя и для разговора с врачом, а не диагноз. С записями удобно прийти к <b>der Hausarzt</b> – там всё видно по дням.
+        </div>
+
+        <div class="et-nav"><a href="index.html">← die Ernährungswissenschaft</a></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const daten = (window.Q_GESUNDHEIT || []).slice().sort((a, b) => b.datum.localeCompare(a.datum));
+        const tageNamen = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+        const SB = ["keins", "leicht", "mittel", "stark"];
+        const SB_RU = ["нет", "лёгкая", "средняя", "сильная"];
+        const BAUCH_RU = { weich: "мягкий", normal: "обычный", "gebläht": "вздутый" };
+        const SMILEY = ["", "😣", "😕", "😐", "🙂", "😄"];
+        const h = (x) => { const st = Math.floor(x), m = Math.round((x - st) * 60); return `${st} h ${String(m).padStart(2, "0")} min`; };
+
+        // --- das Shorts-Barometer: Durchschnitt der letzten 7 Einträge ---
+        const letzte = daten.slice(0, 7);
+        const schnitt = letzte.length ? letzte.reduce((s, d) => s + (d.befinden || 0) - (d.sodbrennen || 0) * 0.3, 0) / letzte.length : 0;
+        let urteil, ru;
+        if (!letzte.length) { urteil = "Noch keine Einträge"; ru = "записей пока нет"; }
+        else if (schnitt >= 4) { urteil = "Ja, unbedingt Shorts kaufen! 🩳"; ru = "Да, шорты покупать обязательно!"; }
+        else if (schnitt >= 3) { urteil = "Shorts kaufen – aber mehr bewegen 🩳🚶"; ru = "Покупать, но больше двигаться"; }
+        else { urteil = "Shorts kaufen – und zum Arzt gehen 🩳🩺"; ru = "Покупать – и сходить к врачу"; }
+        document.getElementById("shorts").innerHTML = `
+          <h2>🩳 das Shorts-Barometer</h2>
+          <small>„Herr Doktor, lohnt es sich für mich noch, Shorts für den nächsten Sommer zu kaufen?“</small>
+          <div class="gross">${urteil}</div>
+          <small>${ru} · по последним ${letzte.length} дн. (самочувствие − изжога)</small>`;
+
+        // --- die Muster: Sodbrennen/Befinden mit und ohne X ---
+        function vergleich(feld, name, nameRu) {
+          const mit = daten.filter((d) => d[feld] === true), ohne = daten.filter((d) => d[feld] === false);
+          const m = (l, k) => l.length ? (l.reduce((s, d) => s + (d[k] || 0), 0) / l.length).toFixed(1) : "–";
+          return `<tr><td><b>${name}</b><span class="gt-ru">${nameRu}</span></td>
+            <td>${m(mit, "sodbrennen")} / ${m(ohne, "sodbrennen")}</td>
+            <td>${m(mit, "befinden")} / ${m(ohne, "befinden")}</td>
+            <td>${mit.length} / ${ohne.length}</td></tr>`;
+        }
+        const schlafTage = daten.filter((d) => d.schlaf);
+        const schlafSchnitt = schlafTage.length ? schlafTage.reduce((s, d) => s + d.schlaf, 0) / schlafTage.length : 0;
+        const aufSchnitt = schlafTage.length ? (schlafTage.reduce((s, d) => s + (d.nachtsAuf || 0), 0) / schlafTage.length).toFixed(1) : "–";
+        document.getElementById("muster").innerHTML = daten.length < 5
+          ? `<p class="gt-notiz">Erst ${daten.length} Tag(e) – ab ca. 5 Tagen werden die Muster sichtbar. / Пока мало дней, закономерности появятся примерно через 5 записей.</p>`
+          : `<table class="gt-muster">
+              <tr><th>mit / ohne</th><th>das Sodbrennen ⌀<span class="gt-ru">изжога (0–3)</span></th><th>das Befinden ⌀<span class="gt-ru">самочувствие (1–5)</span></th><th>Tage</th></tr>
+              ${vergleich("kaffee", "der Kaffee", "кофе")}
+              ${vergleich("sauna", "die Sauna", "сауна")}
+              ${vergleich("sport", "die Gymnastik", "зарядка")}
+            </table>
+            <p>😴 der Schlaf ⌀ <b>${h(schlafSchnitt)}</b> · nachts aufgestanden ⌀ <b>${aufSchnitt} ×</b></p>`;
+
+        // --- die Tage ---
+        const klasse = (wert, gut, schlecht) => (wert <= gut ? "gut" : wert >= schlecht ? "schlecht" : "mittel");
+        document.getElementById("tage").innerHTML = daten.map((d) => {
+          const dt = new Date(d.datum + "T12:00:00");
+          const sb = d.sodbrennen || 0;
+          return `<section class="gt-tag">
+            <h3>${tageNamen[dt.getDay()]}, ${dt.toLocaleDateString("de-DE")} ${SMILEY[d.befinden] || ""}</h3>
+            <div class="gt-reihe">
+              <span class="gt-chip ${klasse(5 - (d.befinden || 3), 1, 3)}">das Befinden: ${d.befinden}/5</span>
+              <span class="gt-chip ${klasse(sb, 0, 2)}">🔥 das Sodbrennen: ${SB[sb]} <small>(${SB_RU[sb]})</small></span>
+              ${d.bauch ? `<span class="gt-chip ${d.bauch === "gebläht" ? "schlecht" : "gut"}">der Bauch: ${esc(d.bauch)} <small>(${BAUCH_RU[d.bauch] || ""})</small></span>` : ""}
+              ${d.schlaf ? `<span class="gt-chip ${klasse(8 - d.schlaf, 1, 2)}">😴 der Schlaf: ${h(d.schlaf)}</span>` : ""}
+              ${d.nachtsAuf != null ? `<span class="gt-chip ${klasse(d.nachtsAuf, 1, 3)}">🚽 nachts auf: ${d.nachtsAuf} ×</span>` : ""}
+            </div>
+            <div class="gt-reihe">
+              ${d.kaffee ? `<span class="gt-chip">☕ der Kaffee</span>` : ""}
+              ${d.sauna ? `<span class="gt-chip">🧖 die Sauna</span>` : ""}
+              ${d.sport ? `<span class="gt-chip">🏃 die Gymnastik</span>` : ""}
+              ${d.imBett ? `<span class="gt-chip">🛏️ im Bett: ${esc(d.imBett)}</span>` : ""}
+            </div>
+            ${d.gut ? `<p class="gt-gut">✨ ${esc(d.gut)}</p>` : ""}
+            ${d.schlafNotiz ? `<p class="gt-notiz">😴 ${esc(d.schlafNotiz)}</p>` : ""}
+            ${d.notiz ? `<p class="gt-notiz">📝 ${esc(d.notiz)}</p>` : ""}
+          </section>`;
+        }).join("") || "<p>Noch keine Einträge.</p>";
+      })();
+    </script>
+  </body>
+</html>

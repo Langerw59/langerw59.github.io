@@ -63,6 +63,7 @@ window.Q_ETAGEN = [
       ["Lektion 3 – das Periodensystem","/pages/faecher/chemie/03-periodensystem.html"]]},
     { t:"die Ernährungswissenschaft", info:"die Ökotrophologie – Chemie und Anatomie der Ernährung", r:[
       ["🍎 die Ernährungswissenschaft – Übersicht","/pages/faecher/ernaehrung/index.html","der Körper von innen"],
+      ["🩺 das Gesundheitstagebuch","/pages/faecher/ernaehrung/gesundheit.html","Schlaf, Bauch, Sodbrennen – das Shorts-Barometer","privat"],
       ["🍽️ das Abendessen-Spiel","/pages/faecher/ernaehrung/spiel-magen.html","der Magen-Simulator, 4 Level"],
       ["🎬 der Film: Warum brennt es?","/pages/faecher/ernaehrung/film-02-sodbrennen.html","8 animierte Bilder"],
       ["Lektion 1 – die Nährstoffe","/pages/faecher/ernaehrung/01-naehrstoffe.html","Kohlenhydrate, Eiweiße, Fette, C₆H₁₂O₆"],
