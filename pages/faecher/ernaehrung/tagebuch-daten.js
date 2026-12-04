@@ -52,5 +52,15 @@ window.Q_TAGEBUCH = [
     ],
     beschwerden: "ca. 16:00 leichtes Sodbrennen, um 16:20 schon fast weg; sonst gutes Befinden. Eigener Verdacht: der Latte macchiato – er merkt oft Sodbrennen nach Kaffee. Kein Bier. / лёгкая изжога, к 16:20 почти прошла; подозрение на латте макиато — после кофе часто изжога. Пива не было.",
     notiz: "Sauna ab ca. 12:00 (vor dem Mittagessen), dazu Bad, Massage, Schwimmen; in der Sauna nur gesessen, nicht gelegen. Die Erbsen (Hülsenfrüchte) können Blähungen machen; Kaffee und Fett können Sodbrennen fördern. / Сауна с 12:00, до обеда; сидел, не лежал. Горох может давать вздутие; кофе и жир — изжогу."
+  },
+  {
+    datum: "2026-12-04",
+    zeit: "16:30",
+    mahlzeit: "das Abendessen (früh)",
+    essen: [
+      { name: "der Erbsenbrei (гороховая каша)", menge: "1 Teller (≈ 300 g)", g: 300, kh: 40, eiw: 15, fett: 3, kcal: 250 },
+      { name: "das Gulasch, fast nur die Soße", menge: "2 EL (≈ 40 g)", g: 40, kh: 2, eiw: 2, fett: 4, kcal: 50 }
+    ],
+    notiz: "Ohne Butter/Öl im Erbsenbrei gerechnet. Erbsen können Blähungen machen. / Без масла в каше; горох может давать вздутие."
   }
 ];
