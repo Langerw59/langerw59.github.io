@@ -32,10 +32,11 @@ window.Q_TAGEBUCH = [
     mahlzeit: "das Frühstück",
     essen: [
       { name: "die Eier, weich gekocht", menge: "2 Stück (≈ 110 g)", g: 110, kh: 1, eiw: 13, fett: 10, kcal: 155 },
-      { name: "die Pfannkuchen (оладьи)", menge: "≈ 3 Stück (≈ 150 g) – geschätzt", g: 150, kh: 45, eiw: 9, fett: 12, kcal: 320 },
+      { name: "die Pfannkuchen (оладьи), in der Pfanne gebraten", menge: "10 Stück (≈ 450 g)", g: 450, kh: 135, eiw: 27, fett: 36, kcal: 990 },
+      { name: "die saure Sahne (Schmand/Smetana)", menge: "≈ 4 EL (≈ 60 g)", g: 60, kh: 2, eiw: 2, fett: 12, kcal: 120 },
       { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
-    notiz: "Anzahl der Pfannkuchen geschätzt (3 Stück). / Количество оладий примерно."
+    notiz: "10 Pfannkuchen mit saurer Sahne – gebraten und fettreich, die größte Mahlzeit des Tages. Menge der sauren Sahne geschätzt. / 10 оладий со сметаной – жареное и жирное, самый большой приём пищи за день."
   },
   {
     datum: "2026-12-04",
