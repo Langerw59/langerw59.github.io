@@ -23,8 +23,8 @@ window.Q_TAGEBUCH = [
     zeit: "08:00",
     typ: "sport",
     mahlzeit: "der Sport (morgens)",
-    sport: { art: "das Training am Morgen", kcal: 250 },
-    notiz: "Die Apple Watch zeigte 490 kcal, aber ca. die Hälfte der Zeit lief sie ohne Training weiter → nur ≈ 250 kcal gerechnet. / Часы показали 490 ккал, половину времени уже не занимался → засчитано ≈ 250."
+    sport: { art: "die Morgengymnastik (zu Hause): 50 × die Kniebeuge, 55 × das Wadenheben (auf die Zehenspitzen), 2 × 50 × die Bauchpresse (Crunch), 45 + 30 × der Liegestütz, 30 × das Hüftheben rückwärts an der Badewanne, 30 × der Dip (Trizeps) an der Badewanne", kcal: 250 },
+    notiz: "Die Apple Watch zeigte 490 kcal, aber ca. die Hälfte der Zeit lief sie ohne Training weiter → nur ≈ 250 kcal gerechnet (realistisch ca. 150–250 kcal). Macht die Gymnastik etwa jeden zweiten Tag. / Часы показали 490 ккал, засчитано ≈ 250; зарядка примерно через день."
   },
   {
     datum: "2026-12-04",
@@ -48,7 +48,7 @@ window.Q_TAGEBUCH = [
       { name: "der Aufstrich (Butter o. Ä.)", menge: "≈ 15 g", g: 15, kh: 0, eiw: 0, fett: 10, kcal: 95 },
       { name: "der Latte macchiato (mit Milch)", menge: "1 Glas (≈ 300 ml)", g: 300, kh: 12, eiw: 8, fett: 9, kcal: 165 }
     ],
-    beschwerden: "ca. 16:00 leichtes Sodbrennen nach der Sauna; sonst gutes Befinden. Eigener Verdacht: der Latte macchiato. / лёгкая изжога после сауны, самочувствие хорошее; подозрение на латте макиато.",
-    notiz: "Danach Sauna. Die Erbsen (Hülsenfrüchte) können Blähungen machen; Kaffee, Fett und Wärme/Liegen in der Sauna können Sodbrennen fördern. / Горох может давать вздутие; кофе, жир и лежание в жаре — изжогу."
+    beschwerden: "ca. 16:00 leichtes Sodbrennen, um 16:20 schon fast weg; sonst gutes Befinden. Eigener Verdacht: der Latte macchiato – er merkt oft Sodbrennen nach Kaffee. Kein Bier. / лёгкая изжога, к 16:20 почти прошла; подозрение на латте макиато — после кофе часто изжога. Пива не было.",
+    notiz: "Sauna ab ca. 12:00 (vor dem Mittagessen), dazu Bad, Massage, Schwimmen; in der Sauna nur gesessen, nicht gelegen. Die Erbsen (Hülsenfrüchte) können Blähungen machen; Kaffee und Fett können Sodbrennen fördern. / Сауна с 12:00, до обеда; сидел, не лежал. Горох может давать вздутие; кофе и жир — изжогу."
   }
 ];
