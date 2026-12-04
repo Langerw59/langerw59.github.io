@@ -43,7 +43,9 @@
         content: attr(data-ru); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 50;
         background: #1f2937; color: #fff; font-size: 14px; font-weight: 400; font-style: normal;
         padding: 4px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-    </style>
+      .tb-sport{background:rgba(34,160,90,.12);border-left:4px solid #22a05a;padding:6px 10px;border-radius:6px}
+    .tb-beschw{background:rgba(220,60,40,.10);border-left:4px solid #dc3c28;padding:6px 10px;border-radius:6px}
+  </style>
   </head>
   <body data-privat-seite>
     <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
@@ -116,7 +118,8 @@
 
         const html = tage.map((tag) => {
           const mahlzeiten = proTag[tag].sort((a, b) => (a.zeit || "").localeCompare(b.zeit || ""));
-          const alle = [].concat(...mahlzeiten.map((m) => m.essen));
+          const alle = [].concat(...mahlzeiten.map((m) => m.essen || []));
+          const sportKcal = mahlzeiten.reduce((x, m) => x + (m.sport ? Number(m.sport.kcal) || 0 : 0), 0);
           const s = summe(alle);
           const d = new Date(tag + "T12:00:00");
           const titel = `${tageNamen[d.getDay()]}, ${d.toLocaleDateString("de-DE")}`;
@@ -124,19 +127,26 @@
           const anteil = { kh: (s.kh * 4) / energie * 100, eiw: (s.eiw * 4) / energie * 100, fett: (s.fett * 9) / energie * 100 };
 
           const teile = mahlzeiten.map((m) => {
-            const ms = summe(m.essen);
+            if (m.sport) {
+              return `<div class="tb-mz">${esc(m.zeit || "")} – 🏃 ${esc(m.mahlzeit || "der Sport")}</div>
+                <p class="tb-sport">${esc(m.sport.art || "")}: <b>− ${r(m.sport.kcal)} kcal</b> <small>(сожжено)</small></p>
+                ${m.notiz ? `<p class="tb-notiz">📝 ${esc(m.notiz)}</p>` : ""}`;
+            }
+            const ms = summe(m.essen || []);
             return `<div class="tb-mz">${esc(m.zeit || "")} – ${esc(m.mahlzeit || "die Mahlzeit")}</div>
               <table class="tb">
                 <tr><th>das Lebensmittel<span class="tb-ru">продукт</span></th><th>die Menge<span class="tb-ru">количество</span></th><th class="weg">KH (g)<span class="tb-ru">углеводы</span></th><th class="weg">Eiweiß (g)<span class="tb-ru">белки</span></th><th class="weg">Fett (g)<span class="tb-ru">жиры</span></th><th>kcal<span class="tb-ru">ккал</span></th></tr>
                 ${zeilen(m.essen)}
                 <tr class="summe"><td colspan="2">die Summe <small>(итого)</small></td><td class="weg">${r(ms.kh)}</td><td class="weg">${r(ms.eiw)}</td><td class="weg">${r(ms.fett)}</td><td>${r(ms.kcal)}</td></tr>
               </table>
+              ${m.beschwerden ? `<p class="tb-beschw">🔥 <b>die Beschwerden</b> <small>(жалобы)</small>: ${esc(m.beschwerden)}</p>` : ""}
               ${m.notiz ? `<p class="tb-notiz">📝 ${esc(m.notiz)}</p>` : ""}`;
           }).join("");
 
           return `<section class="tb-tag">
             <h2>${titel}</h2>
             <div><b>${r(s.kcal)} kcal</b> von ca. ${BEDARF} kcal <small>(из суточной нормы)</small> (${r(s.kcal / BEDARF * 100)} %)</div>
+            ${sportKcal ? `<div>🏃 der Sport: − ${r(sportKcal)} kcal → <b>die Bilanz</b> <small>(баланс)</small>: ${r(s.kcal - sportKcal)} kcal</div>` : ""}
             <div class="tb-balken"><i style="width:${Math.min(100, s.kcal / BEDARF * 100)}%"></i></div>
             <div class="tb-verteilung">
               <span style="width:${anteil.kh}%;background:${FARBE.kh}"></span>
