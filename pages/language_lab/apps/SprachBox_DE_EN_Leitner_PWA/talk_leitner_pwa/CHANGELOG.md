@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 – neue Lektion A-02 „Aus dem Alltag: die Störung (der Wischmopp)“ (Stufe „Alltag“)
+- 6 Karten aus der Anleitung (FAQ): leak, spray, fill, check if, nozzle, contact the supplier; Cache sprachbox-v68
+
 ## 2026-12-05 – neue Lektion A-01 „Aus dem Alltag: der Warnhinweis“ (Stufe „Alltag“)
 - 3 Karten vom Aufkleber am Wischmopp: No hot or boiling water · No oily or viscous liquids · No highly corrosive liquids (DE / EN / дословно / RU, Merksatz mit Herkunft); Cache sprachbox-v67
 

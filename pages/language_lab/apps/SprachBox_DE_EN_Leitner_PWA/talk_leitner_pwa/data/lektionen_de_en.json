@@ -2481,6 +2481,78 @@
    "mnemo": "highly = stark, sehr · corrosive = ätzend (lat. corrodere – zernagen)",
    "wort": "Нет сильно разъедающих жидкостей.",
    "ru": "Не (заливать) сильно едкие жидкости (кислоты, щёлочи)."
+  },
+  {
+   "id": "lek-A-02-1",
+   "order": 201,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Warum leckt der Wischmopp?",
+   "en": "Why does the mop leak?",
+   "mnemo": "Frage: Why does + Subjekt + Verb ohne -s · to leak = lecken, undicht sein",
+   "wort": "Почему делает швабра протекать?",
+   "ru": "Почему швабра протекает?"
+  },
+  {
+   "id": "lek-A-02-2",
+   "order": 202,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Warum sprüht der Wischmopp überhaupt kein Wasser?",
+   "en": "Why doesn't the mop spray water at all?",
+   "mnemo": "doesn't = does not · not … at all = überhaupt nicht · to spray = sprühen",
+   "wort": "Почему не делает швабра брызгать воду вообще?",
+   "ru": "Почему швабра совсем не брызгает водой?"
+  },
+  {
+   "id": "lek-A-02-3",
+   "order": 203,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Füllen Sie die Flasche mit sauberem Wasser.",
+   "en": "Fill the bottle with clean water.",
+   "mnemo": "fill … with = füllen mit · der Imperativ: ohne you, Verb am Anfang",
+   "wort": "Наполни бутылку с чистой водой.",
+   "ru": "Налейте в бутылку чистую воду."
+  },
+  {
+   "id": "lek-A-02-4",
+   "order": 204,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Prüfen Sie, ob die Flasche richtig eingesetzt ist.",
+   "en": "Check if the bottle is installed properly.",
+   "mnemo": "check if = prüfen, ob · is installed = das Passiv (ist eingesetzt) · properly = richtig, ordnungsgemäß",
+   "wort": "Проверь, если бутылка есть установлена правильно.",
+   "ru": "Проверьте, правильно ли установлена бутылка."
+  },
+  {
+   "id": "lek-A-02-5",
+   "order": 205,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Reinigen Sie den Schmutz um die Düse herum.",
+   "en": "Clean the dirt around the nozzle.",
+   "mnemo": "the nozzle = die Düse · the dirt = der Schmutz · around = um … herum",
+   "wort": "Почисти грязь вокруг сопла.",
+   "ru": "Очистите грязь вокруг форсунки."
+  },
+  {
+   "id": "lek-A-02-6",
+   "order": 206,
+   "lesson": "A-02",
+   "topic": "A-02 Aus dem Alltag: die Störung (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Wenden Sie sich an den Lieferanten, um Ersatzteile zu erhalten.",
+   "en": "Contact the supplier for replacement parts.",
+   "mnemo": "to contact somebody – ohne Präposition (nicht contact with) · the supplier = der Lieferant · the replacement part = das Ersatzteil",
+   "wort": "Свяжись с поставщиком для запасных частей.",
+   "ru": "Обратитесь к продавцу за запасными частями."
   }
  ]
 }
