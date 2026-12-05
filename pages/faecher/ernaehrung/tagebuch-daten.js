@@ -89,5 +89,15 @@ window.Q_TAGEBUCH = [
       { name: "die Prjaniki (russische Lebkuchen)", menge: "4 Stück (≈ 110 g)", g: 110, kh: 82, eiw: 5, fett: 4, kcal: 385 }
     ],
     notiz: "Mengen geschätzt. Die Prjaniki sind fast reiner Zucker/Mehl – die Hälfte der Kalorien dieser Mahlzeit. / Количества примерно; пряники – почти половина калорий обеда."
+    },
+  {
+    datum: "2026-12-05",
+    zeit: "16:30",
+    mahlzeit: "das Abendessen",
+    essen: [
+      { name: "der Quark (творог)", menge: "≈ 100 g", g: 100, kh: 4, eiw: 12, fett: 5, kcal: 110 },
+      { name: "die saure Sahne (Schmand/Smetana)", menge: "½ EL (≈ 8 g)", g: 8, kh: 0, eiw: 0, fett: 2, kcal: 16 }
+    ],
+    notiz: "Quark mit 20 % Fett i. Tr. gerechnet (Magerquark wären ≈ 70 kcal). Letzte Mahlzeit des Tages. / Творог посчитан средней жирности; последний приём пищи за день."
   }
 ];
