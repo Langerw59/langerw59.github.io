@@ -64,5 +64,17 @@ window.Q_TAGEBUCH = [
       { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
     notiz: "Ohne Butter/Öl im Erbsenbrei gerechnet. Erbsen können Blähungen machen. / Без масла в каше; горох может давать вздутие."
+    },
+  {
+    datum: "2026-12-05",
+    zeit: "09:30",
+    mahlzeit: "das Frühstück",
+    essen: [
+      { name: "das Baguette (Weißbrot)", menge: "≈ 200 g (175 g + aufgerundet)", g: 200, kh: 104, eiw: 18, fett: 3, kcal: 530 },
+      { name: "die Eier", menge: "2 Stück (≈ 110 g)", g: 110, kh: 1, eiw: 13, fett: 10, kcal: 155 },
+      { name: "die Pfannkuchen (оладьи)", menge: "2 Stück (≈ 90 g)", g: 90, kh: 27, eiw: 5, fett: 7, kcal: 200 },
+      { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
+    ],
+    notiz: "Baguette ohne Butter gerechnet. / Багет посчитан без масла."
   }
 ];
