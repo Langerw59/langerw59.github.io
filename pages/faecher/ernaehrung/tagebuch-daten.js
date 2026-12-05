@@ -76,5 +76,18 @@ window.Q_TAGEBUCH = [
       { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
     notiz: "Baguette ohne Butter gerechnet. / Багет посчитан без масла."
+    },
+  {
+    datum: "2026-12-05",
+    zeit: "15:00",
+    mahlzeit: "das Mittagessen",
+    essen: [
+      { name: "die Brokkolisuppe mit Kartoffeln", menge: "1 Teller (≈ 300 ml)", g: 300, kh: 18, eiw: 5, fett: 6, kcal: 150 },
+      { name: "der Erbsenbrei (гороховая каша)", menge: "kleine Portion (≈ 150 g)", g: 150, kh: 20, eiw: 8, fett: 2, kcal: 125 },
+      { name: "das Gulasch", menge: "wenig (≈ 80 g)", g: 80, kh: 3, eiw: 11, fett: 8, kcal: 130 },
+      { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 },
+      { name: "die Prjaniki (russische Lebkuchen)", menge: "4 Stück (≈ 110 g)", g: 110, kh: 82, eiw: 5, fett: 4, kcal: 385 }
+    ],
+    notiz: "Mengen geschätzt. Die Prjaniki sind fast reiner Zucker/Mehl – die Hälfte der Kalorien dieser Mahlzeit. / Количества примерно; пряники – почти половина калорий обеда."
   }
 ];
