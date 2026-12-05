@@ -8,6 +8,7 @@
          2026-12-05: Version 2 – drei Spielarten (das Quiz, die Paare, meine Fehler), die Wortliste,
                      Sprachausgabe 🔊, die Serie 🔥, Töne, Tasten 1–4, Wortart und Stufe, Fortschritt pro Wort -->
     <link rel="stylesheet" href="/core/assets/style.css" />
+    <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
     <script src="/core/js/spiel_audio.js"></script>
     <script src="/core/js/core_init.js" defer></script>
@@ -70,6 +71,8 @@
       .tabelle td.s { color: #2f8a5b; } .tabelle td.a { color: #d9534f; }
       .suche { width: 100%; max-width: 360px; padding: 9px 12px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); }
       .tasten { margin-top: 10px; }
+      .tag { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 6px auto 2px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--border-subtle); background: var(--bg-surface); font-weight: 600; }
+      .tag a { color: var(--accent); }
       @media (max-height: 500px) { .wort { font-size: 1.9rem; margin: 0; } .optionen button { padding: 9px 8px; } .erkl { min-height: 1.2em; } }
     </style>
   </head>
@@ -86,6 +89,7 @@
           <button type="button" data-v="fehler">🔁 meine Fehler <span id="fehlerZahl"></span></button>
           <button type="button" data-v="liste">📋 die Wortliste</button>
         </div>
+        <div class="tag" id="tagKarte"></div>
         <p class="klein" id="modusText"></p>
 
         <div id="einstellungen">
@@ -180,6 +184,32 @@
           else { s.ok = 0; s.f++; s.offen = true; }
           standSpeichern();
         }
+
+        // ---------- jeden Tag ein wenig: die Tage in Folge und die Minuten heute ----------
+        const TAGE_KEY = "q_synonym_tage_v1";
+        const z2 = (n) => String(n).padStart(2, "0");
+        const tagKey = (d) => `${d.getFullYear()}-${z2(d.getMonth() + 1)}-${z2(d.getDate())}`;
+        function tageLaden() { try { return JSON.parse(localStorage.getItem(TAGE_KEY) || "[]"); } catch (e) { return []; } }
+        function heuteGespielt() {
+          const t = tageLaden(), h = tagKey(new Date());
+          if (!t.includes(h)) { t.push(h); try { localStorage.setItem(TAGE_KEY, JSON.stringify(t.slice(-400))); } catch (e) {} }
+        }
+        function tageInFolge() {
+          const t = new Set(tageLaden()); const d = new Date(); let n = 0;
+          if (!t.has(tagKey(d))) d.setDate(d.getDate() - 1);      // heute noch nicht gespielt – gestern zählt noch
+          while (t.has(tagKey(d))) { n++; d.setDate(d.getDate() - 1); }
+          return n;
+        }
+        function tagKarte() {
+          const L = window.Q_LERN;
+          let minuten = 0, ziel = 10;
+          if (L) { minuten = Math.round((((L.laden()[L.tagKey()] || {})["das Synonym-Spiel"]) || 0) / 60); ziel = ((L.ziele() || {})["das Synonym-Spiel"] || {}).min || 10; }
+          const folge = tageInFolge(), heute = tageLaden().includes(tagKey(new Date()));
+          $("tagKarte").innerHTML = `<span>📅 heute: ${minuten} von ${ziel} min ${minuten >= ziel ? "✅" : "⏳"}</span>` +
+            `<span>${folge ? "🔥 " + folge + (folge === 1 ? " Tag" : " Tage") + " in Folge" : "🔥 heute anfangen!"}${!heute && folge ? " – heute noch spielen!" : ""}</span>` +
+            `<a href="/pages/language_lab/stundenplan/index.html">➜ die Lernbilanz</a>`;
+        }
+        setTimeout(tagKarte, 1500); setInterval(() => { if (!$("menue").hidden) tagKarte(); }, 30000);
 
         // ---------- der Rekord ----------
         const REK_KEY = "q_synonym_rekord";
@@ -276,6 +306,7 @@
           $("fortText").textContent = `🌱 gemeistert: ${gm} von ${alle.length} Wörtern (${E.sprache === "de" ? "Deutsch" : "English"})`;
           $("fortBalken").style.width = (100 * gm / alle.length) + "%";
           if (liste) tabelleZeigen();
+          tagKarte();
         }
 
         // ---------- die Wortliste ----------
@@ -395,7 +426,7 @@
 
         function endeQuiz() {
           clearInterval(timer);
-          $("spiel").hidden = true; $("ende").hidden = false; ton("ende");
+          $("spiel").hidden = true; $("ende").hidden = false; ton("ende"); heuteGespielt();
           const anteil = richtig / runde.length;
           const st = anteil >= 0.9 ? 3 : anteil >= 0.7 ? 2 : anteil >= 0.5 ? 1 : 0;
           $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
@@ -482,7 +513,7 @@
         function endePaare() {
           clearInterval(pTimer);
           const sek = Math.round((Date.now() - pStart) / 1000) + pFehler * 5;   // jeder Fehler kostet 5 Sekunden
-          $("paarSpiel").hidden = true; $("ende").hidden = false; ton("ende");
+          $("paarSpiel").hidden = true; $("ende").hidden = false; ton("ende"); heuteGespielt();
           const st = pFehler === 0 ? 3 : pFehler <= 2 ? 2 : pFehler <= 5 ? 1 : 0;
           $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
           $("endPunkte").textContent = `⏱ ${sek} Sekunden`;

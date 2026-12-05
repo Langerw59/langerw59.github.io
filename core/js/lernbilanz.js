@@ -29,6 +29,7 @@
     "die Elektrotechnik":    { min: 30, max: 0 },
     "Lesen & Texte":         { min: 10, max: 0 },
     "die Zehnfingertechnik": { min: 10, max: 30 },
+    "das Synonym-Spiel":     { min: 10, max: 20 },   // 2026-12-05: täglich ein wenig
   };
 
   const lesen = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
@@ -46,7 +47,10 @@
   }
   function ziele() {
     const eigene = lesen(ZIEL_KEY, null);
-    return eigene && typeof eigene === "object" ? eigene : JSON.parse(JSON.stringify(STANDARD_ZIELE));
+    if (!(eigene && typeof eigene === "object")) return JSON.parse(JSON.stringify(STANDARD_ZIELE));
+    // 2026-12-05: neue Standardbereiche (z. B. das Synonym-Spiel) auch bei eigenen Zielen ergänzen
+    for (const [k, v] of Object.entries(STANDARD_ZIELE)) if (!(k in eigene)) eigene[k] = { ...v };
+    return eigene;
   }
   function zieleSpeichern(z) { schreiben(ZIEL_KEY, z); }
 
@@ -56,6 +60,8 @@
   // ---------- Bereich der aktuellen Seite finden ----------
   function ordner(url) { return String(url || "").replace(/[#?].*$/, "").replace(/[^/]*$/, ""); }
   function bereichFinden() {
+    // 2026-12-05: eine Seite kann ihren eigenen Bereich nennen (z. B. das Synonym-Spiel)
+    if (window.Q_LERN_BEREICH) return window.Q_LERN_BEREICH;
     const E = window.Q_ETAGEN || [];
     const pfad = window.location.pathname;
     let best = null, laenge = 0;
