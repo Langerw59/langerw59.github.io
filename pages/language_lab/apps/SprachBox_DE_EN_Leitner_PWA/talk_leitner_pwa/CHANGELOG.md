@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 – neue Lektion A-01 „Aus dem Alltag: der Warnhinweis“ (Stufe „Alltag“)
+- 3 Karten vom Aufkleber am Wischmopp: No hot or boiling water · No oily or viscous liquids · No highly corrosive liquids (DE / EN / дословно / RU, Merksatz mit Herkunft); Cache sprachbox-v67
+
 ## 2026-11-23 – neue Lektionen aus dem Tagestest (Stufe „Test“)
 - 47 neue Karten T-01 … T-07: alle englischen Sätze aus dem Grammatik-Tagestest als ganze Sätze (DE / EN / дословно / RU), mit kurzer Regel im Merksatz
 - T-01 die Pronomen · T-02 to be (am/is/are – was/were) · T-03 this/that · T-04 do/does/did · T-05 Past Simple · T-06 I'm/I'll/I'd · T-07 Wortstellung und Satzzeichen

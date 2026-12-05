@@ -2445,6 +2445,42 @@
    "mnemo": "do (Hilfsverb, Frage) + do (Vollverb)",
    "wort": "Что делаешь (вопрос) ты делать?",
    "ru": "Чем ты занимаешься? (Кем работаешь?)"
+  },
+  {
+   "id": "lek-A-01-1",
+   "order": 198,
+   "lesson": "A-01",
+   "topic": "A-01 Aus dem Alltag: der Warnhinweis (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Kein heißes oder kochendes Wasser.",
+   "en": "No hot or boiling water.",
+   "mnemo": "boiling = kochend (to boil – kochen) · No + Nomen = das Verbot auf Schildern",
+   "wort": "Нет горячей или кипящей воды.",
+   "ru": "Не (заливать) горячую или кипящую воду."
+  },
+  {
+   "id": "lek-A-01-2",
+   "order": 199,
+   "lesson": "A-01",
+   "topic": "A-01 Aus dem Alltag: der Warnhinweis (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Keine öligen oder zähflüssigen Flüssigkeiten.",
+   "en": "No oily or viscous liquids.",
+   "mnemo": "oily ← oil (das Öl) · viscous = zähflüssig (lat. viscum – der Vogelleim) · liquid = die Flüssigkeit",
+   "wort": "Нет масляных или вязких жидкостей.",
+   "ru": "Не (заливать) масляные или густые жидкости."
+  },
+  {
+   "id": "lek-A-01-3",
+   "order": 200,
+   "lesson": "A-01",
+   "topic": "A-01 Aus dem Alltag: der Warnhinweis (der Wischmopp)",
+   "stufe": "Alltag",
+   "de": "Keine stark ätzenden Flüssigkeiten.",
+   "en": "No highly corrosive liquids.",
+   "mnemo": "highly = stark, sehr · corrosive = ätzend (lat. corrodere – zernagen)",
+   "wort": "Нет сильно разъедающих жидкостей.",
+   "ru": "Не (заливать) сильно едкие жидкости (кислоты, щёлочи)."
   }
  ]
 }
