@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- 2026-12-02: Synonym-/Antonym-Spiel (DE, EN) – mit Claude. Daten: /datenbanken/synonyme/synonyme.js
          2026-12-05: Version 2 – drei Spielarten (das Quiz, die Paare, meine Fehler), die Wortliste,
-                     Sprachausgabe 🔊, die Serie 🔥, Töne, Tasten 1–4, Wortart und Stufe, Fortschritt pro Wort -->
+                     Sprachausgabe 🔊, die Serie 🔥, Töne, Tasten 1–4, Wortart und Stufe, Fortschritt pro Wort
+         2026-12-06: das Wort des Tages im Menü (jeden Tag ein anderes Wort, mit 🔊) -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
@@ -73,6 +74,9 @@
       .tasten { margin-top: 10px; }
       .tag { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 6px auto 2px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--border-subtle); background: var(--bg-surface); font-weight: 600; }
       .tag a { color: var(--accent); }
+      .wdt { max-width: 560px; margin: 6px auto 2px; padding: 8px 14px; border-radius: 14px; border: 2px dashed #f0a020; background: var(--bg-surface); line-height: 1.5; }
+      .wdt .laut { font-size: 1.25rem; vertical-align: middle; }
+      .wdt .s { color: #2f8a5b; } .wdt .a { color: #d9534f; }
       @media (max-height: 500px) { .wort { font-size: 1.9rem; margin: 0; } .optionen button { padding: 9px 8px; } .erkl { min-height: 1.2em; } }
     </style>
   </head>
@@ -90,6 +94,7 @@
           <button type="button" data-v="liste">📋 die Wortliste</button>
         </div>
         <div class="tag" id="tagKarte"></div>
+        <div class="wdt" id="wortDesTages"></div>
         <p class="klein" id="modusText"></p>
 
         <div id="einstellungen">
@@ -306,8 +311,23 @@
           $("fortText").textContent = `🌱 gemeistert: ${gm} von ${alle.length} Wörtern (${E.sprache === "de" ? "Deutsch" : "English"})`;
           $("fortBalken").style.width = (100 * gm / alle.length) + "%";
           if (liste) tabelleZeigen();
+          wortDesTages();
           tagKarte();
         }
+
+        // ---------- das Wort des Tages: jeden Tag (und pro Sprache) ein anderes Wort ----------
+        let wdtWort = null;
+        function wortDesTages() {
+          const alle = D[E.sprache]; if (!alle.length) { $("wortDesTages").hidden = true; return; }
+          const d = new Date(), tag = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+          const x = (wdtWort = alle[(tag * 37 + (E.sprache === "en" ? 11 : 0)) % alle.length]);
+          $("wortDesTages").innerHTML = `📖 <b>das Wort des Tages:</b> <b style="font-size:1.2rem">${esc(x.w)}</b>` +
+            `<button type="button" class="laut" id="wdtLaut" title="anhören">🔊</button> <span class="klein">(${esc(x.ru)})</span>${gemeistert(x.w) ? " ✅" : ""}<br>` +
+            (x.syn.length ? `<span class="s">= ${esc(x.syn.join(", "))}</span>` : "") + (x.syn.length && x.ant.length ? " · " : "") +
+            (x.ant.length ? `<span class="a">≠ ${esc(x.ant.join(", "))}</span>` : "") +
+            (x.hin ? `<br><span class="klein">💡 ${esc(x.hin)}</span>` : "");
+        }
+        $("wortDesTages").addEventListener("click", (e) => { if (e.target.closest("#wdtLaut") && wdtWort) sprich([wdtWort.w, ...wdtWort.syn].join(", ")); });
 
         // ---------- die Wortliste ----------
         function tabelleZeigen() {

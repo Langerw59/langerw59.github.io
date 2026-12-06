@@ -2,6 +2,7 @@
 // Synonyme und Antonyme – Daten für das Synonym-Spiel
 // 2026-12-02 · angelegt mit Claude
 // 2026-12-05 · erweitert: DE ≈ 115 Wörter, EN ≈ 80 Wörter, dazu Wortart und Stufe
+// 2026-12-06 · +9 Wörter (das Wetter, Alltag): DE 128, EN 95
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
 // Felder:
@@ -52,6 +53,7 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "zustimmen", ru: "соглашаться", syn: ["beipflichten", "bejahen"], ant: ["widersprechen", "ablehnen"] },
   { wa: "v", st: 2, w: "annehmen", ru: "принимать", syn: ["akzeptieren"], ant: ["ablehnen", "zurückweisen"] },
   { wa: "v", st: 2, w: "sparen", ru: "экономить, копить", syn: ["zurücklegen"], ant: ["ausgeben", "verschwenden"] },
+  { wa: "v", st: 1, w: "putzen", ru: "чистить, убирать", syn: ["sauber machen", "reinigen"], ant: ["verschmutzen", "beschmutzen"], hin: "reinigen = etwas förmlicher; putzen = Alltag (Fenster, Zähne)" },
 
   // ---------- die Adjektive ----------
   { wa: "a", st: 1, w: "schnell", ru: "быстрый", syn: ["rasch", "flink", "zügig"], ant: ["langsam"] },
@@ -101,6 +103,7 @@ window.SYNONYME = {
   { wa: "a", st: 2, w: "bescheiden", ru: "скромный", syn: ["genügsam", "zurückhaltend"], ant: ["eingebildet", "überheblich"] },
   { wa: "a", st: 2, w: "pünktlich", ru: "пунктуальный", syn: ["rechtzeitig"], ant: ["unpünktlich", "verspätet"] },
   { wa: "a", st: 2, w: "gleich", ru: "одинаковый", syn: ["identisch"], ant: ["verschieden", "unterschiedlich"] },
+  { wa: "a", st: 1, w: "bewölkt", ru: "облачный", syn: ["wolkig", "bedeckt"], ant: ["sonnig", "heiter", "klar"], hin: "das Wetter: „heiter“ heißt hier sonnig, ohne Wolken" },
 
   // ---------- die Nomen (immer mit Artikel) ----------
   { wa: "n", st: 1, w: "der Arzt", ru: "врач", syn: ["der Doktor", "der Mediziner"], ant: [] },
@@ -134,6 +137,7 @@ window.SYNONYME = {
   { wa: "n", st: 2, w: "die Einnahme", ru: "доход", syn: ["das Einkommen"], ant: ["die Ausgabe"] },
   { wa: "n", st: 2, w: "der Kauf", ru: "покупка", syn: ["der Erwerb"], ant: ["der Verkauf"] },
   { wa: "n", st: 2, w: "das Werkzeug", ru: "инструмент", syn: ["das Gerät", "das Instrument"], ant: [] },
+  { wa: "n", st: 1, w: "der Sturm", ru: "буря, шторм", syn: ["das Unwetter"], ant: ["die Windstille"], hin: "das Wetter: der Sturm → stürmisch" },
 
   // ---------- andere Wörter (die Adverbien usw.) ----------
   { wa: "x", st: 1, w: "oft", ru: "часто", syn: ["häufig", "öfters"], ant: ["selten", "nie"] },
@@ -177,6 +181,8 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "connect", ru: "соединять", syn: ["link", "join"], ant: ["disconnect", "separate"] },
   { wa: "v", st: 2, w: "accept", ru: "принимать", syn: ["take on"], ant: ["refuse", "reject"] },
   { wa: "v", st: 2, w: "save (money)", ru: "копить, экономить", syn: ["put aside"], ant: ["spend", "waste"] },
+  { wa: "v", st: 1, w: "leave", ru: "уходить, уезжать", syn: ["depart", "go away"], ant: ["arrive", "stay"], hin: "unregelmäßig: leave – left – left" },
+  { wa: "v", st: 1, w: "shout", ru: "кричать", syn: ["yell", "cry out"], ant: ["whisper"] },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"] },
@@ -213,6 +219,8 @@ window.SYNONYME = {
   { wa: "a", st: 2, w: "important", ru: "важный", syn: ["significant", "essential"], ant: ["unimportant"] },
   { wa: "a", st: 2, w: "strange", ru: "странный", syn: ["odd", "weird"], ant: ["normal", "ordinary"] },
   { wa: "a", st: 2, w: "wide", ru: "широкий", syn: ["broad"], ant: ["narrow"] },
+  { wa: "a", st: 1, w: "cloudy", ru: "облачный", syn: ["overcast"], ant: ["sunny", "clear"], hin: "das Wetter: overcast = ganz bedeckt (Wetterbericht)" },
+  { wa: "a", st: 1, w: "calm", ru: "спокойный, безветренный", syn: ["still", "peaceful"], ant: ["stormy", "rough"], hin: "das „l“ spricht man nicht: [kɑːm]" },
 
   // ---------- nouns (mit the) ----------
   { wa: "n", st: 1, w: "the mistake", ru: "ошибка", syn: ["the error", "the fault"], ant: [] },
@@ -236,6 +244,7 @@ window.SYNONYME = {
   { wa: "n", st: 2, w: "the cause", ru: "причина", syn: ["the reason"], ant: ["the effect", "the result"] },
   { wa: "n", st: 2, w: "the customer", ru: "клиент", syn: ["the client", "the buyer"], ant: ["the seller"] },
   { wa: "n", st: 2, w: "the noise", ru: "шум", syn: ["the din", "the racket"], ant: ["the silence"] },
+  { wa: "n", st: 1, w: "the shop", ru: "магазин", syn: ["the store"], ant: [], hin: "shop = britisch, store = amerikanisch" },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"] },
@@ -246,6 +255,7 @@ window.SYNONYME = {
   { wa: "x", st: 1, w: "much", ru: "много", syn: ["a lot"], ant: ["little"] },
   { wa: "x", st: 1, w: "together", ru: "вместе", syn: ["jointly"], ant: ["alone", "apart"] },
   { wa: "x", st: 1, w: "immediately", ru: "немедленно", syn: ["at once", "right away"], ant: ["later"] },
+  { wa: "x", st: 1, w: "quickly", ru: "быстро", syn: ["rapidly", "fast"], ant: ["slowly"], hin: "fast ist auch ein Adverb: He runs fast." },
   { wa: "x", st: 2, w: "soon", ru: "скоро", syn: ["shortly"], ant: [] }
  ]
 };
