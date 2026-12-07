@@ -3,6 +3,7 @@
 // 2026-12-02 · angelegt mit Claude
 // 2026-12-05 · erweitert: DE ≈ 115 Wörter, EN ≈ 80 Wörter, dazu Wortart und Stufe
 // 2026-12-06 · +9 Wörter (das Wetter, Alltag): DE 128, EN 95
+// 2026-12-07 · +10 Wörter (das Auto, Alltag): DE 135, EN 98
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
 // Felder:
@@ -54,6 +55,9 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "annehmen", ru: "принимать", syn: ["akzeptieren"], ant: ["ablehnen", "zurückweisen"] },
   { wa: "v", st: 2, w: "sparen", ru: "экономить, копить", syn: ["zurücklegen"], ant: ["ausgeben", "verschwenden"] },
   { wa: "v", st: 1, w: "putzen", ru: "чистить, убирать", syn: ["sauber machen", "reinigen"], ant: ["verschmutzen", "beschmutzen"], hin: "reinigen = etwas förmlicher; putzen = Alltag (Fenster, Zähne)" },
+  { wa: "v", st: 1, w: "bremsen", ru: "тормозить", syn: ["abbremsen"], ant: ["beschleunigen", "Gas geben"], hin: "das Auto: die Bremse → bremsen" },
+  { wa: "v", st: 1, w: "einsteigen", ru: "садиться (в машину, автобус)", syn: [], ant: ["aussteigen"], hin: "trennbares Verb: Ich steige in den Bus ein." },
+  { wa: "v", st: 1, w: "losfahren", ru: "отъезжать, трогаться", syn: ["abfahren", "starten"], ant: ["anhalten", "ankommen"], hin: "trennbares Verb: Wir fahren um 8 Uhr los." },
 
   // ---------- die Adjektive ----------
   { wa: "a", st: 1, w: "schnell", ru: "быстрый", syn: ["rasch", "flink", "zügig"], ant: ["langsam"] },
@@ -104,6 +108,8 @@ window.SYNONYME = {
   { wa: "a", st: 2, w: "pünktlich", ru: "пунктуальный", syn: ["rechtzeitig"], ant: ["unpünktlich", "verspätet"] },
   { wa: "a", st: 2, w: "gleich", ru: "одинаковый", syn: ["identisch"], ant: ["verschieden", "unterschiedlich"] },
   { wa: "a", st: 1, w: "bewölkt", ru: "облачный", syn: ["wolkig", "bedeckt"], ant: ["sonnig", "heiter", "klar"], hin: "das Wetter: „heiter“ heißt hier sonnig, ohne Wolken" },
+  { wa: "a", st: 1, w: "eng", ru: "узкий, тесный", syn: ["schmal"], ant: ["breit", "weit"], hin: "eng = auch zu klein (die Hose ist eng); schmal = nicht breit (die Straße)" },
+  { wa: "a", st: 1, w: "langsam", ru: "медленный, медленно", syn: ["gemächlich"], ant: ["schnell", "rasch"], hin: "gemächlich = ruhig und ohne Eile (gehoben)" },
 
   // ---------- die Nomen (immer mit Artikel) ----------
   { wa: "n", st: 1, w: "der Arzt", ru: "врач", syn: ["der Doktor", "der Mediziner"], ant: [] },
@@ -138,6 +144,8 @@ window.SYNONYME = {
   { wa: "n", st: 2, w: "der Kauf", ru: "покупка", syn: ["der Erwerb"], ant: ["der Verkauf"] },
   { wa: "n", st: 2, w: "das Werkzeug", ru: "инструмент", syn: ["das Gerät", "das Instrument"], ant: [] },
   { wa: "n", st: 1, w: "der Sturm", ru: "буря, шторм", syn: ["das Unwetter"], ant: ["die Windstille"], hin: "das Wetter: der Sturm → stürmisch" },
+  { wa: "n", st: 1, w: "die Geschwindigkeit", ru: "скорость", syn: ["das Tempo"], ant: [], hin: "das Auto: die Höchstgeschwindigkeit = das Tempolimit" },
+  { wa: "n", st: 1, w: "der Ausgang", ru: "выход", syn: [], ant: ["der Eingang"], hin: "die Ausfahrt = der Ausgang für Autos" },
 
   // ---------- andere Wörter (die Adverbien usw.) ----------
   { wa: "x", st: 1, w: "oft", ru: "часто", syn: ["häufig", "öfters"], ant: ["selten", "nie"] },
@@ -183,6 +191,7 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "save (money)", ru: "копить, экономить", syn: ["put aside"], ant: ["spend", "waste"] },
   { wa: "v", st: 1, w: "leave", ru: "уходить, уезжать", syn: ["depart", "go away"], ant: ["arrive", "stay"], hin: "unregelmäßig: leave – left – left" },
   { wa: "v", st: 1, w: "shout", ru: "кричать", syn: ["yell", "cry out"], ant: ["whisper"] },
+  { wa: "v", st: 1, w: "brake", ru: "тормозить", syn: ["slow down"], ant: ["accelerate", "speed up"], hin: "Achtung: brake (bremsen) und break (brechen) klingen gleich" },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"] },
@@ -221,6 +230,7 @@ window.SYNONYME = {
   { wa: "a", st: 2, w: "wide", ru: "широкий", syn: ["broad"], ant: ["narrow"] },
   { wa: "a", st: 1, w: "cloudy", ru: "облачный", syn: ["overcast"], ant: ["sunny", "clear"], hin: "das Wetter: overcast = ganz bedeckt (Wetterbericht)" },
   { wa: "a", st: 1, w: "calm", ru: "спокойный, безветренный", syn: ["still", "peaceful"], ant: ["stormy", "rough"], hin: "das „l“ spricht man nicht: [kɑːm]" },
+  { wa: "a", st: 1, w: "slow", ru: "медленный", syn: ["unhurried"], ant: ["fast", "quick"], hin: "das Adverb: slowly (He drives slowly.)" },
 
   // ---------- nouns (mit the) ----------
   { wa: "n", st: 1, w: "the mistake", ru: "ошибка", syn: ["the error", "the fault"], ant: [] },
@@ -245,6 +255,7 @@ window.SYNONYME = {
   { wa: "n", st: 2, w: "the customer", ru: "клиент", syn: ["the client", "the buyer"], ant: ["the seller"] },
   { wa: "n", st: 2, w: "the noise", ru: "шум", syn: ["the din", "the racket"], ant: ["the silence"] },
   { wa: "n", st: 1, w: "the shop", ru: "магазин", syn: ["the store"], ant: [], hin: "shop = britisch, store = amerikanisch" },
+  { wa: "n", st: 1, w: "the exit", ru: "выход; съезд (с трассы)", syn: ["the way out"], ant: ["the entrance", "the way in"], hin: "das Auto: exit = auch die Ausfahrt auf der Autobahn" },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"] },

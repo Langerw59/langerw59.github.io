@@ -7,7 +7,8 @@
     <!-- 2026-12-02: Synonym-/Antonym-Spiel (DE, EN) – mit Claude. Daten: /datenbanken/synonyme/synonyme.js
          2026-12-05: Version 2 – drei Spielarten (das Quiz, die Paare, meine Fehler), die Wortliste,
                      Sprachausgabe 🔊, die Serie 🔥, Töne, Tasten 1–4, Wortart und Stufe, Fortschritt pro Wort
-         2026-12-06: das Wort des Tages im Menü (jeden Tag ein anderes Wort, mit 🔊) -->
+         2026-12-06: das Wort des Tages im Menü (jeden Tag ein anderes Wort, mit 🔊)
+         2026-12-07: Modus „✍️ schreiben“ – das Synonym/Antonym eintippen (prüft Groß-/Kleinschreibung, Artikel, kleine Tippfehler) -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
@@ -77,6 +78,16 @@
       .wdt { max-width: 560px; margin: 6px auto 2px; padding: 8px 14px; border-radius: 14px; border: 2px dashed #f0a020; background: var(--bg-surface); line-height: 1.5; }
       .wdt .laut { font-size: 1.25rem; vertical-align: middle; }
       .wdt .s { color: #2f8a5b; } .wdt .a { color: #d9534f; }
+      /* schreiben */
+      .optionen[hidden], .schreib[hidden], .wahl[hidden] { display: none; }
+      .schreib { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .schreib input { width: 100%; max-width: 420px; padding: 11px 14px; font-size: 1.3rem; border-radius: 12px; border: 2px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); text-align: center; }
+      .schreib input.ja { border-color: #2e8b57; } .schreib input.fast { border-color: #f0a020; } .schreib input.nein { border-color: #d9534f; }
+      .schreib .zeilen { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+      .schreib .zeilen button { min-width: 42px; padding: 7px 10px; font-size: 1.1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .schreib .zeilen .pruefen { background: #2f8a5b; color: #fff; border-color: #2f8a5b; font-weight: 700; padding: 7px 18px; }
+      mark.tf { background: #ffd27a; color: #000; border-radius: 3px; padding: 0 1px; }
+      .fast { color: #c77700; font-weight: 600; }
       @media (max-height: 500px) { .wort { font-size: 1.9rem; margin: 0; } .optionen button { padding: 9px 8px; } .erkl { min-height: 1.2em; } }
     </style>
   </head>
@@ -90,6 +101,7 @@
         <div class="tabs" id="modus">
           <button type="button" data-v="quiz" class="an">❓ das Quiz</button>
           <button type="button" data-v="paare">🧩 die Paare</button>
+          <button type="button" data-v="schreiben">✍️ schreiben</button>
           <button type="button" data-v="fehler">🔁 meine Fehler <span id="fehlerZahl"></span></button>
           <button type="button" data-v="liste">📋 die Wortliste</button>
         </div>
@@ -132,9 +144,13 @@
           <div class="hilfe"><button type="button" id="hilfeKnopf">💡 Übersetzung zeigen (−5)</button><span id="hilfe"></span></div>
           <div class="zeit"><i id="uhr"></i></div>
           <div class="optionen" id="optionen"></div>
+          <div class="schreib" id="schreibBox" hidden>
+            <input type="text" id="eingabe" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="hier das Wort schreiben …" />
+            <div class="zeilen"><span id="umlaute"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button><button type="button">Ä</button><button type="button">Ö</button><button type="button">Ü</button></span><button type="button" class="pruefen" id="pruefen">✔ prüfen ⏎</button></div>
+          </div>
           <div class="erkl" id="erkl"></div>
           <button type="button" class="weiter" id="weiter" hidden>Weiter ⏎</button>
-          <div class="tasten klein">⌨️ Tasten 1–4 = antworten · Enter = weiter · S = anhören · Esc = abbrechen</div>
+          <div class="tasten klein" id="tastenText">⌨️ Tasten 1–4 = antworten · Enter = weiter · S = anhören · Esc = abbrechen</div>
         </div>
       </div>
 
@@ -219,7 +235,7 @@
         // ---------- der Rekord ----------
         const REK_KEY = "q_synonym_rekord";
         const rekord = () => { try { return JSON.parse(localStorage.getItem(REK_KEY) || "{}"); } catch (e) { return {}; } };
-        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : "") + E.sprache;
+        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : E.modus === "schreiben" ? "schreiben_" : "") + E.sprache;
 
         // ---------- welche Wörter (Filter Wortart und Stufe) ----------
         const auswahl = () => D[E.sprache].filter((x) => (E.wortart === "alle" || x.wa === E.wortart) && (E.stufe === "2" || x.st === 1));
@@ -283,6 +299,7 @@
         const MODUS_TEXT = {
           quiz: "Ein Wort, vier Antworten – eine davon ist eine Falle (das Gegenteil statt das Synonym oder umgekehrt).",
           paare: "Zwei Spalten: tippe links ein Wort und rechts seinen Partner. So schnell wie möglich!",
+          schreiben: "Schreib das Synonym oder das Gegenteil selbst – ohne Uhr. Achte auf Groß-/Kleinschreibung und bei Nomen auf den Artikel (der/die/das, the).",
           fehler: "Nur die Wörter, die du falsch hattest. 2 × hintereinander richtig – dann verschwindet das Wort aus der Liste.",
           liste: "Alle Wörter auf einen Blick – zum Ansehen und Anhören."
         };
@@ -295,7 +312,7 @@
           $("einstellungen").hidden = liste;
           $("wortliste").hidden = !liste;
           // im Modus „Fehler“ und „Paare“ passen nicht alle Knöpfe
-          $("tempo").hidden = E.modus === "paare";
+          $("tempo").hidden = E.modus === "paare" || E.modus === "schreiben";
           $("laenge").hidden = E.modus === "paare";
           $("wortart").hidden = E.modus === "fehler";
           $("stufe").hidden = E.modus === "fehler";
@@ -396,8 +413,13 @@
           $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
           if (E.auto === "1") sprich(frage.x.w);
           clearInterval(timer); $("uhr").style.width = "100%";
-          const tempo = E.modus === "fehler" ? 0 : +E.tempo;
+          const tempo = E.modus === "fehler" || E.modus === "schreiben" ? 0 : +E.tempo;
           $("uhr").parentNode.style.visibility = tempo ? "visible" : "hidden";
+          const schreib = E.modus === "schreiben";
+          $("optionen").hidden = schreib; $("schreibBox").hidden = !schreib;
+          $("umlaute").hidden = E.sprache !== "de";
+          $("tastenText").textContent = schreib ? "⌨️ Enter = prüfen / weiter · Esc = abbrechen" : "⌨️ Tasten 1–4 = antworten · Enter = weiter · S = anhören · Esc = abbrechen";
+          if (schreib) { const f = $("eingabe"); f.value = ""; f.className = ""; f.disabled = false; $("pruefen").disabled = false; setTimeout(() => f.focus(), 50); }
           t0 = Date.now();
           if (tempo) timer = setInterval(() => {
             const rest = 1 - (Date.now() - t0) / (tempo * 1000);
@@ -412,12 +434,13 @@
 
         function antwort(b) {
           if (gesperrt) return; gesperrt = true; clearInterval(timer);
+          const x0 = frage;
           const gewaehlt = b ? frage.optionen[+b.dataset.o] : null;
           const ok = gewaehlt === frage.loesung;
           [...$("optionen").children].forEach((x) => { if (frage.optionen[+x.dataset.o] === frage.loesung) x.classList.add("ja"); });
           if (b && !ok) b.classList.add("nein");
           vermerk(frage.x.w, ok);
-          const tempo = E.modus === "fehler" ? 0 : +E.tempo;
+          const tempo = E.modus === "fehler" || E.modus === "schreiben" ? 0 : +E.tempo;
           let text;
           if (ok) {
             richtig++; serie++; besteSerie = Math.max(besteSerie, serie);
@@ -437,9 +460,94 @@
           const x = frage.x;
           $("erkl").innerHTML = text + `<br><b>${esc(x.w)}</b>` + (x.syn.length ? ` = ${esc(x.syn.join(", "))}` : "") + (x.ant.length ? ` ≠ ${esc(x.ant.join(", "))}` : "") +
             (x.hin ? `<br><span class="klein">💡 ${esc(x.hin)}</span>` : "");
-          if (ok) setTimeout(() => { if (gesperrt && !wartet) weiter(); }, 1300);
+          if (ok) setTimeout(() => { if (gesperrt && !wartet && frage === x0) weiter(); }, 1300);
           else { wartet = true; $("weiter").hidden = false; $("weiter").focus(); }
         }
+
+        // ======================= schreiben =======================
+        const ARTIKEL = /^(der|die|das|the)\s+/i;
+        const ohneKlammer = (t) => t.replace(/\s*\(.*?\)\s*/g, " ").trim();
+        const sauber = (t) => t.trim().replace(/\s+/g, " ").replace(/[’`]/g, "'");
+        function lev(a, b) {
+          const m = a.length, n = b.length; let v = Array.from({ length: n + 1 }, (_, j) => j);
+          for (let i = 1; i <= m; i++) {
+            const w = [i];
+            for (let j = 1; j <= n; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+            v = w;
+          }
+          return v[n];
+        }
+        // markiert im richtigen Wort die Stelle, die anders ist
+        function markiere(du, ri) {
+          let a = 0; while (a < du.length && a < ri.length && du[a] === ri[a]) a++;
+          let e = 0; while (e < du.length - a && e < ri.length - a && du[du.length - 1 - e] === ri[ri.length - 1 - e]) e++;
+          const mitte = ri.slice(a, ri.length - e);
+          return esc(ri.slice(0, a)) + (mitte ? `<mark class="tf">${esc(mitte)}</mark>` : `<mark class="tf">␣</mark>`) + esc(ri.slice(ri.length - e));
+        }
+        // Ergebnis: { art: "ja" | "fast" | "nein", loes, grund }
+        function pruefeText(ein, x, typ) {
+          ein = sauber(ein);
+          const loes = x[typ].flatMap((c) => [c, ohneKlammer(c)]).filter((c, i, l) => c && l.indexOf(c) === i);
+          if (!ein) return { art: "nein", loes: x[typ][0], grund: "" };
+          for (const c of loes) if (ein === c) return { art: "ja", loes: c };
+          const andere = (typ === "syn" ? x.ant : x.syn).map((c) => ohneKlammer(c).toLowerCase());
+          if (andere.includes(ein.toLowerCase())) return { art: "nein", loes: x[typ][0], grund: "falle" };
+          const kl = ein.toLowerCase();
+          for (const c of loes) if (kl === c.toLowerCase()) return { art: "fast", loes: c, grund: "Achte auf die Groß-/Kleinschreibung." };
+          for (const c of loes) {
+            const ca = c.match(ARTIKEL), ea = ein.match(ARTIKEL);
+            const cr = c.replace(ARTIKEL, ""), er = ein.replace(ARTIKEL, "");
+            if (ca && !ea && er.toLowerCase() === cr.toLowerCase()) return { art: "fast", loes: c, grund: `Der Artikel fehlt: <b>${esc(ca[1])}</b> ${esc(cr)}.` };
+            if (ca && ea && ca[1].toLowerCase() !== ea[1].toLowerCase() && er.toLowerCase() === cr.toLowerCase())
+              return { art: "nein", loes: c, grund: `Falscher Artikel: nicht „${esc(ea[1])}“, sondern <b>${esc(ca[1])}</b> ${esc(cr)}.` };
+          }
+          for (const c of loes) {
+            const erlaubt = c.length >= 8 ? 2 : c.length >= 4 ? 1 : 0;
+            if (erlaubt && lev(kl, c.toLowerCase()) <= erlaubt) return { art: "fast", loes: c, grund: `Ein kleiner Tippfehler: <b>${markiere(ein, c)}</b>` };
+          }
+          return { art: "nein", loes: x[typ][0], grund: "" };
+        }
+
+        function schreibAntwort() {
+          if (gesperrt || E.modus !== "schreiben") return;
+          const f = $("eingabe"); if (!sauber(f.value)) { f.focus(); return; }
+          gesperrt = true; f.disabled = true; $("pruefen").disabled = true;
+          const x = frage.x, r = pruefeText(f.value, x, frage.typ);
+          f.className = r.art;
+          let text;
+          if (r.art === "ja") {
+            richtig++; serie++; besteSerie = Math.max(besteSerie, serie); vermerk(x.w, true);
+            const faktor = serie >= 5 ? 2 : serie >= 3 ? 1.5 : 1, plus = Math.round(15 * faktor);
+            punkte += plus; ton(serie === 3 || serie === 5 || serie === 10 ? "serie" : "ja");
+            text = `✅ Richtig geschrieben! +${plus}` + (faktor > 1 ? ` <span class="serie">(🔥 Serie ×${faktor})</span>` : "");
+          } else if (r.art === "fast") {
+            // fast richtig: ein paar Punkte, zählt nicht als Fehler – aber auch nicht als gemeistert
+            serie = 0; punkte += 5; ton("ja");
+            text = `<span class="fast">🟡 Fast richtig! +5</span> ${r.grund}<br>Richtig: <b>${esc(r.loes)}</b>`;
+          } else {
+            serie = 0; falsch.push(frage); vermerk(x.w, false); ton("nein");
+            text = r.grund === "falle" ? `❌ <span class="falle">Achtung, die Falle: „${esc(sauber(f.value))}“ ist ${frage.typ === "syn" ? "das Gegenteil (≠)" : "ein Synonym (=)"}!</span>`
+              : r.grund ? `❌ ${r.grund}` : `❌ Leider nicht. Richtig wäre zum Beispiel: <b>${esc(r.loes)}</b>`;
+          }
+          $("punkte").textContent = `⭐ ${punkte}`;
+          $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
+          $("erkl").innerHTML = text + `<br><b>${esc(x.w)}</b>` + (x.syn.length ? ` = ${esc(x.syn.join(", "))}` : "") + (x.ant.length ? ` ≠ ${esc(x.ant.join(", "))}` : "") +
+            (x.hin ? `<br><span class="klein">💡 ${esc(x.hin)}</span>` : "");
+          if (E.auto === "1") sprich(r.loes);
+          if (r.art === "ja") { const x0 = frage; setTimeout(() => { if (gesperrt && !wartet && frage === x0) weiter(); }, 1600); }
+          else { wartet = true; $("weiter").hidden = false; $("weiter").focus(); }
+        }
+        $("pruefen").onclick = schreibAntwort;
+        $("eingabe").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); schreibAntwort(); }
+          else if (e.key === "Escape") { clearInterval(timer); menueZeigen(); }
+        });
+        $("umlaute").addEventListener("click", (e) => {
+          const b = e.target.closest("button"); const f = $("eingabe"); if (!b || f.disabled) return;
+          const a = f.selectionStart ?? f.value.length, z = f.selectionEnd ?? f.value.length;
+          f.value = f.value.slice(0, a) + b.textContent + f.value.slice(z);
+          f.focus(); f.setSelectionRange(a + 1, a + 1);
+        });
 
         function weiter() { wartet = false; nr++; nr < runde.length ? zeige() : endeQuiz(); }
         $("weiter").onclick = weiter;
@@ -452,7 +560,7 @@
           $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
           $("endPunkte").textContent = punkte + " Punkte";
           let neu = false;
-          if (E.modus === "quiz") {
+          if (E.modus === "quiz" || E.modus === "schreiben") {
             const r = rekord(), k = rekSchluessel();
             if (!r[k] || punkte > r[k]) { r[k] = punkte; neu = true; try { localStorage.setItem(REK_KEY, JSON.stringify(r)); } catch (e) {} }
           }
@@ -544,7 +652,7 @@
         }
 
         // ---------- Start, Ende, Tasten ----------
-        $("start").onclick = () => { if (E.modus === "paare") startPaare(); else startQuiz(E.modus === "fehler"); };
+        $("start").onclick = () => { if (E.modus === "paare") startPaare(); else startQuiz(E.modus === "fehler"); };  // „schreiben“ nutzt die Quiz-Runde
         $("nochmal").onclick = () => $("start").onclick();
         $("zumMenue").onclick = menueZeigen;
 
