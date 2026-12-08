@@ -72,4 +72,6 @@ window.GRAMMATIK_SYNONYME = [
   ,{ namen: "das Gerundium = gerund = das substantivierte Verb (-ing als Nomen: reading = das Lesen)", ru: "герундий", such: ["Gerundium", "gerund"] }
   ,{ namen: "das Vollverb = das Hauptverb = main verb (≠ das Hilfsverb)", ru: "смысловой (полнозначный) глагол", such: ["Vollverb", "Hauptverb", "main verb"] }
   ,{ namen: "V2 = das Präteritum = past simple = die 2. Form", ru: "вторая форма глагола", such: ["V2"] }
+  // 2026-12-08
+  ,{ namen: "das Kopulaverb = die Kopula = das Bindeverb ≈ linking verb (sein / to be + das Adjektiv)", ru: "глагол-связка", such: ["Kopulaverb", "Kopula", "Bindeverb", "linking verb"] }
 ];

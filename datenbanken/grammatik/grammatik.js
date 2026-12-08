@@ -1815,7 +1815,46 @@ window.GRAMMATIK = {
         { de: "Der Lehrer erklärt die Lösung.", en: "The teacher explains the solution.", ru: "Учитель объясняет решение.", hinweis: "lehren → der Lehrer · lösen → die Lösung" }
       ],
       merke: "Verb ganz → das (das Leben) · -ung → die (die Ordnung) · nur der Stamm → meistens der (der Lauf) · -er → der (der Lehrer). das Verb = das Zeitwort ≈ das Tätigkeitswort ≈ das Tuwort"
+    },
+    {
+      // 2026-12-08: mit Claude – Frage: warum „it hurts“ und nicht „it is hurts“? (SprachBox: es tut weh)
+      id: "en-it-hurts",
+      thema: "verb",
+      sprache: "en",
+      datum: "2026-12-08",
+      titel: "it hurts – es tut weh: das Vollverb braucht kein is (falsch: it is hurts)",
+      titel_ru: "it hurts – болит: смысловому глаголу связка is не нужна",
+      formel: "das Subjekt + das Vollverb (+ -s bei he / she / it): it hurts  ·  is + das Adjektiv: it is painful  ·  is + -ing: it is hurting  ·  NIE: it is hurts",
+      erklaerung: [
+        "ПЕРЕВОД. it hurts = es tut weh = болит (оно болит). My back hurts = Mir tut der Rücken weh = У меня болит спина.",
+        "ГЛАВНОЕ ПРАВИЛО. hurt – das Vollverb (смысловой глагол), так же как русское «болеть». Он сам по себе является сказуемым (das Prädikat). Связка is ему не нужна. В простом предложении одно finite Verb (личная форма глагола): либо is, либо hurts – но не оба сразу. «it is hurts» – это два спрягаемых глагола подряд, такая же ошибка, как по-немецки «es ist tut weh» или по-русски «оно есть болит».",
+        "ОКОНЧАНИЕ -s. В it hurts буква -s – окончание 3-го лица единственного числа (he / she / it) во времени Present Simple: I hurt, you hurt, but it hurts. Это та же работа, что -t в немецком: es tu-t weh. Не путать с 's = is: it's cold = it is cold.",
+        "КОГДА is НУЖЕН. 1) to be как das Kopulaverb (связка): если сказуемое – не глагол, а das Adjektiv или das Nomen (das Prädikativ): it is painful = es ist schmerzhaft, I am tired = ich bin müde. 2) to be как das Hilfsverb в Present Progressive: it is hurting = es tut (gerade) weh – но тогда hurts превращается в hurting (das Partizip I). 3) to be в Passiv: I was hurt = ich wurde verletzt – с das Partizip II.",
+        "ПОЧЕМУ ХОЧЕТСЯ СКАЗАТЬ is. а) В английском очень часто звучит it is / it's: it is cold, it is late, it is nice – но там после is стоит das Adjektiv. Мозг запоминает «it is» как один блок. б) В русском в настоящем времени связки «есть» нет вообще, поэтому учат: «в английском обязательно to be». Это правило касается только прилагательного и существительного (я устал → I am tired), а не глагола (болит → it hurts).",
+        "А ЧТО В НЕМЕЦКОМ? Английский – германский язык, и здесь он устроен так же, как немецкий: das Subjekt + das Verb, никакой связки: es tut weh, es regnet, er schläft = it hurts, it rains, he sleeps. Разница только в том, что немецкий выражает «болеть» двумя частями: tun + weh – это das trennbare Verb wehtun (weh – die Verbpartikel, старое слово «больно»). Буквально: «оно делает больно». Английский берёт один глагол hurt, как русский «болеть». Ближе всего по форме немецкое es schmerzt = it hurts.",
+        "ФОРМЫ И ЗНАЧЕНИЯ hurt. hurt – hurt – hurt: das unregelmäßige Verb, все три формы одинаковые (как cut, put). 1) болеть: My head hurts. 2) поранить, сделать больно: I hurt my hand = Ich habe mir die Hand verletzt. 3) обидеть: You hurt me = Du hast mich verletzt. Вопрос и отрицание – через does / doesn't, и тогда hurt без -s: Does it hurt? It doesn't hurt. (См. правила «das Verb to be» и «das Verb to do und seine Formen».)"
+      ],
+      tabelle: {
+        kopf: ["English", "Deutsch", "по-русски", "was ist das Prädikat? · что сказуемое?"],
+        sprechen: 0,
+        zeilen: [
+          ["It hurts.", "Es tut weh.", "Болит.", "das Vollverb hurt + -s"],
+          ["It is painful.", "Es ist schmerzhaft.", "Это больно.", "is (das Kopulaverb) + das Adjektiv"],
+          ["It is hurting.", "Es tut gerade weh.", "Сейчас болит.", "is (das Hilfsverb) + das Partizip I (-ing)"],
+          ["Does it hurt?", "Tut es weh?", "Болит?", "does + hurt (ohne -s)"],
+          ["✗ It is hurts.", "✗ Es ist tut weh.", "✗ Оно есть болит.", "zwei finite Verben – falsch · два глагола – ошибка"]
+        ]
+      },
+      beispiele: [
+        { en: "It hurts.", de: "Es tut weh.", ru: "Болит.", hinweis: "das Vollverb – kein is" },
+        { en: "My back hurts.", de: "Mir tut der Rücken weh.", ru: "У меня болит спина.", hinweis: "my back = das Subjekt; der Rücken" },
+        { en: "Does it hurt?", de: "Tut es weh?", ru: "Болит?", hinweis: "does + hurt ohne -s" },
+        { en: "It doesn't hurt.", de: "Es tut nicht weh.", ru: "Не болит.", hinweis: "doesn't + hurt ohne -s" },
+        { en: "It is painful.", de: "Es ist schmerzhaft.", ru: "Это больно.", hinweis: "is + das Adjektiv" },
+        { en: "My head is hurting.", de: "Mein Kopf tut gerade weh.", ru: "У меня сейчас болит голова.", hinweis: "Present Progressive: is + -ing; der Kopf" },
+        { en: "I hurt my hand.", de: "Ich habe mir die Hand verletzt.", ru: "Я поранил руку.", hinweis: "Past Simple: hurt – hurt – hurt; die Hand" }
+      ],
+      merke: "it hurts = es tut weh: hurt ist das Vollverb → kein is! is nur vor dem Adjektiv (it is painful) oder vor -ing (it is hurting). Ein Satz – ein finites Verb: it is hurts ✗"
     }
   ]
 };
-
