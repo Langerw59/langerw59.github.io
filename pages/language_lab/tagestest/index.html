@@ -48,6 +48,11 @@
       .tt-satzue { font-size: 18px; margin: 4px 0 8px; padding: 6px 12px; border-left: 4px solid #1f6feb; background: rgba(31,111,235,.07); border-radius: 6px; }
       .tt-satzue[hidden] { display: none; }
       .tt-uebtns { display: flex; flex-wrap: wrap; gap: 6px; }
+      /* 2026-12-08: jedes englische Wort antippen = vorlesen / нажать на английское слово – озвучить */
+      .tt-w { cursor: pointer; border-bottom: 1px dotted currentColor; }
+      .tt-w:hover { background: rgba(31,111,235,.12); border-radius: 4px; }
+      .tt-laut { float: right; margin-left: 6px; font-size: 20px; line-height: 1; padding: 2px 4px; border-radius: 8px; cursor: pointer; }
+      .tt-laut:hover { background: rgba(0,0,0,.08); }
       @media (max-width: 600px) { .tt-wahl { grid-template-columns: 1fr; } .tt-frage { font-size: 22px; } }
       @media (orientation: landscape) and (max-height: 560px) { .tt-frage { font-size: 22px; margin: 4px 0; } .tt-wahl button { padding: 8px; font-size: 17px; } }
     </style>
@@ -112,7 +117,16 @@
         const de = alle.map((v) => kurz(v, 0)), ru = alle.map((v) => kurz(v, 1));
         return de.join(" ") + (ru.every((r) => r && r !== "✗") ? " · " + ru.join(" ") : "");
       }
-      function wortliste(ws) { return ws.map((w) => `<b>${esc(w)}</b> = ${esc(WB()[w])}`); }
+      function wortliste(ws) { return ws.map((w) => `<b class="tt-w" data-say="${esc(w)}" title="🔊 anhören">${esc(w)}</b> = ${esc(WB()[w])}`); }
+      // 2026-12-08: englische Wörter im Text antippbar machen (🔊) – nur Wörter aus dem Wörterbuch
+      // RU: английские слова в тексте можно нажать – прозвучит слово
+      function mitLaut(t) {
+        return String(t).split(/([A-Za-z][A-Za-z']*)/).map((x, k) =>
+          k % 2 && WB()[x.toLowerCase()] && !WB()[x.toLowerCase()].startsWith("✗")
+            ? `<span class="tt-w" data-say="${esc(x)}" title="🔊 anhören">${esc(x)}</span>` : esc(x)).join("");
+      }
+      // ein Antwortknopf bekommt 🔊, wenn die Antwort Englisch ist / у английского ответа – кнопка 🔊
+      const englisch = (t, q) => q.l !== "de" && /[A-Za-z]/.test(t) && !/[а-яё]/i.test(t) && !deWoerter(t).length;
       // deutsche Grammatik-Wörter (das Fürwort, das Verhältniswort …) → Russisch
       const WBD = () => window.TT_WB_DE || {};
       const deWoerter = (t) => { const s = []; (String(t).match(/[A-Za-zÄÖÜäöüß]+/g) || []).forEach((w) => { w = w.toLowerCase(); if (WBD()[w] && !s.includes(w)) s.push(w); }); return s; };
@@ -195,10 +209,10 @@
           const glA = q.l === "de" ? [] : woerter(q.a.join(" ")).filter((w) => !glF.includes(w));
           app.innerHTML = `<div class="tt-stand"><span>${lektion ? esc(lektion.titel) : "🔀 Mischtest / Wiederholung"}</span><span>Frage ${i + 1} von ${fr.length}</span></div>
             ${x.wdh ? `<span class="tt-wdh">🔁 Wiederholung · ${esc(x.l.titel)}</span>` : ""}
-            <div class="tt-frage">${esc(q.f)}</div>
+            <div class="tt-frage">${q.l === "de" ? esc(q.f) : mitLaut(q.f)}</div>
             ${glF.length ? `<div class="tt-gl">📖 ${wortliste(glF).join(" &nbsp;·&nbsp; ")}</div>` : ""}
             ${q.u ? `<div class="tt-satzue" id="ttSatzUe" hidden>🌐 ${esc(q.u)}</div>` : ""}
-            <div class="tt-wahl">${opt.map((o, k) => { const u = antwortUe(o.t, q, o.ok); return `<button data-k="${k}">${esc(o.t)}${u ? `<span class="tt-ue" hidden>${esc(u)}</span>` : ""}</button>`; }).join("")}</div>
+            <div class="tt-wahl">${opt.map((o, k) => { const u = antwortUe(o.t, q, o.ok); return `<button data-k="${k}">${englisch(o.t, q) ? `<span class="tt-laut" data-say="${esc(o.t.replace(/_+/g, " "))}" title="🔊 anhören" role="button">🔊</span>` : ""}${esc(o.t)}${u ? `<span class="tt-ue" hidden>${esc(u)}</span>` : ""}</button>`; }).join("")}</div>
             <div class="tt-uebtns">${q.u ? `<button class="tt-uebtn" id="ttSatzZeig">🌐 die Übersetzung des Satzes zeigen</button>` : ""}${hatUe ? `<button class="tt-uebtn" id="ttUeZeig">📖 die Übersetzung der Antworten zeigen</button>` : ""}</div>
             <div id="ttNach"></div>`;
           const zeigUe = () => { app.querySelectorAll(".tt-ue").forEach((e) => e.hidden = false); const ub = document.getElementById("ttUeZeig"); if (ub) ub.remove(); };
@@ -243,6 +257,14 @@
         }
         zeige();
       }
+
+      // 🔊 antippen: nur vorlesen, die Antwort NICHT auswählen / только озвучить, ответ не выбирать
+      app.addEventListener("click", (e) => {
+        const w = e.target.closest("[data-say]");
+        if (!w) return;
+        e.preventDefault(); e.stopPropagation();
+        sprich(w.dataset.say, "en");
+      }, true);
 
       function bereit() { if (window.TAGESTEST) start(); else setTimeout(bereit, 50); }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bereit); else bereit();
