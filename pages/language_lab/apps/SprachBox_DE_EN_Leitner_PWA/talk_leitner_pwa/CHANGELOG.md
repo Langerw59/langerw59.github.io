@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 – Enter = „Gewusst“, noch einmal Enter = „Weiter“
+- Taste Enter auf der deutschen Karte: zählt als „Gewusst“ (Antwort wird gezeigt und vorgelesen); noch einmal Enter → nächste Karte
+- „Nicht gewusst“ mit der Maus, danach Enter = Weiter
+- Schreib-Modus: leeres Feld + Enter = „Gewusst“ ohne Schreiben (schnell durchgehen); mit Text bleibt Enter = prüfen
+- RU: Enter = «знаю» → ответ и озвучка; ещё раз Enter = дальше. Cache sprachbox-v69
+
 ## 2026-12-05 – neue Lektion A-02 „Aus dem Alltag: die Störung (der Wischmopp)“ (Stufe „Alltag“)
 - 6 Karten aus der Anleitung (FAQ): leak, spray, fill, check if, nozzle, contact the supplier; Cache sprachbox-v68
 

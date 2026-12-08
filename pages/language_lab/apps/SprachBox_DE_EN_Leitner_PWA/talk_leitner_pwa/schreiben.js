@@ -467,6 +467,18 @@ function pleaseVarianten(z) {
 //     Enter без исправления – дальше (карточка «не знал» и вернётся на повторение).
 //     «Gewusst» засчитывается, только если с первой попытки всё правильно.
 function onEnter() {
+  // 2026-12-08: leeres Feld + Enter = „Gewusst“ ohne Schreiben (schnell durchgehen),
+  //             noch einmal Enter = „Weiter“
+  // RU: пустое поле + Enter = «знаю» без письма (быстрый просмотр), ещё раз Enter = «дальше»
+  if (!checked && !($("inpSchreiben")?.value || "").trim()) {
+    if (api?.isAwaitingNext?.()) {
+      api?.stopSpeech?.();
+      api?.next?.();
+    } else {
+      api?.grade?.(true);
+    }
+    return;
+  }
   if (!checked) return doCheck();
   api?.stopSpeech?.();
   if (!api?.isAwaitingNext?.()) api?.grade?.(karte.ersterOk === true, { silent: true });

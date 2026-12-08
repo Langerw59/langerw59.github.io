@@ -1,5 +1,5 @@
 // 2026-11-17: der Schreib-Modus (Karte auf Englisch schreiben) / режим письма
-import { initSchreiben, schreibenNeueKarte, schreibenNeueSitzung, schreibenSitzungEnde, getSchreibModus } from "./schreiben.js?v=20261119a";
+import { initSchreiben, schreibenNeueKarte, schreibenNeueSitzung, schreibenSitzungEnde, getSchreibModus } from "./schreiben.js?v=20261208a";
 // 2026-02-23 | RU: Pochtinka stabilnosti + 3 rezhima (Daily/Level/Review).
 // 2026-02-23 | DE: Stabilisierung + 3 Modi (Daily/Level/Review), minimal-invasiv.
 // 2026-02-23 | EN: Stability fixes + 3 modes (Daily/Level/Review), minimal changes.
@@ -4713,7 +4713,14 @@ async function init() {
     }
     if (e.key === "ArrowLeft") grade(false);
     if (e.key === "ArrowRight") grade(true);
-    if (e.key === "Enter") onNextCard();
+    // 2026-12-08: Enter = „Gewusst“ (Antwort zeigen + vorlesen), noch einmal Enter = „Weiter“
+    // RU: Enter = «знаю» (показать ответ и озвучить), ещё раз Enter = «дальше».
+    //     «Nicht gewusst» – кнопкой мышью, потом Enter = дальше.
+    if (e.key === "Enter") {
+      e.preventDefault(); // kein doppelter Klick auf einen Knopf mit Fokus / не нажимать кнопку в фокусе второй раз
+      if (state.session.awaitingNext) onNextCard();
+      else grade(true);
+    }
   });
 
   // pause timer if tab hidden
