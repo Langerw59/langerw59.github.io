@@ -51,6 +51,9 @@
       /* 2026-12-08: jedes englische Wort antippen = vorlesen / нажать на английское слово – озвучить */
       .tt-w { cursor: pointer; border-bottom: 1px dotted currentColor; }
       .tt-w:hover { background: rgba(31,111,235,.12); border-radius: 4px; }
+      .tt-tempo { display: inline-flex; gap: 4px; align-items: center; font-size: 14px; }
+      .tt-tempo button { font: inherit; font-size: 14px; cursor: pointer; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-subtle, #d0d7de); background: transparent; color: inherit; }
+      .tt-tempo button.an { background: #1f6feb; border-color: #1f6feb; color: #fff; font-weight: 700; }
       .tt-laut { float: right; margin-left: 6px; font-size: 20px; line-height: 1; padding: 2px 4px; border-radius: 8px; cursor: pointer; }
       .tt-laut:hover { background: rgba(0,0,0,.08); }
       @media (max-width: 600px) { .tt-wahl { grid-template-columns: 1fr; } .tt-frage { font-size: 22px; } }
@@ -78,13 +81,22 @@
       const LESE = "../apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/leseregeln.html#r-";
       const app = document.getElementById("ttApp");
 
-      function sprich(text, l) {
+      // 2026-12-08: das Tempo – 🐢 langsam (Standard) oder normal; gespeichert auf dem Gerät
+      // RU: темп озвучки – медленно (по умолчанию) или нормально; запоминается
+      const TEMPO_KEY = "tagestest_tempo";
+      const TEMPO = { langsam: 0.6, normal: 0.9 };
+      let tempo = "langsam"; try { if (TEMPO[localStorage.getItem(TEMPO_KEY)]) tempo = localStorage.getItem(TEMPO_KEY); } catch (_) {}
+      const setzeTempo = (t) => { tempo = t; try { localStorage.setItem(TEMPO_KEY, t); } catch (_) {} app.querySelectorAll("[data-tempo]").forEach((b) => b.classList.toggle("an", b.dataset.tempo === t)); };
+      const tempoKnoepfe = () => `<span class="tt-tempo">Tempo: <button type="button" data-tempo="langsam" class="${tempo === "langsam" ? "an" : ""}">🐢 langsam</button><button type="button" data-tempo="normal" class="${tempo === "normal" ? "an" : ""}">🔊 normal</button></span>`;
+      function sprich(text, l, rate) {
         try {
           if (!window.speechSynthesis) return;
           speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = l === "de" ? "de-DE" : "en-US"; u.rate = 0.9;
-          const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+          u.lang = l === "de" ? "de-DE" : "en-US"; u.rate = rate || TEMPO[tempo];
+          // möglichst eine natürliche Stimme (Google / Natural) / по возможности естественный голос
+          const alle = speechSynthesis.getVoices().filter((x) => x.lang && x.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+          const v = alle.find((x) => /natural|google/i.test(x.name) && x.lang.replace("_", "-") === u.lang) || alle.find((x) => x.lang.replace("_", "-") === u.lang) || alle[0];
           if (v) u.voice = v;
           speechSynthesis.speak(u);
         } catch (_) {}
@@ -212,7 +224,7 @@
           const hatUe = opt.some((o) => antwortUe(o.t, q, o.ok));
           const glD = deWoerter(q.f + " " + q.a.join(" "));
           const glA = q.l === "de" ? [] : woerter(q.a.join(" ")).filter((w) => !glF.includes(w));
-          app.innerHTML = `<div class="tt-stand"><span>${lektion ? esc(lektion.titel) : "🔀 Mischtest / Wiederholung"}</span><span>Frage ${i + 1} von ${fr.length}</span></div>
+          app.innerHTML = `<div class="tt-stand"><span>${lektion ? esc(lektion.titel) : "🔀 Mischtest / Wiederholung"}</span><span>${tempoKnoepfe()} &nbsp; Frage ${i + 1} von ${fr.length}</span></div>
             ${x.wdh ? `<span class="tt-wdh">🔁 Wiederholung · ${esc(x.l.titel)}</span>` : ""}
             <div class="tt-frage">${q.l === "de" ? esc(q.f) : mitLaut(q.f)}</div>
             ${glF.length ? `<div class="tt-gl">📖 ${wortliste(glF).join(" &nbsp;·&nbsp; ")}</div>` : ""}
@@ -238,9 +250,13 @@
               ${glD.length ? `<div class="tt-wl-d">📖 <b>die Fachwörter / термины:</b><ul class="tt-wl">${glD.map((w) => `<li>${esc(WBD()[w])}</li>`).join("")}</ul></div>` : ""}
             ${glA.length ? `<details class="tt-wl-d"><summary>📖 die Wörter / слова (${glA.length})</summary><ul class="tt-wl">${wortliste(glA).map((x) => `<li>${x}</li>`).join("")}</ul></details>` : "<br>"}
               <a href="${link}" target="quantura_regel">${x.l.regel ? "📐 zur Regel" : "📏 zur Leseregel"} ↗</a></div>
-              ${satz ? `<button class="tt-knopf leicht" id="ttHoer">🔊 anhören</button>` : ""}
+              ${satz ? `<button class="tt-knopf leicht" id="ttHoerL">🐢 langsam anhören</button><button class="tt-knopf leicht" id="ttHoer">🔊 normal anhören</button>` : ""}
               <button class="tt-knopf" id="ttWeiter">Weiter ➜</button>`;
-            if (satz) { document.getElementById("ttHoer").onclick = () => sprich(satz, q.l); sprich(satz, q.l); }
+            if (satz) {
+              document.getElementById("ttHoer").onclick = () => sprich(satz, q.l, TEMPO.normal);
+              document.getElementById("ttHoerL").onclick = () => sprich(satz, q.l, TEMPO.langsam);
+              sprich(satz, q.l);
+            }
             const w = document.getElementById("ttWeiter"); w.focus();
             w.onclick = () => { i++; zeige(); };
           });
@@ -265,6 +281,8 @@
 
       // 🔊 antippen: nur vorlesen, die Antwort NICHT auswählen / только озвучить, ответ не выбирать
       app.addEventListener("click", (e) => {
+        const tb = e.target.closest("[data-tempo]");
+        if (tb) { e.preventDefault(); e.stopPropagation(); setzeTempo(tb.dataset.tempo); return; }
         const w = e.target.closest("[data-say]");
         if (!w) return;
         e.preventDefault(); e.stopPropagation();
