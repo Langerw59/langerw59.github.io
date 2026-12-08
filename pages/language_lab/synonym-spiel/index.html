@@ -8,7 +8,8 @@
          2026-12-05: Version 2 – drei Spielarten (das Quiz, die Paare, meine Fehler), die Wortliste,
                      Sprachausgabe 🔊, die Serie 🔥, Töne, Tasten 1–4, Wortart und Stufe, Fortschritt pro Wort
          2026-12-06: das Wort des Tages im Menü (jeden Tag ein anderes Wort, mit 🔊)
-         2026-12-07: Modus „✍️ schreiben“ – das Synonym/Antonym eintippen (prüft Groß-/Kleinschreibung, Artikel, kleine Tippfehler) -->
+         2026-12-07: Modus „✍️ schreiben“ – das Synonym/Antonym eintippen (prüft Groß-/Kleinschreibung, Artikel, kleine Tippfehler)
+         2026-12-08: Modus „📝 der Lückensatz“ – im Beispielsatz (Feld bsp) das Wort durch das Synonym/Gegenteil ersetzen -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
@@ -86,6 +87,10 @@
       .schreib .zeilen { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
       .schreib .zeilen button { min-width: 42px; padding: 7px 10px; font-size: 1.1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
       .schreib .zeilen .pruefen { background: #2f8a5b; color: #fff; border-color: #2f8a5b; font-weight: 700; padding: 7px 18px; }
+      .wort.satz { font-size: clamp(1.3rem, 4.8vw, 1.9rem); font-weight: 600; line-height: 1.35; }
+      mark.lw { background: #ffe9a8; color: #000; border-radius: 6px; padding: 0 5px; font-weight: 800; }
+      mark.lw.s { background: #c9efd9; } mark.lw.a { background: #f8d2d0; }
+      .neuSatz { font-size: 1.1rem; margin-top: 4px; }
       mark.tf { background: #ffd27a; color: #000; border-radius: 3px; padding: 0 1px; }
       .fast { color: #c77700; font-weight: 600; }
       @media (max-height: 500px) { .wort { font-size: 1.9rem; margin: 0; } .optionen button { padding: 9px 8px; } .erkl { min-height: 1.2em; } }
@@ -102,6 +107,7 @@
           <button type="button" data-v="quiz" class="an">❓ das Quiz</button>
           <button type="button" data-v="paare">🧩 die Paare</button>
           <button type="button" data-v="schreiben">✍️ schreiben</button>
+          <button type="button" data-v="luecke">📝 der Lückensatz</button>
           <button type="button" data-v="fehler">🔁 meine Fehler <span id="fehlerZahl"></span></button>
           <button type="button" data-v="liste">📋 die Wortliste</button>
         </div>
@@ -235,10 +241,17 @@
         // ---------- der Rekord ----------
         const REK_KEY = "q_synonym_rekord";
         const rekord = () => { try { return JSON.parse(localStorage.getItem(REK_KEY) || "{}"); } catch (e) { return {}; } };
-        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : E.modus === "schreiben" ? "schreiben_" : "") + E.sprache;
+        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : E.modus === "schreiben" ? "schreiben_" : E.modus === "luecke" ? "luecke_" : "") + E.sprache;
+        const ohneUhr = () => E.modus === "fehler" || E.modus === "schreiben" || E.modus === "luecke";
 
         // ---------- welche Wörter (Filter Wortart und Stufe) ----------
-        const auswahl = () => D[E.sprache].filter((x) => (E.wortart === "alle" || x.wa === E.wortart) && (E.stufe === "2" || x.st === 1));
+        const auswahl = () => D[E.sprache].filter((x) => (E.wortart === "alle" || x.wa === E.wortart) && (E.stufe === "2" || x.st === 1) && (E.modus !== "luecke" || x.bsp));
+
+        // ---------- der Lückensatz: bsp = "Ich möchte Brot *kaufen*." – das Wort steht zwischen Sternchen ----------
+        const satzText = (x, ersatz) => { const t = x.bsp.replace(/\*([^*]+)\*/, (m, w) => sprechText(ersatz ?? w)); return t.charAt(0).toUpperCase() + t.slice(1); };
+        const satzHtml = (x, ersatz, klasse) => { let gross = x.bsp.startsWith("*");
+          return esc(x.bsp).replace(/\*([^*]+)\*/, (m, w) => { let t = ersatz ?? w; if (gross) t = t.charAt(0).toUpperCase() + t.slice(1); return `<mark class="lw ${klasse || ""}">${esc(t)}</mark>`; }); };
+        const vorlesen = () => frage && sprich(E.modus === "luecke" && frage.x.bsp ? satzText(frage.x) : frage.x.w);
 
         // ---------- wer gehört mit wem zusammen (damit kein falscher Knopf zufällig auch richtig ist) ----------
         let NACHBARN = {};
@@ -299,6 +312,7 @@
         const MODUS_TEXT = {
           quiz: "Ein Wort, vier Antworten – eine davon ist eine Falle (das Gegenteil statt das Synonym oder umgekehrt).",
           paare: "Zwei Spalten: tippe links ein Wort und rechts seinen Partner. So schnell wie möglich!",
+          luecke: "Ein kurzer Satz – ersetze das markierte Wort durch das Synonym oder das Gegenteil. Ohne Uhr. Nur Wörter mit Beispielsatz.",
           schreiben: "Schreib das Synonym oder das Gegenteil selbst – ohne Uhr. Achte auf Groß-/Kleinschreibung und bei Nomen auf den Artikel (der/die/das, the).",
           fehler: "Nur die Wörter, die du falsch hattest. 2 × hintereinander richtig – dann verschwindet das Wort aus der Liste.",
           liste: "Alle Wörter auf einen Blick – zum Ansehen und Anhören."
@@ -312,7 +326,7 @@
           $("einstellungen").hidden = liste;
           $("wortliste").hidden = !liste;
           // im Modus „Fehler“ und „Paare“ passen nicht alle Knöpfe
-          $("tempo").hidden = E.modus === "paare" || E.modus === "schreiben";
+          $("tempo").hidden = E.modus === "paare" || E.modus === "schreiben" || E.modus === "luecke";
           $("laenge").hidden = E.modus === "paare";
           $("wortart").hidden = E.modus === "fehler";
           $("stufe").hidden = E.modus === "fehler";
@@ -404,16 +418,21 @@
         function zeige() {
           frage = runde[nr]; gesperrt = false; wartet = false;
           $("aufgabe").innerHTML = frage.typ === "syn" ? 'Finde das <b class="syn">Synonym</b> (= gleiche Bedeutung) zu:' : 'Finde das <b class="ant">Antonym</b> (≠ das Gegenteil) zu:';
-          $("wort").textContent = frage.x.w;
+          const luecke = E.modus === "luecke" && frage.x.bsp;
+          if (luecke) {
+            $("aufgabe").innerHTML = frage.typ === "syn" ? 'Ersetze das markierte Wort durch das <b class="syn">Synonym</b> (=):' : 'Ersetze das markierte Wort durch das <b class="ant">Gegenteil</b> (≠):';
+            $("wort").innerHTML = satzHtml(frage.x);
+          } else $("wort").textContent = frage.x.w;
+          $("wort").classList.toggle("satz", !!luecke);
           $("hilfe").textContent = ""; $("hilfeKnopf").hidden = false;
           $("erkl").innerHTML = ""; $("weiter").hidden = true;
           $("optionen").innerHTML = frage.optionen.map((o, i) => `<button type="button" data-o="${i}"><span class="nr">${i + 1}</span>${esc(o)}</button>`).join("");
           $("frageNr").textContent = `Frage ${nr + 1} / ${runde.length}`;
           $("punkte").textContent = `⭐ ${punkte}`;
           $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
-          if (E.auto === "1") sprich(frage.x.w);
+          if (E.auto === "1") vorlesen();
           clearInterval(timer); $("uhr").style.width = "100%";
-          const tempo = E.modus === "fehler" || E.modus === "schreiben" ? 0 : +E.tempo;
+          const tempo = ohneUhr() ? 0 : +E.tempo;
           $("uhr").parentNode.style.visibility = tempo ? "visible" : "hidden";
           const schreib = E.modus === "schreiben";
           $("optionen").hidden = schreib; $("schreibBox").hidden = !schreib;
@@ -429,7 +448,7 @@
         }
 
         $("hilfeKnopf").onclick = () => { $("hilfe").textContent = " " + frage.x.ru + " (−5)"; $("hilfeKnopf").hidden = true; punkte -= 5; $("punkte").textContent = `⭐ ${punkte}`; };
-        $("lautKnopf").onclick = () => frage && sprich(frage.x.w);
+        $("lautKnopf").onclick = vorlesen;
         $("optionen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) antwort(b); });
 
         function antwort(b) {
@@ -440,7 +459,7 @@
           [...$("optionen").children].forEach((x) => { if (frage.optionen[+x.dataset.o] === frage.loesung) x.classList.add("ja"); });
           if (b && !ok) b.classList.add("nein");
           vermerk(frage.x.w, ok);
-          const tempo = E.modus === "fehler" || E.modus === "schreiben" ? 0 : +E.tempo;
+          const tempo = ohneUhr() ? 0 : +E.tempo;
           let text;
           if (ok) {
             richtig++; serie++; besteSerie = Math.max(besteSerie, serie);
@@ -460,7 +479,11 @@
           const x = frage.x;
           $("erkl").innerHTML = text + `<br><b>${esc(x.w)}</b>` + (x.syn.length ? ` = ${esc(x.syn.join(", "))}` : "") + (x.ant.length ? ` ≠ ${esc(x.ant.join(", "))}` : "") +
             (x.hin ? `<br><span class="klein">💡 ${esc(x.hin)}</span>` : "");
-          if (ok) setTimeout(() => { if (gesperrt && !wartet && frage === x0) weiter(); }, 1300);
+          if (E.modus === "luecke" && x.bsp) {
+            $("erkl").innerHTML = `<div class="neuSatz">📝 ${satzHtml(x, frage.loesung, frage.typ === "syn" ? "s" : "a")}</div>` + $("erkl").innerHTML;
+            if (E.auto === "1") sprich(satzText(x, frage.loesung));
+          }
+          if (ok) setTimeout(() => { if (gesperrt && !wartet && frage === x0) weiter(); }, E.modus === "luecke" ? 2600 : 1300);
           else { wartet = true; $("weiter").hidden = false; $("weiter").focus(); }
         }
 
@@ -560,7 +583,7 @@
           $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
           $("endPunkte").textContent = punkte + " Punkte";
           let neu = false;
-          if (E.modus === "quiz" || E.modus === "schreiben") {
+          if (E.modus === "quiz" || E.modus === "schreiben" || E.modus === "luecke") {
             const r = rekord(), k = rekSchluessel();
             if (!r[k] || punkte > r[k]) { r[k] = punkte; neu = true; try { localStorage.setItem(REK_KEY, JSON.stringify(r)); } catch (e) {} }
           }
@@ -652,7 +675,7 @@
         }
 
         // ---------- Start, Ende, Tasten ----------
-        $("start").onclick = () => { if (E.modus === "paare") startPaare(); else startQuiz(E.modus === "fehler"); };  // „schreiben“ nutzt die Quiz-Runde
+        $("start").onclick = () => { if (E.modus === "paare") startPaare(); else startQuiz(E.modus === "fehler"); };  // „schreiben“ und „der Lückensatz“ nutzen die Quiz-Runde
         $("nochmal").onclick = () => $("start").onclick();
         $("zumMenue").onclick = menueZeigen;
 
@@ -661,7 +684,7 @@
           if (!$("spiel").hidden) {
             if (/^[1-4]$/.test(e.key) && !gesperrt) { const b = $("optionen").children[+e.key - 1]; if (b) antwort(b); }
             else if ((e.key === "Enter" || e.key === " ") && wartet) { e.preventDefault(); weiter(); }
-            else if (e.key === "s" || e.key === "S") sprich(frage.x.w);
+            else if (e.key === "s" || e.key === "S") vorlesen();
             else if (e.key === "Escape") { clearInterval(timer); menueZeigen(); }
           } else if (!$("paarSpiel").hidden && e.key === "Escape") { clearInterval(pTimer); menueZeigen(); }
           else if (!$("ende").hidden && e.key === "Enter") { e.preventDefault(); $("nochmal").onclick(); }
