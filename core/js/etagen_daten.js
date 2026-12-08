@@ -46,7 +46,11 @@ window.Q_ETAGEN = [
       ["♞ Schach-Spaß – Schach für Anfänger","/schach_module/index.html","Figuren, Felder, Springer-Rundreise","","neu"],
       ["die Grundschule (Klasse 1–4) – die Themen","/mathe_grundschule.html"],
       ["die Realschule (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html"],
-      ["💶 die Finanzmathematik","/pages/faecher/mathematik/finanzmathematik/index.html","Kredit, Sparplan"],
+      ["💶 die Finanzmathematik","","Kredit, Sparbuch, Autokosten","",[
+        ["💶 Übersicht und Wegweiser","/pages/faecher/mathematik/finanzmathematik/index.html","fertige Rechner, Wörter, Formeln"],
+        ["💳 der Kreditrechner","/pages/faecher/mathematik/finanzmathematik/kredit.html","Rate, Zinsen, Tilgungsplan"],
+        ["🐷 das Sparbuch","/pages/faecher/mathematik/finanzmathematik/sparbuch.html","Zinseszins, ansparen oder Kredit?"],
+        ["🚗 die Autokosten – wann kaufen?","/pages/faecher/mathematik/finanzmathematik/autokosten.html","Wertverlust und Reparaturen"]]],
       ["🧮 der Rechner: die quadratische Gleichung","/pages/language_lab/apps/mathe/quadratgleichung/index.html"]]},
     { t:"die Elektrotechnik", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],

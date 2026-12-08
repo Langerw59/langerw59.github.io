@@ -11,6 +11,21 @@
        Новое слово = одна запись в этом списке.
    ============================================================ */
 window.Q_BEGRIFFE = [
+  /* ---------- die Finanzmathematik (2026-12-08) ---------- */
+  { f:["Annuität"], t:"die Annuität", sp:"die a-nu-i-TÄT", sag:"die Annuität",
+    ru:"аннуитет, одинаковый платёж", e:"Платёж по кредиту, который каждый месяц одинаковый: в нём проценты + погашение. Сначала больше процентов, потом больше погашения.", auch:"← лат. annus – «год» (раньше платили раз в год); = die gleichbleibende Rate" },
+  { f:["Tilgung", "Tilgungsplan"], t:"die Tilgung", sp:"die TIL-gung", sag:"die Tilgung",
+    ru:"погашение долга", e:"Часть платежа, которая уменьшает сам долг (а не идёт на проценты).", auch:"tilgen – «стирать, погашать»; der Tilgungsplan – график погашения" },
+  { f:["Zinseszins"], t:"der Zinseszins", sp:"der ZIN-zes-zins", sag:"der Zinseszins",
+    ru:"сложный процент", e:"Проценты, начисленные на прошлые проценты. Формула: Kₙ = K₀ · qⁿ.", auch:"wörtlich: Zins des Zinses – «процент процента»" },
+  { f:["Effektivzins"], t:"der Effektivzins", sp:"der e-fek-TIF-zins", sag:"der Effektivzins",
+    ru:"эффективная ставка", e:"Настоящая цена кредита в процентах в год со всеми обязательными расходами. Кредиты сравнивают только по ней.", auch:"= der effektive Jahreszins; ≠ der Sollzins (номинальная ставка)" },
+  { f:["Restschuld"], t:"die Restschuld", sp:"die REST-schult", sag:"die Restschuld",
+    ru:"остаток долга", e:"Сколько ещё нужно вернуть банку на определённый момент." },
+  { f:["Wertverlust"], t:"der Wertverlust", sp:"der WERT-fer-lust", sag:"der Wertverlust",
+    ru:"потеря стоимости", e:"На сколько вещь (например, машина) стала дешевле. У новой машины – около четверти уже в первый год.", auch:"↔ der Restwert" },
+  { f:["Restwert"], t:"der Restwert", sp:"der REST-wert", sag:"der Restwert",
+    ru:"остаточная стоимость", e:"Сколько вещь ещё стоит через несколько лет, часто в процентах от цены новой.", auch:"↔ der Wertverlust" },
   /* ---------- die Formeln / формулы ---------- */
   { f:["HCl"], t:"HCl – die Salzsäure", sp:"Ha-Ce-El (ха-цэ-эль)", sag:"Ha Ce El. Die Salzsäure.",
     ru:"соляная кислота", e:"H = водород, Cl = хлор. Одна молекула: 1 атом водорода + 1 атом хлора. В воде распадается: HCl → H⁺ + Cl⁻.",

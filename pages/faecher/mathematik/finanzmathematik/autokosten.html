@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Autokosten – wann kaufen? – Finanzmathematik</title>
+<!-- 2026-12-08: die Autokosten – der Wertverlust, die Reparaturen, die Kreditzinsen nach dem Alter beim Kauf.
+     Mit Claude. Verknüpft mit dem Kreditrechner und dem Sparbuch (gleiche Formeln in fm.js).
+     Modell: Wertverlust nach dem Durchschnitt des DAT-Reports 2026, Reparaturen = Modellannahme. -->
+<link rel="stylesheet" href="/core/assets/style.css">
+<link rel="stylesheet" href="fm.css">
+<script src="/core/js/core_init.js" defer></script>
+</head>
+<body>
+<main class="page-wrapper fm"><div class="card">
+  <p class="pfad"><a href="index.html">💶 die Finanzmathematik</a> › die Autokosten</p>
+  <h1 id="titel">🚗 Die Autokosten – wann kaufen?</h1>
+  <p class="lead">Ein Neuwagen verliert in den ersten Jahren am meisten Wert, ein altes Auto kostet immer mehr Reparaturen. Dazwischen liegt der Tiefpunkt der Kosten pro Jahr.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b id="kBest">–</b><span>das günstigste Alter beim Kauf</span></div>
+    <div class="kpi"><b id="kIhr">–</b><span>Ihre Wahl: Kosten pro Jahr</span></div>
+    <div class="kpi"><b id="kMon">–</b><span>Ihre Wahl: Kosten pro Monat</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="ctl">
+      <div class="row"><label for="np">der Neupreis des Modells <output id="npO"></output></label><input id="np" type="range" min="10000" max="60000" step="1000" value="25000"></div>
+      <div class="row"><label for="ka">das Alter beim Kauf <output id="kaO"></output></label><input id="ka" type="range" min="0" max="15" step="1" value="4"></div>
+      <div class="row"><label for="hd">die Haltedauer <output id="hdO"></output></label><input id="hd" type="range" min="1" max="10" step="1" value="5"></div>
+      <div class="row"><label for="ek">das Eigenkapital <output id="ekO"></output></label><input id="ek" type="range" min="0" max="30000" step="500" value="8000"></div>
+      <div class="row"><label for="zi">der Kreditzins <output id="ziO"></output></label><input id="zi" type="range" min="0" max="12" step="0.25" value="6"></div>
+      <div class="row"><label for="lz">die Kreditlaufzeit <output id="lzO"></output></label><input id="lz" type="range" min="12" max="72" step="12" value="36"></div>
+      <div class="row"><label for="ws">die Wertstabilität</label><select id="ws"><option value="0.8">sehr wertstabil (z. B. Toyota)</option><option value="1" selected>durchschnittlich</option><option value="1.2">schwach</option></select></div>
+      <div class="row" style="margin:0"><label for="zv">die Zuverlässigkeit</label><select id="zv"><option value="0.65">sehr zuverlässig (z. B. Toyota, Honda)</option><option value="1" selected>durchschnittlich</option><option value="1.4">reparaturanfällig</option></select></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Die Kosten pro Jahr – je nach Alter beim Kauf</h2>
+      <div class="leg"><span><i class="summe"></i>die Summe</span><span><i style="background:var(--blau)"></i>der Wertverlust</span><span><i style="background:var(--rot)"></i>die Reparaturen</span><span><i style="background:var(--amber)"></i>die Kreditzinsen</span></div>
+      <div class="fig" style="min-height:380px"><svg id="s1" role="img" aria-label="Diagramm Kosten pro Jahr nach Kaufalter"></svg></div>
+      <p class="note">Jeder Punkt ist eine eigene Entscheidung: „Ich kaufe ein Auto dieses Alters und fahre es so lange, wie die Haltedauer sagt.“ Oranger Punkt = der Tiefpunkt, blauer Ring = Ihre Wahl.</p>
+    </div>
+  </div>
+
+  <h2>Der Wertverlauf des Autos</h2>
+  <p class="note">So viel ist das Auto in jedem Lebensjahr noch wert. Der markierte Abschnitt ist Ihre Haltezeit – diesen Wertverlust tragen Sie.</p>
+  <div class="fig"><svg id="s2" role="img" aria-label="Diagramm Restwert"></svg></div>
+
+  <h2>Drei Wege im Vergleich</h2>
+  <p class="note">Gleiches Modell, gleiche Haltedauer, gleiches Eigenkapital – nur das Alter beim Kauf ist anders.</p>
+  <div id="cmp"></div>
+  <div class="leg"><span><i style="background:var(--blau)"></i>der Wertverlust</span><span><i style="background:var(--rot)"></i>die Reparaturen</span><span><i style="background:var(--amber)"></i>die Zinsen</span></div>
+
+  <h2>Weiter rechnen – mit Ihren Zahlen</h2>
+  <div class="weiter">
+    <a id="zumKredit" href="kredit.html">💳 Diesen Kredit genau ansehen</a>
+    <a id="zumSparen" href="sparbuch.html">🐷 Statt Kredit lieber ansparen?</a>
+    <a href="index.html">💶 zur Finanzmathematik</a>
+  </div>
+
+  <h2>So rechnet das Programm</h2>
+  <p><b>Der Wertverlust</b> folgt dem Durchschnitt des DAT-Reports 2026: rund ein Viertel im ersten Jahr, nach drei Jahren etwa 55–65 % Restwert, nach fünf Jahren etwa 40–50 %, danach jedes Jahr weniger Verlust.</p>
+  <p><b>Die Reparaturen und die Wartung</b> sind eine Modellannahme, kein Messwert: wenige hundert Euro in den ersten Jahren, mit zwölf Jahren bei einem Durchschnittsauto etwa 2.700 € im Jahr.</p>
+  <p><b>Die Kreditzinsen</b>: Kaufpreis minus Eigenkapital als Ratenkredit (gleiche Formel wie im Kreditrechner), auf die Haltedauer verteilt.</p>
+  <p class="note">Nicht enthalten, weil bei allen Wegen ähnlich: der Kraftstoff, die Versicherung, die Steuer, die Reifen.</p>
+</div></main>
+
+<script src="fm.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const ids = ["np", "ka", "hd", "ek", "zi", "lz", "ws", "zv"];
+try { const s = JSON.parse(localStorage.getItem("fm-autokosten") || "{}"); ids.forEach((i) => { if (s[i] != null) $(i).value = s[i]; }); } catch (e) {}
+const P = () => Object.fromEntries(ids.map((i) => [i, +$(i).value]));
+function vf(t, ws) { // der Restwert-Anteil nach t Jahren
+  let r = 1; const f = (y) => 1 - (y <= 1 ? 0.235 : y <= 5 ? 0.12 : 0.1) * ws;
+  const n = Math.floor(t); for (let y = 1; y <= n; y++) r *= f(y);
+  if (t > n) r *= Math.pow(f(n + 1), t - n); return Math.max(r, 0.05);
+}
+const rep = (age, p) => p.zv * (p.np / 25000) * (250 + 70 * age + 11 * age * age);
+function calc(a, p) {
+  const price = p.np * vf(a, p.ws), sale = p.np * vf(a + p.hd, p.ws), K = Math.max(0, price - p.ek);
+  let rp = 0; for (let i = 0; i < p.hd; i++) rp += rep(a + i + 0.5, p);
+  const R = FM.rate(K, p.zi, p.lz), z = K > 0 ? R * p.lz - K : 0;
+  return { price, sale, K, R, wv: (price - sale) / p.hd, rp: rp / p.hd, z: z / p.hd, sum: (price - sale + rp + z) / p.hd };
+}
+let st = {};
+function draw1() {
+  const p = st.p, a = [...Array(16).keys()], d = a.map((x) => calc(x, p));
+  FM.linien($("s1"), { x: a, xTitel: "Alter des Autos beim Kauf (Jahre)", serien: [
+    { y: d.map((x) => x.z), farbe: "var(--amber)" }, { y: d.map((x) => x.rp), farbe: "var(--rot)" },
+    { y: d.map((x) => x.wv), farbe: "var(--blau)" }, { y: d.map((x) => x.sum), farbe: "var(--text-main)", breite: 5 }],
+    punkte: [{ x: st.best, y: d[st.best].sum, farbe: "var(--amber)", text: "Tiefpunkt: " + st.best + " J." }, { x: p.ka, y: d[p.ka].sum, farbe: "var(--blau)", ring: true }] });
+}
+function draw2() {
+  const p = st.p, t = [...Array(21).keys()], e = Math.min(p.ka + p.hd, 20);
+  FM.linien($("s2"), { x: t, xTitel: "Alter des Autos (Jahre)", band: [p.ka, e],
+    serien: [{ y: t.map((x) => p.np * vf(x, p.ws)), farbe: "var(--blau)", breite: 4, flaeche: true }],
+    punkte: [{ x: p.ka, y: p.np * vf(p.ka, p.ws), farbe: "var(--text-main)", text: "Kauf " + FM.eur(p.np * vf(p.ka, p.ws)) },
+             { x: e, y: p.np * vf(e, p.ws), farbe: "var(--text-main)", text: "Verkauf " + FM.eur(p.np * vf(e, p.ws)) }] });
+}
+function cmp() {
+  const p = st.p, rows = [["der Neuwagen", 0], ["der junge Gebrauchte (4 Jahre)", 4], ["der alte Gebrauchte (12 Jahre)", 12], ["Ihre Wahl (" + p.ka + " Jahre)", p.ka]];
+  const res = rows.map(([n, a]) => [n, calc(a, p)]), mx = Math.max(...res.map((r) => r[1].sum));
+  $("cmp").innerHTML = res.map(([n, c]) => `<div class="bar"><div class="h"><span>${n}</span><b>${FM.eur(c.sum)} / Jahr</b></div>
+    <div class="track" style="width:${((c.sum / mx) * 100).toFixed(1)}%"><span style="width:${(c.wv / c.sum) * 100}%;background:var(--blau)"></span><span style="width:${(c.rp / c.sum) * 100}%;background:var(--rot)"></span><span style="width:${(c.z / c.sum) * 100}%;background:var(--amber)"></span></div>
+    <div class="sub">Kaufpreis ${FM.eur(c.price)} · Verkauf nach ${p.hd} J. ${FM.eur(c.sale)} · Kredit ${FM.eur(c.K)}${c.K ? " · Rate " + FM.eur(c.R) + "/Monat" : ""}</div></div>`).join("");
+}
+function run() {
+  const p = P(); st.p = p;
+  $("npO").textContent = FM.eur(p.np); $("kaO").textContent = p.ka === 0 ? "neu" : p.ka + " Jahre";
+  $("hdO").textContent = p.hd + " Jahre"; $("ekO").textContent = FM.eur(p.ek);
+  $("ziO").textContent = FM.pct(p.zi); $("lzO").textContent = p.lz + " Monate";
+  let best = 0, bv = Infinity; for (let a = 0; a <= 15; a++) { const v = calc(a, p).sum; if (v < bv) { bv = v; best = a; } } st.best = best;
+  const c = calc(p.ka, p);
+  $("kBest").textContent = best === 0 ? "neu" : "etwa " + best + " Jahre";
+  $("kIhr").textContent = FM.eur(c.sum); $("kMon").textContent = FM.eur(c.sum / 12);
+  $("titel").textContent = best === 0 ? "🚗 Bei diesen Annahmen lohnt sich sogar der Neuwagen" : `🚗 Am günstigsten: ein Auto, das beim Kauf etwa ${best} Jahre alt ist`;
+  $("zumKredit").href = `kredit.html?betrag=${Math.max(1000, Math.round(c.K / 500) * 500)}&zins=${p.zi}&monate=${p.lz}`;
+  $("zumSparen").href = `sparbuch.html?ziel=${Math.max(1000, Math.round(c.K / 500) * 500)}&rate=${Math.max(50, Math.round(c.R / 10) * 10)}&kreditzins=${p.zi}`;
+  draw1(); draw2(); cmp();
+  try { localStorage.setItem("fm-autokosten", JSON.stringify(Object.fromEntries(ids.map((i) => [i, $(i).value])))); } catch (e) {}
+}
+ids.forEach((i) => $(i).addEventListener("input", run));
+FM.beobachten($("s1"), () => st.p && draw1());
+FM.beobachten($("s2"), () => st.p && draw2());
+run();
+}
+</script>
+</body>
+</html>

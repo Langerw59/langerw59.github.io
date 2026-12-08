@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Kreditrechner – Finanzmathematik</title>
+<!-- 2026-12-08: der Kreditrechner (die Annuität, der Tilgungsplan) – mit Claude.
+     Verknüpft mit dem Sparbuch und den Autokosten (gleiche Formeln in fm.js).
+     Aufruf mit Werten: kredit.html?betrag=6000&zins=6&monate=36 -->
+<link rel="stylesheet" href="/core/assets/style.css">
+<link rel="stylesheet" href="fm.css">
+<script src="/core/js/core_init.js" defer></script>
+</head>
+<body>
+<main class="page-wrapper fm"><div class="card">
+  <p class="pfad"><a href="index.html">💶 die Finanzmathematik</a> › der Kreditrechner</p>
+  <h1>💳 Der Kreditrechner</h1>
+  <p class="lead">Wie hoch ist die Monatsrate, wie viel kosten die Zinsen, und wie schnell sinkt die Restschuld? Schieberegler bewegen – alles rechnet sofort neu.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b id="kRate">–</b><span>die Monatsrate</span></div>
+    <div class="kpi"><b id="kZins">–</b><span>die Zinsen insgesamt</span></div>
+    <div class="kpi"><b id="kGes">–</b><span>der Gesamtbetrag</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="ctl">
+      <div class="row"><label for="betrag">der Kreditbetrag <output id="betragO"></output></label><input id="betrag" type="range" min="1000" max="50000" step="500" value="6000"></div>
+      <div class="row"><label for="zins">der Effektivzins <output id="zinsO"></output></label><input id="zins" type="range" min="0" max="15" step="0.1" value="6"></div>
+      <div class="row" style="margin:0"><label for="monate">die Laufzeit <output id="monateO"></output></label><input id="monate" type="range" min="6" max="120" step="6" value="36"></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Die Restschuld sinkt, die Zinsen wachsen</h2>
+      <div class="leg"><span><i style="background:var(--blau)"></i>die Restschuld</span><span><i style="background:var(--amber)"></i>die gezahlten Zinsen (Summe)</span></div>
+      <div class="fig"><svg id="bild" role="img" aria-label="Diagramm Restschuld und Zinsen"></svg></div>
+    </div>
+  </div>
+
+  <h2>Der Tilgungsplan nach Jahren</h2>
+  <p class="note">Am Anfang ist der Zinsanteil groß, weil die Schuld noch groß ist. Mit jeder Rate wird die Tilgung größer – die Rate bleibt gleich (die Annuität).</p>
+  <div class="scroll"><table id="plan"></table></div>
+
+  <h2>So rechnet man – mit Ihren Zahlen</h2>
+  <div class="formel" id="formel"></div>
+  <p class="note">i = Monatszins (Jahreszins ÷ 12), n = Anzahl der Monate, K = Kreditbetrag, R = Monatsrate. Der Effektivzins enthält alle Kosten des Kredits – nur nach ihm vergleichen.</p>
+
+  <h2>Weiter rechnen</h2>
+  <div class="weiter">
+    <a id="zumSparen" href="sparbuch.html">🐷 Statt Kredit lieber ansparen?</a>
+    <a href="autokosten.html">🚗 Die Autokosten – wann kaufen?</a>
+    <a href="index.html">💶 zur Finanzmathematik</a>
+  </div>
+</div></main>
+
+<script src="fm.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+$("betrag").value = FM.param("betrag", +$("betrag").value);
+$("zins").value = FM.param("zins", +$("zins").value);
+$("monate").value = FM.param("monate", +$("monate").value);
+let p = {};
+function zeichnen() {
+  const rows = FM.plan(p.K, p.z, p.n);
+  let summe = 0;
+  const x = [0, ...rows.map((r) => r.jahr)];
+  const rest = [p.K, ...rows.map((r) => r.rest)];
+  const zinsen = [0, ...rows.map((r) => (summe += r.zinsen))];
+  FM.linien($("bild"), { x, xTitel: "Jahre", serien: [
+    { y: rest, farbe: "var(--blau)", breite: 4, flaeche: true },
+    { y: zinsen, farbe: "var(--amber)", breite: 3 }] });
+}
+function rechnen() {
+  p = { K: +$("betrag").value, z: +$("zins").value, n: +$("monate").value };
+  const R = FM.rate(p.K, p.z, p.n), ges = R * p.n, zi = ges - p.K;
+  $("betragO").textContent = FM.eur(p.K);
+  $("zinsO").textContent = FM.pct(p.z);
+  $("monateO").textContent = p.n + " Monate (" + (p.n / 12).toLocaleString("de-DE") + " J.)";
+  $("kRate").textContent = FM.eur2(R);
+  $("kZins").textContent = FM.eur(zi);
+  $("kGes").textContent = FM.eur(ges);
+  const rows = FM.plan(p.K, p.z, p.n);
+  $("plan").innerHTML = "<tr><th>das Jahr</th><th>die Zinsen</th><th>die Tilgung</th><th>die Restschuld</th></tr>" +
+    rows.map((r) => `<tr><td>${r.jahr}. Jahr</td><td>${FM.eur(r.zinsen)}</td><td>${FM.eur(r.tilgung)}</td><td>${FM.eur(r.rest)}</td></tr>`).join("");
+  const i = p.z / 1200;
+  $("formel").innerHTML = `R = K · (1+i)<sup>n</sup> · i ÷ ((1+i)<sup>n</sup> − 1)<br>R = ${FM.eur(p.K)} · ${(1 + i).toLocaleString("de-DE", { maximumFractionDigits: 5 })}<sup>${p.n}</sup> · ${i.toLocaleString("de-DE", { maximumFractionDigits: 5 })} ÷ (${(1 + i).toLocaleString("de-DE", { maximumFractionDigits: 5 })}<sup>${p.n}</sup> − 1) = <b>${FM.eur2(R)}</b>`;
+  $("zumSparen").href = `sparbuch.html?ziel=${p.K}&rate=${Math.round(R)}&kreditzins=${p.z}`;
+  zeichnen();
+}
+["betrag", "zins", "monate"].forEach((id) => $(id).addEventListener("input", rechnen));
+FM.beobachten($("bild"), () => p.K && zeichnen());
+rechnen();
+}
+</script>
+</body>
+</html>

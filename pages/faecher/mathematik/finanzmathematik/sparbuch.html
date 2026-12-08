@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Sparbuch – Finanzmathematik</title>
+<!-- 2026-12-08: das Sparbuch (der Sparplan, der Zinseszins) und „Ansparen oder Kredit?“ – mit Claude.
+     Verknüpft mit dem Kreditrechner und den Autokosten (gleiche Formeln in fm.js).
+     Aufruf mit Werten: sparbuch.html?ziel=6000&rate=180&kreditzins=6 -->
+<link rel="stylesheet" href="/core/assets/style.css">
+<link rel="stylesheet" href="fm.css">
+<script src="/core/js/core_init.js" defer></script>
+</head>
+<body>
+<main class="page-wrapper fm"><div class="card">
+  <p class="pfad"><a href="index.html">💶 die Finanzmathematik</a> › das Sparbuch</p>
+  <h1>🐷 Das Sparbuch</h1>
+  <p class="lead">Jeden Monat etwas zurücklegen – und die Zinsen bekommen wieder Zinsen (der Zinseszins). Unten der Vergleich: lieber ansparen oder gleich einen Kredit nehmen?</p>
+
+  <h2>1. Der Sparplan</h2>
+  <div class="kpis">
+    <div class="kpi"><b id="kEnd">–</b><span>das Endkapital</span></div>
+    <div class="kpi"><b id="kEin">–</b><span>selbst eingezahlt</span></div>
+    <div class="kpi"><b id="kZins">–</b><span>die Zinsen (geschenkt)</span></div>
+  </div>
+  <div class="grid">
+    <div class="ctl">
+      <div class="row"><label for="k0">das Anfangskapital <output id="k0O"></output></label><input id="k0" type="range" min="0" max="30000" step="500" value="0"></div>
+      <div class="row"><label for="r">die Sparrate pro Monat <output id="rO"></output></label><input id="r" type="range" min="10" max="1000" step="10" value="200"></div>
+      <div class="row"><label for="z">der Zinssatz <output id="zO"></output></label><input id="z" type="range" min="0" max="8" step="0.1" value="2.5"></div>
+      <div class="row" style="margin:0"><label for="j">die Spardauer <output id="jO"></output></label><input id="j" type="range" min="1" max="40" step="1" value="10"></div>
+    </div>
+    <div>
+      <div class="leg"><span><i style="background:var(--gruen)"></i>das Kapital mit Zinsen</span><span><i style="background:var(--blau)"></i>selbst eingezahlt</span></div>
+      <div class="fig"><svg id="bild1" role="img" aria-label="Diagramm Sparplan"></svg></div>
+      <p class="note">Der Abstand zwischen den Linien sind die Zinsen. Je länger man spart, desto schneller wächst er – das ist der Zinseszins.</p>
+    </div>
+  </div>
+  <div class="formel" id="formel1"></div>
+
+  <h2 id="vergleich">2. Ansparen oder Kredit?</h2>
+  <p class="note">Sie brauchen einen Betrag (z. B. für ein Auto) und können jeden Monat dieselbe Summe zahlen. Entweder zuerst sparen und dann kaufen – oder sofort kaufen und den Kredit mit dieser Summe abzahlen.</p>
+  <div class="grid">
+    <div class="ctl">
+      <div class="row"><label for="ziel">der benötigte Betrag <output id="zielO"></output></label><input id="ziel" type="range" min="1000" max="40000" step="500" value="6000"></div>
+      <div class="row"><label for="mr">die Summe pro Monat <output id="mrO"></output></label><input id="mr" type="range" min="50" max="1500" step="10" value="180"></div>
+      <div class="row"><label for="sz">der Sparzins <output id="szO"></output></label><input id="sz" type="range" min="0" max="6" step="0.1" value="2.5"></div>
+      <div class="row" style="margin:0"><label for="kz">der Kreditzins <output id="kzO"></output></label><input id="kz" type="range" min="0" max="15" step="0.1" value="6"></div>
+    </div>
+    <div id="vgl"></div>
+  </div>
+
+  <h2>Weiter rechnen</h2>
+  <div class="weiter">
+    <a id="zumKredit" href="kredit.html">💳 Den Kredit genau ansehen</a>
+    <a href="autokosten.html">🚗 Die Autokosten – wann kaufen?</a>
+    <a href="index.html">💶 zur Finanzmathematik</a>
+  </div>
+</div></main>
+
+<script src="fm.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+if (new URLSearchParams(location.search).has("ziel")) {
+  $("ziel").value = FM.param("ziel", 6000);
+  $("mr").value = FM.param("rate", 180);
+  $("kz").value = FM.param("kreditzins", 6);
+  setTimeout(() => $("vergleich").scrollIntoView(), 300);
+}
+let s = {};
+function zeichnen() {
+  const rows = FM.sparen(s.k0, s.r, s.z, s.j);
+  FM.linien($("bild1"), { x: [0, ...rows.map((x) => x.jahr)], xTitel: "Jahre", serien: [
+    { y: [s.k0, ...rows.map((x) => x.kapital)], farbe: "var(--gruen)", breite: 4, flaeche: true },
+    { y: [s.k0, ...rows.map((x) => x.eingezahlt)], farbe: "var(--blau)", breite: 3 }] });
+}
+function sparplan() {
+  s = { k0: +$("k0").value, r: +$("r").value, z: +$("z").value, j: +$("j").value };
+  $("k0O").textContent = FM.eur(s.k0); $("rO").textContent = FM.eur(s.r);
+  $("zO").textContent = FM.pct(s.z); $("jO").textContent = s.j + " Jahre";
+  const end = FM.sparen(s.k0, s.r, s.z, s.j).pop();
+  $("kEnd").textContent = FM.eur(end.kapital); $("kEin").textContent = FM.eur(end.eingezahlt);
+  $("kZins").textContent = FM.eur(end.kapital - end.eingezahlt);
+  $("formel1").innerHTML = `K<sub>n</sub> = K<sub>0</sub> · q<sup>n</sup> + r · (q<sup>n</sup> − 1) ÷ (q − 1), &nbsp; q = 1 + Monatszins<br>= ${FM.eur(s.k0)} · q<sup>${s.j * 12}</sup> + ${FM.eur(s.r)} · (q<sup>${s.j * 12}</sup> − 1) ÷ (q − 1) = <b>${FM.eur(end.kapital)}</b>`;
+  zeichnen();
+}
+function vergleich() {
+  const v = { ziel: +$("ziel").value, mr: +$("mr").value, sz: +$("sz").value, kz: +$("kz").value };
+  $("zielO").textContent = FM.eur(v.ziel); $("mrO").textContent = FM.eur(v.mr);
+  $("szO").textContent = FM.pct(v.sz); $("kzO").textContent = FM.pct(v.kz);
+  const sp = FM.monateSparen(v.ziel, v.mr, v.sz);
+  const nk = FM.monateKredit(v.ziel, v.kz, v.mr);
+  const sparZinsen = sp.kapital - sp.monate * v.mr;
+  let kredit;
+  if (!isFinite(nk)) kredit = `<div class="kasten">Mit ${FM.eur(v.mr)} im Monat lässt sich dieser Kredit nicht abzahlen – die Rate deckt nicht einmal die Zinsen.</div>`;
+  else {
+    const R = FM.rate(v.ziel, v.kz, nk), zinsen = R * nk - v.ziel;
+    kredit = `<div class="bar"><div class="h"><span>🚗 Sofort kaufen mit Kredit</span><b>${nk} Monate zahlen</b></div>
+      <div class="track"><span style="width:100%;background:var(--rot)"></span></div>
+      <div class="sub">Das Auto ist sofort da. Kosten für den Kredit: <b>${FM.eur(zinsen)}</b> Zinsen.</div></div>`;
+    $("zumKredit").href = `kredit.html?betrag=${v.ziel}&zins=${v.kz}&monate=${Math.min(120, Math.ceil(nk / 6) * 6)}`;
+  }
+  const max = Math.max(sp.monate, isFinite(nk) ? nk : 0);
+  $("vgl").innerHTML = `<div class="bar"><div class="h"><span>🐷 Zuerst ansparen</span><b>${sp.monate} Monate warten</b></div>
+      <div class="track"><span style="width:${(sp.monate / max) * 100}%;background:var(--gruen)"></span></div>
+      <div class="sub">Erst nach ${(sp.monate / 12).toLocaleString("de-DE", { maximumFractionDigits: 1 })} Jahren ist das Geld da. Geschenkt von der Bank: <b>${FM.eur(sparZinsen)}</b> Zinsen.</div></div>` + kredit +
+    (isFinite(nk) ? `<p class="note">Der Unterschied in Geld: etwa <b>${FM.eur(FM.rate(v.ziel, v.kz, nk) * nk - v.ziel + sparZinsen)}</b> zugunsten des Sparens – dafür fährt man mit Kredit ${sp.monate} Monate früher. Ob das die Wartezeit wert ist, ist keine Mathematik, sondern eine Entscheidung.</p>` : "");
+}
+["k0", "r", "z", "j"].forEach((id) => $(id).addEventListener("input", sparplan));
+["ziel", "mr", "sz", "kz"].forEach((id) => $(id).addEventListener("input", vergleich));
+FM.beobachten($("bild1"), () => s.r !== undefined && zeichnen());
+sparplan(); vergleich();
+}
+</script>
+</body>
+</html>
