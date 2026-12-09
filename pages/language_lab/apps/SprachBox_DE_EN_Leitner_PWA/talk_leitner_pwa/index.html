@@ -202,6 +202,15 @@
             <option value="diktat">Diktat (Englisch hören + schreiben)</option>
           </select>
         </label>
+        <!-- 2026-12-09: die Reihenfolge – der Reihe nach / gemischt -->
+        <label class="field">
+          <span>🔀 Reihenfolge</span>
+          <select id="selReihenfolge" title="Neue Lektionen kommen immer der Reihe nach. Beim Wiederholen kann gemischt werden.">
+            <option value="reihe">Der Reihe nach</option>
+            <option value="lektion">Gemischt innerhalb der Lektion</option>
+            <option value="alle">Gemischt aus allen Lektionen</option>
+          </select>
+        </label>
         <label class="field">
           <span>⭐ Filter / Starred</span>
           <select id="selStarFilter">
@@ -575,6 +584,6 @@
   </div>
 
   <script src="../../../shared_data/mnemo_panel.js?v=20261107"></script>
-  <script src="./app.js?v=20261208a" type="module"></script>
+  <script src="./app.js?v=20261209a" type="module"></script>
 </body>
 </html>

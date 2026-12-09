@@ -421,6 +421,7 @@ const state = {
     voiceDe: "", // 2026-11-02: gewaehlte Stimme (voiceURI), "" = Auto
     voiceEn: "",
     audioSource: "auto", // auto = mp3 wenn vorhanden, sonst Browser | synth = nur Browser-Stimme
+    reihenfolge: "reihe", // 2026-12-09: reihe = der Reihe nach | lektion = gemischt innerhalb der Lektion | alle = gemischt aus allen Lektionen
   },
   ui: {
     mode: "level", // daily | level | review
@@ -3225,6 +3226,30 @@ function buildQueue({ onlyBox = null, focusBoxes = null, dueOnly = false, limit 
   // Sort: lowest boxes first (Box 1 before Box 5)
   due.sort((a, b) => a.box - b.box);
 
+  // 2026-12-09: die Reihenfolge der Wiederholung (das serielle Lernen vs. das verschachtelte Lernen)
+  //   reihe   = der Reihe nach (wie bisher)
+  //   lektion = innerhalb jeder Lektion gemischt, die Lektionen bleiben in ihrer Reihenfolge
+  //   alle    = innerhalb jeder Box ganz gemischt (über alle Lektionen)
+  // Box 1 kommt immer zuerst. Eine NEUE Lektion kommt immer der Reihe nach.
+  const modus = state.settings.reihenfolge || "reihe";
+  if (modus !== "reihe" && due.length > 1) {
+    const nachBox = new Map();
+    for (const x of due) { if (!nachBox.has(x.box)) nachBox.set(x.box, []); nachBox.get(x.box).push(x); }
+    const neu = [];
+    for (const box of [...nachBox.keys()].sort((a, b) => a - b)) {
+      const gruppe = nachBox.get(box);
+      if (modus === "alle") {
+        neu.push(...shuffleInPlace(gruppe.slice()));
+      } else {
+        const nachLektion = new Map();
+        for (const x of gruppe) { const l = x.it.lesson || ""; if (!nachLektion.has(l)) nachLektion.set(l, []); nachLektion.get(l).push(x); }
+        for (const teil of nachLektion.values()) neu.push(...shuffleInPlace(teil.slice()));
+      }
+    }
+    due.length = 0;
+    due.push(...neu);
+  }
+
   const queue = due.map((x) => x.it);
 
   // 2026-11-02: Erst wiederholen, dann Neues.
@@ -4349,6 +4374,7 @@ async function registerSW() {
 async function init() {
   await ensureBgRegistry();
   loadSettings();
+  { const selR = document.getElementById("selReihenfolge"); if (selR) selR.value = state.settings.reihenfolge || "reihe"; } // 2026-12-09
   loadBgPrefs();
   loadBoxFocus();
   loadDeckTextOverrides();
@@ -4797,3 +4823,17 @@ init().catch((e) => {
     debugLog(msg);
   } catch (_) {}
 });
+
+
+// 2026-12-09: der Schalter „die Reihenfolge“ – der Reihe nach / gemischt
+(function reihenfolgeSchalter() {
+  const sel = document.getElementById("selReihenfolge");
+  if (!sel) return;
+  sel.value = state.settings.reihenfolge || "reihe";
+  sel.addEventListener("change", () => {
+    state.settings.reihenfolge = sel.value;
+    saveSettings();
+    const text = { reihe: "Reihenfolge: der Reihe nach", lektion: "Reihenfolge: gemischt innerhalb der Lektion", alle: "Reihenfolge: gemischt aus allen Lektionen" }[sel.value];
+    if (text) info(text + " – gilt ab dem nächsten Start.");
+  });
+})();
