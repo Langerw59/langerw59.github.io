@@ -122,8 +122,8 @@ window.Q_TAGEBUCH = [
   },
   {
     datum: "2026-12-09",
-    zeit: "13:00",
-    mahlzeit: "das Mittagessen",
+    zeit: "14:30",
+    mahlzeit: "das Mittagessen (ca. 14–15 Uhr)",
     essen: [
       { name: "der Borschtsch (mit Sauerkraut)", menge: "1 Teller (≈ 350 g)", g: 350, kh: 16, eiw: 9, fett: 8, kcal: 175 },
       { name: "die saure Sahne (Schmand/Smetana)", menge: "≈ 2 EL (≈ 30 g)", g: 30, kh: 1, eiw: 1, fett: 6, kcal: 60 },
