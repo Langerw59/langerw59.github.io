@@ -572,5 +572,21 @@ window.GLOSSAR_DE = [
     bsp: [["Ich brauche eine Acrylglasplatte, 3 mm dick, 50 × 50 cm.", "лист оргстекла 3 мм"],
           ["Für die Überdachung nehme ich Stegplatten aus Polycarbonat.", "сотовый поликарбонат для навеса"]],
     en: "acrylic glass [əˈkrɪlɪk ɡlɑːs]"
+  },
+  {
+    w: "borgen",
+    k: ["borgen", "borgt", "borgte", "geborgt", "sich borgen", "ausborgen", "verborgen", "leihen", "der Bürge", "die Bürgschaft"],
+    sag: "borgen. Kannst du mir zehn Euro borgen?",
+    aus: "BOR-gen [ˈbɔʁɡn̩]",
+    de: "= leihen (Synonym): 1) jemandem etwas borgen – geben, er gibt es später zurück; 2) sich etwas (von jemandem) borgen – nehmen und später zurückgeben. Regelmäßig (schwach): borgen – borgte – hat geborgt. Klingt etwas umgangssprachlicher als „leihen“, besonders in Nord- und Mitteldeutschland.",
+    ru: "одалживать: давать взаймы (jemandem etwas borgen) и брать взаймы (sich etwas borgen) – как leihen",
+    h: "germ",
+    her: "Германское слово: древневерхненем. borgēn «беречь, охранять, ручаться (за кого-то)». От «ручаться» → «давать в долг под поручительство». Тот же корень, что в bergen «спасать, укрывать» и der Bürge «поручитель».",
+    ver: "DE der Bürge, die Bürgschaft, bergen, verbergen, die Herberge, die Burg · EN to borrow (брать взаймы – прямой «родственник»!) · RU –",
+    tip: "Gleiche Bedeutung: borgen = leihen (umgangssprachlich auch: pumpen – „Kannst du mir was pumpen?“). Achtung: borgen ist SCHWACH (geborgt), leihen ist STARK (lieh – geliehen)! Merkhilfe: das englische „to borrow“ ist ein Verwandter. Sprichwort: „Borgen macht Sorgen.“ Nicht verwechseln: verborgen = 1) etwas ausleihen (selten), 2) versteckt (Partizip II von verbergen).",
+    bsp: [["Kannst du mir bis Montag zehn Euro borgen?", "Можешь одолжить мне 10 евро до понедельника? (дать)"],
+          ["Ich habe mir die Leiter vom Nachbarn geborgt.", "Я одолжил лестницу у соседа. (взял)"],
+          ["Borgen macht Sorgen.", "Пословица: долги приносят заботы."]],
+    en: "to lend (geben) / to borrow [ˈbɒrəʊ] (nehmen)"
   }
 ];
