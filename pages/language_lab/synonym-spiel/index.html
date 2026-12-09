@@ -205,10 +205,24 @@
         const standSpeichern = () => { try { localStorage.setItem(STAND_KEY, JSON.stringify(ST)); } catch (e) {} };
         const gemeistert = (w) => ((ST[E.sprache] || {})[w] || {}).ok >= 3;
         const istOffen = (w) => !!((ST[E.sprache] || {})[w] || {}).offen;
+        // ---------- die Wiederholung nach Abständen (Leitner): das Fach 1–5 → wieder dran nach 1 / 2 / 4 / 7 / 14 Tagen ----------
+        const ABSTAND = [0, 1, 2, 4, 7, 14];
+        const heuteNr = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+        // wie dringend ist das Wort? neu = 1 · fällig ≥ 1 (je länger überfällig, desto mehr) · noch nicht fällig < 1
+        function dringend(w) {
+          const s = (ST[E.sprache] || {})[w];
+          if (!s) return 1;
+          if (!s.tag) return s.ok >= 3 ? 0.9 : 1;
+          return (heuteNr() - s.tag) / ABSTAND[s.fach || 1];
+        }
+        const faellig = (w) => { const s = (ST[E.sprache] || {})[w]; return !!(s && s.tag) && dringend(w) >= 1; };
+        // dringende Wörter nach vorn, ein wenig Zufall bleibt
+        const nachDringlichkeit = (l) => l.map((x) => [Math.min(dringend(x.w), 3) + Math.random() * 0.6 + (gemeistert(x.w) ? 0 : 0.2), x]).sort((p, q) => q[0] - p[0]).map((p) => p[1]);
         function vermerk(w, richtig) {
-          const s = stand(w);
-          if (richtig) { s.ok++; if (s.offen && s.ok >= 2) s.offen = false; }
-          else { s.ok = 0; s.f++; s.offen = true; }
+          const s = stand(w), h = heuteNr();
+          if (richtig) { s.ok++; if (s.offen && s.ok >= 2) s.offen = false; if (!s.tag || s.tag < h) s.fach = Math.min(5, (s.fach || 0) + 1); }
+          else { s.ok = 0; s.f++; s.offen = true; s.fach = 1; }
+          s.tag = h;
           standSpeichern();
         }
 
@@ -339,7 +353,9 @@
           const r = rekord()[rekSchluessel()];
           $("rekord").textContent = r ? (E.modus === "paare" ? `🏆 deine schnellste Zeit (${E.sprache.toUpperCase()}): ${r} s` : `🏆 dein Rekord (${E.sprache.toUpperCase()}): ${r} Punkte`) : "";
           const alle = D[E.sprache], gm = alle.filter((x) => gemeistert(x.w)).length;
-          $("fortText").textContent = `🌱 gemeistert: ${gm} von ${alle.length} Wörtern (${E.sprache === "de" ? "Deutsch" : "English"})`;
+          const fae = alle.filter((x) => faellig(x.w)).length;
+          $("fortText").textContent = `🌱 gemeistert: ${gm} von ${alle.length} Wörtern (${E.sprache === "de" ? "Deutsch" : "English"})` +
+            (fae ? ` · 🔁 heute zur Wiederholung: ${fae} – sie kommen zuerst dran` : "");
           $("fortBalken").style.width = (100 * gm / alle.length) + "%";
           if (liste) tabelleZeigen();
           wortDesTages();
@@ -405,8 +421,8 @@
 
         function startQuiz(nurFehler) {
           let quelle = nurFehler ? D[E.sprache].filter((x) => istOffen(x.w)) : auswahl();
-          // noch nicht gemeisterte Wörter kommen öfter dran
-          quelle = misch(quelle).sort((a, b) => (gemeistert(a.w) ? 1 : 0) - (gemeistert(b.w) ? 1 : 0) + (Math.random() - 0.5) * 0.8);
+          // fällige und noch nicht gemeisterte Wörter kommen zuerst (Wiederholung nach Abständen)
+          quelle = nachDringlichkeit(quelle);
           const n = nurFehler ? quelle.length : +E.laenge;
           runde = quelle.map(baueFrage).filter(Boolean).slice(0, n);
           if (!runde.length) return;
@@ -614,7 +630,7 @@
           pTyp = E.art === "mix" ? (Math.random() < 0.5 ? "syn" : "ant") : E.art;
           // fünf Wörter, deren Partner sich nicht gegenseitig stören
           const gewaehlt = [], benutzt = new Set();
-          for (const x of misch(auswahl().filter((y) => y[pTyp].length))) {
+          for (const x of nachDringlichkeit(auswahl().filter((y) => y[pTyp].length))) {
             if (gewaehlt.length >= PAAR_ZAHL) break;
             const p = misch(x[pTyp])[0];
             const alle = [x.w, p, ...verwandt(x.w), ...verwandt(p)].map((s) => s.toLowerCase());

@@ -5,6 +5,7 @@
 // 2026-12-06 · +9 Wörter (das Wetter, Alltag): DE 128, EN 95
 // 2026-12-07 · +10 Wörter (das Auto, Alltag): DE 135, EN 98
 // 2026-12-08 · +9 Wörter (Alltag, das Wetter, das Haus) und das Feld bsp: DE 139, EN 103
+// 2026-12-09 · +10 Wörter (die Elektrotechnik, das Wetter, Alltag); „rarely“ in die englische Liste verschoben: DE 145, EN 107
 //   bsp – Beispielsatz für den Lückensatz; das Wort steht zwischen *Sternchen*. Der Satz muss mit jedem Synonym und Gegenteil passen.
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
@@ -62,6 +63,8 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "losfahren", ru: "отъезжать, трогаться", syn: ["abfahren", "starten"], ant: ["anhalten", "ankommen"], hin: "trennbares Verb: Wir fahren um 8 Uhr los." },
   { wa: "v", st: 1, w: "schließen", ru: "закрывать", syn: ["zumachen"], ant: ["öffnen", "aufmachen"], hin: "zumachen = umgangssprachlich, trennbar: Ich mache das Fenster zu.", bsp: "Kannst du bitte das Fenster *schließen*?" },
   { wa: "v", st: 1, w: "ankommen", ru: "прибывать", syn: ["eintreffen"], ant: ["abfahren"], hin: "trennbares Verb: Der Zug kommt um sechs an.", bsp: "Der Zug soll um sechs Uhr *ankommen*." },
+  { wa: "v", st: 2, w: "erhöhen", ru: "повышать", syn: ["steigern", "anheben"], ant: ["senken"], hin: "oft bei Preisen und der Miete", bsp: "Der Vermieter will die Miete *erhöhen*." },
+  { wa: "v", st: 1, w: "anziehen", ru: "надевать", syn: [], ant: ["ausziehen"], hin: "trennbares Verb: Ich ziehe die Jacke an.", bsp: "Ich muss noch die Jacke *anziehen*." },
 
   // ---------- die Adjektive ----------
   { wa: "a", st: 1, w: "schnell", ru: "быстрый", syn: ["rasch", "flink", "zügig"], ant: ["langsam"], bsp: "Er läuft *schnell* nach Hause." },
@@ -115,6 +118,9 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "eng", ru: "узкий, тесный", syn: ["schmal"], ant: ["breit", "weit"], hin: "eng = auch zu klein (die Hose ist eng); schmal = nicht breit (die Straße)" },
   { wa: "a", st: 1, w: "langsam", ru: "медленный, медленно", syn: ["gemächlich"], ant: ["schnell", "rasch"], hin: "gemächlich = ruhig und ohne Eile (gehoben)" },
   { wa: "a", st: 1, w: "dunkel", ru: "тёмный", syn: ["finster"], ant: ["hell"], hin: "das Wetter: Im Winter wird es früh dunkel.", bsp: "Im Winter ist es früh *dunkel*." },
+  { wa: "a", st: 1, w: "faul", ru: "ленивый; гнилой", syn: ["träge"], ant: ["fleißig"], hin: "faul heißt auch: verdorben (faules Obst)", bsp: "Mein Kater ist sehr *faul*." },
+  { wa: "a", st: 1, w: "billig", ru: "дешёвый", syn: ["preiswert", "günstig"], ant: ["teuer"], hin: "billig klingt oft abwertend – freundlicher: günstig", bsp: "Das Brot ist hier *billig*." },
+  { wa: "a", st: 1, w: "windig", ru: "ветреный", syn: [], ant: ["windstill"], hin: "das Wetter: der Wind → windig", bsp: "Heute ist es sehr *windig*." },
 
   // ---------- die Nomen (immer mit Artikel) ----------
   { wa: "n", st: 1, w: "der Arzt", ru: "врач", syn: ["der Doktor", "der Mediziner"], ant: [], bsp: "*Der Arzt* kommt um zehn Uhr." },
@@ -151,6 +157,8 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "der Sturm", ru: "буря, шторм", syn: ["das Unwetter"], ant: ["die Windstille"], hin: "das Wetter: der Sturm → stürmisch" },
   { wa: "n", st: 1, w: "die Geschwindigkeit", ru: "скорость", syn: ["das Tempo"], ant: [], hin: "das Auto: die Höchstgeschwindigkeit = das Tempolimit" },
   { wa: "n", st: 1, w: "der Ausgang", ru: "выход", syn: [], ant: ["der Eingang"], hin: "die Ausfahrt = der Ausgang für Autos" },
+  { wa: "n", st: 1, w: "der Strom", ru: "электрический ток, электричество", syn: ["die Elektrizität"], ant: [], hin: "die Elektrotechnik; der Strom heißt auch: ein großer Fluss", bsp: "*Der Strom* ist teuer geworden." },
+  { wa: "n", st: 1, w: "die Ruhe", ru: "покой, тишина", syn: ["die Stille"], ant: ["der Lärm", "die Unruhe"], hin: "Ruhe, bitte! = Seid bitte still!", bsp: "*Die Ruhe* im Wald tut gut." },
 
   // ---------- andere Wörter (die Adverbien usw.) ----------
   { wa: "x", st: 1, w: "oft", ru: "часто", syn: ["häufig", "öfters"], ant: ["selten", "nie"], bsp: "Ich trinke *oft* Tee." },
@@ -164,8 +172,7 @@ window.SYNONYME = {
   { wa: "x", st: 1, w: "sofort", ru: "сразу", syn: ["gleich", "sogleich"], ant: ["später"], bsp: "Komm bitte *sofort*!" },
   { wa: "x", st: 1, w: "gern", ru: "охотно", syn: ["mit Vergnügen"], ant: ["ungern"] },
   { wa: "x", st: 1, w: "manchmal", ru: "иногда", syn: ["ab und zu", "gelegentlich"], ant: [] },
-  { wa: "x", st: 2, w: "bald", ru: "скоро", syn: ["demnächst", "in Kürze"], ant: [] },
-  { wa: "x", st: 1, w: "rarely", ru: "редко", syn: ["seldom"], ant: ["often", "frequently"], hin: "steht vor dem Verb: I rarely drink coffee.", bsp: "I *rarely* drink coffee." }
+  { wa: "x", st: 2, w: "bald", ru: "скоро", syn: ["demnächst", "in Kürze"], ant: [] }
  ],
 
  en: [
@@ -200,6 +207,8 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "brake", ru: "тормозить", syn: ["slow down"], ant: ["accelerate", "speed up"], hin: "Achtung: brake (bremsen) und break (brechen) klingen gleich" },
   { wa: "v", st: 1, w: "close", ru: "закрывать", syn: ["shut"], ant: ["open"], hin: "close [klouz] = schließen; close [klous] = nah – gleich geschrieben, anders gesprochen", bsp: "Please *close* the window." },
   { wa: "v", st: 1, w: "arrive", ru: "прибывать", syn: ["come"], ant: ["leave", "depart"], hin: "arrive at (Ort) / arrive in (Stadt, Land)", bsp: "The train will *arrive* at six." },
+  { wa: "v", st: 1, w: "lend", ru: "давать взаймы", syn: [], ant: ["borrow"], hin: "lend = (ver)leihen, geben · borrow = sich leihen, nehmen" },
+  { wa: "v", st: 1, w: "turn off", ru: "выключать", syn: ["switch off"], ant: ["turn on", "switch on"], hin: "die Elektrotechnik; phrasal verb: turn the light off", bsp: "Please *turn off* the light." },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"], bsp: "Their house is *big*." },
@@ -267,6 +276,7 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "the shop", ru: "магазин", syn: ["the store"], ant: [], hin: "shop = britisch, store = amerikanisch" },
   { wa: "n", st: 1, w: "the exit", ru: "выход; съезд (с трассы)", syn: ["the way out"], ant: ["the entrance", "the way in"], hin: "das Auto: exit = auch die Ausfahrt auf der Autobahn" },
   { wa: "n", st: 1, w: "the flat", ru: "квартира", syn: ["the apartment"], ant: [], hin: "das Haus: flat = britisch, apartment = amerikanisch", bsp: "*The flat* is small but cosy." },
+  { wa: "n", st: 2, w: "the power cut", ru: "отключение электричества", syn: ["the power failure", "the blackout"], ant: [], hin: "britisch; amerikanisch: the power outage", bsp: "*The power cut* lasted two hours." },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"], bsp: "I *often* drink tea." },
@@ -278,6 +288,7 @@ window.SYNONYME = {
   { wa: "x", st: 1, w: "together", ru: "вместе", syn: ["jointly"], ant: ["alone", "apart"] },
   { wa: "x", st: 1, w: "immediately", ru: "немедленно", syn: ["at once", "right away"], ant: ["later"], bsp: "Please come *immediately*!" },
   { wa: "x", st: 1, w: "quickly", ru: "быстро", syn: ["rapidly", "fast"], ant: ["slowly"], hin: "fast ist auch ein Adverb: He runs fast.", bsp: "He ran home *quickly*." },
-  { wa: "x", st: 2, w: "soon", ru: "скоро", syn: ["shortly"], ant: [] }
+  { wa: "x", st: 2, w: "soon", ru: "скоро", syn: ["shortly"], ant: [] },
+  { wa: "x", st: 1, w: "rarely", ru: "редко", syn: ["seldom"], ant: ["often", "frequently"], hin: "steht vor dem Verb: I rarely drink coffee.", bsp: "I *rarely* drink coffee." }
  ]
 };
