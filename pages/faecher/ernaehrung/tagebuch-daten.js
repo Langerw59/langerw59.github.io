@@ -118,6 +118,6 @@ window.Q_TAGEBUCH = [
       { name: "das Schwarzbrot", menge: "1 Scheibe (≈ 50 g)", g: 50, kh: 20, eiw: 3, fett: 1, kcal: 105 },
       { name: "der Brennnesseltee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
-    notiz: "Uhrzeit ungefähr. Der Schlaf: gut; ca. 1 Uhr von der Katze geweckt (in den Keller gebracht), danach gut geschlafen. Vorige Nacht sehr schlecht. Das Befinden: gut, normaler Stuhlgang, keine Blähungen. Am 08.12. Sodbrennen nach 4 Prjaniki – 2 leichte Tabletten genommen. / Сон хороший; самочувствие хорошее, без вздутия. 08.12 изжога после 4 пряников."
+    notiz: "Uhrzeit ungefähr. Der Schlaf: gut; ca. 1 Uhr von der Katze geweckt (in den Keller gebracht), danach gut geschlafen. Vorige Nacht sehr schlecht. Das Befinden: gut, normaler Stuhlgang, keine Blähungen. Am 08.12. Sodbrennen nach 4 Prjaniki – 2 leichte Tabletten genommen. / Сон хороший; самочувствие хорошее, без вздутия. 08.12 изжога после 4 пряников. Beobachtung: der Borschtsch mit Sauerkraut (+ etwas Rotkohl) → sehr gute Verdauung, normaler Stuhlgang – öfter essen! / Борщ на квашеной капусте – отличное пищеварение, есть почаще."
   }
 ];
