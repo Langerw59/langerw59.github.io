@@ -1917,5 +1917,44 @@ window.GRAMMATIK = {
       ],
       merke: "Präfixverb = neues Wort → als Ganzes lernen · betonte Vorsilbe (an, ab, auf, vor …) → ans Satzende: Was hast du vor? · be-, ver-, er-, ent- … → bleibt dran, kein ge- · beim Zuhören immer auf das Satzende warten!"
     }
+    ,{
+      // 2026-12-09: mit Claude – Anlass: „obwohl ich habe gearbeitet“ ✗, „alles, was habe ich falsch gesagt“ ✗, deswegen/deshalb
+      id: "de-nebensatz-relativsatz-deshalb",
+      thema: "satz",
+      sprache: "de",
+      datum: "2026-12-09",
+      titel: "der Nebensatz und der Relativsatz (das Verb am Ende) – und deshalb / deswegen (das Verb an 2. Stelle)",
+      titel_ru: "придаточное и определительное придаточное (глагол в конце) – и deshalb / deswegen (глагол на 2-м месте)",
+      formel: "weil / obwohl / dass / wenn / ob … → das finite Verb ans ENDE: …, obwohl ich mit dem Kopf gearbeitet HABE · deshalb / deswegen → das finite Verb an 2. Stelle: Deshalb MÖCHTE ich …",
+      erklaerung: [
+        "ОБЩЕЕ ПОНЯТИЕ. der Nebensatz (придаточное предложение) – это предложение, которое само по себе не стоит, а «висит» на главном (der Hauptsatz). Главный признак немецкого придаточного: личная форма глагола (das finite Verb) стоит В САМОМ КОНЦЕ. Это называется die Verbletztstellung. Придаточное всегда отделяется запятой (das Komma). ✗ …, obwohl ich habe mein ganzes Leben gearbeitet. ✓ …, obwohl ich mein ganzes Leben lang gearbeitet habe.",
+        "der Relativsatz – это НЕ что-то другое, а ОДИН ИЗ ВИДОВ придаточного (der Nebensatz). Значит, и в нём глагол в конце. Разница только в том, ЧЕМ он начинается и К ЧЕМУ относится. По-русски: das Relativpronomen = «который / что». Relativsatz поясняет слово перед ним – das Bezugswort: der Mann, DER dort steht (der Mann = das Bezugswort) · das Auto, DAS ich gekauft habe · alles, WAS ich falsch gesagt habe (alles = das Bezugswort).",
+        "ТРИ ГЛАВНЫХ ВИДА ПРИДАТОЧНОГО. 1) der Konjunktionalsatz – начинается с союза (die Konjunktion): weil, obwohl, dass, wenn, als, damit: …, weil ich müde bin. 2) der Relativsatz – начинается с относительного местоимения (das Relativpronomen: der, die, das, welcher; после alles, nichts, etwas, das – was): …, das ich gekauft habe. 3) der indirekte Fragesatz (косвенный вопрос) – начинается с вопросительного слова или ob: Ich weiß nicht, ob er kommt. · Sag mir, was ich falsch gesagt habe. Во всех трёх глагол – в конце.",
+        "КАК РАЗЛИЧИТЬ «was». Was habe ich falsch gesagt? – обычный вопрос, глагол на 2-м месте (die Verbzweitstellung). Sag mir, was ich falsch gesagt habe. – косвенный вопрос (der indirekte Fragesatz), глагол в конце. Korrigiere alles, was ich falsch gesagt habe. – Relativsatz: «was» относится к слову alles. Для порядка слов разницы нет: в обоих придаточных глагол в конце.",
+        "deshalb и deswegen – это НЕ союзы, а наречия (das Konjunktionaladverb, ср. das Umstandswort). Они стоят ВНУТРИ главного предложения и занимают 1-е место (das Vorfeld). Значит, глагол сразу за ними – на 2-м месте (die Verbzweitstellung), а подлежащее уходит за глагол: Deshalb MÖCHTE ich … · Deswegen GEHE ich … Ошибка: ✗ Deswegen ab und zu möchte ich … – на первом месте может стоять только ОДИН член предложения (das Satzglied).",
+        "СРАВНЕНИЕ weil ↔ deshalb (одна мысль – два порядка слов): Ich gehe schlafen, WEIL ich müde BIN. (weil – союз → глагол в конце) · Ich bin müde, DESHALB GEHE ich schlafen. (deshalb – наречие → глагол на 2-м месте). Правило: weil = «потому что» (причина), deshalb / deswegen = «поэтому» (следствие).",
+        "deshalb ИЛИ deswegen? По смыслу это одно и то же – «поэтому», оба правильны, ошибки нет. deswegen = des + wegen («из-за этого»; wegen + der Genitiv: wegen des Regens). deshalb = des + halb (старое halb/halben = «ради, по причине», ср. сегодняшнее meinethalben, krankheitshalber). Оттенок: deswegen чуть разговорнее и чаще звучит в устной речи; deshalb нейтральнее, чаще в письменной. Синонимы: darum, daher (daher – чуть более книжное, «отсюда»). Можно спокойно говорить deswegen – только с глаголом сразу после него."
+      ],
+      tabelle: {
+        kopf: ["Art · вид", "das Einleitewort · чем начинается", "das Beispiel", "по-русски"],
+        sprechen: false,
+        zeilen: [
+          ["der Hauptsatz", "–", "Ich habe mit dem Kopf gearbeitet.", "Я работал головой. (глагол на 2-м месте)"],
+          ["der Konjunktionalsatz", "obwohl (die Konjunktion)", "…, obwohl ich mit dem Kopf gearbeitet habe.", "…, хотя я работал головой."],
+          ["der Relativsatz", "was (das Relativpronomen) → alles", "Korrigiere alles, was ich falsch gesagt habe.", "Исправь всё, что я сказал неправильно."],
+          ["der Relativsatz", "die (das Relativpronomen) → die Garage", "Das ist die Garage, die ich nutzen möchte.", "Это гараж, который я хочу использовать."],
+          ["der indirekte Fragesatz", "wie (das Fragewort)", "Ich weiß nicht, wie ich das nutzen kann.", "Я не знаю, как я могу это использовать."],
+          ["der Hauptsatz + deshalb", "deshalb (das Konjunktionaladverb)", "Deshalb möchte ich ab und zu etwas mit den Händen machen.", "Поэтому я иногда хочу что-то делать руками. (глагол на 2-м месте!)"]
+        ]
+      },
+      beispiele: [
+        { de: "Ich kann handwerklich arbeiten, obwohl ich mein ganzes Leben lang mit dem Kopf gearbeitet habe.", en: "I can do manual work, although I have worked with my head all my life.", ru: "Я могу работать руками, хотя всю жизнь работал головой.", hinweis: "obwohl → habe ans Ende" },
+        { de: "Deswegen möchte ich ab und zu etwas mit den Händen machen.", en: "That's why I want to do something with my hands now and then.", ru: "Поэтому я иногда хочу что-то делать руками.", hinweis: "deswegen = Position 1 → möchte = Position 2" },
+        { de: "Korrigiere bitte alles, was ich falsch gesagt habe.", en: "Please correct everything I said wrong.", ru: "Исправь, пожалуйста, всё, что я сказал неправильно.", hinweis: "der Relativsatz: was → alles" },
+        { de: "Ich bin müde, deshalb gehe ich schlafen.", en: "I'm tired, so I'm going to bed.", ru: "Я устал, поэтому иду спать.", hinweis: "deshalb → Verbzweitstellung" },
+        { de: "Ich gehe schlafen, weil ich müde bin.", en: "I'm going to bed because I'm tired.", ru: "Я иду спать, потому что устал.", hinweis: "weil → Verbletztstellung" }
+      ],
+      merke: "weil, obwohl, dass, wenn, ob, was, der/die/das (который) → das Verb ans ENDE (der Nebensatz; der Relativsatz ist eine Art Nebensatz) · deshalb / deswegen / darum (поэтому) → das Verb an 2. STELLE · ¹ Gleichbedeutend: der Nebensatz = der Gliedsatz ≈ придаточное; die Verbletztstellung = die Endstellung des Verbs; der Relativsatz ≈ определительное придаточное"
+    }
   ]
 };
