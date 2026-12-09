@@ -1859,6 +1859,63 @@ window.GRAMMATIK = {
         { en: "I hurt my hand.", de: "Ich habe mir die Hand verletzt.", ru: "Я поранил руку.", hinweis: "Past Simple: hurt – hurt – hurt; die Hand" }
       ],
       merke: "it hurts = es tut weh: hurt ist das Vollverb → kein is! is nur vor dem Adjektiv (it is painful) oder vor -ing (it is hurting). Ein Satz – ein finites Verb: it is hurts ✗"
+    },
+    {
+      // 2026-12-09: mit Claude – Anlass: vorhaben („Was hast du vor?“), angeben, vergeben, abgeben
+      id: "de-vorsilben-sinn",
+      thema: "verb",
+      sprache: "de",
+      datum: "2026-12-09",
+      titel: "ein Verb – viele Vorsilben: geben, angeben, abgeben, vergeben … und haben → vorhaben",
+      titel_ru: "один глагол – много приставок: как приставка меняет смысл (и почему всё путается)",
+      formel: "die Vorsilbe + das Grundverb = ein NEUES Wort: haben (иметь) → vorhaben (намереваться) · betont = trennbar (ANgeben → gab … an), unbetont = untrennbar (verGEben → vergab)",
+      erklaerung: [
+        "ПОЧЕМУ ПУТАЕТСЯ. Немецкий строит десятки глаголов из одного корня: geben → angeben, abgeben, aufgeben, ausgeben, vergeben … Смысл нового слова часто НЕ складывается из частей: vergeben – не «раздать», а «простить». Поэтому каждый глагол с приставкой (das Präfixverb / das Partikelverb) надо учить как отдельное слово – как в русском: «дать», «сдать», «предать», «издать» – тоже совсем разные слова.",
+        "КАК УЗНАТЬ: ОТДЕЛЯЕТСЯ ИЛИ НЕТ. 1) По ударению: ударная приставка отделяется (das trennbare Verb): ANgeben → Er gibt immer an. Безударная – нет (das untrennbare Verb): verGEben → Ich vergebe dir. 2) По самой приставке: be-, ge-, er-, ver-, zer-, ent-, emp-, miss- – НИКОГДА не отделяются; an-, ab-, auf-, aus-, ein-, mit-, nach-, vor-, zu-, weg-, zurück- – ВСЕГДА отделяются.",
+        "ПРИСТАВКА УХОДИТ В КОНЕЦ. У отделяемого глагола личная форма (das finite Verb) стоит на 2-м месте, а приставка – в самом конце предложения. Вместе они образуют рамку – die Satzklammer: Was HAST du heute Abend VOR? Поэтому совет: слушая или читая, всегда ждите конца предложения – там может стоять приставка, которая меняет весь смысл. «Was hast du …» – ещё не понятно; «… vor?» – «что ты собираешься делать?».",
+        "PARTIZIP II И zu. Отделяемый: ge- и zu встают ВНУТРЬ: angegeben, vorgehabt; anzugeben, vorzuhaben. Неотделяемый: без ge-, zu стоит отдельно: vergeben (Partizip II = как инфинитив!), zu vergeben.",
+        "ДВУЛИКИЕ ПРИСТАВКИ. über-, um-, durch-, unter-, wieder- бывают и такими, и такими – и смысл тогда разный: UMfahren (отделяемый) = сбить машиной: Er fährt den Baum um. – umFAHren (неотделяемый) = объехать: Er umfährt den Stau. Ударение решает всё.",
+        "АНГЛИЙСКАЯ ПАРАЛЛЕЛЬ. В английском то же самое делают фразовые глаголы (das Phrasal Verb): aufgeben = give up, nachgeben = give in, zurückgeben = give back, ausgeben ≈ spend. Немецкое vor-haben ≈ английское to have in mind / to plan. (См. правило «das Phrasal Verb».)"
+      ],
+      tabellen: [
+      {
+        titel: "die Familie „geben“ / семья глагола geben",
+        kopf: ["das Verb", "trennbar?", "по-русски", "das Beispiel"],
+        sprechen: 3,
+        zeilen: [
+          ["geben", "–", "давать", "Gib mir bitte das Brot."],
+          ["angeben", "ja: ANgeben", "1) хвастаться 2) указывать (данные)", "Er gibt mit seinem Auto an. · Geben Sie Ihren Namen an."],
+          ["abgeben", "ja: ABgeben", "сдавать, отдавать", "Ich gebe die Hausaufgaben ab."],
+          ["aufgeben", "ja: AUFgeben", "1) сдаваться, бросать 2) отправлять (посылку)", "Gib nicht auf! · Ich gebe das Paket auf."],
+          ["ausgeben", "ja: AUSgeben", "тратить (деньги)", "Wir geben zu viel Geld aus."],
+          ["eingeben", "ja: EINgeben", "вводить (ПИН, текст)", "Bitte geben Sie die PIN ein."],
+          ["nachgeben", "ja: NACHgeben", "уступать", "Der Klügere gibt nach."],
+          ["zugeben", "ja: ZUgeben", "признавать (вину)", "Er gibt seinen Fehler zu."],
+          ["vergeben", "nein: verGEben", "1) прощать 2) присуждать", "Ich vergebe dir. · Der Preis wird vergeben."],
+          ["ergeben", "nein: erGEben", "давать в итоге; sich ergeben – сдаться", "Zwei mal drei ergibt sechs."],
+          ["umgeben", "nein: umGEben", "окружать", "Das Haus ist von Bäumen umgeben."]
+        ]
+      },
+      {
+        titel: "die Familie „haben“ / семья глагола haben",
+        kopf: ["das Verb", "trennbar?", "по-русски", "das Beispiel"],
+        sprechen: 3,
+        zeilen: [
+          ["haben", "–", "иметь", "Ich habe ein Auto."],
+          ["vorhaben", "ja: VORhaben", "намереваться, собираться", "Was hast du heute vor?"],
+          ["anhaben", "ja: ANhaben", "быть одетым во что-то", "Was hast du heute an?"],
+          ["aufhaben", "ja: AUFhaben", "1) быть открытым (магазин) 2) задано на дом", "Hat die Apotheke noch auf? · Was habt ihr heute auf?"],
+          ["dabeihaben", "ja: daBEIhaben", "иметь при себе", "Hast du deinen Ausweis dabei?"]
+        ]
+      }
+      ],
+      beispiele: [
+        { de: "Was hast du heute Abend vor?", en: "What are you doing tonight? / What are you up to?", ru: "Что ты собираешься делать вечером?", hinweis: "hast … vor = die Satzklammer" },
+        { de: "Ich habe vor, morgen nach Krefeld zu fahren.", en: "I plan to go to Krefeld tomorrow.", ru: "Я собираюсь завтра поехать в Крефельд.", hinweis: "vorhaben + zu + der Infinitiv" },
+        { de: "Er gibt immer mit seinem Auto an.", en: "He always shows off his car.", ru: "Он всегда хвастается своей машиной.", hinweis: "angeben (trennbar): an ans Ende" },
+        { de: "Ich habe dir schon lange vergeben.", en: "I forgave you long ago.", ru: "Я давно тебя простил.", hinweis: "vergeben (untrennbar): kein ge-" }
+      ],
+      merke: "Präfixverb = neues Wort → als Ganzes lernen · betonte Vorsilbe (an, ab, auf, vor …) → ans Satzende: Was hast du vor? · be-, ver-, er-, ent- … → bleibt dran, kein ge- · beim Zuhören immer auf das Satzende warten!"
     }
   ]
 };

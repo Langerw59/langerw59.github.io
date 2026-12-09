@@ -25,6 +25,7 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "mieten", ru: "снимать (жильё)", syn: ["pachten"], ant: ["vermieten"], hin: "ver- dreht die Richtung um: mieten ↔ vermieten" },
   { wa: "v", st: 1, w: "kaufen", ru: "покупать", syn: ["erwerben", "besorgen"], ant: ["verkaufen"], bsp: "Ich möchte heute Brot *kaufen*." },
   { wa: "v", st: 1, w: "leihen", ru: "брать / давать взаймы", syn: ["borgen", "ausleihen"], ant: ["zurückgeben"], hin: "leihen ist stark (lieh – geliehen), borgen ist schwach (borgte – geborgt); borgen ≈ engl. to borrow", bsp: "Kannst du mir dein Fahrrad *leihen*?" },
+  { wa: "v", st: 1, w: "vorhaben", ru: "собираться, намереваться", syn: ["planen", "beabsichtigen", "sich vornehmen"], ant: [], hin: "trennbar: Was hast du heute vor? – vor steht am Satzende" },
   { wa: "v", st: 1, w: "anfangen", ru: "начинать", syn: ["beginnen", "starten"], ant: ["aufhören", "beenden"] },
   { wa: "v", st: 1, w: "sagen", ru: "сказать", syn: ["sprechen", "äußern", "mitteilen"], ant: ["schweigen"] },
   { wa: "v", st: 1, w: "lachen", ru: "смеяться", syn: ["kichern", "grinsen"], ant: ["weinen"], bsp: "Das Baby beginnt zu *lachen*." },

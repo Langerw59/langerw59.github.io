@@ -74,4 +74,8 @@ window.GRAMMATIK_SYNONYME = [
   ,{ namen: "V2 = das Präteritum = past simple = die 2. Form", ru: "вторая форма глагола", such: ["V2"] }
   // 2026-12-08
   ,{ namen: "das Kopulaverb = die Kopula = das Bindeverb ≈ linking verb (sein / to be + das Adjektiv)", ru: "глагол-связка", such: ["Kopulaverb", "Kopula", "Bindeverb", "linking verb"] }
+  // 2026-12-09
+  ,{ namen: "das trennbare Verb = das Partikelverb ≈ unfest zusammengesetztes Verb (an-, ab-, vor- …)", ru: "глагол с отделяемой приставкой", such: ["trennbare Verb", "trennbaren Verb", "Partikelverb"] }
+  ,{ namen: "das untrennbare Verb = das Präfixverb (im engeren Sinn) ≈ fest zusammengesetztes Verb (be-, ver-, er- …)", ru: "глагол с неотделяемой приставкой", such: ["untrennbare Verb", "untrennbaren Verb", "Präfixverb"] }
+  ,{ namen: "die Satzklammer = die Verbklammer (das finite Verb … der Rest am Ende)", ru: "рамочная конструкция", such: ["Satzklammer", "Verbklammer"] }
 ];

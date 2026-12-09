@@ -39,14 +39,26 @@
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
   }
 
+  // 2026-12-09: Fehler behoben – Deutsch wurde mit englischer Stimme gelesen (Synonym-Spiel).
+  // Grund: getVoices() ist beim ersten Mal oft noch leer → Browser nahm seine Standardstimme (Englisch).
+  // Jetzt: über den TTSManager (wartet auf die Stimmen, nimmt die in ⚙️ gewählte deutsche Stimme).
+  // RU: немецкий читался английским голосом – теперь ждём список голосов и берём немецкий.
   function geraeteStimme(text, lang) {
     if (!('speechSynthesis' in window)) return;
+    if (window.TTSManager && typeof window.TTSManager.speak === 'function') {
+      try { window.TTSManager.speak(text, lang === 'en' ? 'en' : 'de', { rate: 0.95 * faktor() }); return; } catch (e) {}
+    }
     try {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang === 'en' ? 'en-GB' : 'de-DE';
       u.rate = 0.95 * faktor();
       const v = window.speechSynthesis.getVoices().find(x => (lang === 'en' ? /^en/i : /^de/i).test(x.lang));
       if (v) u.voice = v;
+      else if (window.speechSynthesis.getVoices().length === 0) {
+        // Stimmen noch nicht geladen → kurz warten und dann mit der richtigen Sprache sprechen
+        window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.onvoiceschanged = null; geraeteStimme(text, lang); };
+        return;
+      }
       window.speechSynthesis.speak(u);
     } catch (e) {}
   }

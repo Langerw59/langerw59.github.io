@@ -606,5 +606,37 @@ window.GLOSSAR_DE = [
           ["Das Spiel hat mich gefesselt.", "Игра меня захватила (приковала)."],
           ["Die Polizei fesselte den Dieb.", "Полиция связала вора (буквальное значение)."]],
     en: "gripping [ˈɡrɪpɪŋ], fascinating, captivating"
+  },
+  {
+    w: "bejahrt", wa: "adj",
+    k: ["bejahrt", "bejahrte", "bejahrten", "bejahrter", "betagt", "hochbetagt"],
+    sag: "bejahrt. ein bejahrter Herr",
+    aus: "be-JAHRT [bəˈjaːɐ̯t]",
+    de: "alt, in hohem Alter (von Menschen, auch Tieren). Gehoben und etwas veraltet – heute sagt man meist „älter“, „alt“ oder „betagt“. Gebaut wie ein Partizip II: be- + das Jahr + -t = „mit (vielen) Jahren versehen“.",
+    ru: "пожилой, преклонных лет, в летах (устар., книжн.)",
+    h: "germ",
+    her: "Германское слово: приставка be- («снабдить чем-то») + das Jahr + -t – как Partizip II от старого глагола bejahren. Буквально «снабжённый годами». Так же построены: bebrillt (в очках), bewaldet (покрытый лесом), beleibt (тучный ← der Leib).",
+    ver: "DE das Jahr, jährlich, betagt (← der Tag), bebrillt, bewaldet · EN year (родня das Jahr!) · RU –",
+    tip: "Gleiche Bedeutung: bejahrt ≈ betagt ≈ alt ≈ (höflich) älter. Nicht verwechseln: bejaht (ohne r!) = mit „ja“ beantwortet, Partizip II von bejahen. In Büchern liest man bejahrt noch, im Gespräch klingt es altmodisch.",
+    bsp: [["Ein bejahrter Herr saß auf der Bank im Park.", "Пожилой господин сидел на скамейке в парке."],
+          ["Meine Mutter ist schon sehr betagt.", "Моя мать уже в очень преклонном возрасте. (обычнее, чем bejahrt)"]],
+    en: "aged [ˈeɪdʒɪd], elderly"
+  },
+  {
+    w: "vorhaben", wa: "v",
+    k: ["vorhaben", "hast vor", "hat vor", "habe vor", "vorgehabt", "das Vorhaben", "Vorhaben"],
+    sag: "vorhaben. Was hast du heute vor?",
+    aus: "VOR-ha-ben [ˈfoːɐ̯haːbn̩]",
+    de: "etwas planen, beabsichtigen. Das trennbare Verb: vor- geht im Satz ans Ende: Was hast du vor? Perfekt: Ich habe etwas vorgehabt. Mit zu + Infinitiv: Ich habe vor, morgen nach Krefeld zu fahren. Davon das Nomen: das Vorhaben (der Plan, das Projekt).",
+    ru: "намереваться, собираться (что-то сделать); das Vorhaben – намерение, план, проект",
+    h: "germ",
+    her: "vor «перед, вперёд» + haben «иметь». Буквально «иметь перед собой» – дело, которое лежит впереди. Тот же образ в русском «предстоит», в английском to have in mind, to plan ahead.",
+    ver: "DE das Vorhaben, vorstellen, vornehmen (sich etwas vornehmen – взять на себя, решить сделать), der Vorsatz · EN to have, to plan · RU –",
+    tip: "Gleiche Bedeutung: vorhaben ≈ planen ≈ beabsichtigen ≈ sich vornehmen. Achtung: haben allein = иметь, aber vor + haben = намереваться – die Vorsilbe ändert den Sinn ganz! Am Satzende auf „vor“ achten: Was hast du … vor? (die Satzklammer). Siehe die Grammatik: „ein Verb – viele Vorsilben“.",
+    bsp: [["Was hast du heute Abend vor?", "Что ты собираешься делать сегодня вечером?"],
+          ["Ich habe vor, im Sommer nach Italien zu fahren.", "Я собираюсь летом поехать в Италию."],
+          ["Das ist ein großes Vorhaben.", "Это большой проект (план)."]],
+    en: "to plan, to intend [ɪnˈtend]; What are you up to?",
+    gr: "de-vorsilben-sinn"
   }
 ];
