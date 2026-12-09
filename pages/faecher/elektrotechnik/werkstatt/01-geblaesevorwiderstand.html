@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Der Gebläsevorwiderstand – Die Werkstatt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-09: Werkstatt, Fall 1 – erstellt mit Claude. Werte im Rechenbeispiel vereinfacht (Motor als 1 Ω). -->
+    <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../et.css" />
+    <script src="../../../../core/js/core_init.js" defer></script>
+    <style>
+      .sp-svg { width: 100%; max-width: 560px; display: block; margin: 10px auto; }
+      .sp-svg text { font-family: sans-serif; fill: var(--text-main); font-size: 13px; }
+      .sp-svg .dr { stroke: var(--text-muted); stroke-width: 2.5; fill: none; }
+      .sp-svg .bt { stroke: var(--text-main); stroke-width: 2; fill: var(--bg-surface); }
+      .sp-svg .an { stroke: #cf222e; }
+      .sp-svg .an.bt { fill: #ffebe9; }
+      .sp-svg .kaputt { stroke-dasharray: 5 4; stroke: #9a6700; }
+      .sim-zeile { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+      .sim-zeile button { font-size: 1em; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+      .sim-zeile button.an { background: var(--accent); color: #fff; }
+      .sim-zeile select { font-size: 1em; padding: 6px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); }
+      .sim-info { text-align: center; font-size: 1.1em; min-height: 3em; }
+      .luefter { display: inline-block; font-size: 2.2em; }
+      @keyframes dreh { to { transform: rotate(360deg); } }
+      .tab { width: 100%; border-collapse: collapse; margin: 8px 0; }
+      .tab th, .tab td { border: 1px solid var(--border-subtle); padding: 6px; text-align: center; }
+      .tab th { background: var(--accent-soft); }
+      .ja { color: #1a7f37; font-weight: 700; } .nein { color: #cf222e; font-weight: 700; }
+      .spiel-box { border: 2px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+      .spiel-box button { font-size: 1em; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin: 3px; }
+      .spiel-box button.zweit { background: transparent; color: var(--accent); }
+      .mess-log { font-family: monospace; font-size: .95em; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px; min-height: 2em; white-space: pre-line; }
+      .punkte { text-align: right; color: var(--text-muted); font-size: .9em; }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="../index.html">Elektrotechnik</a> › <a href="index.html">Die Werkstatt</a> › Fall 1</p>
+        <h1>Das Gebläse läuft nur auf Stufe 4</h1>
+        <p class="hint-text">Вентилятор печки работает только на 4-й (максимальной) скорости. Одна из самых частых поломок в машине – и очень простая, если понимать схему.</p>
+
+        <div class="et-box">
+          <h3>📚 Das brauche ich dazu</h3>
+          <p><a href="../etage-1/03-ohmsches-gesetz.html">Lektion 3: das ohmsche Gesetz</a> · die Reihenschaltung (Lektion 5) · die Leistung P = I² · R (Lektion 6)<br />
+            <span class="hint-text">Здесь видно, зачем нужны эти уроки: без закона Ома эту поломку не понять.</span></p>
+        </div>
+
+        <p class="hint-text inhalt"><b>der Inhalt:</b>
+          <a href="#a1">1. Das Symptom</a> · <a href="#a2">2. Der Schaltplan</a> · <a href="#a3">3. Die Rechnung</a> ·
+          <a href="#a4">4. Die Simulation</a> · <a href="#a5">5. Das Messen</a> · <a href="#a6">6. Das Diagnose-Spiel</a> ·
+          <a href="#a7">7. Neuere Autos: die Gebläseendstufe</a> · <a href="#a8">8. Die Mechanik</a> · <a href="#a9">9. Die Aufgaben</a> · <a href="#a10">10. Die Wörter</a></p>
+
+        <!-- ===== 1 ===== -->
+        <h2 id="a1">1. Das Symptom</h2>
+        <p>Der Gebläseschalter hat die Stufen 0 – 1 – 2 – 3 – 4. Auf <b>Stufe 4</b> bläst es voll, auf <b>1, 2, 3</b> passiert <b>gar nichts</b>.
+          Oder: nur Stufe 1 geht nicht, alles andere geht.</p>
+        <p class="hint-text">Первый вопрос мастера: <b>какие</b> скорости работают, а какие нет? По этой «таблице симптомов» уже почти видно, где поломка.</p>
+
+        <!-- ===== 2 ===== -->
+        <h2 id="a2">2. Der Schaltplan</h2>
+        <p>Der Gebläsemotor ist ein Gleichstrommotor. Er dreht langsamer, wenn weniger Strom fließt.
+          Den Strom macht man kleiner mit <b>Widerständen in Reihe</b> zum Motor – dem <b>Gebläsevorwiderstand</b>
+          (ein kleines Bauteil mit 3 Widerständen und einer <b>Thermosicherung</b>).</p>
+        <ul>
+          <li><b>Stufe 1:</b> der Strom fließt durch R1 + R2 + R3 → der größte Widerstand → langsam</li>
+          <li><b>Stufe 2:</b> durch R2 + R3</li>
+          <li><b>Stufe 3:</b> nur durch R3</li>
+          <li><b>Stufe 4:</b> <b>direkt</b> zum Motor, an den Widerständen vorbei → volle Kraft</li>
+        </ul>
+
+        <svg class="sp-svg" id="plan" viewBox="0 0 520 370" aria-label="Schaltplan Gebläse">
+          <!-- Batterie -->
+          <g id="e-bat" data-st="1234">
+            <line class="dr" x1="40" y1="40" x2="40" y2="140" />
+            <line class="bt" x1="22" y1="140" x2="58" y2="140" style="stroke-width:3" />
+            <line class="bt" x1="30" y1="150" x2="50" y2="150" style="stroke-width:3" />
+            <line class="dr" x1="40" y1="150" x2="40" y2="345" />
+            <line class="dr" x1="40" y1="345" x2="330" y2="345" />
+          </g>
+          <text x="62" y="148">die Batterie 12 V</text>
+          <!-- Leitung zur Sicherung -->
+          <g data-st="1234" id="e-l1"><line class="dr" x1="40" y1="40" x2="90" y2="40" /></g>
+          <!-- Sicherung -->
+          <g id="e-fuse" data-st="1234"><rect class="bt" x="90" y="32" width="40" height="16" rx="3" /><line class="dr" x1="130" y1="40" x2="190" y2="40" /></g>
+          <text x="82" y="24">die Sicherung</text>
+          <!-- Schalter -->
+          <circle cx="190" cy="40" r="4" fill="var(--text-main)" />
+          <line id="hebel" x1="190" y1="40" x2="246" y2="80" stroke="var(--text-main)" stroke-width="3" />
+          <text x="150" y="70">der</text><text x="130" y="86">Gebläse-</text><text x="135" y="102">schalter</text>
+          <g font-size="13">
+            <circle cx="250" cy="80" r="4" fill="var(--text-main)" /><text x="240" y="74">1</text>
+            <circle cx="250" cy="130" r="4" fill="var(--text-main)" /><text x="240" y="124">2</text>
+            <circle cx="250" cy="180" r="4" fill="var(--text-main)" /><text x="240" y="174">3</text>
+            <circle cx="250" cy="265" r="4" fill="var(--text-main)" /><text x="240" y="259">4</text>
+          </g>
+          <!-- Kontaktleitungen -->
+          <g id="e-k1" data-st="1"><line class="dr" x1="254" y1="80" x2="330" y2="80" /></g>
+          <g id="e-k2" data-st="2"><line class="dr" x1="254" y1="130" x2="330" y2="130" /></g>
+          <g id="e-k3" data-st="3"><line class="dr" x1="254" y1="180" x2="330" y2="180" /></g>
+          <g id="e-k4" data-st="4"><line class="dr" x1="254" y1="265" x2="330" y2="265" /></g>
+          <!-- Widerstandspaket -->
+          <rect x="305" y="65" width="150" height="195" rx="8" fill="none" stroke="var(--accent)" stroke-dasharray="6 4" />
+          <text x="308" y="58" fill="var(--accent)">der Gebläsevorwiderstand</text>
+          <g id="e-r1" data-st="1"><rect class="bt" x="322" y="90" width="16" height="30" /><line class="dr" x1="330" y1="80" x2="330" y2="90" /><line class="dr" x1="330" y1="120" x2="330" y2="130" /></g>
+          <text x="345" y="110">R1 = 1,3 Ω</text>
+          <g id="e-r2" data-st="12"><rect class="bt" x="322" y="140" width="16" height="30" /><line class="dr" x1="330" y1="130" x2="330" y2="140" /><line class="dr" x1="330" y1="170" x2="330" y2="180" /></g>
+          <text x="345" y="160">R2 = 0,7 Ω</text>
+          <g id="e-r3" data-st="123"><rect class="bt" x="322" y="187" width="16" height="22" /><line class="dr" x1="330" y1="180" x2="330" y2="187" /><line class="dr" x1="330" y1="209" x2="330" y2="217" /></g>
+          <text x="345" y="203">R3 = 0,5 Ω</text>
+          <g id="e-ts" data-st="123"><rect class="bt" x="320" y="217" width="20" height="26" rx="10" /><line class="dr" x1="330" y1="243" x2="330" y2="265" /></g>
+          <text x="345" y="235">die Thermosicherung</text>
+          <!-- Motor -->
+          <g id="e-mot" data-st="1234"><line class="dr" x1="330" y1="265" x2="330" y2="282" /><circle class="bt" cx="330" cy="300" r="18" /><line class="dr" x1="330" y1="318" x2="330" y2="345" /></g>
+          <text x="324" y="305" font-weight="bold">M</text>
+          <text x="355" y="304">der Gebläsemotor</text>
+          <text x="355" y="320" font-size="11">(vereinfacht: 1 Ω)</text>
+          <text x="140" y="362" font-size="12">die Masse (−)</text>
+        </svg>
+        <p class="hint-text">Ток идёт: аккумулятор → предохранитель → переключатель → (сопротивления) → мотор → масса. На 4-й скорости ток идёт <b>мимо</b> сопротивлений и <b>мимо</b> термопредохранителя.
+          Поэтому, если сгорел термопредохранитель, работает <b>только 4-я</b>.</p>
+
+        <!-- ===== 3 ===== -->
+        <h2 id="a3">3. Die Rechnung – warum wird der Widerstand heiß?</h2>
+        <p>Vereinfacht nehmen wir den Motor als Widerstand von 1 Ω (ein echter Motor ist komplizierter – er erzeugt beim Drehen eine Gegenspannung).
+          Dann gilt die <b>Reihenschaltung</b>: R<sub>ges</sub> = R<sub>vor</sub> + R<sub>Motor</sub> und <b>I = U / R<sub>ges</sub></b>.</p>
+        <table class="tab">
+          <tr><th>die Stufe</th><th>R<sub>vor</sub></th><th>R<sub>ges</sub></th><th>I = 12 V / R<sub>ges</sub></th><th>P im Vorwiderstand = I² · R<sub>vor</sub></th></tr>
+          <tr><td>1</td><td>2,5 Ω</td><td>3,5 Ω</td><td>3,4 A</td><td>29 W</td></tr>
+          <tr><td>2</td><td>1,2 Ω</td><td>2,2 Ω</td><td>5,5 A</td><td>36 W</td></tr>
+          <tr><td>3</td><td>0,5 Ω</td><td>1,5 Ω</td><td>8,0 A</td><td>32 W</td></tr>
+          <tr><td>4</td><td>0 Ω</td><td>1,0 Ω</td><td>12 A</td><td>0 W</td></tr>
+        </table>
+        <div class="et-box">
+          <h3>Die Folge / вывод</h3>
+          <p>Im Vorwiderstand werden ca. <b>30 W</b> in Wärme umgewandelt – so viel wie ein kleiner Lötkolben!
+            Deshalb sitzt er <b>im Luftkanal</b>: die Luft vom Gebläse kühlt ihn. Wird der Motor schwergängig (das Lager, Laub im Kanal),
+            fließt mehr Strom, der Widerstand wird zu heiß – und <b>die Thermosicherung</b> schmilzt. Sie schützt vor einem Brand.</p>
+          <p class="hint-text">В сопротивлении «сгорает» около 30 Вт – как маленький паяльник. Поэтому оно стоит прямо в воздушном канале, его охлаждает поток воздуха.
+            Если мотор тяжело крутится (подшипник, листья), ток растёт, термопредохранитель плавится – это защита от пожара.</p>
+        </div>
+        <div class="et-box" style="border-left-color:#9a6700">
+          <h3>💡 Der Profi-Tipp</h3>
+          <p>Wenn die Thermosicherung durch ist, <b>war oft der Motor schuld</b> (schwergängiges Lager). Nur den Vorwiderstand tauschen → nach ein paar Wochen wieder kaputt.
+            Also: den Motor mit der Hand drehen – läuft er leicht und leise? Strom auf Stufe 4 messen – deutlich mehr als sonst?</p>
+          <p class="hint-text">Если сгорел термопредохранитель, часто виноват мотор. Поменяешь только сопротивление – через несколько недель опять сгорит. Проверить мотор: легко ли крутится рукой, не завышен ли ток.</p>
+        </div>
+
+        <!-- ===== 4 ===== -->
+        <h2 id="a4">4. Die Simulation</h2>
+        <p>Wähle eine Stufe und einen Fehler. Rot = hier fließt Strom.</p>
+        <div class="sim-zeile" id="simStufen">
+          <button type="button" data-s="0">0</button><button type="button" data-s="1">1</button><button type="button" data-s="2">2</button>
+          <button type="button" data-s="3">3</button><button type="button" data-s="4" class="an">4</button>
+        </div>
+        <div class="sim-zeile">
+          <label>der Fehler:
+            <select id="simFehler"></select>
+          </label>
+        </div>
+        <div class="sim-info"><span class="luefter" id="luefter">❄️</span><br /><span id="simText"></span></div>
+
+        <!-- ===== 5 ===== -->
+        <h2 id="a5">5. Das Messen – erst messen, dann ausbauen</h2>
+        <ol>
+          <li><b>Die Symptom-Tabelle:</b> Stufen 1–4 nacheinander probieren und aufschreiben: geht / geht nicht.</li>
+          <li><b>Nur Stufe 4 geht:</b> fast sicher der Vorwiderstand (die Thermosicherung oder R3). Gar nichts geht: die Sicherung, der Motor, die Masse.</li>
+          <li><b>Den Stecker vom Vorwiderstand abziehen</b> und mit dem Multimeter (Ω) messen: von jedem Anschluss (1, 2, 3) bis zum Motor-Anschluss.
+            Erwartet: kleine Werte (0,5 … 3 Ω). <b>„OL“ / ∞</b> = unterbrochen.</li>
+          <li><b>Am Motor die Spannung messen</b> (Stufe 4, Stecker drauf, von hinten messen): 12 V da, aber Motor steht → der Motor ist kaputt. 0 V → der Fehler liegt davor.</li>
+        </ol>
+        <p class="hint-text">Сначала измерить, потом разбирать. Таблица симптомов → сопротивление каждого вывода до мотора (OL = обрыв) → напряжение на моторе.</p>
+
+        <!-- ===== 6 ===== -->
+        <h2 id="a6">6. Das Diagnose-Spiel 🎲</h2>
+        <div class="spiel-box">
+          <div class="punkte" id="spPunkte"></div>
+          <p><b>Ein Kunde kommt in die Werkstatt.</b> <span id="spKunde"></span></p>
+          <table class="tab" id="spTab"></table>
+          <p>Du darfst messen (jede Messung kostet 1 Punkt):</p>
+          <div id="spMess"></div>
+          <div class="mess-log" id="spLog"></div>
+          <p style="margin-top:10px"><b>Deine Diagnose:</b></p>
+          <div id="spTipp"></div>
+          <p id="spErg" style="min-height:1.5em;font-weight:600"></p>
+          <button type="button" class="zweit" id="spNeu">🔄 Neuer Kunde</button>
+        </div>
+
+        <!-- ===== 7 ===== -->
+        <h2 id="a7">7. Neuere Autos: die Gebläseendstufe</h2>
+        <p>Bei einer <b>Klimaautomatik</b> gibt es meist keine festen Stufen mehr, sondern eine <b>elektronische Gebläseendstufe</b> (der Gebläseregler):
+          ein Leistungstransistor (MOSFET) mit Kühlkörper, oft mit <b>PWM</b> (die Pulsweitenmodulation) – der Strom wird sehr schnell ein- und ausgeschaltet.
+          Vorteil: stufenlos und kaum Wärmeverlust. Typischer Fehler: Gebläse läuft immer voll oder gar nicht. Hier hilft das <b>Oszilloskop</b> –
+          man sieht das PWM-Signal vom Steuergerät.</p>
+        <p class="hint-text">В машинах с климат-контролем вместо сопротивлений – электронный регулятор (транзистор MOSFET, ШИМ/PWM). Без потерь на нагрев, плавно. Здесь пригодится ваш осциллограф: видно сигнал PWM от блока управления. → später eigener Fall in Etage 4 (die Elektronik).</p>
+
+        <!-- ===== 8 ===== -->
+        <h2 id="a8">8. Die Mechanik – wo sitzt er?</h2>
+        <p>Meist im Fußraum auf der Beifahrerseite, hinter oder unter dem Handschuhfach, direkt im Luftkanal neben dem Gebläsemotor.
+          Oft nur 2 Schrauben und ein Stecker – eine leichte Arbeit. Bei manchen Modellen muss das Handschuhfach raus.
+          Vor dem Kauf: <b>das Modell und die Teilenummer</b> (steht auf dem alten Teil) – und ein Video zum genauen Modell ansehen.</p>
+        <p><a href="https://www.youtube.com/results?search_query=Gebl%C3%A4sevorwiderstand+wechseln" target="_blank" rel="noopener">▶ YouTube: „Gebläsevorwiderstand wechseln“ + das eigene Modell</a></p>
+        <p class="hint-text">Обычно в ногах пассажира, за или под бардачком, прямо в воздушном канале. Часто 2 винта и разъём. Номер детали – на старой детали. Перед работой посмотреть видео именно по своей модели.</p>
+
+        <!-- ===== 9 ===== -->
+        <h2 id="a9">9. Die Aufgaben</h2>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 1</h4>
+          <p>Nur Stufe 1 geht nicht, 2, 3 und 4 gehen. Welche zwei Ursachen sind möglich, und mit welcher Messung unterscheidest du sie?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            R1 ist unterbrochen <b>oder</b> der Schalterkontakt 1 ist verbrannt. Messung am abgezogenen Stecker: Anschluss 1 → Motor-Anschluss.
+            ∞ (OL) → R1 kaputt (der Vorwiderstand). Ca. 2,5 Ω → der Widerstand ist gut, der Fehler liegt im Schalter oder Kabel.
+          </div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 2</h4>
+          <p>Auf Stufe 4 misst du 18 A statt sonst ca. 12 A. Was bedeutet das für die Reparatur?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            Der Motor ist schwergängig (das Lager). Er zieht zu viel Strom → der Vorwiderstand wird zu heiß → die Thermosicherung brennt wieder durch.
+            Also <b>den Motor</b> reinigen/tauschen, nicht nur den Vorwiderstand.
+          </div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 3 (das ohmsche Gesetz)</h4>
+          <p>Ein Ersatz-Vorwiderstand hat für Stufe 2 insgesamt 1,0 Ω statt 1,2 Ω. Wie groß ist der Strom auf Stufe 2 (Motor 1 Ω, 12 V), und wie viel Leistung wird im Vorwiderstand frei?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            R<sub>ges</sub> = 1,0 + 1,0 = 2,0 Ω → I = 12 V / 2,0 Ω = <b>6 A</b>. P = I² · R = 36 · 1,0 = <b>36 W</b>. Das Gebläse dreht auf Stufe 2 etwas schneller als vorher (6 A statt 5,5 A).
+          </div></details>
+        </div>
+
+        <!-- ===== 10 ===== -->
+        <h2 id="a10">10. Die Wörter</h2>
+        <table class="et-woerter">
+          <tr><td>das Gebläse</td><td>вентилятор (печки), нагнетатель</td></tr>
+          <tr><td>der Gebläsemotor</td><td>мотор вентилятора</td></tr>
+          <tr><td>der Gebläsevorwiderstand · der Vorwiderstand</td><td>добавочное (последовательное) сопротивление вентилятора</td></tr>
+          <tr><td>der Gebläseschalter · die Stufe</td><td>переключатель скоростей · ступень, скорость</td></tr>
+          <tr><td>die Thermosicherung</td><td>термопредохранитель (плавится от температуры)</td></tr>
+          <tr><td>die Reihenschaltung · in Reihe</td><td>последовательное соединение · последовательно</td></tr>
+          <tr><td>die Gegenspannung</td><td>противо-ЭДС мотора</td></tr>
+          <tr><td>die Gebläseendstufe · der Gebläseregler</td><td>электронный регулятор вентилятора</td></tr>
+          <tr><td>die Pulsweitenmodulation (PWM)</td><td>ШИМ – широтно-импульсная модуляция</td></tr>
+          <tr><td>der Luftkanal</td><td>воздуховод</td></tr>
+          <tr><td>das Handschuhfach</td><td>бардачок</td></tr>
+          <tr><td>der Fußraum (Beifahrerseite)</td><td>место для ног (со стороны пассажира)</td></tr>
+          <tr><td>schwergängig · das Lager</td><td>туго идущий · подшипник</td></tr>
+          <tr><td>unterbrochen · OL (overload)</td><td>оборван · «OL» на мультиметре = бесконечность</td></tr>
+          <tr><td>die Teilenummer</td><td>номер детали</td></tr>
+        </table>
+
+        <div class="et-nav">
+          <a href="index.html">← Die Werkstatt</a>
+          <span class="hint-text">Fall 2: das Relais – in Vorbereitung</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ===== Modell =====
+      const R = { r1: 1.3, r2: 0.7, r3: 0.5, mot: 1.0 };
+      const FEHLER = [
+        ["ok", "kein Fehler"],
+        ["fuse", "die Sicherung (Schmelzsicherung) durch"],
+        ["ts", "die Thermosicherung durchgebrannt"],
+        ["r1", "R1 unterbrochen"],
+        ["r2", "R2 unterbrochen"],
+        ["k1", "der Schalter: Kontakt 1 verbrannt"],
+        ["k2", "der Schalter: Kontakt 2 verbrannt"],
+        ["k3", "der Schalter: Kontakt 3 verbrannt"],
+        ["mot", "der Gebläsemotor defekt (die Kohlebürsten)"]
+      ];
+      // Widerstand vom Abgriff s (1..3) bis Motor-Anschluss, Stecker abgezogen
+      function rAbgriff(s, f) {
+        const kette = [["r1", R.r1], ["r2", R.r2], ["r3", R.r3], ["ts", 0]].slice(s - 1);
+        let sum = 0;
+        for (const [n, w] of kette) { if (n === f) return Infinity; sum += w; }
+        return sum;
+      }
+      function laeuft(s, f) {
+        if (s === 0) return false;
+        if (f === "fuse" || f === "mot") return false;
+        if (f === "k" + s) return false;
+        if (s === 4) return true;
+        return rAbgriff(s, f) !== Infinity;
+      }
+      function strom(s, f) {
+        if (!laeuft(s, f)) return 0;
+        const rv = s === 4 ? 0 : rAbgriff(s, f);
+        return 12 / (rv + R.mot);
+      }
+      function uMotor(s, f) {
+        if (s === 0 || f === "fuse" || f === "k" + s) return 0;
+        if (s !== 4 && rAbgriff(s, f) === Infinity) return 0;
+        if (f === "mot") return 12; // kein Strom → keine Spannung fällt am Vorwiderstand ab
+        return strom(s, f) * R.mot;
+      }
+      const fmt = x => x.toFixed(1).replace(".", ",");
+
+      // ===== Simulation =====
+      const selF = document.getElementById("simFehler");
+      FEHLER.forEach(([k, t]) => { const o = document.createElement("option"); o.value = k; o.textContent = t; selF.appendChild(o); });
+      let stufe = 4;
+      function zeichne() {
+        const f = selF.value, geht = laeuft(stufe, f);
+        document.querySelectorAll("#plan [data-st]").forEach(g => {
+          const an = geht && g.dataset.st.includes(String(stufe));
+          g.querySelectorAll(".dr,.bt").forEach(e => e.classList.toggle("an", an));
+          const kaputt = (f === "fuse" && g.id === "e-fuse") || (f === "ts" && g.id === "e-ts") || (f === "r1" && g.id === "e-r1") ||
+            (f === "r2" && g.id === "e-r2") || (f === "mot" && g.id === "e-mot") || (f === "k" + g.id.slice(-1) && g.id.startsWith("e-k"));
+          g.querySelectorAll(".bt,.dr").forEach(e => e.classList.toggle("kaputt", kaputt));
+        });
+        const k = { 0: 80, 1: 80, 2: 130, 3: 180, 4: 265 }[stufe];
+        const h = document.getElementById("hebel");
+        h.setAttribute("x2", stufe === 0 ? 220 : 246); h.setAttribute("y2", stufe === 0 ? 20 : k);
+        const I = strom(stufe, f), l = document.getElementById("luefter");
+        l.style.animation = I > 0 ? `dreh ${(14 / I).toFixed(2)}s linear infinite` : "none";
+        document.getElementById("simText").innerHTML = stufe === 0 ? "Stufe 0 – aus" :
+          geht ? `Stufe ${stufe}: I = ${fmt(I)} A · das Gebläse läuft` + (stufe < 4 ? ` · P im Vorwiderstand = ${fmt(I * I * rAbgriff(stufe, f))} W` : "")
+               : `Stufe ${stufe}: <b class="nein">kein Strom – das Gebläse steht</b>`;
+      }
+      document.querySelectorAll("#simStufen button").forEach(b => b.onclick = () => {
+        stufe = +b.dataset.s;
+        document.querySelectorAll("#simStufen button").forEach(x => x.classList.toggle("an", x === b));
+        zeichne();
+      });
+      selF.onchange = zeichne;
+      zeichne();
+
+      // ===== Diagnose-Spiel =====
+      const KUNDEN = ["Herr Becker", "Frau Schmitz", "Herr Wagner", "Frau Hoffmann", "Herr Klein", "Frau Weber"];
+      const SPIELFEHLER = FEHLER.filter(([k]) => k !== "ok");
+      let geheim, gemessen, gesamt = 0, richtig = 0, punkte = 0;
+      function neu() {
+        geheim = SPIELFEHLER[Math.floor(Math.random() * SPIELFEHLER.length)][0];
+        gemessen = 0;
+        const name = KUNDEN[Math.floor(Math.random() * KUNDEN.length)];
+        document.getElementById("spKunde").textContent = `${name} sagt: „Die Lüftung funktioniert nicht richtig.“ Du probierst alle Stufen:`;
+        let t = "<tr><th>die Stufe</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>das Gebläse</td>";
+        for (let s = 1; s <= 4; s++) t += laeuft(s, geheim) ? '<td class="ja">läuft</td>' : '<td class="nein">steht</td>';
+        document.getElementById("spTab").innerHTML = t + "</tr>";
+        document.getElementById("spLog").textContent = "";
+        document.getElementById("spErg").textContent = "";
+        document.querySelectorAll("#spTipp button").forEach(b => b.disabled = false);
+        zeigePunkte();
+      }
+      function log(txt) { gemessen++; document.getElementById("spLog").textContent += txt + "\n"; }
+      const mess = document.getElementById("spMess");
+      [[1], [2], [3]].forEach(([s]) => {
+        const b = document.createElement("button"); b.className = "zweit"; b.type = "button";
+        b.textContent = `Ω: Anschluss ${s} → Motor`;
+        b.onclick = () => { const r = rAbgriff(s, geheim); log(`Widerstand Anschluss ${s} → Motor-Anschluss: ${r === Infinity ? "OL (unterbrochen)" : fmt(r) + " Ω"}`); };
+        mess.appendChild(b);
+      });
+      [1, 2, 3, 4].forEach(s => {
+        const b = document.createElement("button"); b.className = "zweit"; b.type = "button";
+        b.textContent = `V: am Motor, Stufe ${s}`;
+        b.onclick = () => log(`Spannung am Motor auf Stufe ${s}: ${fmt(uMotor(s, geheim))} V`);
+        mess.appendChild(b);
+      });
+      const fb = document.createElement("button"); fb.className = "zweit"; fb.type = "button";
+      fb.textContent = "Ω: die Sicherung prüfen";
+      fb.onclick = () => log(`Die Sicherung: ${geheim === "fuse" ? "OL – durchgebrannt" : "0,0 Ω – in Ordnung"}`);
+      mess.appendChild(fb);
+
+      const tipp = document.getElementById("spTipp");
+      SPIELFEHLER.forEach(([k, t]) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+        b.onclick = () => {
+          gesamt++;
+          const e = document.getElementById("spErg");
+          if (k === geheim) {
+            richtig++; const p = Math.max(1, 5 - gemessen); punkte += p;
+            e.innerHTML = `<span class="ja">✔ Richtig!</span> +${p} Punkte` + (gemessen === 0 ? " – aber Vorsicht: ohne Messen geraten? Manche Fehler sehen gleich aus." : "");
+          } else {
+            e.innerHTML = `<span class="nein">✘ Leider nein.</span> Es war: ${FEHLER.find(f => f[0] === geheim)[1]}. ` +
+              "Tipp: Gleiche Symptome → messen hilft unterscheiden.";
+          }
+          tipp.querySelectorAll("button").forEach(x => x.disabled = true);
+          zeigePunkte();
+        };
+        tipp.appendChild(b);
+      });
+      function zeigePunkte() { document.getElementById("spPunkte").textContent = `richtig: ${richtig} von ${gesamt} · Punkte: ${punkte}`; }
+      document.getElementById("spNeu").onclick = neu;
+      neu();
+    </script>
+  </body>
+</html>

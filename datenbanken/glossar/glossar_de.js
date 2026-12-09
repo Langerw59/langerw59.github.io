@@ -557,5 +557,20 @@ window.GLOSSAR_DE = [
     tip: "ЛОЖНЫЙ ДРУГ: русское «болт» → im Laden „die Schraube“ (Sechskantschraube) sagen. „Bolzen“ versteht der Verkäufer eher als Stift/Achse.",
     bsp: [["Der Bolzen hält das Scharnier zusammen.", "ось держит петлю"]],
     en: "pin [pɪn]; threaded stud [stʌd]"
+  },
+  {
+    w: "das Acrylglas",
+    k: ["Acrylglas", "das Plexiglas", "Plexiglas", "Plexiglass", "Acryl", "PMMA", "das Polycarbonat", "Polycarbonat", "Makrolon"],
+    sag: "das Acrylglas. das Plexiglas",
+    aus: "a-KRYL-glas [aˈkʁyːlɡlaːs]",
+    de: "durchsichtiger Kunststoff (PMMA), wie Glas, aber leichter und bruchfester; im Baumarkt meist „Acrylglas“, umgangssprachlich „Plexiglas“",
+    ru: "оргстекло, плексиглас",
+    h: "griech",
+    her: "Plexiglas – фирменное название (Röhm, Darmstadt, 1933): лат. plexus «сплетённый» + das Glas. Acryl ← лат. acer «острый» + oleum «масло» (по едкому запаху акролеина).",
+    ver: "DE das Polycarbonat (Makrolon – ещё прочнее, для навесов/Überdachung), die Stegplatte (сотовый поликарбонат) · EN acrylic glass, Perspex (UK), Plexiglas (US) · RU оргстекло, плексиглас",
+    tip: "Gleiche Begriffe: das Acrylglas = das Plexiglas = PMMA ≈ (umgangssprachlich) das Kunststoffglas. NICHT dasselbe: das Polycarbonat – fast unzerbrechlich, aber teurer und kratzempfindlicher.",
+    bsp: [["Ich brauche eine Acrylglasplatte, 3 mm dick, 50 × 50 cm.", "лист оргстекла 3 мм"],
+          ["Für die Überdachung nehme ich Stegplatten aus Polycarbonat.", "сотовый поликарбонат для навеса"]],
+    en: "acrylic glass [əˈkrɪlɪk ɡlɑːs]"
   }
 ];

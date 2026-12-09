@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Die Werkstatt – Fehlersuche nach Schaltplan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-09: neuer Bereich „Die Werkstatt“ – erstellt mit Claude. -->
+    <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../et.css" />
+    <script src="../../../../core/js/core_init.js" defer></script>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="../index.html">Elektrotechnik</a> › Die Werkstatt</p>
+        <h1>🔧 Die Werkstatt – die Fehlersuche nach Schaltplan</h1>
+        <p class="hint-text">
+          Мастерская: настоящие поломки в машине и дома. Схема → симптом → измерение → причина.
+          Электротехника как прикладная наука.
+        </p>
+
+        <div class="et-box">
+          <h3>Das Prinzip / принцип</h3>
+          <ol>
+            <li><b>Das Symptom</b> – was genau geht nicht? (симптом)</li>
+            <li><b>Der Schaltplan</b> – wie ist es verschaltet? (схема)</li>
+            <li><b>Die Vermutung</b> – welches Bauteil kann es sein? (предположение)</li>
+            <li><b>Das Messen</b> – mit dem Multimeter beweisen, <i>bevor</i> man etwas ausbaut (измерить)</li>
+            <li><b>Die Reparatur</b> – das Ersatzteil oder der Lötkolben (ремонт)</li>
+          </ol>
+          <p class="hint-text">
+            Die Mechanik (das Ausbauen, die Kunststoffclips) macht, wenn nötig, ein Helfer – ich finde den Fehler und repariere die Elektrik / Elektronik.
+            Механику (разборку, клипсы) при необходимости делает помощник; моё – найти неисправность и починить электрику.
+          </p>
+        </div>
+
+        <section class="et-etage">
+          <h2>Das Auto / автомобиль</h2>
+          <ul class="et-list">
+            <li><a href="01-geblaesevorwiderstand.html">1. Das Gebläse läuft nur auf Stufe 4 – der Gebläsevorwiderstand</a>
+              <span class="tag">die Reihenschaltung, die Leistung, die Thermosicherung · ein Diagnose-Spiel</span></li>
+            <li class="bald">2. Es klickt, aber nichts passiert – das Relais <span class="tag">in Vorbereitung · die Spule, der Kontakt, 30/85/86/87</span></li>
+            <li class="bald">3. Die Lampe leuchtet schwach – die schlechte Masse <span class="tag">in Vorbereitung · der Spannungsfall, z. B. das Rücklicht am Wohnwagen</span></li>
+            <li class="bald">4. Die Batterie ist morgens leer – der Ruhestrom <span class="tag">in Vorbereitung · messen in mA, Sicherung für Sicherung</span></li>
+            <li class="bald">5. Die Batterie lädt nicht – die Lichtmaschine <span class="tag">in Vorbereitung · die Ladespannung 13,8–14,7 V</span></li>
+            <li class="bald">6. Der Fensterheber geht nicht – der Schalter, der Motor, das Kabel in der Tür <span class="tag">in Vorbereitung</span></li>
+            <li class="bald">7. Die Sitzheizung bleibt kalt – die Heizmatte <span class="tag">in Vorbereitung · der Widerstand der Heizmatte</span></li>
+          </ul>
+        </section>
+
+        <section class="et-etage">
+          <h2>Der Haushalt / дом</h2>
+          <ul class="et-list">
+            <li class="bald">8. Der Wasserkocher heizt nicht – der Thermostat, die Thermosicherung <span class="tag">in Vorbereitung</span></li>
+            <li class="bald">9. Das Netzteil ist tot – der Elko, die Sicherung <span class="tag">in Vorbereitung · ⚠ 230 V!</span></li>
+            <li class="bald">10. Der Staubsauger läuft nicht – die Kohlebürsten <span class="tag">in Vorbereitung</span></li>
+          </ul>
+        </section>
+
+        <div class="et-box">
+          <h3>⚠ Die Sicherheit</h3>
+          <p>Im Auto: 12 V sind ungefährlich für den Menschen – aber ein Kurzschluss an der Batterie kann Kabel verbrennen.
+            Vor dem Abklemmen der Batterie: Radio-Code? Fenster-Anlernen? Im Haushalt: <b>230 V – immer den Stecker ziehen</b>,
+            Kondensatoren im Netzteil können noch geladen sein.</p>
+          <p class="hint-text">12 В для человека не опасны, но короткое замыкание на аккумуляторе может сжечь проводку. Дома – 230 В: всегда вынимать вилку; конденсаторы в блоке питания могут оставаться заряженными.</p>
+        </div>
+
+        <p style="margin-top: 24px"><a href="../index.html">← Zurück zur Elektrotechnik</a></p>
+      </div>
+    </main>
+  </body>
+</html>
