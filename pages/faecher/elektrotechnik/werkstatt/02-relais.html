@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Relais – Die Werkstatt</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-09: Werkstatt, Fall 2 – erstellt mit Claude. Beispiel: die Hupe. Werte vereinfacht (Hupe als 1,5 Ω). -->
+    <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../et.css" />
+    <script src="../../../../core/js/core_init.js" defer></script>
+    <style>
+      .sp-svg { width: 100%; max-width: 560px; display: block; margin: 10px auto; }
+      .sp-svg text { font-family: sans-serif; fill: var(--text-main); font-size: 13px; }
+      .sp-svg .dr { stroke: var(--text-muted); stroke-width: 2.5; fill: none; }
+      .sp-svg .bt { stroke: var(--text-main); stroke-width: 2; fill: var(--bg-surface); }
+      .sp-svg .an { stroke: #cf222e; }
+      .sp-svg .an.bt { fill: #ffebe9; }
+      .sp-svg .kaputt { stroke-dasharray: 5 4; stroke: #9a6700; }
+      .sp-svg .kl { font-weight: 700; fill: var(--accent); }
+      .sim-zeile { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+      .sim-zeile button { font-size: 1em; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+      .sim-zeile button.an { background: var(--accent); color: #fff; }
+      .sim-zeile select { font-size: 1em; padding: 6px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); }
+      .sim-info { text-align: center; font-size: 1.1em; min-height: 3em; }
+      .hupe-ton { display: inline-block; font-size: 2.2em; }
+      @keyframes wackel { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+      .tab { width: 100%; border-collapse: collapse; margin: 8px 0; }
+      .tab th, .tab td { border: 1px solid var(--border-subtle); padding: 6px; text-align: center; }
+      .tab th { background: var(--accent-soft); }
+      .ja { color: #1a7f37; font-weight: 700; } .nein { color: #cf222e; font-weight: 700; }
+      .spiel-box { border: 2px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+      .spiel-box button { font-size: 1em; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; margin: 3px; }
+      .spiel-box button.zweit { background: transparent; color: var(--accent); }
+      .mess-log { font-family: monospace; font-size: .95em; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px; min-height: 2em; white-space: pre-line; }
+      .punkte { text-align: right; color: var(--text-muted); font-size: .9em; }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="../index.html">Elektrotechnik</a> › <a href="index.html">Die Werkstatt</a> › Fall 2</p>
+        <h1>Es klickt, aber nichts passiert – das Relais</h1>
+        <p class="hint-text">Нажимаешь на кнопку – в блоке предохранителей щёлкает, а гудок (насос, вентилятор…) молчит. Или не щёлкает вообще. Реле – самый частый «переключатель» в машине.</p>
+
+        <div class="et-box">
+          <h3>📚 Das brauche ich dazu</h3>
+          <p><a href="../etage-1/03-ohmsches-gesetz.html">Lektion 3: das ohmsche Gesetz</a> · <a href="../etage-1/02-leiter-widerstand.html">Lektion 2: der Leiter und der Widerstand</a> (R = ρ · l / A) · die Leistung P = U · I<br />
+            <span class="hint-text">Здесь видно, зачем нужен закон Ома и сопротивление провода: без них не понять, зачем вообще нужно реле.</span></p>
+        </div>
+
+        <p class="hint-text inhalt"><b>der Inhalt:</b>
+          <a href="#a1">1. Das Symptom</a> · <a href="#a2">2. Die Klemmen</a> · <a href="#a3">3. Der Schaltplan</a> ·
+          <a href="#a4">4. Die Rechnung</a> · <a href="#a5">5. Die Simulation</a> · <a href="#a6">6. Das Messen</a> ·
+          <a href="#a7">7. Das Diagnose-Spiel</a> · <a href="#a8">8. Die Freilaufdiode und das Wechselrelais</a> · <a href="#a9">9. Die Mechanik</a> ·
+          <a href="#a10">10. Die Aufgaben</a> · <a href="#a11">11. Die Wörter</a></p>
+
+        <!-- ===== 1 ===== -->
+        <h2 id="a1">1. Das Symptom</h2>
+        <p>Beispiel <b>die Hupe</b>: Man drückt den Hupentaster am Lenkrad. Zwei Beobachtungen genügen für die erste Diagnose:</p>
+        <table class="tab">
+          <tr><th></th><th>Hört man das Relais <b>klicken</b>?</th><th>Die Hupe tönt?</th><th>Wo suchen?</th></tr>
+          <tr><td>A</td><td class="nein">nein</td><td class="nein">nein</td><td><b>der Steuerstromkreis</b>: der Taster, die Spule, die Masse an 85</td></tr>
+          <tr><td>B</td><td class="ja">ja</td><td class="nein">nein</td><td><b>der Laststromkreis</b>: die Sicherung, der Kontakt 30–87, die Hupe</td></tr>
+        </table>
+        <p class="hint-text">Щелчок = катушка получила ток и притянула якорь. Значит, цепь управления в порядке – ищем в силовой цепи. Нет щелчка – ищем в цепи управления. Так одна простая проверка делит поиск пополам.</p>
+
+        <!-- ===== 2 ===== -->
+        <h2 id="a2">2. Die Klemmen – 85, 86, 30, 87</h2>
+        <p>Ein Relais ist ein <b>Schalter, der von einem Elektromagneten betätigt wird</b>. Ein kleiner Strom durch die Spule schaltet einen großen Strom durch den Kontakt.
+          Die Nummern kommen aus der Norm <b>DIN 72552</b> (die Klemmenbezeichnung):</p>
+        <table class="tab">
+          <tr><th>die Klemme</th><th>was?</th><th>по-русски</th></tr>
+          <tr><td><b>85</b></td><td>die Spule – meist zur Masse (−)</td><td>катушка, обычно минус</td></tr>
+          <tr><td><b>86</b></td><td>die Spule – das Steuersignal (+)</td><td>катушка, управляющий плюс</td></tr>
+          <tr><td><b>30</b></td><td>der Eingang des Kontakts – Dauerplus von der Batterie</td><td>вход контакта, постоянный плюс</td></tr>
+          <tr><td><b>87</b></td><td>der Ausgang – zum Verbraucher (der Schließer)</td><td>выход к потребителю (замыкающий)</td></tr>
+          <tr><td>87a</td><td>nur beim Wechselrelais – der Öffner</td><td>только у перекидного реле (размыкающий)</td></tr>
+        </table>
+        <div class="et-box">
+          <h3>🧠 Die Merkhilfe</h3>
+          <p><b>85 / 86 = die Spule</b> (die „kleine Kraft“, Steuerstrom ca. 0,15 A). <b>30 / 87 = der Kontakt</b> (die „große Kraft“, 10–40 A).
+            Die 30 kennt man auch sonst im Auto: Klemme 30 = Dauerplus, Klemme 15 = Zündungsplus, Klemme 31 = Masse.</p>
+          <p class="hint-text">85/86 – катушка, 30/87 – силовой контакт. Клемма 30 везде в машине = постоянный плюс, 15 = плюс после замка зажигания, 31 = масса.</p>
+        </div>
+
+        <!-- ===== 3 ===== -->
+        <h2 id="a3">3. Der Schaltplan – zwei Stromkreise</h2>
+        <p>Links <b>der Steuerstromkreis</b> (dünnes Kabel, kleiner Strom): Batterie → F1 → der Hupentaster → 86 → die Spule → 85 → die Masse.
+          Rechts <b>der Laststromkreis</b> (dickes Kabel, großer Strom): Batterie → F2 → 30 → der Kontakt → 87 → die Hupe → die Masse.
+          Die beiden Kreise sind <b>nur magnetisch</b> verbunden (gestrichelte Linie).</p>
+
+        <svg class="sp-svg" id="plan" viewBox="0 0 520 370" aria-label="Schaltplan Relais mit Hupe">
+          <!-- Batterie -->
+          <g data-k="sl">
+            <line class="dr" x1="40" y1="40" x2="40" y2="150" />
+            <line class="bt" x1="22" y1="150" x2="58" y2="150" style="stroke-width:3" />
+            <line class="bt" x1="30" y1="160" x2="50" y2="160" style="stroke-width:3" />
+            <line class="dr" x1="40" y1="160" x2="40" y2="330" />
+            <line class="dr" x1="40" y1="40" x2="120" y2="40" />
+            <line class="dr" x1="40" y1="330" x2="210" y2="330" />
+          </g>
+          <text x="48" y="182">die Batterie</text><text x="48" y="198">12 V</text>
+          <!-- Steuerkreis -->
+          <g data-k="s" id="e-f1">
+            <line class="dr" x1="120" y1="40" x2="120" y2="60" />
+            <rect class="bt" x="112" y="60" width="16" height="26" rx="3" />
+            <line class="dr" x1="120" y1="86" x2="120" y2="120" />
+            <line class="dr" x1="120" y1="120" x2="140" y2="120" />
+          </g>
+          <text x="80" y="78">F1</text>
+          <g data-k="s" id="e-taster">
+            <circle cx="140" cy="120" r="3.5" fill="var(--text-main)" />
+            <circle cx="175" cy="120" r="3.5" fill="var(--text-main)" />
+            <line id="tasterHebel" x1="140" y1="120" x2="170" y2="100" stroke="var(--text-main)" stroke-width="3" />
+            <line class="dr" x1="175" y1="120" x2="210" y2="120" />
+          </g>
+          <text x="78" y="148" font-size="12">der Hupentaster</text>
+          <!-- Relais-Gehäuse -->
+          <rect x="185" y="95" width="160" height="140" rx="8" fill="none" stroke="var(--accent)" stroke-dasharray="6 4" />
+          <text x="230" y="88" fill="var(--accent)">das Relais</text>
+          <g data-k="s" id="e-spule">
+            <line class="dr" x1="210" y1="120" x2="210" y2="135" />
+            <rect class="bt" x="198" y="135" width="24" height="60" />
+            <line class="bt" x1="198" y1="185" x2="222" y2="145" />
+            <line class="dr" x1="210" y1="195" x2="210" y2="215" />
+          </g>
+          <text class="kl" x="190" y="115">86</text>
+          <text class="kl" x="190" y="230">85</text>
+          <text x="226" y="200" font-size="11">die Spule</text>
+          <text x="226" y="213" font-size="11">80 Ω</text>
+          <g data-k="s" id="e-m85"><line class="dr" x1="210" y1="215" x2="210" y2="330" /></g>
+          <!-- magnetische Wirkung -->
+          <line id="wirkung" x1="222" y1="165" x2="300" y2="145" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 4" />
+          <!-- Laststromkreis -->
+          <g data-k="l" id="e-f2">
+            <line class="dr" x1="120" y1="40" x2="300" y2="40" />
+            <line class="dr" x1="300" y1="40" x2="300" y2="55" />
+            <rect class="bt" x="292" y="55" width="16" height="26" rx="3" />
+            <line class="dr" x1="300" y1="81" x2="300" y2="110" />
+          </g>
+          <text x="314" y="73">F2 (15 A)</text>
+          <g data-k="l" id="e-kontakt">
+            <circle cx="300" cy="110" r="3.5" fill="var(--text-main)" />
+            <circle cx="300" cy="175" r="3.5" fill="var(--text-main)" />
+            <line id="kontaktHebel" x1="300" y1="110" x2="324" y2="168" stroke="var(--text-main)" stroke-width="3" />
+            <line class="dr" x1="300" y1="175" x2="300" y2="260" />
+            <line class="dr" x1="300" y1="260" x2="420" y2="260" />
+          </g>
+          <text class="kl" x="308" y="112">30</text>
+          <text class="kl" x="276" y="190">87</text>
+          <g data-k="l" id="e-hupe">
+            <line class="dr" x1="420" y1="260" x2="420" y2="272" />
+            <circle class="bt" cx="420" cy="290" r="18" />
+            <line class="dr" x1="420" y1="308" x2="420" y2="330" />
+          </g>
+          <text x="414" y="295" font-weight="bold">H</text>
+          <text x="444" y="286">die Hupe</text>
+          <text x="444" y="302" font-size="11">(ca. 1,5 Ω)</text>
+          <g data-k="l"><line class="dr" x1="210" y1="330" x2="420" y2="330" /></g>
+          <text x="150" y="352" font-size="12">die Masse (−) / Klemme 31</text>
+        </svg>
+        <p class="hint-text">Слева – цепь управления (тонкий провод, маленький ток): кнопка руля → 86 → катушка → 85 → масса. Справа – силовая цепь (толстый провод, большой ток): 30 → контакт → 87 → гудок → масса. Цепи связаны только магнитом.</p>
+
+        <!-- ===== 4 ===== -->
+        <h2 id="a4">4. Die Rechnung – warum überhaupt ein Relais?</h2>
+        <p>Man könnte die Hupe doch direkt mit dem Taster schalten. Rechnen wir (vereinfacht: die Hupe als 1,5 Ω):</p>
+        <table class="tab">
+          <tr><th></th><th>R</th><th>I = U / R</th><th>P = U · I</th></tr>
+          <tr><td>die Spule (der Steuerstromkreis)</td><td>80 Ω</td><td>12 V / 80 Ω = <b>0,15 A</b></td><td>1,8 W</td></tr>
+          <tr><td>die Hupe (der Laststromkreis)</td><td>1,5 Ω</td><td>12 V / 1,5 Ω = <b>8 A</b></td><td>96 W</td></tr>
+        </table>
+        <p>Der Steuerstrom ist ca. <b>53-mal kleiner</b> (8 A / 0,15 A). Das Relais ist ein <b>Verstärker</b>: mit wenig Strom schaltet man viel Strom.</p>
+        <div class="et-box">
+          <h3>Der Spannungsfall im Kabel / падение напряжения в проводе</h3>
+          <p>Ohne Relais müssten die 8 A bis ins Lenkrad und zurück: ca. <b>8 m</b> dünnes Kabel mit 0,5 mm².</p>
+          <p class="et-formel">R = ρ · l / A = 0,0178 Ω·mm²/m · 8 m / 0,5 mm² ≈ 0,28 Ω</p>
+          <p class="et-formel">U = I · R = 8 A · 0,28 Ω ≈ <b>2,3 V</b> verloren</p>
+          <p>Mit Relais fließen durch dieses Kabel nur 0,15 A → U = 0,15 · 0,28 ≈ <b>0,04 V</b>. Der Laststromkreis ist dagegen kurz und dick.
+            Dazu kommt: der Taster im Lenkrad (der Schleifring!) würde bei 8 A schnell verbrennen.</p>
+          <p class="hint-text">Без реле 8 А шли бы через руль и обратно по тонкому проводу – терялось бы около 2,3 В, гудок звучал бы слабо, а контакт кнопки (и скользящий контакт в руле) быстро обгорел бы. С реле через кнопку идёт только 0,15 А.</p>
+        </div>
+
+        <!-- ===== 5 ===== -->
+        <h2 id="a5">5. Die Simulation</h2>
+        <p>Wähle einen Fehler und drücke den Taster. Rot = hier fließt Strom.</p>
+        <div class="sim-zeile">
+          <button type="button" id="simTaster">👆 den Hupentaster drücken</button>
+        </div>
+        <div class="sim-zeile">
+          <label>der Fehler:
+            <select id="simFehler"></select>
+          </label>
+        </div>
+        <div class="sim-info"><span class="hupe-ton" id="hupeTon">🔇</span><br /><span id="simText"></span></div>
+
+        <!-- ===== 6 ===== -->
+        <h2 id="a6">6. Das Messen – erst messen, dann tauschen</h2>
+        <ol>
+          <li><b>Hören / fühlen:</b> Klickt es beim Drücken? (Finger auf das Relais legen – man spürt das Klicken.)</li>
+          <li><b>Der Tausch-Trick:</b> Oft gibt es im Sicherungskasten ein gleiches Relais (gleiche Nummer) für etwas anderes. Tauschen – geht es jetzt? Das kostet 0 €.</li>
+          <li><b>Relais ziehen, im Sockel messen:</b> Klemme 30 → 12 V? (sonst die Sicherung F2). Klemme 86 bei gedrücktem Taster → 12 V? (sonst der Taster/das Kabel). Klemme 85 → Masse: 0 Ω?</li>
+          <li><b>Das Relais auf dem Tisch:</b> 85 ↔ 86 messen: ca. 50–120 Ω (OL = die Spule ist unterbrochen). Dann 12 V an 85/86 anlegen: klickt es? Und 30 ↔ 87 jetzt ca. 0 Ω?</li>
+          <li><b>Die Drahtbrücke 30 ↔ 87</b> im Sockel (mit fliegender Sicherung!): tönt jetzt die Hupe? Dann ist der Laststromkreis gut – das Relais ist schuld.</li>
+        </ol>
+        <p class="hint-text">Сначала послушать щелчок, потом трюк с заменой одинакового реле, потом измерения в колодке (30, 86, 85) и на столе (катушка 85–86, контакт 30–87 под напряжением). Перемычка 30–87 – только через предохранитель!</p>
+        <div class="et-box" style="border-left-color:#9a6700">
+          <h3>💡 Der Profi-Tipp</h3>
+          <p><b>Klicken heißt nicht „in Ordnung“!</b> Der Anker zieht an, aber die Kontakte 30–87 sind verbrannt (schwarz, Abbrand). Deshalb immer
+            <b>unter Last</b> prüfen: 30 ↔ 87 bei angezogenem Relais messen – oder die Spannung an 87 im Betrieb.</p>
+          <p class="hint-text">Щелчок ещё не значит, что реле исправно: якорь притянулся, а контакты обгорели. Проверять под нагрузкой: сопротивление 30–87 при включённой катушке или напряжение на 87 в работе.</p>
+        </div>
+
+        <!-- ===== 7 ===== -->
+        <h2 id="a7">7. Das Diagnose-Spiel 🎲</h2>
+        <div class="spiel-box">
+          <div class="punkte" id="spPunkte"></div>
+          <p><b>Ein Kunde kommt in die Werkstatt.</b> <span id="spKunde"></span></p>
+          <table class="tab" id="spTab"></table>
+          <p>Du darfst messen (jede Messung kostet 1 Punkt):</p>
+          <div id="spMess"></div>
+          <div class="mess-log" id="spLog"></div>
+          <p style="margin-top:10px"><b>Deine Diagnose:</b></p>
+          <div id="spTipp"></div>
+          <p id="spErg" style="min-height:1.5em;font-weight:600"></p>
+          <button type="button" class="zweit" id="spNeu">🔄 Neuer Kunde</button>
+        </div>
+
+        <!-- ===== 8 ===== -->
+        <h2 id="a8">8. Die Freilaufdiode und das Wechselrelais</h2>
+        <p><b>Die Selbstinduktion:</b> Wenn der Strom in der Spule plötzlich abgeschaltet wird, erzeugt die Spule eine hohe Spannungsspitze
+          (U = −L · ΔI / Δt) – oft über 100 V. Das schadet Steuergeräten und Transistoren. Deshalb haben viele Relais <b>eine Freilaufdiode</b>
+          oder einen Widerstand parallel zur Spule (steht auf dem Gehäuse aufgedruckt).</p>
+        <div class="et-box" style="border-left-color:#cf222e">
+          <h3>⚠ Achtung bei der Diode</h3>
+          <p>Ein Relais mit Diode hat eine <b>Polung</b>: 86 = +, 85 = −. Falsch herum auf dem Tisch angeschlossen → Kurzschluss durch die Diode,
+            die Diode stirbt. Und beim Messen 85 ↔ 86 zeigt der Diodentest in eine Richtung ca. 0,6 V – das ist kein Fehler.</p>
+          <p class="hint-text">Самоиндукция: при отключении катушка даёт выброс напряжения (сотни вольт). Поэтому параллельно катушке ставят диод или резистор. У реле с диодом есть полярность: 86 плюс, 85 минус. Перепутаешь на столе – сгорит диод.</p>
+        </div>
+        <p><b>Das Wechselrelais</b> (5 Pins) hat zusätzlich <b>87a</b>: ohne Strom in der Spule ist 30 mit 87a verbunden, mit Strom mit 87.
+          So schaltet man z. B. zwischen zwei Verbrauchern um. Das einfache Relais (4 Pins) heißt <b>der Schließer</b> (das Arbeitsstromrelais).</p>
+        <p class="hint-text">Перекидное реле (5 выводов): без тока 30 соединена с 87a, с током – с 87. Простое реле на 4 вывода – замыкающее.</p>
+
+        <!-- ===== 9 ===== -->
+        <h2 id="a9">9. Die Mechanik – wo sitzt es?</h2>
+        <p>Meist im <b>Sicherungskasten</b> (unter dem Armaturenbrett, im Motorraum oder im Kofferraum) – gesteckt, ohne Schrauben.
+          Zum Herausziehen: <b>die Relaiszange</b> oder vorsichtig mit den Fingern wackeln. Welches Relais wofür ist: im Deckel des Sicherungskastens
+          oder in der Betriebsanleitung. Manchmal steht nur eine Nummer drauf (bei VW z. B. „53“ für die Hupe, „100“ für die Kraftstoffpumpe – je nach Modell anders).</p>
+        <p><a href="https://www.youtube.com/results?search_query=Relais+pr%C3%BCfen+Auto+85+86+30+87" target="_blank" rel="noopener">▶ YouTube: „Relais prüfen Auto 85 86 30 87“</a></p>
+        <p class="hint-text">Реле почти всегда в блоке предохранителей, просто вставлено – без винтов. Вытаскивать специальными щипцами или покачивая пальцами. Какое реле за что отвечает – на крышке блока или в инструкции.</p>
+
+        <!-- ===== 10 ===== -->
+        <h2 id="a10">10. Die Aufgaben</h2>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 1 (das ohmsche Gesetz)</h4>
+          <p>Eine Relaisspule hat 90 Ω, die Bordspannung beträgt 14 V (Motor läuft). Wie groß sind der Steuerstrom und die Leistung der Spule?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            I = U / R = 14 V / 90 Ω ≈ <b>0,16 A</b>. P = U · I = 14 V · 0,16 A ≈ <b>2,2 W</b> (oder P = U² / R = 196 / 90 ≈ 2,2 W). Deshalb wird ein Relais bei langem Betrieb handwarm.
+          </div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 2 (der Spannungsfall)</h4>
+          <p>Die Kraftstoffpumpe braucht 6 A. Das Kabel vom Relais zur Pumpe ist 5 m lang (hin), die Masse geht über die Karosserie. Welcher Querschnitt ist nötig,
+            damit höchstens 0,3 V verloren gehen? (ρ = 0,0178 Ω·mm²/m)</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            R<sub>max</sub> = U / I = 0,3 V / 6 A = 0,05 Ω. A = ρ · l / R = 0,0178 · 5 / 0,05 ≈ <b>1,8 mm²</b> → man nimmt <b>2,5 mm²</b> (der nächste Normquerschnitt; 1,5 mm² wäre zu wenig).
+          </div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 3 (die Diagnose)</h4>
+          <p>Das Relais klickt, die Hupe ist still. Im Sockel an Klemme 30: 12,4 V. Mit der Drahtbrücke 30 ↔ 87 tönt die Hupe. Wo ist der Fehler?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            Der Laststromkreis (F2, Kabel, Hupe) ist in Ordnung, die Spule auch (es klickt). Also: <b>der Kontakt 30–87 im Relais ist verbrannt</b>. Das Relais tauschen.
+          </div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Aufgabe 4 (das Verständnis)</h4>
+          <p>Warum liegt bei den meisten Relais die Klemme 85 an Masse und nicht 86?</p>
+          <details><summary>die Lösung</summary><div class="loesung">
+            Das ist nur eine Gewohnheit (eine Konvention). Ohne Diode ist die Spule ungepolt – man könnte sie auch umgekehrt anschließen. Mit Freilaufdiode <b>muss</b> 86 = + und 85 = − sein.
+            Oft schaltet übrigens das Steuergerät nicht das Plus, sondern <b>die Masse an 85</b> (ein Transistor nach Masse) – dann liegt an 86 immer Plus.
+          </div></details>
+        </div>
+
+        <!-- ===== 11 ===== -->
+        <h2 id="a11">11. Die Wörter</h2>
+        <table class="et-woerter">
+          <tr><td>das Relais (Pl. die Relais)</td><td>реле</td></tr>
+          <tr><td>die Spule · der Anker</td><td>катушка · якорь</td></tr>
+          <tr><td>der Kontakt · der Abbrand</td><td>контакт · обгорание контактов</td></tr>
+          <tr><td>der Steuerstromkreis · der Steuerstrom</td><td>цепь управления · управляющий ток</td></tr>
+          <tr><td>der Laststromkreis · der Laststrom</td><td>силовая цепь (цепь нагрузки) · ток нагрузки</td></tr>
+          <tr><td>die Klemme · die Klemmenbezeichnung</td><td>клемма · обозначение клемм (DIN 72552)</td></tr>
+          <tr><td>der Schließer · der Öffner</td><td>замыкающий контакт · размыкающий контакт</td></tr>
+          <tr><td>das Wechselrelais</td><td>перекидное (переключающее) реле</td></tr>
+          <tr><td>die Freilaufdiode</td><td>обратный (защитный) диод</td></tr>
+          <tr><td>die Selbstinduktion</td><td>самоиндукция</td></tr>
+          <tr><td>der Hupentaster · die Hupe</td><td>кнопка сигнала · звуковой сигнал (гудок)</td></tr>
+          <tr><td>der Schleifring</td><td>скользящее кольцо (контакт в руле)</td></tr>
+          <tr><td>der Spannungsfall (auch: der Spannungsabfall)</td><td>падение напряжения</td></tr>
+          <tr><td>der Querschnitt</td><td>сечение провода</td></tr>
+          <tr><td>der Sicherungskasten · der Sockel</td><td>блок предохранителей · колодка (гнездо реле)</td></tr>
+          <tr><td>die Relaiszange</td><td>щипцы для реле</td></tr>
+          <tr><td>die Drahtbrücke · die fliegende Sicherung</td><td>перемычка · предохранитель «в проводе»</td></tr>
+        </table>
+
+        <div class="et-nav">
+          <a href="01-geblaesevorwiderstand.html">← Fall 1: der Gebläsevorwiderstand</a>
+          <a href="index.html">Die Werkstatt</a>
+          <span class="hint-text">Fall 3: die schlechte Masse – in Vorbereitung</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ===== Modell =====
+      const FEHLER = [
+        ["ok", "kein Fehler"],
+        ["taster", "der Hupentaster / das Kabel zu 86 unterbrochen"],
+        ["spule", "die Relaisspule unterbrochen (85–86)"],
+        ["m85", "keine Masse an Klemme 85"],
+        ["fuse", "die Sicherung F2 (der Laststromkreis) durch"],
+        ["kontakt", "der Relaiskontakt 30–87 verbrannt"],
+        ["hupe", "die Hupe defekt"]
+      ];
+      const steuerStrom = (gedrueckt, f) => gedrueckt && !["taster", "spule", "m85"].includes(f);
+      const lastStrom = (gedrueckt, f) => steuerStrom(gedrueckt, f) && !["fuse", "kontakt", "hupe"].includes(f);
+      const KAPUTT_ID = { taster: "e-taster", spule: "e-spule", m85: "e-m85", fuse: "e-f2", kontakt: "e-kontakt", hupe: "e-hupe" };
+
+      // ===== Simulation =====
+      const selF = document.getElementById("simFehler");
+      FEHLER.forEach(([k, t]) => { const o = document.createElement("option"); o.value = k; o.textContent = t; selF.appendChild(o); });
+      let gedrueckt = false;
+      function zeichne() {
+        const f = selF.value, s = steuerStrom(gedrueckt, f), l = lastStrom(gedrueckt, f);
+        document.querySelectorAll("#plan [data-k]").forEach(g => {
+          const k = g.dataset.k;
+          const an = (k.includes("s") && s) || (k.includes("l") && l);
+          g.querySelectorAll(".dr,.bt").forEach(e => e.classList.toggle("an", an));
+          const kaputt = KAPUTT_ID[f] === g.id;
+          g.querySelectorAll(".bt,.dr").forEach(e => e.classList.toggle("kaputt", kaputt));
+        });
+        const th = document.getElementById("tasterHebel");
+        th.setAttribute("x2", gedrueckt ? 175 : 170); th.setAttribute("y2", gedrueckt ? 120 : 100);
+        const kh = document.getElementById("kontaktHebel");
+        const zu = s && f !== "kontakt";
+        kh.setAttribute("x2", s ? 302 : 324); kh.setAttribute("y2", s ? (zu ? 175 : 171) : 168);
+        document.getElementById("wirkung").setAttribute("stroke", s ? "#cf222e" : "var(--text-muted)");
+        const ton = document.getElementById("hupeTon");
+        ton.textContent = l ? "📢" : "🔇";
+        ton.style.animation = l ? "wackel .25s linear infinite" : "none";
+        document.getElementById("simText").innerHTML = !gedrueckt ? "Der Taster ist nicht gedrückt." :
+          (s ? "✔ Klick! Die Spule zieht an (0,15 A). " : '<b class="nein">Kein Klick</b> – kein Strom in der Spule. ') +
+          (l ? "<b class=\"ja\">Die Hupe tönt</b> (8 A)." : s ? '<b class="nein">Aber die Hupe ist still.</b>' : "");
+      }
+      document.getElementById("simTaster").onclick = e => {
+        gedrueckt = !gedrueckt;
+        e.target.classList.toggle("an", gedrueckt);
+        e.target.textContent = gedrueckt ? "✋ den Taster loslassen" : "👆 den Hupentaster drücken";
+        zeichne();
+      };
+      selF.onchange = zeichne;
+      zeichne();
+
+      // ===== Diagnose-Spiel =====
+      const KUNDEN = ["Herr Becker", "Frau Schmitz", "Herr Wagner", "Frau Hoffmann", "Herr Klein", "Frau Weber"];
+      const SPIELFEHLER = FEHLER.filter(([k]) => k !== "ok");
+      let geheim, gemessen, gesamt = 0, richtig = 0, punkte = 0;
+      function neu() {
+        geheim = SPIELFEHLER[Math.floor(Math.random() * SPIELFEHLER.length)][0];
+        gemessen = 0;
+        const name = KUNDEN[Math.floor(Math.random() * KUNDEN.length)];
+        document.getElementById("spKunde").textContent = `${name} sagt: „Die Hupe geht nicht mehr.“ Du drückst den Hupentaster:`;
+        const s = steuerStrom(true, geheim);
+        document.getElementById("spTab").innerHTML =
+          "<tr><th>das Relais klickt?</th><th>die Hupe tönt?</th></tr><tr>" +
+          (s ? '<td class="ja">ja</td>' : '<td class="nein">nein</td>') + '<td class="nein">nein</td></tr>';
+        document.getElementById("spLog").textContent = "";
+        document.getElementById("spErg").textContent = "";
+        document.querySelectorAll("#spTipp button").forEach(b => b.disabled = false);
+        zeigePunkte();
+      }
+      function log(txt) { gemessen++; document.getElementById("spLog").textContent += txt + "\n"; }
+      const MESSUNGEN = [
+        ["V: Sockel Klemme 30", () => `Spannung an Klemme 30 (Relais gezogen): ${geheim === "fuse" ? "0,0 V" : "12,4 V"}`],
+        ["V: Sockel Klemme 86, Taster gedrückt", () => `Spannung an Klemme 86 bei gedrücktem Taster: ${geheim === "taster" ? "0,0 V" : "12,3 V"}`],
+        ["Ω: Sockel Klemme 85 → Masse", () => `Widerstand Klemme 85 → Masse: ${geheim === "m85" ? "OL (unterbrochen)" : "0,1 Ω"}`],
+        ["Ω: Relais auf dem Tisch, 85 ↔ 86", () => `Spule 85 ↔ 86: ${geheim === "spule" ? "OL (unterbrochen)" : "80 Ω"}`],
+        ["Tisch: 12 V an 85/86, Ω 30 ↔ 87", () => geheim === "spule" ? "Kein Klick. 30 ↔ 87: OL" :
+          geheim === "kontakt" ? "Klick! Aber 30 ↔ 87: OL (kein Durchgang)" : "Klick! 30 ↔ 87: 0,1 Ω"],
+        ["Drahtbrücke 30 ↔ 87 im Sockel", () => `Mit der Brücke 30 ↔ 87: ${["fuse", "hupe"].includes(geheim) ? "die Hupe bleibt still" : "die Hupe tönt! 📢"}`],
+        ["V: an der Hupe (mit Brücke)", () => `Spannung an der Hupe (Brücke gesteckt): ${geheim === "fuse" ? "0,0 V" : "12,1 V"}`]
+      ];
+      const mess = document.getElementById("spMess");
+      MESSUNGEN.forEach(([t, fn]) => {
+        const b = document.createElement("button"); b.className = "zweit"; b.type = "button"; b.textContent = t;
+        b.onclick = () => log(fn());
+        mess.appendChild(b);
+      });
+      const tipp = document.getElementById("spTipp");
+      SPIELFEHLER.forEach(([k, t]) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+        b.onclick = () => {
+          gesamt++;
+          const e = document.getElementById("spErg");
+          if (k === geheim) {
+            richtig++; const p = Math.max(1, 5 - gemessen); punkte += p;
+            e.innerHTML = `<span class="ja">✔ Richtig!</span> +${p} Punkte` + (gemessen === 0 ? " – aber Vorsicht: ohne Messen geraten? Drei Fehler sehen immer gleich aus." : "");
+          } else {
+            e.innerHTML = `<span class="nein">✘ Leider nein.</span> Es war: ${FEHLER.find(f => f[0] === geheim)[1]}. ` +
+              "Tipp: Klick ja → im Laststromkreis suchen, Klick nein → im Steuerstromkreis.";
+          }
+          tipp.querySelectorAll("button").forEach(x => x.disabled = true);
+          zeigePunkte();
+        };
+        tipp.appendChild(b);
+      });
+      function zeigePunkte() { document.getElementById("spPunkte").textContent = `richtig: ${richtig} von ${gesamt} · Punkte: ${punkte}`; }
+      document.getElementById("spNeu").onclick = neu;
+      neu();
+    </script>
+  </body>
+</html>
