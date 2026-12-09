@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <script src="../../../core/js/core_init.js" defer></script>
     <script src="../../../datenbanken/glossar/glossar_en.js" defer></script>
+    <script src="../../../datenbanken/glossar/wortarten.js" defer></script>
     <script src="../../../datenbanken/glossar/lautschrift_en.js" defer></script>
     <!-- 2026-11-17: „Wie liest man das?“ – Laute und Leseregel direkt beim Wort / как читается – прямо у слова -->
     <script src="../../../datenbanken/glossar/lauthilfe_en.js" defer></script>
@@ -422,6 +423,7 @@
           <div class="gl-kopf">
             <span class="gl-punkt" style="background:${h.farbe}" title="${esc(h.de)}"></span>
             <span class="gl-wort">${esc(e.w)} ${ipa(e.w) ? ipaKnopf(e.w) : ""} ${ist ? '<span class="gl-stern">⭐</span>' : ""}</span>
+            ${window.waSchild ? window.waSchild(e.wa, "en") : ""}
             <span class="gl-de">${esc(e.de)}</span>
             <span class="gl-ru">${esc(e.ru)}</span>
           </div>
@@ -438,6 +440,7 @@
         const ist = gemerkt(e.w);
         return `
             ${ipaZeile(e, form)}
+            ${window.waZeile ? window.waZeile(e.wa) : ""}
             <span class="gl-her" style="background:${h.farbe}">${esc(h.de)} · ${esc(h.ru)}</span>
             <div><b>Herkunft / происхождение:</b> ${herkunftHtml(e)}</div>
             ${e.ver ? `<div style="margin-top:4px"><b>Verwandt / родственные:</b> ${verwandtHtml(e)}</div>` : ""}

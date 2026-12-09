@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <script src="../../../core/js/core_init.js" defer></script>
     <script src="../../../datenbanken/glossar/glossar_de.js" defer></script>
+    <script src="../../../datenbanken/glossar/wortarten.js" defer></script>
     <!-- 2026-11-18: Glossar DE – erstellt mit Claude
          DE: Eigenes Glossar für jede Sprache (Glossar EN = index.html, Glossar DE = de.html, später IT …).
              Deutsche Fachwörter mit Artikel, deutscher Stimme, Aussprache und Herkunft.
@@ -43,7 +44,7 @@
     <main class="page-wrapper">
       <div class="card gd-wrap">
         <h1>📖 Glossar Deutsch – deutsche Fachwörter</h1>
-        <p class="gd-sub">Begriffe der Grammatik mit Artikel, deutscher Aussprache und Herkunft. Auf 🔊 tippen – die <b>deutsche</b> Stimme liest vor.<br />
+        <p class="gd-sub">Deutsche Wörter und Begriffe der Grammatik – mit Wortart, Artikel, deutscher Aussprache und Herkunft. Auf 🔊 tippen – die <b>deutsche</b> Stimme liest vor.<br />
           <small>Немецкие термины грамматики: с артиклем, немецким произношением и происхождением. Читает немецкий голос.</small></p>
         <nav class="gd-sprachen" aria-label="Glossare">
           <a href="index.html">🇬🇧 Glossar Englisch</a>
@@ -85,10 +86,11 @@
           const id = schluessel(e);
           return `<div class="gd-eintrag ${offen === e.w ? "offen" : ""}" id="w-${esc(id)}" data-w="${esc(e.w)}">
             <div class="gd-kopf"><span class="gd-punkt" style="background:${h[2]}" title="${esc(h[0])}"></span>
-              <span class="gd-wort">${esc(e.w)}</span><span class="gd-aus">${esc(e.aus || "")}</span>
+              <span class="gd-wort">${esc(e.w)}</span>${window.waSchild ? window.waSchild(e.wa, "de") : ""}<span class="gd-aus">${esc(e.aus || "")}</span>
               <span class="gd-ru">${esc(e.ru)}</span></div>
             <div class="gd-body">
               <div><b>Bedeutung:</b> ${esc(e.de)}</div>
+              ${window.waZeile ? window.waZeile(e.wa) : ""}
               ${h[0] ? `<span class="gd-her" style="background:${h[2]}">${esc(h[0])} · ${esc(h[1])}</span>` : ""}
               <div><b>Herkunft / происхождение:</b> ${esc(e.her)}</div>
               ${e.ver ? `<div style="margin-top:4px"><b>Verwandt / родственные:</b> ${esc(e.ver)}</div>` : ""}

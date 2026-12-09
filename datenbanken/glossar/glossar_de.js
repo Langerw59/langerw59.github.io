@@ -9,6 +9,8 @@
 //
 // Felder / поля:
 //   w    – Begriff mit Artikel (so wird er angezeigt)
+//   wa   – die Wortart: n Nomen · v Verb · adj Adjektiv · adv Adverb · pron Pronomen
+//          praep Präposition · konj Konjunktion · num Zahlwort · interj Interjektion
 //   k    – Suchformen (markierte Wörter: finite, finites, Infinitivs …)
 //   sag  – was die deutsche Stimme vorliest
 //   aus  – Aussprache: Silben, BETONTE Silbe groß + Lautschrift
@@ -22,7 +24,7 @@
 // ============================================================
 window.GLOSSAR_DE = [
   {
-    w: "das finite Verb", k: ["finit", "finite", "finites", "finiten", "finiter", "finitem", "das Finitum", "Finitum", "die Personalform", "Personalform"],
+    w: "das finite Verb", wa: "n", k: ["finit", "finite", "finites", "finiten", "finiter", "finitem", "das Finitum", "Finitum", "die Personalform", "Personalform"],
     sag: "finit. das finite Verb", aus: "fi-NIT [fiˈniːt]",
     de: "die gebeugte (konjugierte) Form des Verbs – zeigt Person, Zahl, Zeit und Modus: ich sehe, du siehst, er sah",
     ru: "спрягаемый (личный) глагол: форма, изменённая по лицу, числу, времени",
@@ -35,7 +37,7 @@ window.GLOSSAR_DE = [
     en: "finite verb [ˈfaɪnaɪt] – «файнайт»", gr: "de-finit-infinit"
   },
   {
-    w: "die infinite Verbform", k: ["infinit", "infinite", "infinites", "infiniten", "infiniter"],
+    w: "die infinite Verbform", wa: "n", k: ["infinit", "infinite", "infinites", "infiniten", "infiniter"],
     sag: "infinit. die infinite Verbform", aus: "IN-fi-nit [ˈɪnfiniːt]",
     de: "die nicht gebeugte Form des Verbs: der Infinitiv (sehen), das Partizip I (sehend), das Partizip II (gesehen)",
     ru: "неспрягаемая форма глагола – не показывает лицо и число",
@@ -47,7 +49,7 @@ window.GLOSSAR_DE = [
     en: "non-finite form", gr: "de-finit-infinit"
   },
   {
-    w: "der Infinitiv", k: ["Infinitiv", "Infinitivs", "Infinitive", "die Grundform", "Grundform", "die Nennform", "Nennform"],
+    w: "der Infinitiv", wa: "n", k: ["Infinitiv", "Infinitivs", "Infinitive", "die Grundform", "Grundform", "die Nennform", "Nennform"],
     sag: "der Infinitiv", aus: "IN-fi-ni-tiv [ˈɪnfinitiːf]",
     de: "die Grundform des Verbs, wie im Wörterbuch: sehen, gehen, arbeiten (endet fast immer auf -en oder -n)",
     ru: "инфинитив, неопределённая форма глагола (видеть, идти)",
@@ -59,7 +61,7 @@ window.GLOSSAR_DE = [
     en: "infinitive [ɪnˈfɪnətɪv]", gr: "de-finit-infinit"
   },
   {
-    w: "das Partizip", k: ["Partizip", "Partizips", "Partizipien", "Partizip I", "Partizip II", "das Mittelwort", "Mittelwort"],
+    w: "das Partizip", wa: "n", k: ["Partizip", "Partizips", "Partizipien", "Partizip I", "Partizip II", "das Mittelwort", "Mittelwort"],
     sag: "das Partizip", aus: "par-ti-ZIP [paʁtiˈʦiːp]",
     de: "die Mittelform zwischen Verb und Adjektiv: Partizip I – sehend, gehend; Partizip II – gesehen, gegangen",
     ru: "причастие: Partizip I ≈ видящий/видя, Partizip II ≈ увиденный (для Perfekt: ich habe gesehen)",
@@ -71,7 +73,7 @@ window.GLOSSAR_DE = [
     en: "participle [ˈpɑːtɪsɪpl]", gr: "de-finit-infinit"
   },
   {
-    w: "die Konjugation", k: ["Konjugation", "konjugieren", "konjugiert", "die Beugung", "Beugung", "beugen"],
+    w: "die Konjugation", wa: "n", k: ["Konjugation", "konjugieren", "konjugiert", "die Beugung", "Beugung", "beugen"],
     sag: "die Konjugation. konjugieren", aus: "kon-ju-ga-ZION [kɔnjuɡaˈʦi̯oːn]",
     de: "die Beugung des Verbs nach Person, Zahl, Zeit und Modus: ich sehe, du siehst, er sieht …",
     ru: "спряжение глагола",
@@ -83,7 +85,7 @@ window.GLOSSAR_DE = [
     en: "conjugation", gr: "de-finit-infinit"
   },
   {
-    w: "die Person", k: ["Person", "1. Person", "2. Person", "3. Person"],
+    w: "die Person", wa: "n", k: ["Person", "1. Person", "2. Person", "3. Person"],
     sag: "die Person", aus: "per-SON [pɛʁˈzoːn]",
     de: "wer handelt: 1. Person = ich / wir, 2. Person = du / ihr, 3. Person = er, sie, es / sie",
     ru: "лицо (грамматическое): 1-е – я/мы, 2-е – ты/вы, 3-е – он/она/оно/они",
@@ -94,7 +96,7 @@ window.GLOSSAR_DE = [
     en: "person", gr: "de-finit-infinit"
   },
   {
-    w: "der Numerus", k: ["Numerus", "der Singular", "Singular", "die Einzahl", "Einzahl", "der Plural", "Plural", "die Mehrzahl", "Mehrzahl"],
+    w: "der Numerus", wa: "n", k: ["Numerus", "der Singular", "Singular", "die Einzahl", "Einzahl", "der Plural", "Plural", "die Mehrzahl", "Mehrzahl"],
     sag: "der Numerus. der Singular. der Plural", aus: "NU-me-rus [ˈnuːməʁʊs] · SIN-gu-lar · PLU-ral",
     de: "die Zahl: der Singular (Einzahl: ich, du, er) und der Plural (Mehrzahl: wir, ihr, sie)",
     ru: "число: единственное (Singular) и множественное (Plural)",
@@ -105,7 +107,7 @@ window.GLOSSAR_DE = [
     en: "number, singular, plural"
   },
   {
-    w: "das Tempus", k: ["Tempus", "Tempora", "die Zeitform", "Zeitform"],
+    w: "das Tempus", wa: "n", k: ["Tempus", "Tempora", "die Zeitform", "Zeitform"],
     sag: "das Tempus. die Zeitform", aus: "TEM-pus [ˈtɛmpʊs]",
     de: "die Zeitform des Verbs: das Präsens, das Präteritum, das Perfekt, das Plusquamperfekt, das Futur I, das Futur II",
     ru: "грамматическое время глагола",
@@ -117,7 +119,7 @@ window.GLOSSAR_DE = [
     en: "tense", gr: "zeitform-zeitbezug"
   },
   {
-    w: "der Modus", k: ["Modus", "Modi", "der Indikativ", "Indikativ", "der Konjunktiv", "Konjunktiv", "der Imperativ", "Imperativ"],
+    w: "der Modus", wa: "n", k: ["Modus", "Modi", "der Indikativ", "Indikativ", "der Konjunktiv", "Konjunktiv", "der Imperativ", "Imperativ"],
     sag: "der Modus. der Indikativ. der Konjunktiv. der Imperativ", aus: "MO-dus [ˈmoːdʊs]",
     de: "die Aussageweise: der Indikativ (Wirklichkeit: ich sehe), der Konjunktiv (Wunsch, Möglichkeit: ich würde sehen), der Imperativ (Befehl: Sieh!)",
     ru: "наклонение: изъявительное (Indikativ), сослагательное (Konjunktiv), повелительное (Imperativ)",
@@ -128,7 +130,7 @@ window.GLOSSAR_DE = [
     en: "mood (Indicative, Subjunctive, Imperative)"
   },
   {
-    w: "das Prädikat", k: ["Prädikat", "Prädikats", "die Satzaussage", "Satzaussage"],
+    w: "das Prädikat", wa: "n", k: ["Prädikat", "Prädikats", "die Satzaussage", "Satzaussage"],
     sag: "das Prädikat", aus: "prä-di-KAT [pʁɛdiˈkaːt]",
     de: "das Satzglied «Was tut …?» – alle Verbteile zusammen: sehe; habe … gesehen; will … arbeiten",
     ru: "сказуемое",
@@ -140,7 +142,7 @@ window.GLOSSAR_DE = [
     en: "predicate", gr: "de-finit-infinit"
   },
   {
-    w: "das Subjekt", k: ["Subjekt", "Subjekts", "der Satzgegenstand", "Satzgegenstand"],
+    w: "das Subjekt", wa: "n", k: ["Subjekt", "Subjekts", "der Satzgegenstand", "Satzgegenstand"],
     sag: "das Subjekt", aus: "sub-JEKT [zʊpˈjɛkt]",
     de: "das Satzglied «Wer? / Was?» – steht im Nominativ und bestimmt die Form des finiten Verbs",
     ru: "подлежащее",
@@ -152,7 +154,7 @@ window.GLOSSAR_DE = [
     en: "subject"
   },
   {
-    w: "die Satzklammer", k: ["Satzklammer", "die Klammer", "Klammer", "die linke Klammer", "die rechte Klammer", "linke Klammer", "rechte Klammer"],
+    w: "die Satzklammer", wa: "n", k: ["Satzklammer", "die Klammer", "Klammer", "die linke Klammer", "die rechte Klammer", "linke Klammer", "rechte Klammer"],
     sag: "die Satzklammer", aus: "SATZ-klam-mer [ˈzaʦklamɐ]",
     de: "die «Klammer» aus dem finiten Verb (links, 2. Stelle) und den infiniten Teilen (rechts, am Satzende)",
     ru: "рамка предложения: спрягаемый глагол слева, остальная часть глагола – в конце",
@@ -163,7 +165,7 @@ window.GLOSSAR_DE = [
     en: "sentence bracket", gr: "de-finit-infinit"
   },
   {
-    w: "das Vorfeld", k: ["Vorfeld", "das Mittelfeld", "Mittelfeld", "das Nachfeld", "Nachfeld"],
+    w: "das Vorfeld", wa: "n", k: ["Vorfeld", "das Mittelfeld", "Mittelfeld", "das Nachfeld", "Nachfeld"],
     sag: "das Vorfeld. das Mittelfeld", aus: "VOR-feld · MIT-tel-feld",
     de: "die Felder im Satz: das Vorfeld (vor dem finiten Verb, genau ein Satzglied), das Mittelfeld (zwischen den Klammern)",
     ru: "«поля» предложения: предполье (перед глаголом) и среднее поле (между частями глагола)",
@@ -175,7 +177,7 @@ window.GLOSSAR_DE = [
     en: "front field, middle field"
   },
   {
-    w: "der Nominativ", k: ["Nominativ", "Nominativs", "der Werfall", "Werfall"],
+    w: "der Nominativ", wa: "n", k: ["Nominativ", "Nominativs", "der Werfall", "Werfall"],
     sag: "der Nominativ", aus: "NO-mi-na-tiv [ˈnoːminatiːf]",
     de: "der 1. Fall – Frage «Wer? / Was?»; Fall des Subjekts",
     ru: "именительный падеж (кто? что?)",
@@ -186,7 +188,7 @@ window.GLOSSAR_DE = [
     en: "nominative"
   },
   {
-    w: "das Verb", k: ["Verb", "Verbs", "Verben", "das Zeitwort", "Zeitwort", "das Tätigkeitswort", "Tätigkeitswort"],
+    w: "das Verb", wa: "n", k: ["Verb", "Verbs", "Verben", "das Zeitwort", "Zeitwort", "das Tätigkeitswort", "Tätigkeitswort"],
     sag: "das Verb", aus: "VERB [vɛʁp] – «ферп»",
     de: "die Wortart für Tätigkeiten und Zustände: sehen, gehen, sein; wird konjugiert",
     ru: "глагол",
@@ -198,7 +200,7 @@ window.GLOSSAR_DE = [
     en: "verb [vɜːb]"
   },
   {
-    w: "das starke Verb", k: ["starke Verb", "starkes Verb", "starken Verben", "starke Verben", "der Vokalwechsel", "Vokalwechsel", "der Ablaut", "Ablaut"],
+    w: "das starke Verb", wa: "n", k: ["starke Verb", "starkes Verb", "starken Verben", "starke Verben", "der Vokalwechsel", "Vokalwechsel", "der Ablaut", "Ablaut"],
     sag: "das starke Verb", aus: "das STAR-ke VERB",
     de: "ein Verb, das den Stammvokal ändert: sehen – du siehst – sah – gesehen (Partizip II auf -en)",
     ru: "сильный (неправильный) глагол: меняет гласную в корне",
@@ -211,7 +213,7 @@ window.GLOSSAR_DE = [
   },
   // 2026-11-23: das Pronomen + das Possessivpronomen (Frage im Chat: «откуда слово поссессив?»)
   {
-    w: "das Pronomen", k: ["Pronomen", "Pronomens", "Pronomina", "das Fürwort", "Fürwort", "Fürwörter", "das Personalpronomen", "Personalpronomen"],
+    w: "das Pronomen", wa: "n", k: ["Pronomen", "Pronomens", "Pronomina", "das Fürwort", "Fürwort", "Fürwörter", "das Personalpronomen", "Personalpronomen"],
     sag: "das Pronomen", aus: "pro-NO-men [proˈnoːmən]",
     de: "die Wortart, die statt eines Nomens steht: ich, du, er, sie, es, mein, dein, dieser …",
     ru: "местоимение (стоит вместо имени существительного)",
@@ -223,7 +225,7 @@ window.GLOSSAR_DE = [
     en: "pronoun [ˈprəʊnaʊn] – «проунаун»", gr: "en-pronomen"
   },
   {
-    w: "das Possessivpronomen", k: ["Possessivpronomen", "possessiv", "Possessiv", "possessive", "der Possessivartikel", "Possessivartikel", "der Possessivbegleiter", "Possessivbegleiter", "das besitzanzeigende Fürwort", "besitzanzeigend", "Possession"],
+    w: "das Possessivpronomen", wa: "n", k: ["Possessivpronomen", "possessiv", "Possessiv", "possessive", "der Possessivartikel", "Possessivartikel", "der Possessivbegleiter", "Possessivbegleiter", "das besitzanzeigende Fürwort", "besitzanzeigend", "Possession"],
     sag: "possessiv. das Possessivpronomen", aus: "POS-se-siv-pro-NO-men [ˈpɔsɛsiːfproˌnoːmən] (auch pos-se-SIV)",
     de: "das besitzanzeigende Fürwort – zeigt, wem etwas gehört: mein, dein, sein, ihr, unser, euer, ihr / Ihr",
     ru: "притяжательное местоимение (мой, твой, его, её, наш, ваш, их) – показывает, чьё это",
@@ -237,7 +239,7 @@ window.GLOSSAR_DE = [
     en: "possessive pronoun [pəˈzɛsɪv ˈprəʊnaʊn] – «пэ-ЗЭ-сив»", gr: "en-pronomen"
   },
   {
-    w: "die QWERTZ-Tastatur", k: ["QWERTZ", "QWERTY", "QWERTZ-Tastatur", "QWERTY-Tastatur", "AZERTY", "die Tastaturbelegung", "Tastaturbelegung", "das Tastaturlayout", "Tastaturlayout"],
+    w: "die QWERTZ-Tastatur", wa: "n", k: ["QWERTZ", "QWERTY", "QWERTZ-Tastatur", "QWERTY-Tastatur", "AZERTY", "die Tastaturbelegung", "Tastaturbelegung", "das Tastaturlayout", "Tastaturlayout"],
     sag: "die QWERTZ-Tastatur", aus: "KWERTS-tas-ta-TUR [ˈkvɛrts tastaˌtuːɐ̯]",
     de: "die deutsche Tastaturbelegung – benannt nach den ersten sechs Buchstaben der oberen Buchstabenreihe: Q W E R T Z",
     ru: "немецкая раскладка клавиатуры; название – просто первые шесть букв верхнего ряда",
@@ -249,7 +251,7 @@ window.GLOSSAR_DE = [
     en: "QWERTY keyboard [ˈkwɜːti ˈkiːbɔːd] – «квэ́рти ки́борд»"
   },
   {
-    w: "die Maschine",
+    w: "die Maschine", wa: "n",
     k: ["Maschine", "Maschinen", "machine", "machina"],
     sag: "die Maschine",
     aus: "ma-SCHI-ne [maˈʃiːnə]",
@@ -263,7 +265,7 @@ window.GLOSSAR_DE = [
     en: "machine [məˈʃiːn] – «мэши́н»"
   },
   {
-    w: "das Telefon",
+    w: "das Telefon", wa: "n",
     k: ["Telefon", "Telephon", "telephone", "telefonieren"],
     sag: "das Telefon",
     aus: "te-le-FON [teleˈfoːn] (auch TE-le-fon)",
@@ -277,7 +279,7 @@ window.GLOSSAR_DE = [
     en: "telephone [ˈtelɪfəʊn] – «тэ́лифоун»"
   },
   {
-    w: "das Automobil",
+    w: "das Automobil", wa: "n",
     k: ["Automobil", "Auto", "automobile", "Automobile"],
     sag: "das Automobil",
     aus: "au-to-mo-BIL [aʊ̯tomoˈbiːl]",
@@ -291,7 +293,7 @@ window.GLOSSAR_DE = [
     en: "car, automobile [ˈɔːtəməbiːl]"
   },
   {
-    w: "der Buchstabe",
+    w: "der Buchstabe", wa: "n",
     k: ["Buchstabe", "Buchstaben", "Buchstabens"],
     sag: "der Buchstabe",
     aus: "BUCH-sta-be [ˈbuːxʃtaːbə]",
@@ -305,7 +307,7 @@ window.GLOSSAR_DE = [
     en: "letter [ˈletə]"
   },
   {
-    w: "die Lampe",
+    w: "die Lampe", wa: "n",
     k: ["Lampe", "Lampen", "lamp"],
     sag: "die Lampe",
     aus: "LAM-pe [ˈlampə]",
@@ -319,7 +321,7 @@ window.GLOSSAR_DE = [
     en: "lamp [læmp]; light bulb – die Glühbirne"
   },
   {
-    w: "das Eponym",
+    w: "das Eponym", wa: "n",
     k: ["Eponym", "Eponyme", "eponym", "Eponymen"],
     sag: "das Eponym",
     aus: "e-po-NÜM [epoˈnyːm]",
@@ -333,7 +335,7 @@ window.GLOSSAR_DE = [
     en: "eponym [ˈepənɪm]"
   },
   {
-    w: "der Diesel",
+    w: "der Diesel", wa: "n",
     k: ["Diesel", "Dieselmotor", "diesel"],
     sag: "der Diesel",
     aus: "DIE-sel [ˈdiːzl̩]",
@@ -347,7 +349,7 @@ window.GLOSSAR_DE = [
     en: "diesel [ˈdiːzl]"
   },
   {
-    w: "die Draisine",
+    w: "die Draisine", wa: "n",
     k: ["Draisine", "Draisinen", "Laufmaschine"],
     sag: "die Draisine",
     aus: "drai-SI-ne [draɪ̯ˈziːnə]",
@@ -361,7 +363,7 @@ window.GLOSSAR_DE = [
     en: "draisine; dandy horse"
   },
   {
-    w: "der Computer",
+    w: "der Computer", wa: "n",
     k: ["Computer", "computer", "to compute", "computare", "der Rechner"],
     sag: "der Computer",
     aus: "kom-PJU-ter [kɔmˈpjuːtɐ]",
@@ -375,7 +377,7 @@ window.GLOSSAR_DE = [
     en: "computer [kəmˈpjuːtə] – «кэмпью́тэ»"
   },
   {
-    w: "das Flugzeug",
+    w: "das Flugzeug", wa: "n",
     k: ["Flugzeug", "Flugzeuge", "das Zeug"],
     sag: "das Flugzeug",
     aus: "FLUG-zeug [ˈfluːktsɔɪ̯k]",
@@ -389,7 +391,7 @@ window.GLOSSAR_DE = [
     en: "aeroplane / airplane [ˈeərəpleɪn]"
   },
   {
-    w: "das Radio",
+    w: "das Radio", wa: "n",
     k: ["Radio", "Radios", "radio", "radius"],
     sag: "das Radio",
     aus: "RA-di-o [ˈʁaːdi̯o]",
@@ -404,7 +406,7 @@ window.GLOSSAR_DE = [
   },
   // ---- 2026-12-09 · Werkstatt / Baumarkt: Schrauben & Co. (Anlass: im Baumarkt „Bolzen“ statt „Schraube“) ----
   {
-    w: "die Schraube",
+    w: "die Schraube", wa: "n",
     k: ["Schraube", "Schrauben", "schrauben", "die Schrauben"],
     sag: "die Schraube. die Schrauben",
     aus: "SCHRAU-be [ˈʃʁaʊ̯bə]",
@@ -419,7 +421,7 @@ window.GLOSSAR_DE = [
     en: "screw [skruː]; болт = bolt [bəʊlt]"
   },
   {
-    w: "die Holzschraube",
+    w: "die Holzschraube", wa: "n",
     k: ["Holzschraube", "Holzschrauben", "die Spanplattenschraube", "Spanplattenschraube", "Spanplattenschrauben", "Spax"],
     sag: "die Holzschraube. die Spanplattenschraube",
     aus: "HOLZ-schrau-be [ˈhɔlt͡sˌʃʁaʊ̯bə]",
@@ -433,7 +435,7 @@ window.GLOSSAR_DE = [
     en: "wood screw [wʊd skruː]"
   },
   {
-    w: "die Sechskantschraube",
+    w: "die Sechskantschraube", wa: "n",
     k: ["Sechskantschraube", "Sechskantschrauben", "die Maschinenschraube", "Maschinenschraube", "Maschinenschrauben", "metrische Schraube", "der Sechskant", "Sechskant"],
     sag: "die Sechskantschraube. die Maschinenschraube",
     aus: "SECHS-kant-schrau-be [ˈzɛkskantˌʃʁaʊ̯bə]",
@@ -447,7 +449,7 @@ window.GLOSSAR_DE = [
     en: "hex bolt [heks bəʊlt]"
   },
   {
-    w: "die Zylinderschraube",
+    w: "die Zylinderschraube", wa: "n",
     k: ["Zylinderschraube", "Zylinderschrauben", "Innensechskant", "der Innensechskant", "Inbus", "der Inbusschlüssel", "Inbusschlüssel", "Inbusschraube"],
     sag: "die Zylinderschraube mit Innensechskant. der Inbusschlüssel",
     aus: "zy-LIN-der-schrau-be [t͡sʏˈlɪndɐˌʃʁaʊ̯bə]",
@@ -461,7 +463,7 @@ window.GLOSSAR_DE = [
     en: "socket head screw · Allen key [ˈælən kiː]"
   },
   {
-    w: "die Senkkopfschraube",
+    w: "die Senkkopfschraube", wa: "n",
     k: ["Senkkopfschraube", "Senkkopfschrauben", "der Senkkopf", "Senkkopf", "senken"],
     sag: "die Senkkopfschraube",
     aus: "SENK-kopf-schrau-be [ˈzɛŋkkɔpfˌʃʁaʊ̯bə]",
@@ -475,7 +477,7 @@ window.GLOSSAR_DE = [
     en: "countersunk screw [ˈkaʊntəsʌŋk skruː]"
   },
   {
-    w: "die Mutter",
+    w: "die Mutter", wa: "n",
     k: ["Mutter", "Muttern", "die Schraubenmutter", "Schraubenmutter", "die Sechskantmutter", "Sechskantmutter"],
     sag: "die Mutter. die Muttern",
     aus: "MUT-ter [ˈmʊtɐ]",
@@ -489,7 +491,7 @@ window.GLOSSAR_DE = [
     en: "nut [nʌt]"
   },
   {
-    w: "die Unterlegscheibe",
+    w: "die Unterlegscheibe", wa: "n",
     k: ["Unterlegscheibe", "Unterlegscheiben", "die Scheibe", "Scheibe", "Beilagscheibe", "U-Scheibe"],
     sag: "die Unterlegscheibe",
     aus: "UN-ter-leg-schei-be [ˈʊntɐleːkˌʃaɪ̯bə]",
@@ -503,7 +505,7 @@ window.GLOSSAR_DE = [
     en: "washer [ˈwɒʃə]"
   },
   {
-    w: "der Dübel",
+    w: "der Dübel", wa: "n",
     k: ["Dübel", "dübeln", "die Dübel"],
     sag: "der Dübel. die Dübel",
     aus: "DÜ-bel [ˈdyːbl̩]",
@@ -517,7 +519,7 @@ window.GLOSSAR_DE = [
     en: "wall plug [wɔːl plʌɡ]"
   },
   {
-    w: "das Gewinde",
+    w: "das Gewinde", wa: "n",
     k: ["Gewinde", "das Innengewinde", "Innengewinde", "das Außengewinde", "Außengewinde", "metrisches Gewinde", "Feingewinde"],
     sag: "das Gewinde. das metrische Gewinde",
     aus: "ge-WIN-de [ɡəˈvɪndə]",
@@ -531,7 +533,7 @@ window.GLOSSAR_DE = [
     en: "thread [θred]"
   },
   {
-    w: "die Gewindestange",
+    w: "die Gewindestange", wa: "n",
     k: ["Gewindestange", "Gewindestangen"],
     sag: "die Gewindestange",
     aus: "ge-WIN-de-stan-ge [ɡəˈvɪndəˌʃtaŋə]",
@@ -545,7 +547,7 @@ window.GLOSSAR_DE = [
     en: "threaded rod [ˈθredɪd rɒd]"
   },
   {
-    w: "der Bolzen",
+    w: "der Bolzen", wa: "n",
     k: ["Bolzen", "der Gewindebolzen", "Gewindebolzen", "der Stehbolzen"],
     sag: "der Bolzen. die Bolzen",
     aus: "BOL-zen [ˈbɔlt͡sn̩]",
@@ -559,7 +561,7 @@ window.GLOSSAR_DE = [
     en: "pin [pɪn]; threaded stud [stʌd]"
   },
   {
-    w: "das Acrylglas",
+    w: "das Acrylglas", wa: "n",
     k: ["Acrylglas", "das Plexiglas", "Plexiglas", "Plexiglass", "Acryl", "PMMA", "das Polycarbonat", "Polycarbonat", "Makrolon"],
     sag: "das Acrylglas. das Plexiglas",
     aus: "a-KRYL-glas [aˈkʁyːlɡlaːs]",
@@ -574,7 +576,7 @@ window.GLOSSAR_DE = [
     en: "acrylic glass [əˈkrɪlɪk ɡlɑːs]"
   },
   {
-    w: "borgen",
+    w: "borgen", wa: "v",
     k: ["borgen", "borgt", "borgte", "geborgt", "sich borgen", "ausborgen", "verborgen", "leihen", "der Bürge", "die Bürgschaft"],
     sag: "borgen. Kannst du mir zehn Euro borgen?",
     aus: "BOR-gen [ˈbɔʁɡn̩]",
@@ -588,5 +590,21 @@ window.GLOSSAR_DE = [
           ["Ich habe mir die Leiter vom Nachbarn geborgt.", "Я одолжил лестницу у соседа. (взял)"],
           ["Borgen macht Sorgen.", "Пословица: долги приносят заботы."]],
     en: "to lend (geben) / to borrow [ˈbɒrəʊ] (nehmen)"
+  },
+  {
+    w: "fesselnd", wa: "adj",
+    k: ["fesselnd", "fesselnde", "fesselnden", "fesselnder", "fesseln", "gefesselt", "die Fessel", "Fessel"],
+    sag: "fesselnd. Das Buch ist fesselnd.",
+    aus: "FES-selnd [ˈfɛsl̩nt]",
+    de: "sehr spannend, man kann nicht aufhören (Buch, Film, Spiel). Gebildet aus dem Verb fesseln + -d = das Partizip I (das Partizip Präsens), hier als Adjektiv gebraucht: ein fesselnder Film. Wörtlich: „was einen festbindet“.",
+    ru: "захватывающий, увлекательный (букв. «сковывающий, привязывающий»)",
+    h: "germ",
+    her: "Германское слово. Die Fessel – «путы, кандалы», древневерхненем. fezzil; первоначально путы на НОГАХ – родня слова der Fuß. Отсюда fesseln «связывать», а в переносном смысле «приковывать внимание»: книга держит вас, как в путах.",
+    ver: "DE die Fessel, fesseln, gefesselt (ans Bett gefesselt = прикован к постели), entfesseln (развязать), der Fuß · EN fetter (кандалы – родня!), foot · RU –",
+    tip: "Gleiche Bedeutung: fesselnd = spannend ≈ packend ≈ mitreißend (Gegenteil: langweilig). Achtung, das Partizip I (das Partizip Präsens = Mittelwort der Gegenwart) endet immer auf -d: fesselnd, spannend, lachend. Das Partizip II: gefesselt = связанный.",
+    bsp: [["Der Krimi war so fesselnd, dass ich bis drei Uhr nachts gelesen habe.", "Детектив был такой захватывающий, что я читал до трёх ночи."],
+          ["Das Spiel hat mich gefesselt.", "Игра меня захватила (приковала)."],
+          ["Die Polizei fesselte den Dieb.", "Полиция связала вора (буквальное значение)."]],
+    en: "gripping [ˈɡrɪpɪŋ], fascinating, captivating"
   }
 ];
