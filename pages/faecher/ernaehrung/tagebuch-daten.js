@@ -119,5 +119,18 @@ window.Q_TAGEBUCH = [
       { name: "der Brennnesseltee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
     notiz: "Uhrzeit ungefähr. Der Schlaf: gut; ca. 1 Uhr von der Katze geweckt (in den Keller gebracht), danach gut geschlafen. Vorige Nacht sehr schlecht. Das Befinden: gut, normaler Stuhlgang, keine Blähungen. Am 08.12. Sodbrennen nach 4 Prjaniki – 2 leichte Tabletten genommen. / Сон хороший; самочувствие хорошее, без вздутия. 08.12 изжога после 4 пряников. Beobachtung: der Borschtsch mit Sauerkraut (+ etwas Rotkohl) → sehr gute Verdauung, normaler Stuhlgang – öfter essen! / Борщ на квашеной капусте – отличное пищеварение, есть почаще."
+  },
+  {
+    datum: "2026-12-09",
+    zeit: "13:00",
+    mahlzeit: "das Mittagessen",
+    essen: [
+      { name: "der Borschtsch (mit Sauerkraut)", menge: "1 Teller (≈ 350 g)", g: 350, kh: 16, eiw: 9, fett: 8, kcal: 175 },
+      { name: "die saure Sahne (Schmand/Smetana)", menge: "≈ 2 EL (≈ 30 g)", g: 30, kh: 1, eiw: 1, fett: 6, kcal: 60 },
+      { name: "das Brot", menge: "2 Scheiben (≈ 100 g) – Menge unsicher", g: 100, kh: 40, eiw: 6, fett: 2, kcal: 210 },
+      { name: "der Apfelkuchen (пирог с яблоком)", menge: "3 Stücke (≈ 250 g)", g: 250, kh: 85, eiw: 10, fett: 20, kcal: 560 },
+      { name: "das Kompott (компот), selbst gemacht", menge: "2 Gläser (≈ 500 ml)", g: 500, kh: 40, eiw: 0, fett: 0, kcal: 160 }
+    ],
+    notiz: "Brot: per Spracheingabe kam „1688 Scheiben“ – als 2 Scheiben gerechnet, bitte korrigieren. Kompott mit etwas Zucker geschätzt. Der Apfelkuchen ist die Hälfte der Kalorien dieser Mahlzeit. / Хлеб: диктовка дала «1688 ломтиков» — посчитано 2 ломтика, поправь. Пирог — половина калорий обеда."
   }
 ];
