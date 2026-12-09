@@ -99,5 +99,25 @@ window.Q_TAGEBUCH = [
       { name: "die saure Sahne (Schmand/Smetana)", menge: "½ EL (≈ 8 g)", g: 8, kh: 0, eiw: 0, fett: 2, kcal: 16 }
     ],
     notiz: "Quark mit 20 % Fett i. Tr. gerechnet (Magerquark wären ≈ 70 kcal). Letzte Mahlzeit des Tages. / Творог посчитан средней жирности; последний приём пищи за день."
+    },
+  {
+    datum: "2026-12-09",
+    zeit: "08:30",
+    typ: "sport",
+    mahlzeit: "der Sport (morgens, zu Hause)",
+    sport: { art: "die Morgengymnastik mit Hanteln", kcal: 150 },
+    notiz: "Neustart nach ein paar Tagen ohne Tagebuch. Je 50×: die Liegestütze, die Kniebeugen, das Zehenheben, die Bauchpresse (Sit-ups), die Crunches (Drehen); 30× Dips rückwärts an der Badewanne; Hanteln: Handgelenke je 50× (beide Richtungen), 30× Handgelenk nach vorn neigen. Kalorien geschätzt (ohne Apple Watch). / Новый старт. Калории примерно."
+  },
+  {
+    datum: "2026-12-09",
+    zeit: "09:30",
+    mahlzeit: "das Frühstück",
+    essen: [
+      { name: "die Avocado", menge: "1 ganze (≈ 150 g Fruchtfleisch)", g: 150, kh: 4, eiw: 3, fett: 22, kcal: 240 },
+      { name: "das Ei", menge: "1 Stück (≈ 55 g)", g: 55, kh: 0, eiw: 7, fett: 5, kcal: 78 },
+      { name: "das Schwarzbrot", menge: "1 Scheibe (≈ 50 g)", g: 50, kh: 20, eiw: 3, fett: 1, kcal: 105 },
+      { name: "der Brennnesseltee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
+    ],
+    notiz: "Uhrzeit ungefähr. Der Schlaf: gut; ca. 1 Uhr von der Katze geweckt (in den Keller gebracht), danach gut geschlafen. Vorige Nacht sehr schlecht. Das Befinden: gut, normaler Stuhlgang, keine Blähungen. Am 08.12. Sodbrennen nach 4 Prjaniki – 2 leichte Tabletten genommen. / Сон хороший; самочувствие хорошее, без вздутия. 08.12 изжога после 4 пряников."
   }
 ];
