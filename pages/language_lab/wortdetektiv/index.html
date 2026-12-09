@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Die Etymologie – Wortgeschichte</title>
 <!-- 2026-11-12: umbenannt in „Die Etymologie – Wortgeschichte“ (früher: der Wortdetektiv; Ordnername bleibt wortdetektiv)
+     2026-12-09: Link zum Wissenschafts-Quiz (/pages/language_lab/wissenschafts-quiz/)
      2026-11-19: neue Gruppe „die Wortwurzeln“ (datenbanken/wortdetektiv/wurzeln.js)
      2026-11-04: Wortdetektiv – erstellt mit Claude
      DE: Geschichten der Wörter mit Karte, Wort-Spuren und „Mehr erfahren“-Links.
@@ -283,6 +284,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <h1>📜 Die Etymologie – Wortgeschichte</h1>
       <p class="lead"><span class="ru">Этимология (греч. étymon «истинное значение» + lógos «учение») – история слов: откуда пришло слово, кто его принёс, где это на карте.</span></p>
       ${auswahlHtml(wert)}
+      <a class="tierlink" href="/pages/language_lab/wissenschafts-quiz/index.html" style="border-left-color:#6b4fa3;background:linear-gradient(90deg,#f3eefb,#fff)"><b>🎓 das Wissenschafts-Quiz – Wie heißt die Wissenschaft?</b><br><span class="ru">die Theologie, die Ökotrophologie, die Astronomie … – игра: угадать науку и разобрать слово на корни</span></a>
       ${inhalt}`;
     bindAuswahl();
     document.title = "Die Etymologie – Wortgeschichte";

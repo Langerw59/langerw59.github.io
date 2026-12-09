@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Wissenschafts-Quiz – Wie heißt die Wissenschaft?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-09: das Wissenschafts-Quiz (Teil der Etymologie – Wortgeschichte) – mit Claude.
+         DE: Namen der Wissenschaften (die Theologie, die Ökotrophologie, die Astronomie …) erraten,
+             mit Zerlegung in die Wortwurzeln (theós + lógos). Spielarten: das Quiz, umgekehrt, schreiben, meine Fehler, die Liste.
+         RU: угадать название науки по смыслу (и наоборот), с разбором корней.
+         Daten: /datenbanken/wortdetektiv/wissenschaften.js -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <script src="/datenbanken/wortdetektiv/wissenschaften.js"></script>
+    <script src="/core/js/spiel_audio.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .wq { max-width: 820px; margin: 0 auto; padding: 6px 12px 30px; text-align: center; }
+      .wq h1 { font-size: clamp(1.25rem, 3.6vw, 1.9rem); margin: 4px 0; }
+      .klein { font-size: .9rem; color: var(--text-muted); }
+      .ru { color: var(--text-muted); }
+      .tabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 8px 0 4px; }
+      .tabs button { padding: 9px 14px; border-radius: 12px; border: 2px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; font-size: 1.02rem; font-weight: 600; }
+      .tabs button.an { border-color: #6b4fa3; background: #6b4fa3; color: #fff; }
+      .wahl { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin: 5px 0; align-items: center; }
+      .wahl > span { font-size: .85rem; color: var(--text-muted); min-width: 70px; text-align: right; }
+      .wahl button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; font-size: .95rem; }
+      .wahl button.an { background: #6b4fa3; color: #fff; border-color: #6b4fa3; }
+      .wahl[hidden], .optionen[hidden], .schreib[hidden] { display: none; }
+      .start { margin-top: 10px; padding: 13px 30px; font-size: 1.25rem; font-weight: 700; border: none; border-radius: 14px; background: #2f8a5b; color: #fff; cursor: pointer; }
+      .start:disabled { opacity: .45; cursor: default; }
+      .karte { border: 1px solid var(--border-subtle); border-radius: 18px; padding: 14px; background: var(--bg-surface); margin-top: 8px; }
+      .endungen { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+      .endung { border: 1px solid var(--border-subtle); border-left: 5px solid #6b4fa3; border-radius: 10px; padding: 6px 10px; background: var(--bg-surface); text-align: left; font-size: .92rem; max-width: 250px; }
+      .endung b { color: #6b4fa3; }
+      .kopf { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .95rem; }
+      .serie { color: #e06a10; min-width: 60px; }
+      .aufgabe { font-size: 1.02rem; color: var(--text-muted); margin-top: 4px; }
+      .wortzeile { display: flex; align-items: center; justify-content: center; gap: 10px; }
+      .frage { font-size: clamp(1.4rem, 5vw, 2.1rem); font-weight: 800; margin: 6px 0 2px; line-height: 1.3; }
+      .frage.name { font-size: clamp(1.9rem, 7vw, 3rem); }
+      .unterfrage { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 6px; }
+      .laut { border: none; background: none; font-size: 1.6rem; cursor: pointer; padding: 4px; }
+      .hilfe { font-size: .95rem; color: var(--text-muted); min-height: 1.3em; }
+      .hilfe button { border: none; background: none; cursor: pointer; text-decoration: underline; color: var(--text-muted); font-size: .9rem; }
+      .optionen { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 8px; }
+      @media (max-width: 480px) { .optionen { grid-template-columns: 1fr; } }
+      .optionen button { position: relative; padding: 13px 10px; font-size: 1.12rem; border-radius: 14px; border: 2px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; line-height: 1.3; }
+      .optionen button .nr { position: absolute; left: 8px; top: 5px; font-size: .72rem; color: var(--text-muted); }
+      .optionen button .ru { display: block; font-size: .85rem; }
+      .optionen button.ja { background: #2e8b57; border-color: #2e8b57; color: #fff; }
+      .optionen button.nein { background: #d9534f; border-color: #d9534f; color: #fff; }
+      .optionen button.ja .nr, .optionen button.nein .nr, .optionen button.ja .ru, .optionen button.nein .ru { color: #fff; }
+      .erkl { margin-top: 10px; font-size: 1rem; line-height: 1.5; text-align: left; }
+      .zerlegung { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 6px 0; }
+      .teil { border: 2px solid #6b4fa3; border-radius: 12px; padding: 5px 10px; background: #f3eefb; color: #2b2340; text-align: center; min-width: 90px; }
+      .teil i { font-weight: 800; font-style: italic; font-size: 1.1rem; color: #6b4fa3; display: block; }
+      .teil small { display: block; font-size: .78rem; color: #6b6280; }
+      .plus { font-size: 1.3rem; font-weight: 800; color: #6b4fa3; }
+      .ergebnis { text-align: center; font-size: 1.2rem; font-weight: 800; margin: 4px 0; }
+      .hinweis { background: #fff7e6; color: #3a2a10; border-left: 4px solid #b0742a; padding: 6px 10px; border-radius: 6px; margin-top: 6px; }
+      .person { text-align: center; color: var(--text-muted); }
+      .weiter { margin-top: 10px; padding: 10px 26px; font-size: 1.1rem; border: none; border-radius: 12px; background: #6b4fa3; color: #fff; cursor: pointer; }
+      .schreib { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px; }
+      .schreib input { width: 100%; max-width: 440px; padding: 11px 14px; font-size: 1.3rem; border-radius: 12px; border: 2px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); text-align: center; }
+      .schreib input.ja { border-color: #2e8b57; } .schreib input.nein { border-color: #d9534f; } .schreib input.fast { border-color: #f0a020; }
+      .schreib .zeilen { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+      .schreib .zeilen button { min-width: 42px; padding: 7px 10px; font-size: 1.1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+      .schreib .zeilen .pruefen { background: #2f8a5b; color: #fff; border-color: #2f8a5b; font-weight: 700; padding: 7px 18px; }
+      .sterne { font-size: 2.3rem; }
+      .gross { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 800; }
+      .liste { text-align: left; margin: 10px auto; max-width: 600px; padding-left: 20px; }
+      .liste li { margin: 5px 0; }
+      .tabelle { width: 100%; border-collapse: collapse; text-align: left; font-size: .97rem; }
+      .tabelle th, .tabelle td { border-bottom: 1px solid var(--border-subtle); padding: 6px 5px; vertical-align: top; }
+      .tabelle td.w { font-weight: 700; white-space: nowrap; }
+      .tabelle .wz { color: #6b4fa3; font-style: italic; }
+      .suche { width: 100%; max-width: 360px; padding: 9px 12px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); }
+      .zurueck { display: inline-block; margin: 2px 0 4px; font-size: .95rem; }
+      @media (max-height: 500px) { .frage { font-size: 1.4rem; margin: 0; } .optionen button { padding: 8px 8px; } }
+    </style>
+  </head>
+  <body>
+    <main class="wq">
+      <a class="zurueck" href="/pages/language_lab/wortdetektiv/index.html">← 📜 die Etymologie – Wortgeschichte</a>
+      <h1>🎓 Das Wissenschafts-Quiz – Wie heißt die Wissenschaft?</h1>
+      <p class="klein">die Theologie, die Ökotrophologie, die Astronomie … – erraten und in die Wortwurzeln zerlegen</p>
+
+      <!-- ===== das Menü ===== -->
+      <div id="menue">
+        <div class="tabs" id="modus">
+          <button type="button" data-v="quiz" class="an">❓ Wie heißt sie?</button>
+          <button type="button" data-v="umgekehrt">🔄 Was bedeutet …?</button>
+          <button type="button" data-v="schreiben">✍️ schreiben</button>
+          <button type="button" data-v="fehler">🔁 meine Fehler <span id="fehlerZahl"></span></button>
+          <button type="button" data-v="liste">📋 die Liste</button>
+        </div>
+        <p class="klein" id="modusText"></p>
+
+        <div id="einstellungen">
+          <div class="wahl" id="endung"><span>die Endung</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="logie">-logie</button><button type="button" data-v="nomie">-nomie</button><button type="button" data-v="grafie">-grafie</button><button type="button" data-v="andere">-sophie, -ik …</button></div>
+          <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
+          <div class="wahl" id="laenge"><span>die Runde</span><button type="button" data-v="10" class="an">10 Fragen</button><button type="button" data-v="20">20 Fragen</button></div>
+          <div class="wahl" id="ton"><span>der Ton</span><button type="button" data-v="1" class="an">🔔 Töne an</button><button type="button" data-v="0">🔕 aus</button><button type="button" id="autoSprechen">🔊 vorlesen: an</button></div>
+          <button type="button" class="start" id="start">▶ Los geht's</button>
+          <p class="klein" id="rekord"></p>
+        </div>
+
+        <div class="karte" id="endungKarte">
+          <b>Die Endungen – der Schlüssel</b> <span class="ru">/ окончания – ключ к слову</span>
+          <div class="endungen" id="endungen"></div>
+        </div>
+
+        <div id="liste" hidden>
+          <div class="karte">
+            <input type="search" class="suche" id="suche" placeholder="suchen … (z. B. Gott, Stern, theos)" />
+            <p class="klein">✅ = gemeistert (3 × hintereinander richtig) · ❌ = noch einmal üben · 🔊 = anhören</p>
+            <table class="tabelle"><thead><tr><th>die Wissenschaft</th><th>die Bedeutung</th><th>die Wurzeln</th><th></th></tr></thead><tbody id="tabelle"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== das Spiel ===== -->
+      <div id="spiel" hidden>
+        <div class="karte">
+          <div class="kopf"><span id="frageNr"></span><span class="serie" id="serie"></span><span id="punkte"></span></div>
+          <div class="aufgabe" id="aufgabe"></div>
+          <div class="wortzeile"><div class="frage" id="frage"></div><button type="button" class="laut" id="lautKnopf" title="anhören (Taste S)">🔊</button></div>
+          <div class="unterfrage" id="unterfrage"></div>
+          <div class="hilfe" id="hilfeZeile"><button type="button" id="hilfeKnopf">💡 die Wurzeln zeigen (−5)</button><span id="hilfe"></span></div>
+          <div class="optionen" id="optionen"></div>
+          <div class="schreib" id="schreibBox" hidden>
+            <input type="text" id="eingabe" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="die …" />
+            <div class="zeilen"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">Ä</button><button type="button">Ö</button><button type="button" class="pruefen" id="pruefen">✔ prüfen ⏎</button></div>
+          </div>
+          <div class="erkl" id="erkl"></div>
+          <button type="button" class="weiter" id="weiter" hidden>Weiter ⏎</button>
+          <div class="klein" style="margin-top:8px">⌨️ Tasten 1–4 = antworten · Enter = weiter · S = anhören · Esc = abbrechen</div>
+        </div>
+      </div>
+
+      <!-- ===== das Ende ===== -->
+      <div id="ende" hidden>
+        <div class="karte">
+          <div class="sterne" id="sterne"></div>
+          <div class="gross" id="endPunkte"></div>
+          <p id="endText"></p>
+          <ul class="liste" id="nachlernen"></ul>
+          <button type="button" class="start" id="nochmal">↻ Noch einmal</button>
+          <button type="button" class="weiter" id="zumMenue">☰ das Menü</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        const $ = (id) => document.getElementById(id);
+        const D = window.WISSENSCHAFTEN || [];
+        const END = window.WISSENSCHAFTEN_ENDUNGEN || [];
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const misch = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+        const ohneArtikel = (w) => w.replace(/^(der|die|das)\s+/i, "");
+
+        // ---------- die Einstellungen (werden gemerkt) ----------
+        const EIN_KEY = "q_wissquiz_einst_v1";
+        let E = { modus: "quiz", endung: "alle", stufe: "1", laenge: "10", ton: "1", auto: "1" };
+        try { Object.assign(E, JSON.parse(localStorage.getItem(EIN_KEY) || "{}")); } catch (e) {}
+        const merken = () => { try { localStorage.setItem(EIN_KEY, JSON.stringify(E)); } catch (e) {} };
+
+        // ---------- der Stand pro Wort ----------
+        const STAND_KEY = "q_wissquiz_stand_v1";
+        let ST = {};
+        try { ST = JSON.parse(localStorage.getItem(STAND_KEY) || "{}"); } catch (e) {}
+        const stand = (w) => (ST[w] = ST[w] || { ok: 0, f: 0, offen: false });
+        const gemeistert = (w) => (ST[w] || {}).ok >= 3;
+        const istOffen = (w) => !!(ST[w] || {}).offen;
+        function vermerk(w, richtig) {
+          const s = stand(w);
+          if (richtig) { s.ok++; if (s.offen && s.ok >= 2) s.offen = false; }
+          else { s.ok = 0; s.f++; s.offen = true; }
+          try { localStorage.setItem(STAND_KEY, JSON.stringify(ST)); } catch (e) {}
+        }
+
+        const REK_KEY = "q_wissquiz_rekord";
+        const rekorde = () => { try { return JSON.parse(localStorage.getItem(REK_KEY) || "{}"); } catch (e) { return {}; } };
+
+        // „-sophie, -ik …“ fasst sophie und andere zusammen; -grafie ist eine eigene Gruppe
+        const passtEndung = (x) => E.endung === "alle" || x.e === E.endung || (E.endung === "andere" && x.e === "sophie");
+        const auswahl = () => D.filter((x) => passtEndung(x) && (E.stufe === "2" || x.st === 1));
+
+        // ---------- die Sprachausgabe und die Töne ----------
+        function sprich(t) { try { window.SpielAudio && window.SpielAudio.sagen([t], "de"); } catch (e) {} }
+        let ac = null;
+        function ton(art) {
+          if (E.ton !== "1") return;
+          try {
+            ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+            const folge = art === "ja" ? [660, 880] : art === "serie" ? [660, 880, 1100] : art === "ende" ? [523, 659, 784, 1047] : [220, 170];
+            folge.forEach((f, i) => {
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = art === "nein" ? "square" : "sine"; o.frequency.value = f;
+              const t = ac.currentTime + i * 0.11;
+              g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+              o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.2);
+            });
+          } catch (e) {}
+        }
+
+        // ---------- die Zerlegung in Wurzeln ----------
+        const zerlegungHtml = (x) => `<div class="zerlegung">${x.t.map((t) =>
+          `<span class="teil"><i>${esc(t[0])}</i>${esc(t[2])}<small>${esc(t[3])}${t[1] ? " · " + esc(t[1]) : ""}</small></span>`).join('<span class="plus">+</span>')}</div>`;
+        const erklHtml = (x) => `${zerlegungHtml(x)}<div class="ergebnis">= ${esc(x.w)}${x.alt ? ` <span class="klein">(auch: ${esc(x.alt.join(", "))})</span>` : ""}</div>` +
+          `<div style="text-align:center">${esc(x.de)}<br><span class="ru">${esc(x.ru)}</span></div>` +
+          (x.p ? `<div class="person">👤 ${esc(x.p)}</div>` : "") + (x.h ? `<div class="hinweis">💡 ${esc(x.h)}</div>` : "");
+
+        // ---------- das Menü ----------
+        function knoepfe(id, schl, cb) {
+          const box = $(id);
+          [...box.querySelectorAll("[data-v]")].forEach((b) => b.classList.toggle("an", b.dataset.v === E[schl]));
+          box.addEventListener("click", (e) => {
+            const b = e.target.closest("[data-v]"); if (!b) return;
+            E[schl] = b.dataset.v; merken();
+            [...box.querySelectorAll("[data-v]")].forEach((x) => x.classList.toggle("an", x === b));
+            cb && cb();
+          });
+        }
+        knoepfe("modus", "modus", menueZeigen);
+        knoepfe("endung", "endung", menueZeigen);
+        knoepfe("stufe", "stufe", menueZeigen);
+        knoepfe("laenge", "laenge");
+        knoepfe("ton", "ton");
+        function autoKnopf() { $("autoSprechen").textContent = "🔊 vorlesen: " + (E.auto === "1" ? "an" : "aus"); $("autoSprechen").classList.toggle("an", E.auto === "1"); }
+        $("autoSprechen").onclick = () => { E.auto = E.auto === "1" ? "0" : "1"; merken(); autoKnopf(); };
+        autoKnopf();
+
+        $("endungen").innerHTML = END.map((x) => `<div class="endung"><b>${esc(x.zeichen)}</b>${x.wurzel ? ` ← <i>${esc(x.wurzel)}</i>` : ""}<br>${esc(x.de)}<br><span class="ru">${esc(x.ru)}</span></div>`).join("");
+
+        const MODUS_TEXT = {
+          quiz: "Du siehst die Bedeutung (z. B. „die Lehre von Gott“) – wähle den richtigen Namen der Wissenschaft.",
+          umgekehrt: "Du siehst den Namen (z. B. „die Ornithologie“) – was bedeutet er? Tipp: zerlege das Wort in seine Wurzeln.",
+          schreiben: "Schreib den Namen der Wissenschaft selbst – mit Artikel (die …). Bei -grafie ist auch -graphie richtig.",
+          fehler: "Nur die Wörter, die du falsch hattest. 2 × hintereinander richtig – dann verschwindet das Wort aus der Liste.",
+          liste: "Alle Wissenschaften mit Bedeutung und Wurzeln – zum Nachschlagen."
+        };
+        function menueZeigen() {
+          ["spiel", "ende"].forEach((id) => ($(id).hidden = true));
+          $("menue").hidden = false;
+          $("modusText").textContent = MODUS_TEXT[E.modus];
+          const liste = E.modus === "liste", fehler = E.modus === "fehler";
+          $("einstellungen").hidden = liste;
+          $("liste").hidden = !liste;
+          $("endungKarte").hidden = liste;
+          $("endung").hidden = fehler; $("stufe").hidden = fehler;
+          const offen = D.filter((x) => istOffen(x.w)).length;
+          $("fehlerZahl").textContent = offen ? `(${offen})` : "";
+          const anzahl = fehler ? offen : auswahl().length;
+          $("start").disabled = anzahl < 1;
+          $("start").textContent = fehler ? (offen ? `▶ ${offen} Fehlerwörter üben` : "🎉 keine Fehlerwörter") : `▶ Los geht's – ${anzahl} Wissenschaften zur Auswahl`;
+          const r = rekorde()[E.modus];
+          $("rekord").textContent = r && !fehler ? `🏆 dein Rekord: ${r} Punkte` : "";
+          const fertig = D.filter((x) => gemeistert(x.w)).length;
+          $("rekord").textContent += `${$("rekord").textContent ? " · " : ""}✅ gemeistert: ${fertig} von ${D.length}`;
+          if (liste) listeZeigen();
+        }
+
+        // ---------- die Liste ----------
+        function listeZeigen() {
+          const q = $("suche").value.trim().toLowerCase();
+          const l = D.filter((x) => !q || JSON.stringify(x).toLowerCase().includes(q));
+          $("tabelle").innerHTML = l.map((x, i) => `<tr><td class="w">${gemeistert(x.w) ? "✅ " : istOffen(x.w) ? "❌ " : ""}${esc(x.w)}</td>` +
+            `<td>${esc(x.de)}<br><span class="ru">${esc(x.ru)}</span></td>` +
+            `<td>${x.t.map((t) => `<span class="wz">${esc(t[0])}</span> = ${esc(t[2])}`).join("<br>")}</td>` +
+            `<td><button type="button" class="laut" data-i="${D.indexOf(x)}">🔊</button></td></tr>`).join("") ||
+            `<tr><td colspan="4">Nichts gefunden.</td></tr>`;
+        }
+        $("suche").addEventListener("input", listeZeigen);
+        $("tabelle").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) sprich(D[+b.dataset.i].w); });
+
+        // ---------- das Spiel ----------
+        let runde = [], nr = 0, punkte = 0, serie = 0, falsch = [], frage = null, gesperrt = false, hilfeGenutzt = false, fehlerModus = false;
+
+        function start() {
+          fehlerModus = E.modus === "fehler";
+          let pool = fehlerModus ? D.filter((x) => istOffen(x.w)) : auswahl();
+          if (!pool.length) return;
+          // noch nicht gemeisterte Wörter zuerst
+          pool = misch(pool).sort((a, b) => (gemeistert(a.w) ? 1 : 0) - (gemeistert(b.w) ? 1 : 0));
+          runde = pool.slice(0, Math.min(+E.laenge, pool.length));
+          runde = misch(runde);
+          nr = 0; punkte = 0; serie = 0; falsch = [];
+          $("menue").hidden = true; $("ende").hidden = true; $("spiel").hidden = false;
+          zeigen();
+        }
+        const spielArt = () => (fehlerModus ? (Math.random() < 0.5 ? "quiz" : "umgekehrt") : E.modus);
+
+        // ähnliche falsche Antworten: zuerst gleiche Endung, dann die übrigen
+        function falle(x, n) {
+          const gleich = misch(D.filter((y) => y !== x && y.e === x.e));
+          const rest = misch(D.filter((y) => y !== x && y.e !== x.e));
+          return [...gleich, ...rest].slice(0, n);
+        }
+
+        let art = "quiz";
+        function zeigen() {
+          frage = runde[nr]; gesperrt = false; hilfeGenutzt = false;
+          art = spielArt();
+          const x = frage;
+          $("frageNr").textContent = `Frage ${nr + 1} / ${runde.length}`;
+          $("punkte").textContent = `⭐ ${punkte}`;
+          $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
+          $("erkl").innerHTML = ""; $("hilfe").innerHTML = ""; $("hilfeKnopf").hidden = false;
+          $("weiter").hidden = true;
+          const name = art === "umgekehrt";
+          $("frage").classList.toggle("name", name);
+          if (name) {
+            $("aufgabe").textContent = "Was bedeutet …?";
+            $("frage").textContent = x.w;
+            $("unterfrage").textContent = "";
+            $("lautKnopf").hidden = false;
+            if (E.auto === "1") sprich(x.w);
+          } else {
+            $("aufgabe").textContent = art === "schreiben" ? "Wie heißt die Wissenschaft? – schreib den Namen mit Artikel" : "Wie heißt die Wissenschaft?";
+            $("frage").textContent = x.de;
+            $("unterfrage").textContent = x.ru;
+            $("lautKnopf").hidden = true;
+          }
+          const schreib = art === "schreiben";
+          $("optionen").hidden = schreib; $("schreibBox").hidden = !schreib;
+          if (schreib) {
+            const ein = $("eingabe"); ein.value = ""; ein.className = ""; ein.disabled = false; setTimeout(() => ein.focus(), 50);
+          } else {
+            const opts = misch([x, ...falle(x, 3)]);
+            $("optionen").innerHTML = opts.map((o, i) => `<button type="button" data-w="${esc(o.w)}"><span class="nr">${i + 1}</span>` +
+              (name ? `${esc(o.de)}<span class="ru">${esc(o.ru)}</span>` : esc(o.w)) + `</button>`).join("");
+          }
+        }
+
+        $("hilfeKnopf").onclick = () => {
+          if (gesperrt || !frage) return;
+          hilfeGenutzt = true; $("hilfeKnopf").hidden = true;
+          $("hilfe").innerHTML = frage.t.map((t) => `<i>${esc(t[0])}</i> = ${esc(t[2])}`).join(" + ");
+        };
+        $("lautKnopf").onclick = () => frage && sprich(frage.w);
+
+        function antwort(richtig, knopf) {
+          if (gesperrt) return;
+          gesperrt = true;
+          const x = frage;
+          if (!$("optionen").hidden) {
+            [...$("optionen").children].forEach((b) => { if (b.dataset.w === x.w) b.classList.add("ja"); });
+            if (!richtig && knopf) knopf.classList.add("nein");
+          }
+          if (richtig) {
+            serie++;
+            punkte += (hilfeGenutzt ? 5 : 10) + (serie >= 3 ? 2 : 0);
+            ton(serie >= 3 && serie % 3 === 0 ? "serie" : "ja");
+          } else {
+            serie = 0; falsch.push(x); ton("nein");
+          }
+          vermerk(x.w, richtig);
+          $("punkte").textContent = `⭐ ${punkte}`;
+          $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
+          $("hilfeKnopf").hidden = true; $("hilfe").innerHTML = "";
+          $("erkl").innerHTML = `<div class="ergebnis" style="color:${richtig ? "#2e8b57" : "#d9534f"}">${richtig ? "✅ Richtig!" : "❌ Leider nicht."}</div>` + erklHtml(x);
+          if (art !== "umgekehrt" && E.auto === "1") sprich(x.w);
+          $("weiter").hidden = false; $("weiter").focus();
+        }
+
+        $("optionen").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-w]"); if (!b || gesperrt) return;
+          antwort(b.dataset.w === frage.w, b);
+        });
+
+        // ---------- schreiben: Artikel, Groß-/Kleinschreibung, ph = f ----------
+        const norm = (s) => s.trim().replace(/\s+/g, " ");
+        const lev = (a, b) => { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+          for (let j = 1; j <= n; j++) d[0][j] = j;
+          for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+          return d[m][n]; };
+        function pruefen() {
+          if (gesperrt) return;
+          const ein = $("eingabe"), t = norm(ein.value);
+          if (!t) return;
+          const x = frage, richtige = [x.w, ...(x.alt || [])];
+          if (richtige.includes(t)) { ein.className = "ja"; ein.disabled = true; return antwort(true); }
+          // ohne Artikel oder kleingeschrieben → Hinweis, noch ein Versuch
+          const nurWort = richtige.some((r) => ohneArtikel(r).toLowerCase() === ohneArtikel(t).toLowerCase());
+          if (nurWort && !ein.dataset.zweiter) {
+            ein.dataset.zweiter = "1"; ein.className = "fast";
+            $("erkl").innerHTML = `<div class="hinweis">Fast! Das Wort stimmt – aber ${/^(der|die|das)\s/i.test(t) ? "achte auf den Artikel und die Großschreibung" : "bitte mit Artikel: die …"}. Noch ein Versuch.</div>`;
+            return;
+          }
+          const nah = richtige.some((r) => lev(r.toLowerCase(), t.toLowerCase()) <= 2);
+          ein.className = "nein"; ein.disabled = true; delete ein.dataset.zweiter;
+          antwort(false);
+          if (nah) $("erkl").insertAdjacentHTML("afterbegin", `<div class="hinweis">Knapp daneben – du hast geschrieben: „${esc(t)}“.</div>`);
+        }
+        $("pruefen").onclick = pruefen;
+        $("eingabe").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (gesperrt) weiter(); else pruefen(); } });
+        $("schreibBox").querySelectorAll(".zeilen button:not(.pruefen)").forEach((b) => b.addEventListener("click", () => {
+          const ein = $("eingabe"); if (ein.disabled) return; ein.value += b.textContent; ein.focus();
+        }));
+
+        function weiter() {
+          if (!gesperrt) return;
+          $("eingabe").removeAttribute("data-zweiter");
+          nr++;
+          if (nr >= runde.length) return ende();
+          zeigen();
+        }
+        $("weiter").onclick = weiter;
+
+        function ende() {
+          $("spiel").hidden = true; $("ende").hidden = false;
+          const richtig = runde.length - falsch.length, quote = richtig / runde.length;
+          $("sterne").textContent = quote >= 0.95 ? "⭐⭐⭐" : quote >= 0.7 ? "⭐⭐" : quote >= 0.4 ? "⭐" : "🌱";
+          $("endPunkte").textContent = `${punkte} Punkte`;
+          let text = `${richtig} von ${runde.length} richtig.`;
+          const r = rekorde();
+          if (!fehlerModus && punkte > (r[E.modus] || 0)) { r[E.modus] = punkte; try { localStorage.setItem(REK_KEY, JSON.stringify(r)); } catch (e) {} text += " 🏆 Neuer Rekord!"; }
+          $("endText").textContent = text;
+          $("nachlernen").innerHTML = falsch.length ? `<b>Noch einmal ansehen:</b>` + falsch.map((x) => `<li><b>${esc(x.w)}</b> – ${esc(x.de)} <span class="ru">(${x.t.map((t) => esc(t[0]) + " = " + esc(t[3])).join(" + ")})</span></li>`).join("") : "";
+          ton("ende");
+        }
+        $("nochmal").onclick = start;
+        $("zumMenue").onclick = menueZeigen;
+        $("start").onclick = start;
+
+        document.addEventListener("keydown", (e) => {
+          if ($("spiel").hidden) return;
+          if (e.target === $("eingabe")) { if (e.key === "Escape") menueZeigen(); return; }
+          if (e.key === "Escape") return menueZeigen();
+          if (e.key === "Enter") { e.preventDefault(); return weiter(); }
+          if ((e.key === "s" || e.key === "S") && (art === "umgekehrt" || gesperrt)) return frage && sprich(frage.w);
+          const n = +e.key;
+          if (n >= 1 && n <= 4 && !$("optionen").hidden) { const b = $("optionen").children[n - 1]; if (b) b.click(); }
+        });
+
+        menueZeigen();
+      })();
+    </script>
+  </body>
+</html>

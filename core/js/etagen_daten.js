@@ -36,7 +36,8 @@ window.Q_ETAGEN = [
       ["📖 das Glossar Englisch","/pages/language_lab/glossar/index.html","Wörter mit Herkunft"],
       ["📖 das Glossar Deutsch","/pages/language_lab/glossar/de.html","Fachwörter der Grammatik"],
       ["📜 die Etymologie – Wortgeschichte","/pages/language_lab/wortdetektiv/index.html","mit der Toponymie"],
-      ["🔁 das Synonym-Spiel","/pages/language_lab/synonym-spiel/index.html","Quiz, Paare, meine Fehler – DE und EN"]]}
+      ["🔁 das Synonym-Spiel","/pages/language_lab/synonym-spiel/index.html","Quiz, Paare, meine Fehler – DE und EN"],
+      ["🎓 das Wissenschafts-Quiz","/pages/language_lab/wissenschafts-quiz/index.html","die Theologie, die Ökotrophologie … – Wie heißt die Wissenschaft?"]]}
    ]},
  { id:"e2", kurz:"2", nr:"2. Etage", name:"die Fächer", motto:"Wissen entdecken und vertiefen", farbe:"#2f8a5b", eingang:"/pages/faecher/index.html",
    gruppen:[
