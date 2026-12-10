@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Modul 1: Das Atom, das Elektron, die Ladung – Grundkurs Elektrik</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-10: Grundkurs Modul 1 – erstellt mit Claude. Eigene Animation (SVG + JS), fertige Animationen nur verlinkt. -->
+    <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../et.css" />
+    <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/tts_manager.js" defer></script>
+    <style>
+      .kernsatz { font-size: 1.35em; font-weight: 700; text-align: center; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin: 12px 0 18px; }
+      .anim-box { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; background: var(--bg-surface); }
+      .anim-box svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; }
+      .anim-box svg text { font-family: sans-serif; fill: var(--text-main); }
+      .knopf-zeile { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+      .knopf-zeile button { font-size: 1em; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+      .knopf-zeile button.an { background: var(--accent); color: #fff; }
+      .anim-text { text-align: center; min-height: 2.6em; margin: 6px 0 2px; }
+      .sprecher { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+      .sprecher button { font-size: 1em; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+      .sprecher button.zweit { background: transparent; color: var(--accent); }
+      .sprecher select { padding: 6px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); max-width: 260px; }
+      .vorlese-text p { margin: 6px 0; }
+      .vorlese-text p.jetzt { background: var(--accent-soft); border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="../index.html">Elektrotechnik</a> › <a href="index.html">Grundkurs</a> › Modul 1 von 9 · ca. 7 Minuten</p>
+        <h1>Das Atom, das Elektron, die Ladung</h1>
+
+        <p class="kernsatz">Alles besteht aus Atomen – und in jedem Atom stecken elektrische Ladungen: plus und minus.</p>
+
+        <!-- ===== Die Animation ===== -->
+        <h2>1. Die Animation</h2>
+        <div class="anim-box">
+          <div class="knopf-zeile" id="modi">
+            <button type="button" data-m="atom" class="an">⚛ das Atom</button>
+            <button type="button" data-m="kraft">↔ die Kraft</button>
+            <button type="button" data-m="metall">▦ das Metall</button>
+          </div>
+          <svg id="bühne" viewBox="0 0 600 340" aria-label="Animation: Atom, Kräfte zwischen Ladungen, freie Elektronen im Metall"></svg>
+          <div class="knopf-zeile" id="kraftWahl" style="display:none">
+            <button type="button" data-p="+-" class="an">+ und −</button>
+            <button type="button" data-p="++">+ und +</button>
+            <button type="button" data-p="--">− und −</button>
+          </div>
+          <p class="anim-text" id="animText"></p>
+        </div>
+
+        <!-- ===== Der Text zum Anhören ===== -->
+        <h2>2. Der Text zum Anhören</h2>
+        <div class="sprecher">
+          <button type="button" id="vorlesen">▶ Vorlesen</button>
+          <button type="button" class="zweit" id="stopp">■ Stopp</button>
+          <label class="hint-text">die Stimme: <select data-stimme="de"></select></label>
+        </div>
+        <div class="vorlese-text" id="vorleseText">
+          <p>Alles um uns herum besteht aus Atomen.</p>
+          <p>In der Mitte des Atoms sitzt der Kern. Er besteht aus den Protonen, die positiv geladen sind, und den Neutronen, die keine Ladung haben.</p>
+          <p>Um den Kern bewegen sich die Elektronen. Sie sind negativ geladen.</p>
+          <p>Normalerweise hat ein Atom gleich viele Protonen wie Elektronen. Plus und Minus heben sich auf – das Atom ist neutral.</p>
+          <p>Gleiche Ladungen stoßen sich ab, ungleiche Ladungen ziehen sich an.</p>
+          <p>In einem Metall, zum Beispiel im Kupfer, sitzen einige Elektronen nur locker. Diese freien Elektronen können durch das Metall wandern.</p>
+          <p>Aus diesen wandernden Elektronen entsteht später der elektrische Strom.</p>
+        </div>
+
+        <!-- ===== Die Geschichte ===== -->
+        <div class="et-box">
+          <h3>📜 Woher kommt das Wort „Elektron“?</h3>
+          <p><b>Der Bernstein</b> heißt auf Griechisch <b>„élektron“</b> (ἤλεκτρον). Schon die alten Griechen bemerkten:
+            Reibt man Bernstein mit einem Tuch, zieht er Haare, Federn und Staub an. Aus diesem Wort wurden später
+            <b>die Elektrizität</b>, <b>das Elektron</b> und <b>die Elektrotechnik</b>.</p>
+        </div>
+
+        <!-- ===== Zum Ansehen ===== -->
+        <h2>3. Zum Ansehen – fertige Animationen</h2>
+        <ul class="et-list">
+          <li><a href="https://phet.colorado.edu/de/simulations/build-an-atom" target="_blank" rel="noopener">⚛ PhET: Baue ein Atom</a>
+            <span class="tag">Protonen, Neutronen und Elektronen selbst zusammensetzen – ist das Atom neutral?</span></li>
+          <li><a href="https://phet.colorado.edu/de/simulations/balloons-and-static-electricity" target="_blank" rel="noopener">🎈 PhET: Ballons und statische Elektrizität</a>
+            <span class="tag">Ballon am Pullover reiben – Ladungen wandern, ziehen sich an, stoßen sich ab</span></li>
+          <li><a href="https://phet.colorado.edu/de/simulations/john-travoltage" target="_blank" rel="noopener">⚡ PhET: John Travoltage</a>
+            <span class="tag">Fuß am Teppich reiben, Türklinke anfassen – der Funke springt (wie beim Aussteigen aus dem Auto)</span></li>
+          <li><a href="https://www.youtube.com/watch?v=IyIzA9DrT1A" target="_blank" rel="noopener">▶ Video: Atome und Ladung – Grundkurs E-Technik</a>
+            <span class="tag">Elektronen und Protonen und was sie für die Elektrotechnik bedeuten</span></li>
+          <li><a href="https://www.youtube.com/watch?v=0Iwg7XVpNqE" target="_blank" rel="noopener">▶ Video: Die elektrische Ladung (der Bernstein, die Elementarladung)</a>
+            <span class="tag">für Neugierige: das Coulomb und wie viele Elektronen darin stecken</span></li>
+        </ul>
+
+        <!-- ===== In der Werkstatt ===== -->
+        <h2>4. In der Werkstatt</h2>
+        <div class="et-box" style="border-left-color:#9a6700">
+          <h3>🚗 Der Schlag beim Aussteigen</h3>
+          <p>Beim Aussteigen reibt die Kleidung am Sitz. Dabei wandern Elektronen – man wird <b>elektrisch aufgeladen</b>.
+            Fasst man dann die Tür an, gleichen sich die Ladungen mit einem kleinen Funken aus: es „zwickt“.</p>
+          <h3>🔧 Achtung bei Steuergeräten</h3>
+          <p>Derselbe Funke kann <b>Elektronik zerstören</b> – zum Beispiel ein Steuergerät, wenn man die Pins mit dem Finger berührt.
+            Deshalb vorher die Karosserie anfassen (die Ladung ableiten) oder <b>ein ESD-Armband</b> tragen.
+            ESD heißt „elektrostatische Entladung“.</p>
+        </div>
+
+        <!-- ===== Die Fragen ===== -->
+        <h2>5. Die Fragen</h2>
+        <div class="et-aufgabe">
+          <h4>Frage 1</h4><p>Welche Teilchen im Atom sind positiv, welche negativ, welche ohne Ladung?</p>
+          <details><summary>die Antwort</summary><div class="loesung">Das Proton: positiv (+). Das Elektron: negativ (−). Das Neutron: keine Ladung.</div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Frage 2</h4><p>Warum ist ein Atom normalerweise neutral?</p>
+          <details><summary>die Antwort</summary><div class="loesung">Es hat gleich viele Protonen wie Elektronen – plus und minus heben sich auf.</div></details>
+        </div>
+        <div class="et-aufgabe">
+          <h4>Frage 3</h4><p>Welche Elektronen sind für den Strom wichtig – und in welchen Stoffen gibt es sie?</p>
+          <details><summary>die Antwort</summary><div class="loesung">Die freien Elektronen. Es gibt sie vor allem in Metallen, z. B. im Kupfer – deshalb sind Kabel aus Kupfer.</div></details>
+        </div>
+
+        <!-- ===== Die Wörter ===== -->
+        <h2>6. Die Wörter</h2>
+        <table class="et-woerter">
+          <tr><td>das Atom</td><td>der kleinste Baustein eines Stoffes</td></tr>
+          <tr><td>der Kern (der Atomkern)</td><td>die Mitte des Atoms: Protonen und Neutronen</td></tr>
+          <tr><td>das Proton</td><td>positiv geladen (+)</td></tr>
+          <tr><td>das Neutron</td><td>ohne Ladung</td></tr>
+          <tr><td>das Elektron</td><td>negativ geladen (−), bewegt sich um den Kern</td></tr>
+          <tr><td>die Ladung</td><td>plus oder minus; Formelzeichen Q, Einheit das Coulomb (C)</td></tr>
+          <tr><td>die Anziehung · die Abstoßung</td><td>ungleiche Ladungen ziehen sich an · gleiche stoßen sich ab</td></tr>
+          <tr><td>das freie Elektron</td><td>lose gebunden, kann im Metall wandern</td></tr>
+          <tr><td>der Bernstein</td><td>griechisch „élektron“ – daher das Wort Elektrizität</td></tr>
+          <tr><td>die elektrostatische Entladung (ESD)</td><td>der kleine Funke beim Ladungsausgleich</td></tr>
+        </table>
+
+        <div class="et-nav">
+          <a href="index.html">← Grundkurs – Übersicht</a>
+          <span class="hint-text">Modul 2: die Spannung und der Strom – in Vorbereitung</span>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ===== Die Animation (eigene, SVG) =====
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.getElementById("bühne");
+      const txt = document.getElementById("animText");
+      const ROT = "#cf222e", BLAU = "#0969da", GRAU = "#8c959f";
+      let modus = "atom", paar = "+-", t0 = performance.now(), teile = [];
+
+      function el(name, attr, eltern = svg) {
+        const e = document.createElementNS(NS, name);
+        for (const k in attr) e.setAttribute(k, attr[k]);
+        eltern.appendChild(e);
+        return e;
+      }
+      function ladung(x, y, r, typ) {
+        const g = el("g", {});
+        el("circle", { cx: 0, cy: 0, r, fill: typ === "+" ? ROT : typ === "-" ? BLAU : GRAU }, g);
+        if (typ !== "0") el("text", { x: 0, y: r * 0.38, "text-anchor": "middle", "font-size": r * 1.25, "font-weight": "700", style: "fill:#fff" }, g).textContent = typ === "+" ? "+" : "−";
+        g.setAttribute("transform", `translate(${x},${y})`);
+        return g;
+      }
+      function leeren() { svg.innerHTML = ""; teile = []; }
+
+      function bauAtom() {
+        leeren();
+        el("circle", { cx: 300, cy: 170, r: 70, fill: "none", stroke: GRAU, "stroke-dasharray": "4 5" });
+        el("circle", { cx: 300, cy: 170, r: 125, fill: "none", stroke: GRAU, "stroke-dasharray": "4 5" });
+        const kern = [[-9, -8, "+"], [9, -8, "0"], [0, 8, "+"], [-12, 10, "0"], [12, 9, "+"], [0, -20, "0"]];
+        kern.forEach(([x, y, q]) => ladung(300 + x, 170 + y, 10, q));
+        [[70, 0], [70, Math.PI], [125, 0.6]].forEach(([r, w], i) => {
+          teile.push({ g: ladung(0, 0, 9, "-"), r, w, v: r < 100 ? 1.2 : 0.7 });
+        });
+        el("text", { x: 300, y: 330, "text-anchor": "middle", "font-size": 15 }).textContent = "3 Protonen (+) · 3 Neutronen · 3 Elektronen (−) → neutral";
+        txt.innerHTML = "Im <b>Kern</b>: die Protonen (rot, +) und die Neutronen (grau). Außen kreisen <b>die Elektronen</b> (blau, −).";
+      }
+
+      function bauKraft() {
+        leeren();
+        const [a, b] = paar.split("");
+        teile.push({ g: ladung(0, 0, 26, a), seite: -1 }, { g: ladung(0, 0, 26, b), seite: 1 });
+        teile.pfeile = el("g", {});
+        const gleich = a === b;
+        txt.innerHTML = gleich ? "<b>Gleiche</b> Ladungen <b>stoßen sich ab</b> – die Abstoßung." : "<b>Ungleiche</b> Ladungen <b>ziehen sich an</b> – die Anziehung.";
+      }
+
+      function bauMetall() {
+        leeren();
+        el("rect", { x: 30, y: 60, width: 540, height: 210, rx: 14, fill: "none", stroke: GRAU, "stroke-width": 2 });
+        for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) ladung(80 + i * 73, 105 + j * 60, 13, "+");
+        for (let k = 0; k < 16; k++) {
+          teile.push({ g: ladung(0, 0, 6, "-"), x: 40 + Math.random() * 520, y: 70 + Math.random() * 190, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
+        }
+        el("text", { x: 300, y: 300, "text-anchor": "middle", "font-size": 15 }).textContent = "Kupferdraht von innen: feste Atomrümpfe (+), freie Elektronen (−)";
+        txt.innerHTML = "Im <b>Metall</b> sitzen die Atome fest. <b>Die freien Elektronen</b> wandern kreuz und quer. Ohne Spannung: ohne Richtung. Mit Spannung → Modul 2.";
+      }
+
+      function schritt(jetzt) {
+        const t = (jetzt - t0) / 1000;
+        if (modus === "atom") {
+          teile.forEach(p => {
+            const w = p.w + t * p.v;
+            p.g.setAttribute("transform", `translate(${300 + p.r * Math.cos(w)},${170 + p.r * Math.sin(w) * 0.92})`);
+          });
+        } else if (modus === "kraft") {
+          const gleich = paar[0] === paar[1];
+          const z = (t % 3) / 3, e = z < 0.75 ? z / 0.75 : 1;           // 0..1, dann kurze Pause
+          const d = gleich ? 60 + e * 140 : 200 - e * 142;               // Abstand zur Mitte
+          teile[0].g.setAttribute("transform", `translate(${300 - d},170)`);
+          teile[1].g.setAttribute("transform", `translate(${300 + d},170)`);
+          const pf = teile.pfeile; pf.innerHTML = "";
+          const dir = gleich ? -1 : 1;
+          [[300 - d, 1], [300 + d, -1]].forEach(([x, s]) => {
+            const len = gleich ? 40 : Math.max(0, Math.min(40, d - 40));
+            if (len < 12) return;
+            const x1 = x + s * dir * 34, x2 = x1 + s * dir * len;
+            el("line", { x1, y1: 170, x2, y2: 170, style: "stroke:var(--text-main)", "stroke-width": 3 }, pf);
+            el("polygon", { points: `${x2},170 ${x2 - s * dir * 10},163 ${x2 - s * dir * 10},177`, style: "fill:var(--text-main)" }, pf);
+          });
+        } else {
+          teile.forEach(p => {
+            p.vx += (Math.random() - .5) * .4; p.vy += (Math.random() - .5) * .4;
+            p.vx = Math.max(-2.2, Math.min(2.2, p.vx)); p.vy = Math.max(-2.2, Math.min(2.2, p.vy));
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 40 || p.x > 560) p.vx *= -1;
+            if (p.y < 70 || p.y > 260) p.vy *= -1;
+            p.g.setAttribute("transform", `translate(${p.x},${p.y})`);
+          });
+        }
+        requestAnimationFrame(schritt);
+      }
+
+      function zeige(m) {
+        modus = m; t0 = performance.now();
+        document.querySelectorAll("#modi button").forEach(b => b.classList.toggle("an", b.dataset.m === m));
+        document.getElementById("kraftWahl").style.display = m === "kraft" ? "flex" : "none";
+        ({ atom: bauAtom, kraft: bauKraft, metall: bauMetall })[m]();
+      }
+      document.querySelectorAll("#modi button").forEach(b => b.onclick = () => zeige(b.dataset.m));
+      document.querySelectorAll("#kraftWahl button").forEach(b => b.onclick = () => {
+        paar = b.dataset.p;
+        document.querySelectorAll("#kraftWahl button").forEach(x => x.classList.toggle("an", x === b));
+        zeige("kraft");
+      });
+      zeige("atom");
+      requestAnimationFrame(schritt);
+
+      // ===== Vorlesen: Satz für Satz, der aktuelle Satz wird markiert =====
+      let vorleseAn = false;
+      async function vorlesen() {
+        if (!window.TTSManager || !("speechSynthesis" in window)) { alert("Die Sprachausgabe wird von diesem Browser nicht unterstützt."); return; }
+        vorleseAn = true;
+        const saetze = [...document.querySelectorAll("#vorleseText p")];
+        for (const p of saetze) {
+          if (!vorleseAn) break;
+          saetze.forEach(x => x.classList.toggle("jetzt", x === p));
+          await TTSManager.speak(p.textContent, "de", { rate: 0.95 });
+          await new Promise(res => {
+            const warte = () => (!speechSynthesis.speaking || !vorleseAn) ? res() : setTimeout(warte, 150);
+            setTimeout(warte, 300);
+          });
+        }
+        saetze.forEach(x => x.classList.remove("jetzt"));
+        vorleseAn = false;
+      }
+      document.getElementById("vorlesen").onclick = vorlesen;
+      document.getElementById("stopp").onclick = () => {
+        vorleseAn = false;
+        if (window.TTSManager) TTSManager.stop();
+        document.querySelectorAll("#vorleseText p").forEach(x => x.classList.remove("jetzt"));
+      };
+    </script>
+  </body>
+</html>
