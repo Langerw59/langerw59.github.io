@@ -6,6 +6,7 @@
 // 2026-12-07 · +10 Wörter (das Auto, Alltag): DE 135, EN 98
 // 2026-12-08 · +9 Wörter (Alltag, das Wetter, das Haus) und das Feld bsp: DE 139, EN 103
 // 2026-12-09 · +10 Wörter (die Elektrotechnik, das Wetter, Alltag); „rarely“ in die englische Liste verschoben: DE 145, EN 107
+// 2026-12-10 · +10 Wörter (das Essen, die Werkstatt): DE 150, EN 113
 //   bsp – Beispielsatz für den Lückensatz; das Wort steht zwischen *Sternchen*. Der Satz muss mit jedem Synonym und Gegenteil passen.
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
@@ -66,6 +67,7 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "ankommen", ru: "прибывать", syn: ["eintreffen"], ant: ["abfahren"], hin: "trennbares Verb: Der Zug kommt um sechs an.", bsp: "Der Zug soll um sechs Uhr *ankommen*." },
   { wa: "v", st: 2, w: "erhöhen", ru: "повышать", syn: ["steigern", "anheben"], ant: ["senken"], hin: "oft bei Preisen und der Miete", bsp: "Der Vermieter will die Miete *erhöhen*." },
   { wa: "v", st: 1, w: "anziehen", ru: "надевать", syn: [], ant: ["ausziehen"], hin: "trennbares Verb: Ich ziehe die Jacke an.", bsp: "Ich muss noch die Jacke *anziehen*." },
+  { wa: "v", st: 2, w: "festziehen", ru: "затягивать (винт, гайку)", syn: ["anziehen"], ant: ["lockern", "lösen"], hin: "trennbares Verb: Ich ziehe die Schraube fest. Die Werkstatt: anziehen = festziehen", bsp: "Ich muss die Schraube *festziehen*." },
 
   // ---------- die Adjektive ----------
   { wa: "a", st: 1, w: "schnell", ru: "быстрый", syn: ["rasch", "flink", "zügig"], ant: ["langsam"], bsp: "Er läuft *schnell* nach Hause." },
@@ -122,6 +124,8 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "faul", ru: "ленивый; гнилой", syn: ["träge"], ant: ["fleißig"], hin: "faul heißt auch: verdorben (faules Obst)", bsp: "Mein Kater ist sehr *faul*." },
   { wa: "a", st: 1, w: "billig", ru: "дешёвый", syn: ["preiswert", "günstig"], ant: ["teuer"], hin: "billig klingt oft abwertend – freundlicher: günstig", bsp: "Das Brot ist hier *billig*." },
   { wa: "a", st: 1, w: "windig", ru: "ветреный", syn: [], ant: ["windstill"], hin: "das Wetter: der Wind → windig", bsp: "Heute ist es sehr *windig*." },
+  { wa: "a", st: 1, w: "lecker", ru: "вкусный", syn: ["köstlich"], ant: ["eklig"], hin: "köstlich = gehoben; eklig = umgangssprachlich", bsp: "Die Suppe ist *lecker*." },
+  { wa: "a", st: 1, w: "roh", ru: "сырой (не варёный)", syn: [], ant: ["gekocht"], hin: "das Essen: roh = nicht gekocht (nicht verwechseln mit nass)", bsp: "Das Fleisch ist noch *roh*." },
 
   // ---------- die Nomen (immer mit Artikel) ----------
   { wa: "n", st: 1, w: "der Arzt", ru: "врач", syn: ["der Doktor", "der Mediziner"], ant: [], bsp: "*Der Arzt* kommt um zehn Uhr." },
@@ -160,6 +164,7 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "der Ausgang", ru: "выход", syn: [], ant: ["der Eingang"], hin: "die Ausfahrt = der Ausgang für Autos" },
   { wa: "n", st: 1, w: "der Strom", ru: "электрический ток, электричество", syn: ["die Elektrizität"], ant: [], hin: "die Elektrotechnik; der Strom heißt auch: ein großer Fluss", bsp: "*Der Strom* ist teuer geworden." },
   { wa: "n", st: 1, w: "die Ruhe", ru: "покой, тишина", syn: ["die Stille"], ant: ["der Lärm", "die Unruhe"], hin: "Ruhe, bitte! = Seid bitte still!", bsp: "*Die Ruhe* im Wald tut gut." },
+  { wa: "n", st: 2, w: "die Mahlzeit", ru: "приём пищи, еда", syn: ["das Essen"], ant: [], hin: "„Mahlzeit!“ = Gruß in der Mittagspause (umgangssprachlich)" },
 
   // ---------- andere Wörter (die Adverbien usw.) ----------
   { wa: "x", st: 1, w: "oft", ru: "часто", syn: ["häufig", "öfters"], ant: ["selten", "nie"], bsp: "Ich trinke *oft* Tee." },
@@ -210,6 +215,7 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "arrive", ru: "прибывать", syn: ["come"], ant: ["leave", "depart"], hin: "arrive at (Ort) / arrive in (Stadt, Land)", bsp: "The train will *arrive* at six." },
   { wa: "v", st: 1, w: "lend", ru: "давать взаймы", syn: [], ant: ["borrow"], hin: "lend = (ver)leihen, geben · borrow = sich leihen, nehmen" },
   { wa: "v", st: 1, w: "turn off", ru: "выключать", syn: ["switch off"], ant: ["turn on", "switch on"], hin: "die Elektrotechnik; phrasal verb: turn the light off", bsp: "Please *turn off* the light." },
+  { wa: "v", st: 2, w: "tighten", ru: "затягивать (винт, гайку)", syn: [], ant: ["loosen"], hin: "die Werkstatt: tighten a screw = eine Schraube festziehen", bsp: "Please *tighten* the screw." },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"], bsp: "Their house is *big*." },
@@ -251,6 +257,10 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "slow", ru: "медленный", syn: ["unhurried"], ant: ["fast", "quick"], hin: "das Adverb: slowly (He drives slowly.)" },
   { wa: "a", st: 1, w: "cold", ru: "холодный", syn: ["chilly"], ant: ["hot", "warm"], hin: "das Wetter: chilly = unangenehm kühl", bsp: "It is *cold* today." },
   { wa: "a", st: 1, w: "wrong", ru: "неправильный", syn: ["incorrect", "false"], ant: ["right", "correct"], bsp: "Your answer is *wrong*." },
+  { wa: "a", st: 1, w: "delicious", ru: "вкусный", syn: ["tasty"], ant: ["disgusting"], hin: "delicious = sehr lecker", bsp: "The soup is *delicious*." },
+  { wa: "a", st: 1, w: "raw", ru: "сырой (не варёный)", syn: ["uncooked"], ant: ["cooked"], bsp: "The meat is still *raw*." },
+  { wa: "a", st: 1, w: "hungry", ru: "голодный", syn: [], ant: ["full"], hin: "I am hungry = ich habe Hunger (nicht: I have hunger)", bsp: "After work I am always *hungry*." },
+  { wa: "a", st: 2, w: "loose", ru: "свободный, болтающийся (о винте)", syn: [], ant: ["tight"], hin: "Achtung: loose [luːs] = locker, lose [luːz] = verlieren", bsp: "The screw is *loose*." },
 
   // ---------- nouns (mit the) ----------
   { wa: "n", st: 1, w: "the mistake", ru: "ошибка", syn: ["the error", "the fault"], ant: [], bsp: "*The mistake* was small." },
@@ -278,6 +288,7 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "the exit", ru: "выход; съезд (с трассы)", syn: ["the way out"], ant: ["the entrance", "the way in"], hin: "das Auto: exit = auch die Ausfahrt auf der Autobahn" },
   { wa: "n", st: 1, w: "the flat", ru: "квартира", syn: ["the apartment"], ant: [], hin: "das Haus: flat = britisch, apartment = amerikanisch", bsp: "*The flat* is small but cosy." },
   { wa: "n", st: 2, w: "the power cut", ru: "отключение электричества", syn: ["the power failure", "the blackout"], ant: [], hin: "britisch; amerikanisch: the power outage", bsp: "*The power cut* lasted two hours." },
+  { wa: "n", st: 2, w: "the spanner", ru: "гаечный ключ", syn: ["the wrench"], ant: [], hin: "die Werkstatt: spanner = britisch, wrench = amerikanisch" },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"], bsp: "I *often* drink tea." },
