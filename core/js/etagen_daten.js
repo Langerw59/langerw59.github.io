@@ -114,6 +114,31 @@ window.Q_ETAGEN = [
    ]}
 ];
 
+/* ============================================================
+   DE: die Spiele (2026-12-10) – EINE Liste für den Knopf „🎮 die Spiele“
+       in der Kopfleiste und für das Spielzimmer. Die Spiele selbst
+       bleiben in ihren Etagen/Fächern – hier stehen nur die Verweise.
+       [Symbol, Name, Fach, Art, Pfad, Hinweis, neues Fenster?]
+   RU: все игры одним списком для кнопки «die Spiele» и Spielzimmer.
+       Сами игры остаются в своих разделах.
+   ============================================================ */
+window.Q_SPIELE = [
+  ["🐯", "Mathe-Spaß", "die Mathematik", "das Spiel", "/math_module/index.html", "das Level-System, mit Sternen", true],
+  ["♞", "Schach-Spaß", "die Mathematik", "das Spiel", "/schach_module/index.html", "Figuren, Springer-Rundreise, Blindschach", true],
+  ["🔁", "das Synonym-Spiel", "die Sprachen", "das Spiel", "/pages/language_lab/synonym-spiel/index.html", "Quiz, Paare, meine Fehler – DE und EN"],
+  ["🎓", "das Wissenschafts-Quiz", "die Sprachen", "das Quiz", "/pages/language_lab/wissenschafts-quiz/index.html", "die Theologie, die Astronomie … – mit Wortwurzeln"],
+  ["📝", "der Tagestest", "die Sprachen", "das Quiz", "/pages/language_lab/tagestest/index.html", "15 Minuten am Tag"],
+  ["✍️", "das Diktat Deutsch", "die Sprachen", "das Training", "/pages/language_lab/diktat-trainer.html#de", "hören und schreiben"],
+  ["🐭", "die Mausefalle", "die Sprachen", "die Geschichte", "/stories/maus/maus_index.html", "mit Bildern und Sprachausgabe"],
+  ["⚛️", "der Atom-Baukasten", "die Chemie", "der Baukasten", "/pages/faecher/chemie/02-atom.html#baukasten", "Protonen, Neutronen, Elektronen zusammenbauen"],
+  ["🧪", "das Periodensystem", "die Chemie", "zum Ausprobieren", "/pages/faecher/chemie/03-periodensystem.html", "Elemente antippen"],
+  ["⚙️", "der Zahnrad-Trainer", "die Technik", "das Spiel", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung – Aufgaben"],
+  ["💥", "die Kanonenkugel", "die Physik", "die Simulation", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf"],
+  ["🍽️", "das Abendessen-Spiel", "die Ernährung", "das Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level"],
+  ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],
+  ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"]
+];
+
 /* 2026-11-25: Keller geleert. Gelöscht (in der GitHub-Historie noch vorhanden): Bibliothek, Projekte,
    Store, Werkstatt/TagBook, Legacy-Portal, Talk Levels, alte Glossare, Generator-Übersicht.
    Videos aus der Bibliothek liegen jetzt in /portfolio/videos/.
