@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../grundkurs/fragenpool.js" defer></script>
+    <script src="../grundkurs/test.js" defer></script>
     <style>
       .oh-dreieck { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center; }
       .oh-dreieck svg { width: 220px; height: auto; cursor: pointer; }
@@ -54,7 +56,7 @@
         <p class="hint-text inhalt"><b>der Inhalt:</b>
           <a href="#a1">1. Die Theorie</a> · <a href="#a2">2. Das Formeldreieck</a> · <a href="#a3">3. Die Vorsätze: mA, kΩ</a> ·
           <a href="#a4">4. Die Kennlinie</a> · <a href="#a5">5. Der Rechner</a> · <a href="#a6">6. Der Trainer</a> ·
-          <a href="#a7">7. Die Aufgaben</a> · <a href="#a8">8. Der Versuch</a> · <a href="#a9">9. Zum Ansehen</a> · <a href="#a10">10. Die Wörter</a></p>
+          <a href="#a8">7. Der Versuch</a> · <a href="#a9">8. Zum Ansehen</a> · <a href="#a10">9. Die Wörter</a> · <a href="#abschnitt-test">10. Der Test</a></p>
 
         <!-- ===== 1. Theorie ===== -->
         <h2 id="a1">1. Die Theorie</h2>
@@ -194,87 +196,8 @@
           <p class="hint-text" style="text-align:center">Komma oder Punkt – beides geht. Gerundet auf 2–3 Stellen reicht (±2 %).</p>
         </div>
 
-        <!-- ===== 7. Aufgaben ===== -->
-        <h2 id="a7">7. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – die Glühlampe</h4>
-          <p>Eine Glühlampe (60 W) an 230 V nimmt im Betrieb 0,26 A auf. Wie groß ist ihr Widerstand (heiß)?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">R = U / I = 230 V / 0,26 A ≈ <b>885 Ω</b><br />
-              <i>Interessant:</i> Kalt misst man mit dem Multimeter nur ca. 60–70 Ω! Der heiße Wolframdraht hat einen viel größeren Widerstand (Lektion 2).
-              Deshalb brennen Glühlampen meistens <b>beim Einschalten</b> durch – da ist der Strom kurz sehr groß.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – das Relais im Auto</h4>
-          <p>Die Spule eines Kfz-Relais hat 80 Ω. Das Bordnetz hat 12 V (bei laufendem Motor ca. 14 V). Wie groß ist der Spulenstrom in beiden Fällen?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">I = U / R = 12 V / 80 Ω = 0,15 A = <b>150 mA</b>; &nbsp; bei 14 V: 14 / 80 = <b>175 mA</b>.<br />
-              Deshalb kann ein Schalter mit kleinen Kontakten über das Relais große Ströme (Scheinwerfer, Lüfter) schalten.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – mit Vorsätzen</h4>
-          <p>An einem Widerstand von 4,7 kΩ liegen 9 V. Wie groß ist der Strom in mA?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Mit dem Trick: I = 9 V / 4,7 kΩ ≈ <b>1,91 mA</b>.<br />
-              Ausführlich: I = 9 V / 4700 Ω = 0,001 91 A = 1,91 mA.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – die Spannung am Widerstand</h4>
-          <p>Durch einen Widerstand von 220 Ω fließen 20 mA. Welche Spannung liegt am Widerstand?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">U = R · I = 220 Ω · 0,020 A = <b>4,4 V</b> &nbsp; (oder: 0,22 kΩ · 20 mA = 4,4 V).<br />
-              Das ist schon fast der LED-Vorwiderstand (→ Lektion 5, die Reihenschaltung).</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – was passiert, wenn …?</h4>
-          <p>a) Die Spannung wird verdreifacht, R bleibt gleich. &nbsp; b) R wird halbiert, U bleibt gleich. &nbsp;
-            c) U und R werden beide verdoppelt. – Wie ändert sich jeweils der Strom?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) <b>dreimal so groß</b> (I ~ U) &nbsp; b) <b>doppelt so groß</b> (I ~ 1/R) &nbsp;
-              c) <b>bleibt gleich</b>: 2U / 2R = U / R.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – die Kennlinie lesen</h4>
-          <p>Bei einer Messung ergab sich: 3 V → 15 mA, 6 V → 30 mA, 9 V → 45 mA. Ist das ein ohmscher Widerstand? Wie groß ist er?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">U / I ist immer gleich: 3 / 0,015 = 6 / 0,030 = 9 / 0,045 = <b>200 Ω</b> → ja, konstant, also ohmsch.
-              Die Kennlinie ist eine Gerade durch den Nullpunkt.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 7 – die Sicherheit</h4>
-          <p>Jemand fasst mit nassen Händen einen defekten 230-V-Draht an. Der Körperwiderstand ist durch die Nässe auf ca. 500 Ω gesunken.
-            Wie groß wäre der Strom? Löst der FI-Schalter aus?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">I = 230 V / 500 Ω = 0,46 A = <b>460 mA</b> – lebensgefährlich!
-              Der FI-Schalter löst ab 30 mA aus (in Bruchteilen einer Sekunde). <b>Darum: nie ohne FI-Schalter, nie mit nassen Händen.</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 8 – zum Nachdenken: das Multimeter</h4>
-          <p>Warum soll man den Widerstand eines Bauteils nur messen, wenn die Schaltung <b>ausgeschaltet</b> ist?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Das Multimeter misst <i>R</i> nach dem ohmschen Gesetz: Es schickt selbst einen kleinen bekannten Strom durch das Bauteil
-              und misst die Spannung, R = U / I. Fremde Spannung aus der Schaltung verfälscht die Messung – und kann das Messgerät beschädigen.
-              (→ Lektion 4: das Messen mit dem Multimeter)</div>
-          </details>
-        </div>
-
         <!-- ===== 8. Versuch ===== -->
-        <h2 id="a8">8. Der Versuch – für das Labortagebuch</h2>
+        <h2 id="a8">7. Der Versuch – für das Labortagebuch</h2>
         <p><b>Die Kennlinie eines Widerstands selbst messen.</b> Material: ein Widerstand 1 kΩ (aus dem Elektronik-Baukasten),
           das Multimeter, eine 9-V-Batterie oder ein regelbares Netzteil, (evtl. ein Potentiometer zum Einstellen der Spannung).</p>
         <ol>
@@ -291,7 +214,7 @@
         <p class="hint-text">Фото опыта и таблицу – в <a href="../labortagebuch.html">🔬 Mein Labortagebuch</a>. С внуками: лампочка против резистора – наглядно видно, что «горячий» провод ведёт себя иначе.</p>
 
         <!-- ===== 9. Zum Ansehen ===== -->
-        <h2 id="a9">9. Zum Ansehen</h2>
+        <h2 id="a9">8. Zum Ansehen</h2>
         <ul>
           <li><a href="https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_de.html" target="_blank" rel="noopener">PhET – das ohmsche Gesetz</a>
             <span class="hint-text">– U und R schieben, die Buchstaben der Formel werden größer/kleiner (sehr anschaulich, auch für Kinder)</span></li>
@@ -302,7 +225,7 @@
         </ul>
 
         <!-- ===== 10. Wörter ===== -->
-        <h2 id="a10">10. Die Wörter</h2>
+        <h2 id="a10">9. Die Wörter</h2>
         <table class="et-woerter">
           <tr><td>das ohmsche Gesetz</td><td>закон Ома</td></tr>
           <tr><td>das Ohm (Ω)</td><td>ом – единица сопротивления</td></tr>
@@ -317,6 +240,11 @@
           <tr><td>das Kammerflimmern</td><td>фибрилляция желудочков (сердца)</td></tr>
           <tr><td>der Körperwiderstand</td><td>сопротивление тела</td></tr>
         </table>
+
+        <!-- ===== Der Test (2026-12-10: ersetzt die Aufgaben, wie im Grundkurs Modul 1) ===== -->
+        <h2 id="abschnitt-test">10. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый.</span></p>
+        <div class="et-test" data-modul="v3"></div>
 
         <div class="et-nav">
           <a href="02-leiter-widerstand.html">← Lektion 2: der Leiter und der Widerstand</a>

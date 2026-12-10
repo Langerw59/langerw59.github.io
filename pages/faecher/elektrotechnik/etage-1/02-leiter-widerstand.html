@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../grundkurs/fragenpool.js" defer></script>
+    <script src="../grundkurs/test.js" defer></script>
   </head>
   <body>
     <main class="page-wrapper">
@@ -106,84 +108,8 @@
         <div class="et-ergebnis" id="erg"></div>
         <div class="hint-text" id="weg"></div>
 
-        <!-- ===== Aufgaben ===== -->
-        <h2>4. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – die Verlängerung</h4>
-          <p>Ein Verlängerungskabel (Kupfer, 1,5 mm²) ist 25 m lang. Wie groß ist der Widerstand der Leitung?
-            Achtung: Der Strom fließt hin <i>und</i> zurück!</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              Leitungslänge = 2 · 25 m = 50 m<br />
-              R = 0,0178 · 50 / 1,5 ≈ <b>0,59 Ω</b><br />
-              <i>Merke:</i> Bei Kabeln immer Hin- und Rückleiter rechnen.
-            </div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – Aluminium statt Kupfer</h4>
-          <p>Statt einer Kupferleitung mit 1,5 mm² soll eine Aluminiumleitung mit gleichem Widerstand und
-            gleicher Länge verlegt werden. Welchen Querschnitt braucht sie?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              Gleicher Widerstand, gleiche Länge → ρ / A muss gleich bleiben.<br />
-              A<sub>Al</sub> = A<sub>Cu</sub> · ρ<sub>Al</sub> / ρ<sub>Cu</sub> = 1,5 · 0,0278 / 0,0178 ≈ 2,34 mm²<br />
-              Nächster genormter Querschnitt: <b>2,5 mm²</b>.
-            </div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – die warme Wicklung</h4>
-          <p>Die Kupferwicklung eines Motors hat bei 20 °C den Widerstand 10 Ω. Im Betrieb wird sie 70 °C warm.
-            Wie groß ist der Widerstand jetzt?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              ΔT = 70 − 20 = 50 K<br />
-              R<sub>70</sub> = 10 · (1 + 0,0039 · 50) = 10 · 1,195 ≈ <b>11,95 Ω</b> (fast 20 % mehr!)
-            </div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – wie viel Draht ist noch auf der Rolle?</h4>
-          <p>Auf einer Rolle ist Kupferdraht mit 0,5 mm². Das Multimeter zeigt zwischen den beiden Enden 1,78 Ω.
-            Wie lang ist der Draht?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              Formel umstellen (→ <a href="../kurs-1-mathematik/09-formeln-umstellen.html">Kurs 1, Lektion 9</a>): l = R · A / ρ<br />
-              l = 1,78 · 0,5 / 0,0178 = <b>50 m</b>
-            </div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – vom Durchmesser zum Widerstand</h4>
-          <p>Ein Konstantandraht hat den Durchmesser 0,8 mm und ist 2 m lang. Wie groß ist sein Widerstand?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              A = π · d² / 4 = 3,1416 · 0,64 / 4 ≈ 0,503 mm²<br />
-              R = 0,49 · 2 / 0,503 ≈ <b>1,95 Ω</b>
-            </div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – zum Nachdenken</h4>
-          <p>Warum wird ein langes, dünnes Verlängerungskabel bei einem Heizlüfter warm, ein kurzes dickes aber nicht?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">
-              Lang + dünn → großer Widerstand. Am Widerstand wird ein Teil der Energie in Wärme umgewandelt.
-              Je größer der Strom (Heizlüfter!) und je größer R, desto wärmer das Kabel.
-              Genau berechnen können wir das in Lektion 6 (die Leistung).
-            </div>
-          </details>
-        </div>
-
         <!-- ===== Wörter ===== -->
-        <h2>5. Die Wörter</h2>
+        <h2>4. Die Wörter</h2>
         <table class="et-woerter">
           <tr><td>der Leiter</td><td>проводник</td></tr>
           <tr><td>der Nichtleiter / der Isolator</td><td>непроводник, изолятор</td></tr>
@@ -197,6 +123,11 @@
           <tr><td>die Wicklung</td><td>обмотка</td></tr>
           <tr><td>das Verlängerungskabel</td><td>удлинитель</td></tr>
         </table>
+
+        <!-- ===== Der Test (2026-12-10: ersetzt die Aufgaben, wie im Grundkurs Modul 1) ===== -->
+        <h2 id="abschnitt-test">5. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый.</span></p>
+        <div class="et-test" data-modul="v2"></div>
 
         <div class="et-nav">
           <a href="01-ladung-strom-spannung.html">← Lektion 1: die Ladung, der Strom, die Spannung</a>

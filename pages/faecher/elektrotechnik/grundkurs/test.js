@@ -21,9 +21,9 @@
   const note = (p) => NOTEN.find((n) => p >= n[0]);
 
   function starte(box) {
-    const modul = +box.dataset.modul;
+    const modul = box.dataset.modul; // 2026-12-10: auch "v1" usw. (Vertiefung)
     const key = "Q_ET_TEST_M" + modul;
-    const pool = (window.ET_FRAGENPOOL || []).filter((f) => f.modul === modul);
+    const pool = (window.ET_FRAGENPOOL || []).filter((f) => String(f.modul) === modul);
     let z = null; // der Zustand der Runde
 
     const lade = () => { try { return JSON.parse(localStorage.getItem(key)) || { versuche: 0, beste: null }; } catch (e) { return { versuche: 0, beste: null }; } };
