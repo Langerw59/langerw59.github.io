@@ -232,6 +232,14 @@
 
   // ---------- Ansicht B: die Seitenleiste links (wie der Explorer in Windows) ----------
   // Etage ▸ Fach ▸ Seiten; die aktuelle Seite ist markiert und ihr Fach aufgeklappt.
+  // kleine Symbole für die Fächer und Bereiche (nur in der Seitenleiste)
+  const ICO = {
+    "der Sprachführer": "🗂️", "das Satzlabor": "🔧", "die Grammatik": "📐", "Lesen & Texte": "📖", "die Wörter": "🔤",
+    "die Mathematik": "➗", "die Elektrotechnik": "⚡", "die Physik": "🔭", "die Chemie": "⚗️",
+    "die Ernährungswissenschaft": "🍎", "die Anatomie": "🫀", "die Technik": "⚙️", "Für alle Fächer": "🧭",
+    "Ideen und ruhende Fächer": "💤", "das Auto": "🚗", "der Alltag": "🏠", "das Lernen": "🎓"
+  };
+
   function leisteBauen(kopf, nav, wechsel, zumMenue) {
     const merk = (() => { try { return JSON.parse(localStorage.getItem("q_leiste_auf_v1") || "{}"); } catch (e) { return {}; } })();
     const merken = () => { try { localStorage.setItem("q_leiste_auf_v1", JSON.stringify(merk)); } catch (e) {} };
@@ -243,29 +251,30 @@
     const ast = (key, titel, innen, hierDrin, klasse) =>
       `<details class="${klasse}" data-k="${esc(key)}"${hierDrin || merk[key] ? " open" : ""}><summary>${titel}</summary><div class="sl__innen">${innen}</div></details>`;
 
-    let html = `<div class="sl__kopf"><a href="/index.html" class="sl__start${istHier("/index.html") ? " sl__hier" : ""}">🏠 die Startseite</a>
-      <button type="button" class="sl__zu" title="zurück zum Menü oben (Ansicht A)">▾ Menü oben</button>
+    let html = `<div class="sl__kopf"><a href="/index.html" class="sl__start${istHier("/index.html") ? " sl__hier" : ""}">die Startseite</a>
+      <button type="button" class="sl__zu" title="das Menü oben statt der Leiste (Ansicht A)" aria-label="Menü oben">▤</button>
       <button type="button" class="sl__zu sl__weg" title="die Seitenleiste ganz wegklappen">◀</button></div>`;
     for (const e of window.Q_ETAGEN) {
       if (e.id === "eg") continue;
       const eHier = e.gruppen.some(gruppeHier) || (e.eingang && istHier(e.eingang));
-      const gruppen = (e.eingang ? link(["➜ Eingang zur Etage", e.eingang]) : "") + e.gruppen.map((g) => {
+      const gruppen = (e.eingang ? link(["Überblick über die Etage", e.eingang]) : "") + e.gruppen.map((g) => {
         const seiten = g.r.map((r) => Array.isArray(r[4])
-          ? ast(e.id + "/" + g.t + "/" + r[0], esc(r[0]), r[4].map(link).join(""), r[4].some((u) => istHier(u[1])), "sl__unter")
+          ? ast(e.id + "/" + g.t + "/" + r[0], `<span class="sl__text">${esc(r[0])}</span>`, r[4].map(link).join(""), r[4].some((u) => istHier(u[1])), "sl__unter")
           : link(r)).join("");
-        return ast(e.id + "/" + g.t, esc(g.t), seiten, gruppeHier(g), "sl__fach");
+        const anzahl = g.r.flatMap(alle).filter((r) => r[1] && r[3] !== "idee").length;
+        return ast(e.id + "/" + g.t, `<span class="sl__ico" aria-hidden="true">${ICO[g.t] || "•"}</span><span class="sl__text">${esc(g.t)}</span><span class="sl__zahl">${anzahl}</span>`, seiten, gruppeHier(g), "sl__fach");
       }).join("");
       html += `<div class="sl__etage" style="--etm-farbe:${e.farbe}">` +
-        ast(e.id, `<span class="etm__nr">${esc(e.kurz)}</span> ${esc(e.name)}`, gruppen, eHier, "sl__etg") + `</div>`;
+        ast(e.id, `<span class="sl__knopf">${esc(e.kurz)}</span><span class="sl__ename">${esc(e.name)}${e.motto ? `<small>${esc(e.motto)}</small>` : ""}</span>`, gruppen, eHier, "sl__etg") + `</div>`;
     }
     const S = window.Q_SPIELE || [];
     if (S.length) {
       const spHier = S.some((x) => istHier(x[4]));
-      html += `<div class="sl__etage" style="--etm-farbe:#c0563a">` + ast("spiele", "🎮 die Spiele",
+      html += `<div class="sl__etage" style="--etm-farbe:#c0563a">` + ast("spiele", `<span class="sl__knopf">🎮</span><span class="sl__ename">die Spiele<small>alle Spiele aus allen Etagen</small></span>`,
         S.map((x) => link([x[0] + " " + x[1], x[4], "", "", x[6] ? "neu" : ""])).join("") + link(["➜ das Spielzimmer", "/pages/spielzimmer.html"]),
         spHier, "sl__etg") + `</div>`;
     }
-    html += `<div class="sl__fuss">${link(["🏢 der Etagenplan", "/etagen.html"])}</div>`;
+    html += `<div class="sl__fuss">${link(["der Etagenplan – alles auf einer Seite", "/etagen.html"])}</div>`;
 
     const leiste = document.createElement("aside");
     leiste.className = "sl";

@@ -432,3 +432,81 @@ body.sl-versteckt .sl { display: none; }
 .etm__fenster--stufen .etm__zeile:hover, .etm__fenster--stufen .etm__raum:hover, .sl__seite:hover { padding-left: 18px; }
 .etm__fenster--stufen .etm__raum { border-left: 3px solid transparent; transition: background .12s, padding-left .12s; }
 .etm__knopf:hover { background: color-mix(in srgb, var(--etm-farbe, #2f6fb3) 14%, transparent); }
+
+/* ============================================================
+   2026-12-10: die Seitenleiste – schön gemacht („das Lernhaus“)
+   Idee: jede Etage ist wie ein Knopf im Aufzug (farbiges Quadrat mit Nummer),
+   darunter die Fächer mit Symbol, die Seiten an einer farbigen Leitlinie.
+   Die aktuelle Seite ist farbig gefüllt – das Einzige, was laut ist.
+   RU: каждый этаж – как кнопка в лифте; текущая страница залита цветом.
+   ============================================================ */
+aside.sl {
+  --sl-bg: color-mix(in srgb, var(--k-bg, #fff) 94%, #6b7c99);
+  background: var(--sl-bg); border-right: 1px solid var(--k-rand, #d0d7e2);
+  padding: 14px 10px 48px; scrollbar-width: thin;
+}
+aside.sl .sl__kopf { margin: 0 2px 14px; gap: 4px; }
+aside.sl .sl__start { font-weight: 600; font-size: 15px; padding: 8px 12px; border-radius: 10px; border-left: 0;
+  background: var(--k-bg, #fff); border: 1px solid var(--k-rand, #d0d7e2); }
+aside.sl .sl__start::before { content: "⌂"; margin-right: 8px; font-size: 17px; color: #6b4fa3; }
+aside.sl .sl__zu { width: 34px; height: 34px; padding: 0; font-size: 15px; border-radius: 10px; background: var(--k-bg, #fff); }
+aside.sl .sl__zu:hover { border-color: var(--k-grau, #5b6475); color: var(--k-text, #111827); }
+
+/* die Etage = eine Karte */
+aside.sl .sl__etage { background: var(--k-bg, #fff); border: 1px solid var(--k-rand, #d0d7e2); border-radius: 14px;
+  margin: 0 2px 10px; overflow: hidden; }
+aside.sl .sl__etg > summary { padding: 10px 12px; gap: 11px; border-radius: 0; color: var(--k-text, #111827); }
+aside.sl .sl__etg > summary::before { display: none; }
+aside.sl .sl__etg > summary::after { content: "›"; margin-left: auto; font-size: 20px; line-height: 1; color: var(--k-grau, #5b6475);
+  transition: transform .18s ease; }
+aside.sl .sl__etg[open] > summary::after { transform: rotate(90deg); }
+aside.sl .sl__etg[open] > summary { background: color-mix(in srgb, var(--etm-farbe) 9%, var(--k-bg, #fff));
+  border-bottom: 1px solid color-mix(in srgb, var(--etm-farbe) 22%, transparent); }
+aside.sl .sl__etg > summary:hover { background: color-mix(in srgb, var(--etm-farbe) 12%, var(--k-bg, #fff)); }
+.sl__knopf { flex: 0 0 auto; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: var(--etm-farbe); color: #fff; font-weight: 800; font-size: 16px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.sl__ename { display: flex; flex-direction: column; font-weight: 700; font-size: 15.5px; color: var(--etm-farbe); line-height: 1.2; }
+.sl__ename small { font-weight: 400; font-size: 12.5px; color: var(--k-grau, #5b6475); margin-top: 2px; }
+aside.sl .sl__etg > .sl__innen { margin: 0; border: 0; padding: 6px 6px 8px; }
+
+/* das Fach */
+aside.sl .sl__fach > summary, aside.sl .sl__unter > summary { padding: 7px 8px; gap: 9px; border-radius: 9px; font-size: 14.5px; }
+aside.sl .sl__fach > summary::before, aside.sl .sl__unter > summary::before { display: none; }
+aside.sl .sl__fach > summary::after, aside.sl .sl__unter > summary::after { content: "›"; margin-left: 4px; font-size: 17px; line-height: 1;
+  color: var(--k-grau, #5b6475); transition: transform .18s ease; }
+aside.sl .sl__fach[open] > summary::after, aside.sl .sl__unter[open] > summary::after { transform: rotate(90deg); }
+aside.sl .sl__fach > summary:hover, aside.sl .sl__unter > summary:hover { background: color-mix(in srgb, var(--etm-farbe) 11%, transparent); }
+aside.sl .sl__fach[open] > summary { color: var(--etm-farbe); }
+.sl__ico { flex: 0 0 22px; text-align: center; font-size: 16px; }
+.sl__text { flex: 1 1 auto; }
+.sl__zahl { font-size: 11.5px; font-weight: 600; color: var(--k-grau, #5b6475); background: color-mix(in srgb, var(--k-grau, #5b6475) 12%, transparent);
+  border-radius: 999px; padding: 1px 7px; }
+aside.sl .sl__fach > .sl__innen, aside.sl .sl__unter > .sl__innen { margin: 2px 0 6px 19px; padding-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--etm-farbe) 30%, transparent); }
+aside.sl .sl__unter > summary { font-weight: 600; font-size: 14px; }
+
+/* die Seite */
+aside.sl .sl__seite { padding: 6px 10px; margin: 1px 0; border-radius: 9px; border-left: 0; font-size: 14px;
+  color: color-mix(in srgb, var(--k-text, #111827) 82%, transparent) !important; transition: background .12s, color .12s; }
+aside.sl .sl__seite:hover { background: color-mix(in srgb, var(--etm-farbe) 12%, transparent); color: var(--etm-farbe) !important; padding-left: 10px; }
+aside.sl .sl__seite.sl__hier { background: var(--etm-farbe); color: #fff !important; font-weight: 600;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--etm-farbe) 35%, transparent); }
+aside.sl .sl__etg > .sl__innen > .sl__seite:first-child { font-size: 13px; color: var(--k-grau, #5b6475) !important; }
+
+/* Aufklappen: kurz hineingleiten – zeigt, was sich geöffnet hat */
+aside.sl details[open] > .sl__innen { animation: slAuf .18s ease-out; }
+@keyframes slAuf { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { aside.sl details[open] > .sl__innen { animation: none; } }
+
+aside.sl .sl__fuss { border: 0; margin: 14px 4px 0; padding: 0; }
+aside.sl .sl__fuss .sl__seite { font-size: 13px; color: var(--k-grau, #5b6475) !important; }
+aside.sl .sl__fuss .sl__seite::before { content: "▦ "; }
+aside.sl :focus-visible { outline: 2px solid var(--etm-farbe, #2f6fb3); outline-offset: 1px; }
+html[data-theme="dark"] aside.sl { --sl-bg: #0b1222; }
+html[data-theme="dark"] aside.sl .sl__etage, html[data-theme="dark"] aside.sl .sl__start, html[data-theme="dark"] aside.sl .sl__zu { background: #131c2e; }
+@media (max-width: 900px) { aside.sl .sl__seite { padding: 9px 10px; font-size: 15.5px; } }
+/* die Farben der Kopfleiste auch in der Seitenleiste (sie liegt außerhalb der Kopfleiste) */
+aside.sl { --k-bg: #ffffff; --k-rand: #d0d7e2; --k-text: #111827; --k-grau: #5b6475; --k-akzent-hell: #dbeafe; }
+html[data-theme="dark"] aside.sl { --k-bg: #0f172a; --k-rand: #1e293b; --k-text: #e5e7eb; --k-grau: #9ca3af; --k-akzent-hell: #1e293b; }
+html[data-theme="dark"] aside.sl .sl__ename { filter: brightness(1.35); }
