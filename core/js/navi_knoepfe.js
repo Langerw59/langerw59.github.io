@@ -2,13 +2,12 @@
 // Navi-Knöpfe für alle Seiten / кнопки навигации на всех страницах
 // 2026-11-11 · geschrieben mit Claude
 // DE: Rechts am Rand: ⬆ nach oben · ⬇ nach unten · ← zurück · → vor.
-//     Außerdem: Links zu fremden Seiten (Wikipedia, YouTube …) öffnen im
-//     selben Fenster – so bringt „← zurück“ einen wieder auf unsere Seite
-//     (auch in der App „Q“ auf dem iPhone).
+//     Außerdem: Links zu fremden Seiten (Wikipedia, YouTube …) öffnen in
+//     einem neuen Tab – die eigene Seite bleibt offen (seit 10.12.2026).
 //     Ausschalten pro Seite: <body data-keine-navi>
 // RU: Справа у края: ⬆ вверх · ⬇ вниз · ← назад · → вперёд.
-//     Чужие ссылки (Википедия, YouTube …) открываются в том же окне,
-//     поэтому «← назад» возвращает на нашу страницу.
+//     Чужие ссылки (Википедия, YouTube …) открываются в новой вкладке,
+//     своя страница остаётся открытой (с 10.12.2026).
 //     Отключить на странице: <body data-keine-navi>
 // Wird automatisch von core_init.js geladen.
 // ============================================================
@@ -17,17 +16,19 @@
   if (window.__NAVI_KNOEPFE__) return;
   window.__NAVI_KNOEPFE__ = true;
 
-  // ---------- 1) Fremde Links im selben Fenster öffnen ----------
+  // ---------- 1) Fremde Links in einem NEUEN Tab öffnen ----------
+  // 2026-12-10: geändert – Links zu fremden Seiten (PhET, YouTube, Wikipedia …)
+  // öffnen jetzt immer in einem neuen Tab; die eigene Seite bleibt offen.
+  // Ausnahme pro Link: data-selbes-fenster
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || a.hasAttribute("download") || a.hasAttribute("data-neues-fenster")) return;
-    if ((a.getAttribute("target") || "").toLowerCase() !== "_blank") return;
+    if (!a || a.hasAttribute("download") || a.hasAttribute("data-selbes-fenster")) return;
     let url;
     try { url = new URL(a.href, location.href); } catch (_) { return; }
-    if (!/^https?:$/.test(url.protocol)) return;
+    if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) return;
     e.preventDefault();
-    location.href = url.href;
+    window.open(url.href, "_blank", "noopener");
   }, false);
 
   // ---------- 2) Knöpfe ----------
