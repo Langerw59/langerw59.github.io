@@ -239,7 +239,8 @@
       `<details class="${klasse}" data-k="${esc(key)}"${hierDrin || merk[key] ? " open" : ""}><summary>${titel}</summary><div class="sl__innen">${innen}</div></details>`;
 
     let html = `<div class="sl__kopf"><a href="/index.html" class="sl__start${istHier("/index.html") ? " sl__hier" : ""}">🏠 die Startseite</a>
-      <button type="button" class="sl__zu" title="zurück zum Menü oben (Ansicht A)">▾ Menü oben</button></div>`;
+      <button type="button" class="sl__zu" title="zurück zum Menü oben (Ansicht A)">▾ Menü oben</button>
+      <button type="button" class="sl__zu sl__weg" title="die Seitenleiste ganz wegklappen">◀</button></div>`;
     for (const e of window.Q_ETAGEN) {
       if (e.id === "eg") continue;
       const eHier = e.gruppen.some(gruppeHier) || (e.eingang && istHier(e.eingang));
@@ -275,14 +276,31 @@
     }, true);
     leiste.querySelector(".sl__zu").addEventListener("click", zumMenue);
 
-    // Handy/Tablet: Leiste nur auf Knopfdruck; Computer: immer da
+    // Handy/Tablet: Leiste nur auf Knopfdruck. Computer: da – oder mit ◀ ganz weggeklappt.
+    // Der Zustand wird gemerkt; im Sprachführer (Karteikarten) startet sie weggeklappt.
+    // RU: на компьютере колонку можно убрать кнопкой ◀ (запоминается); в Sprachführer она сразу убрана.
     const klein = () => window.matchMedia("(max-width: 900px)").matches;
-    wechsel.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (klein()) document.body.classList.toggle("sl-offen");
-      else document.body.classList.toggle("sl-versteckt");
-    });
-    wechsel.addEventListener("dblclick", zumMenue);
+    const sprachfuehrer = /SprachBox_|diktat-trainer/.test(location.pathname);
+    const K_ZU = sprachfuehrer ? "q_leiste_zu_sprachfuehrer_v1" : "q_leiste_zu_v1";
+    let zuGemerkt = null;
+    try { zuGemerkt = localStorage.getItem(K_ZU); } catch (e) {}
+    const versteckt = zuGemerkt === null ? sprachfuehrer : zuGemerkt === "1";
+    const zeigeKnopf = () => {
+      const zu = document.body.classList.contains("sl-versteckt");
+      wechsel.innerHTML = klein() || zu ? "☰ <span class=\"etm__name\">das Menü</span>" : "◀ <span class=\"etm__name\">Leiste weg</span>";
+      wechsel.title = zu ? "die Seitenleiste wieder zeigen" : "die Seitenleiste ganz wegklappen";
+    };
+    if (versteckt) document.body.classList.add("sl-versteckt");
+    zeigeKnopf();
+    const umschalten = () => {
+      if (klein()) { document.body.classList.toggle("sl-offen"); return; }
+      const zu = document.body.classList.toggle("sl-versteckt");
+      try { localStorage.setItem(K_ZU, zu ? "1" : "0"); } catch (e) {}
+      zeigeKnopf();
+    };
+    wechsel.addEventListener("click", (ev) => { ev.stopPropagation(); umschalten(); });
+    leiste.querySelector(".sl__weg").addEventListener("click", (ev) => { ev.stopPropagation(); umschalten(); });
+    window.addEventListener("resize", zeigeKnopf);
     leiste.addEventListener("click", (ev) => { if (ev.target.closest("a") && klein()) document.body.classList.remove("sl-offen"); });
     document.addEventListener("click", (ev) => { if (klein() && !ev.target.closest(".sl")) document.body.classList.remove("sl-offen"); });
 
