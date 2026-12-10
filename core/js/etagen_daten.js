@@ -118,8 +118,7 @@ window.Q_ETAGEN = [
  { id:"eg", kurz:"EG", nr:"Erdgeschoss", name:"der Eingang", farbe:"#6b4fa3", eingang:"/index.html",
    gruppen:[
     { t:"Start", r:[
-      ["🏠 die Startseite","/index.html"],
-      ["ℹ️ Über Quantura – was ist Quantura?","/pages/ueber-quantura.html"],
+      ["🏠 die Startseite – was ist Quantura?","/index.html"],
       ["🎮 das Spielzimmer – alle Spiele an einem Ort","/pages/spielzimmer.html","Spiele, Filme, Baukästen, Quiz"],
       ["🗓️ der Stundenplan","/pages/language_lab/stundenplan/index.html","was heute dran ist","privat"],
       ["🏢 der Etagenplan – alles auf einer Seite","/etagen.html"]]}
