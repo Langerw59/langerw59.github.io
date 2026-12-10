@@ -417,3 +417,18 @@ body.sl-versteckt .sl { display: none; }
   body.sl-offen .sl { display: block; }
   .sl__seite { padding: 8px; font-size: 16px; }
 }
+
+/* 2026-12-10: deutlicher hervorheben, worüber die Maus gerade fährt (Farbe der Etage)
+   RU: ярче подсвечивать пункт под мышкой */
+.etm__fenster--stufen .etm__zeile:hover,
+.etm__fenster--stufen .etm__stufe.offen > .etm__zeile,
+.etm__fenster--stufen .etm__raum:hover,
+.sl__seite:hover, .sl details > summary:hover {
+  background: color-mix(in srgb, var(--etm-farbe, #2f6fb3) 16%, var(--k-bg, #fff));
+  border-left-color: var(--etm-farbe, #2f6fb3);
+  color: var(--etm-farbe, #2f6fb3) !important;
+  transition: background .12s, padding-left .12s;
+}
+.etm__fenster--stufen .etm__zeile:hover, .etm__fenster--stufen .etm__raum:hover, .sl__seite:hover { padding-left: 18px; }
+.etm__fenster--stufen .etm__raum { border-left: 3px solid transparent; transition: background .12s, padding-left .12s; }
+.etm__knopf:hover { background: color-mix(in srgb, var(--etm-farbe, #2f6fb3) 14%, transparent); }

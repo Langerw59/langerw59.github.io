@@ -151,6 +151,16 @@
       document.body.classList.add("etm-offen");
     }
 
+    // Maus verlässt Knopf und Fenster → nach kurzer Pause schließen (damit man bequem hinüberfahren kann)
+    let zuTimer = null;
+    function spaeterZu() {
+      if (schmal()) return;
+      clearTimeout(zuTimer);
+      zuTimer = setTimeout(zu, 400);
+    }
+    fenster.addEventListener("mouseenter", () => clearTimeout(zuTimer));
+    fenster.addEventListener("mouseleave", spaeterZu);
+
     function knopf(id, kurz, name, farbe, titel, istHierNow, klick) {
       const k = document.createElement("button");
       k.type = "button";
@@ -162,8 +172,17 @@
       if (istHierNow) k.classList.add("ist-hier");
       k.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        offenId === id ? zu() : klick(k);
+        // Computer: Klick öffnet (zu geht es mit der Maus weg oder ✕); Handy: Klick auf/zu
+        if (offenId === id && schmal()) zu(); else if (offenId !== id) klick(k);
       });
+      // 2026-12-10: am Computer öffnet sich das Fenster schon, wenn die Maus darüber fährt
+      // RU: на компьютере окно открывается уже при наведении мышки
+      k.addEventListener("mouseenter", () => {
+        if (schmal()) return;
+        clearTimeout(zuTimer);
+        if (offenId !== id) klick(k);
+      });
+      k.addEventListener("mouseleave", spaeterZu);
       knoepfe[id] = k;
       nav.appendChild(k);
     }
