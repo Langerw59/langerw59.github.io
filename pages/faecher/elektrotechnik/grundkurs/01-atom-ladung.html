@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
     <script src="../../../../core/js/tts_manager.js" defer></script>
+    <script>try{document.documentElement.setAttribute("data-erkl",localStorage.getItem("Q_ERKL_SPRACHE")==="ru"?"ru":"de")}catch(e){}</script>
     <style>
       .kernsatz { font-size: 1.35em; font-weight: 700; text-align: center; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin: 12px 0 18px; }
       .anim-box { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; background: var(--bg-surface); }
@@ -31,8 +32,10 @@
       <div class="card">
         <p class="hint-text"><a href="../index.html">Elektrotechnik</a> › <a href="index.html">Grundkurs</a> › Modul 1 von 9 · ca. 7 Minuten</p>
         <h1>Das Atom, das Elektron, die Ladung</h1>
+        <div data-sprachwahl></div>
 
-        <p class="kernsatz">Alles besteht aus Atomen – und in jedem Atom stecken elektrische Ladungen: plus und minus.</p>
+        <p class="kernsatz" data-sp="de">Alles besteht aus Atomen – und in jedem Atom stecken elektrische Ladungen: plus und minus.</p>
+        <p class="kernsatz" data-sp="ru">Всё состоит из атомов – и в каждом атоме есть электрические заряды: плюс и минус.</p>
 
         <!-- ===== Die Animation ===== -->
         <h2>1. Die Animation</h2>
@@ -50,15 +53,23 @@
           </div>
           <p class="anim-text" id="animText"></p>
         </div>
+        <div class="et-box">
+          <h3>🧪 <span data-sp="de">Probier es selbst!</span><span data-sp="ru">Попробуй сам!</span></h3>
+          <p data-sp="de">In der Simulation <a href="https://phet.colorado.edu/de/simulations/build-an-atom" target="_blank" rel="noopener"><b>„Baue ein Atom“</b></a> legst du Protonen, Neutronen und Elektronen selbst in das Atom.
+            Das Programm zeigt sofort, <b>welches Element</b> entsteht und ob das Atom <b>neutral</b> oder <b>geladen</b> ist. So siehst du noch deutlicher, wie alles funktioniert.</p>
+          <p data-sp="ru">В симуляции <a href="https://phet.colorado.edu/de/simulations/build-an-atom" target="_blank" rel="noopener"><b>«Baue ein Atom»</b></a> ты сам кладёшь в атом протоны, нейтроны и электроны.
+            Программа сразу показывает, <b>какой химический элемент</b> получился и <b>нейтрален</b> атом или <b>заряжен</b>. Так ещё нагляднее видно, как всё устроено.</p>
+        </div>
 
         <!-- ===== Der Text zum Anhören ===== -->
         <h2>2. Der Text zum Anhören</h2>
         <div class="sprecher">
           <button type="button" id="vorlesen">▶ Vorlesen</button>
           <button type="button" class="zweit" id="stopp">■ Stopp</button>
-          <label class="hint-text">die Stimme: <select data-stimme="de"></select></label>
+          <label class="hint-text" data-sp="de">die Stimme: <select data-stimme="de"></select></label>
+          <label class="hint-text" data-sp="ru">голос: <select data-stimme="ru"></select></label>
         </div>
-        <div class="vorlese-text" id="vorleseText">
+        <div class="vorlese-text" data-sp="de" data-lang="de">
           <p>Alles um uns herum besteht aus Atomen.</p>
           <p>In der Mitte des Atoms sitzt der Kern. Er besteht aus den Protonen, die positiv geladen sind, und den Neutronen, die keine Ladung haben.</p>
           <p>Um den Kern bewegen sich die Elektronen. Sie sind negativ geladen.</p>
@@ -67,13 +78,38 @@
           <p>In einem Metall, zum Beispiel im Kupfer, sitzen einige Elektronen nur locker. Diese freien Elektronen können durch das Metall wandern.</p>
           <p>Aus diesen wandernden Elektronen entsteht später der elektrische Strom.</p>
         </div>
+        <div class="vorlese-text" data-sp="ru" data-lang="ru">
+          <p>Всё вокруг нас состоит из атомов.</p>
+          <p>В середине атома находится ядро. Оно состоит из протонов, заряженных положительно, и нейтронов, у которых нет заряда.</p>
+          <p>Вокруг ядра движутся электроны. Они заряжены отрицательно.</p>
+          <p>Обычно в атоме столько же протонов, сколько электронов. Плюс и минус уравновешивают друг друга – атом нейтрален.</p>
+          <p>Одноимённые заряды отталкиваются, разноимённые притягиваются.</p>
+          <p>В металле, например в меди, некоторые электроны держатся слабо. Эти свободные электроны могут перемещаться по металлу.</p>
+          <p>Из этих блуждающих электронов потом и получается электрический ток.</p>
+        </div>
 
         <!-- ===== Die Geschichte ===== -->
         <div class="et-box">
-          <h3>📜 Woher kommt das Wort „Elektron“?</h3>
-          <p><b>Der Bernstein</b> heißt auf Griechisch <b>„élektron“</b> (ἤλεκτρον). Schon die alten Griechen bemerkten:
+          <h3>📜 <span data-sp="de">Woher kommen die Wörter?</span><span data-sp="ru">Откуда эти слова?</span></h3>
+          <p data-sp="de"><b>Der Bernstein</b> heißt auf Griechisch <b>„élektron“</b> (ἤλεκτρον). Schon die alten Griechen bemerkten:
             Reibt man Bernstein mit einem Tuch, zieht er Haare, Federn und Staub an. Aus diesem Wort wurden später
             <b>die Elektrizität</b>, <b>das Elektron</b> und <b>die Elektrotechnik</b>.</p>
+          <p data-sp="ru"><b>Янтарь (der Bernstein)</b> по-гречески – <b>«élektron»</b> (ἤλεκτρον). Ещё древние греки заметили:
+            если потереть янтарь тканью, он притягивает волосы, перья и пыль. От этого слова потом произошли
+            <b>die Elektrizität</b> (электричество), <b>das Elektron</b> и <b>die Elektrotechnik</b>.</p>
+          <ul class="et-list" style="margin-top:8px">
+            <li>⚛ <b>das Atom</b> ← griech. <i>átomos</i> – <span data-sp="de">„unteilbar“</span><span data-sp="ru">«неделимый»</span>
+              <a href="../../glossar.html#w=Atom" target="_blank">📘</a></li>
+            <li>🔴 <b>das Proton</b> ← griech. <i>prōton</i> – <span data-sp="de">„das Erste“</span><span data-sp="ru">«первое»</span>
+              <a href="../../glossar.html#w=Proton" target="_blank">📘</a></li>
+            <li>⚪ <b>das Neutron</b> ← lat. <i>neuter</i> – <span data-sp="de">„keines von beiden“ (weder + noch −)</span><span data-sp="ru">«ни то, ни другое» (ни плюс, ни минус)</span>
+              <a href="../../glossar.html#w=Neutron" target="_blank">📘</a></li>
+            <li>🔵 <b>das Elektron</b> ← griech. <i>ēlektron</i> – <span data-sp="de">„der Bernstein“</span><span data-sp="ru">«янтарь»</span>
+              <a href="../../glossar.html#w=Elektron" target="_blank">📘</a></li>
+          </ul>
+          <p class="hint-text">🧭 <span data-sp="de">Mehr Wortgeschichten:</span><span data-sp="ru">Больше историй слов:</span>
+            <a href="../../../language_lab/wortdetektiv/index.html" target="_blank">Die Etymologie – Wortgeschichte</a> ·
+            <a href="../../glossar.html" target="_blank">📘 das Fachglossar</a></p>
         </div>
 
         <!-- ===== Zum Ansehen ===== -->
@@ -95,10 +131,14 @@
         <h2>4. In der Werkstatt</h2>
         <div class="et-box" style="border-left-color:#9a6700">
           <h3>🚗 Der Schlag beim Aussteigen</h3>
-          <p>Beim Aussteigen reibt die Kleidung am Sitz. Dabei wandern Elektronen – man wird <b>elektrisch aufgeladen</b>.
+          <p data-sp="ru">Когда выходишь из машины, одежда трётся о сиденье. При этом электроны переходят – человек <b>заряжается</b>.
+            Если потом коснуться двери, заряды выравниваются маленькой искрой: «щёлкает».</p>
+          <p data-sp="de">Beim Aussteigen reibt die Kleidung am Sitz. Dabei wandern Elektronen – man wird <b>elektrisch aufgeladen</b>.
             Fasst man dann die Tür an, gleichen sich die Ladungen mit einem kleinen Funken aus: es „zwickt“.</p>
           <h3>🔧 Achtung bei Steuergeräten</h3>
-          <p>Derselbe Funke kann <b>Elektronik zerstören</b> – zum Beispiel ein Steuergerät, wenn man die Pins mit dem Finger berührt.
+          <p data-sp="ru">Такая же искра может <b>убить электронику</b> – например, блок управления (das Steuergerät), если коснуться его контактов пальцем.
+            Поэтому сначала коснуться кузова (снять заряд) или надеть <b>браслет ESD</b>. ESD – «электростатический разряд».</p>
+          <p data-sp="de">Derselbe Funke kann <b>Elektronik zerstören</b> – zum Beispiel ein Steuergerät, wenn man die Pins mit dem Finger berührt.
             Deshalb vorher die Karosserie anfassen (die Ladung ableiten) oder <b>ein ESD-Armband</b> tragen.
             ESD heißt „elektrostatische Entladung“.</p>
         </div>
@@ -106,31 +146,31 @@
         <!-- ===== Die Fragen ===== -->
         <h2>5. Die Fragen</h2>
         <div class="et-aufgabe">
-          <h4>Frage 1</h4><p>Welche Teilchen im Atom sind positiv, welche negativ, welche ohne Ladung?</p>
-          <details><summary>die Antwort</summary><div class="loesung">Das Proton: positiv (+). Das Elektron: negativ (−). Das Neutron: keine Ladung.</div></details>
+          <h4>Frage 1</h4><p data-sp="de">Welche Teilchen im Atom sind positiv, welche negativ, welche ohne Ladung?</p><p data-sp="ru">Какие частицы в атоме положительные, какие отрицательные, какие без заряда?</p>
+          <details><summary>die Antwort</summary><div class="loesung"><span data-sp="de">Das Proton: positiv (+). Das Elektron: negativ (−). Das Neutron: keine Ladung.</span><span data-sp="ru">Протон (das Proton): положительный (+). Электрон (das Elektron): отрицательный (−). Нейтрон (das Neutron): без заряда.</span></div></details>
         </div>
         <div class="et-aufgabe">
-          <h4>Frage 2</h4><p>Warum ist ein Atom normalerweise neutral?</p>
-          <details><summary>die Antwort</summary><div class="loesung">Es hat gleich viele Protonen wie Elektronen – plus und minus heben sich auf.</div></details>
+          <h4>Frage 2</h4><p data-sp="de">Warum ist ein Atom normalerweise neutral?</p><p data-sp="ru">Почему атом обычно нейтрален?</p>
+          <details><summary>die Antwort</summary><div class="loesung"><span data-sp="de">Es hat gleich viele Protonen wie Elektronen – plus und minus heben sich auf.</span><span data-sp="ru">В нём столько же протонов, сколько электронов – плюс и минус уравновешивают друг друга.</span></div></details>
         </div>
         <div class="et-aufgabe">
-          <h4>Frage 3</h4><p>Welche Elektronen sind für den Strom wichtig – und in welchen Stoffen gibt es sie?</p>
-          <details><summary>die Antwort</summary><div class="loesung">Die freien Elektronen. Es gibt sie vor allem in Metallen, z. B. im Kupfer – deshalb sind Kabel aus Kupfer.</div></details>
+          <h4>Frage 3</h4><p data-sp="de">Welche Elektronen sind für den Strom wichtig – und in welchen Stoffen gibt es sie?</p><p data-sp="ru">Какие электроны важны для тока – и в каких веществах они есть?</p>
+          <details><summary>die Antwort</summary><div class="loesung"><span data-sp="de">Die freien Elektronen. Es gibt sie vor allem in Metallen, z. B. im Kupfer – deshalb sind Kabel aus Kupfer.</span><span data-sp="ru">Свободные электроны (die freien Elektronen). Они есть прежде всего в металлах, например в меди – поэтому провода делают из меди.</span></div></details>
         </div>
 
         <!-- ===== Die Wörter ===== -->
         <h2>6. Die Wörter</h2>
         <table class="et-woerter">
-          <tr><td>das Atom</td><td>der kleinste Baustein eines Stoffes</td></tr>
-          <tr><td>der Kern (der Atomkern)</td><td>die Mitte des Atoms: Protonen und Neutronen</td></tr>
-          <tr><td>das Proton</td><td>positiv geladen (+)</td></tr>
-          <tr><td>das Neutron</td><td>ohne Ladung</td></tr>
-          <tr><td>das Elektron</td><td>negativ geladen (−), bewegt sich um den Kern</td></tr>
-          <tr><td>die Ladung</td><td>plus oder minus; Formelzeichen Q, Einheit das Coulomb (C)</td></tr>
-          <tr><td>die Anziehung · die Abstoßung</td><td>ungleiche Ladungen ziehen sich an · gleiche stoßen sich ab</td></tr>
-          <tr><td>das freie Elektron</td><td>lose gebunden, kann im Metall wandern</td></tr>
-          <tr><td>der Bernstein</td><td>griechisch „élektron“ – daher das Wort Elektrizität</td></tr>
-          <tr><td>die elektrostatische Entladung (ESD)</td><td>der kleine Funke beim Ladungsausgleich</td></tr>
+          <tr><td>das Atom</td><td><span data-sp="de">der kleinste Baustein eines Stoffes</span><span data-sp="ru">атом – мельчайшая частица вещества</span></td></tr>
+          <tr><td>der Kern (der Atomkern)</td><td><span data-sp="de">die Mitte des Atoms: Protonen und Neutronen</span><span data-sp="ru">ядро – середина атома: протоны и нейтроны</span></td></tr>
+          <tr><td>das Proton</td><td><span data-sp="de">positiv geladen (+)</span><span data-sp="ru">протон, заряжен положительно (+)</span></td></tr>
+          <tr><td>das Neutron</td><td><span data-sp="de">ohne Ladung</span><span data-sp="ru">нейтрон, без заряда</span></td></tr>
+          <tr><td>das Elektron</td><td><span data-sp="de">negativ geladen (−), bewegt sich um den Kern</span><span data-sp="ru">электрон, заряжен отрицательно (−), движется вокруг ядра</span></td></tr>
+          <tr><td>die Ladung</td><td><span data-sp="de">plus oder minus; Formelzeichen Q, Einheit das Coulomb (C)</span><span data-sp="ru">заряд: плюс или минус; знак Q, единица – кулон (C)</span></td></tr>
+          <tr><td>die Anziehung · die Abstoßung</td><td><span data-sp="de">ungleiche Ladungen ziehen sich an · gleiche stoßen sich ab</span><span data-sp="ru">притяжение · отталкивание</span></td></tr>
+          <tr><td>das freie Elektron</td><td><span data-sp="de">lose gebunden, kann im Metall wandern</span><span data-sp="ru">свободный электрон, может перемещаться в металле</span></td></tr>
+          <tr><td>der Bernstein</td><td><span data-sp="de">griechisch „élektron“ – daher das Wort Elektrizität</span><span data-sp="ru">янтарь, по-гречески «élektron» – отсюда «электричество»</span></td></tr>
+          <tr><td>die elektrostatische Entladung (ESD)</td><td><span data-sp="de">der kleine Funke beim Ladungsausgleich</span><span data-sp="ru">электростатический разряд – искра при выравнивании зарядов</span></td></tr>
         </table>
 
         <div class="et-nav">
@@ -147,6 +187,7 @@
       const txt = document.getElementById("animText");
       const ROT = "#cf222e", BLAU = "#0969da", GRAU = "#8c959f";
       let modus = "atom", paar = "+-", t0 = performance.now(), teile = [];
+      const T = (de, ru) => (window.QSprache && QSprache.get() === "ru") ? ru : de;
 
       function el(name, attr, eltern = svg) {
         const e = document.createElementNS(NS, name);
@@ -185,7 +226,8 @@
           el("text", { x: 46, y: y + 5, "font-size": 15 }).textContent = n;
         });
         el("text", { x: 300, y: 335, "text-anchor": "middle", "font-size": 15 }).textContent = "3 Protonen (+) · 3 Neutronen · 3 Elektronen (−) → neutral";
-        txt.innerHTML = "Im <b>Kern</b>: die Protonen (rot, +) und die Neutronen (grau). Außen kreisen <b>die Elektronen</b> (blau, −).";
+        txt.innerHTML = T("Im <b>Kern</b>: die Protonen (rot, +) und die Neutronen (grau). Außen kreisen <b>die Elektronen</b> (blau, −).",
+          "В <b>ядре (der Kern)</b>: протоны (красные, +) и нейтроны (серые). Снаружи кружат <b>электроны</b> (синие, −).");
       }
 
       function bauKraft() {
@@ -194,7 +236,8 @@
         teile.push({ g: ladung(0, 0, 26, a), seite: -1 }, { g: ladung(0, 0, 26, b), seite: 1 });
         teile.pfeile = el("g", {});
         const gleich = a === b;
-        txt.innerHTML = gleich ? "<b>Gleiche</b> Ladungen <b>stoßen sich ab</b> – die Abstoßung." : "<b>Ungleiche</b> Ladungen <b>ziehen sich an</b> – die Anziehung.";
+        txt.innerHTML = gleich ? T("<b>Gleiche</b> Ladungen <b>stoßen sich ab</b> – die Abstoßung.", "<b>Одноимённые</b> заряды <b>отталкиваются</b> – die Abstoßung.")
+                               : T("<b>Ungleiche</b> Ladungen <b>ziehen sich an</b> – die Anziehung.", "<b>Разноимённые</b> заряды <b>притягиваются</b> – die Anziehung.");
       }
 
       function bauMetall() {
@@ -205,7 +248,8 @@
           teile.push({ g: ladung(0, 0, 6, "-"), x: 40 + Math.random() * 520, y: 70 + Math.random() * 190, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 });
         }
         el("text", { x: 300, y: 300, "text-anchor": "middle", "font-size": 15 }).textContent = "Kupferdraht von innen: feste Atomrümpfe (+), freie Elektronen (−)";
-        txt.innerHTML = "Im <b>Metall</b> sitzen die Atome fest. <b>Die freien Elektronen</b> wandern kreuz und quer. Ohne Spannung: ohne Richtung. Mit Spannung → Modul 2.";
+        txt.innerHTML = T("Im <b>Metall</b> sitzen die Atome fest. <b>Die freien Elektronen</b> wandern kreuz und quer. Ohne Spannung: ohne Richtung. Mit Spannung → Modul 2.",
+          "В <b>металле</b> атомы сидят на месте. <b>Свободные электроны (die freien Elektronen)</b> бегают во все стороны. Без напряжения – без направления. С напряжением → модуль 2.");
       }
 
       function schritt(jetzt) {
@@ -257,17 +301,20 @@
       });
       zeige("atom");
       requestAnimationFrame(schritt);
+      document.addEventListener("q-sprache", () => zeige(modus));
 
       // ===== Vorlesen: Satz für Satz, der aktuelle Satz wird markiert =====
       let vorleseAn = false;
       async function vorlesen() {
         if (!window.TTSManager || !("speechSynthesis" in window)) { alert("Die Sprachausgabe wird von diesem Browser nicht unterstützt."); return; }
         vorleseAn = true;
-        const saetze = [...document.querySelectorAll("#vorleseText p")];
+        const box = document.querySelector('.vorlese-text[data-sp="' + T("de", "ru") + '"]');
+        const sprache = box.dataset.lang;
+        const saetze = [...box.querySelectorAll("p")];
         for (const p of saetze) {
           if (!vorleseAn) break;
           saetze.forEach(x => x.classList.toggle("jetzt", x === p));
-          await TTSManager.speak(p.textContent, "de", { rate: 0.95 });
+          await TTSManager.speak(p.textContent, sprache, { rate: 0.95 });
           await new Promise(res => {
             const warte = () => (!speechSynthesis.speaking || !vorleseAn) ? res() : setTimeout(warte, 150);
             setTimeout(warte, 300);
@@ -280,7 +327,7 @@
       document.getElementById("stopp").onclick = () => {
         vorleseAn = false;
         if (window.TTSManager) TTSManager.stop();
-        document.querySelectorAll("#vorleseText p").forEach(x => x.classList.remove("jetzt"));
+        document.querySelectorAll(".vorlese-text p").forEach(x => x.classList.remove("jetzt"));
       };
     </script>
   </body>

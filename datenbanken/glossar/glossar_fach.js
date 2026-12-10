@@ -7,6 +7,7 @@
 // Felder / поля:
 //   w    – Begriff mit Artikel            fach – Mathematik | Elektrotechnik | Chemie | Technik | Ernährung | Anatomie
 //   auch – gleichbedeutende Namen (z. B. das Vertauschungsgesetz)
+//   her_de / erk_de – Herkunft / Erklärung auf Deutsch (2026-12-10, für den Sprach-Schalter)
 //   k    – weitere Suchformen             ru   – по-русски
 //   h    – Herkunft-Gruppe: lat, griech, arab, germ
 //   her  – Herkunft erklärt               erk  – объяснение
@@ -998,7 +999,9 @@ window.GLOSSAR_FACH = [
     "das elektrische Potential",
     "https://de.wikipedia.org/wiki/Elektrisches_Potential"
    ]
-  ]
+  ],
+  "her_de": "lat. potentia „die Kraft, die Möglichkeit“ ← posse „können“",
+  "erk_de": "Die Spannung eines Punktes gegenüber einem Bezugspunkt (der Masse, 0 V). Formelzeichen φ (das Phi). Die Spannung zwischen zwei Punkten ist die Potentialdifferenz: U = φA − φB."
  },
  {
   "w": "die Masse",
@@ -1019,7 +1022,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "kurs-1-mathematik/02-zahlenarten.html",
-  "aus": "MAS-se [ˈmasə]"
+  "aus": "MAS-se [ˈmasə]",
+  "her_de": "lat. massa „der Klumpen“ → in der Technik: das gemeinsame Metall (das Gehäuse, die Karosserie)",
+  "erk_de": "Der Bezugspunkt im Schaltplan, 0 V. Im Auto ist die Karosserie die Masse: der Minuspol der Batterie ist mit ihr verbunden. Englisch: ground (GND). Nicht verwechseln mit der physikalischen Masse (kg)."
  },
  {
   "w": "die Spannung",
@@ -1040,7 +1045,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "etage-1/01-ladung-strom-spannung.html",
-  "aus": "SPAN-nung [ˈʃpanʊŋ]"
+  "aus": "SPAN-nung [ˈʃpanʊŋ]",
+  "her_de": "spannen „straff ziehen“ → wie eine gespannte Feder, die bereit ist loszuschnellen",
+  "erk_de": "Der Potentialunterschied zwischen zwei Punkten – der „Druck“, der den Strom antreibt. Formelzeichen U, Einheit das Volt (V). Man misst sie parallel."
  },
  {
   "w": "der Strom",
@@ -1063,7 +1070,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "etage-1/01-ladung-strom-spannung.html",
-  "aus": "STROM [ʃtʁoːm]"
+  "aus": "STROM [ʃtʁoːm]",
+  "her_de": "der Strom „der Fluss, die Strömung“ → der Fluss der Ladungen",
+  "erk_de": "Die gerichtete Bewegung von Ladungen. Formelzeichen I, Einheit das Ampere (A). Man misst ihn in Reihe. Im Alltag heißt „Strom“ einfach Elektrizität (die Stromrechnung)."
  },
  {
   "w": "der Widerstand",
@@ -1085,7 +1094,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "etage-1/02-leiter-widerstand.html",
-  "aus": "WI-der-stand [ˈviːdɐˌʃtant]"
+  "aus": "WI-der-stand [ˈviːdɐˌʃtant]",
+  "her_de": "wider „gegen“ + stehen → „dagegenstehen“",
+  "erk_de": "Die Eigenschaft eines Leiters, den Strom zu bremsen; auch das Bauteil heißt so. Formelzeichen R, Einheit das Ohm (Ω). Das ohmsche Gesetz: R = U / I."
  },
  {
   "w": "die komplexe Zahl",
@@ -1478,7 +1489,9 @@ window.GLOSSAR_FACH = [
     ""
    ]
   ],
-  "lek": "../chemie/02-atom.html"
+  "lek": "../chemie/02-atom.html",
+  "her_de": "griech. átomos „unteilbar“ (a- „nicht“ + tomē „der Schnitt“; vgl. die Anatomie, die Tomografie)",
+  "erk_de": "Der kleinste Baustein eines Elements. Die Idee stammt von Demokrit (um 400 v. Chr.). Heute wissen wir: Es besteht aus Protonen, Neutronen und Elektronen – chemisch bleibt es aber ganz."
  },
  {
   "w": "das Proton",
@@ -1494,7 +1507,9 @@ window.GLOSSAR_FACH = [
     ""
    ]
   ],
-  "lek": "../chemie/02-atom.html"
+  "lek": "../chemie/02-atom.html",
+  "her_de": "griech. prōton „das Erste“",
+  "erk_de": "Das positive Teilchen im Kern. Die Zahl der Protonen = die Ordnungszahl = welches Element es ist."
  },
  {
   "w": "das Neutron",
@@ -1510,7 +1525,9 @@ window.GLOSSAR_FACH = [
     ""
    ]
   ],
-  "lek": "../chemie/02-atom.html"
+  "lek": "../chemie/02-atom.html",
+  "her_de": "lat. neuter „keines von beiden“ (vgl. neutral)",
+  "erk_de": "Teilchen ohne Ladung im Kern. Verschieden viele Neutronen ergeben verschiedene Isotope."
  },
  {
   "w": "die Ordnungszahl",
@@ -1804,7 +1821,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "etage-1/03-ohmsches-gesetz.html",
-  "aus": "das OHM-sche ge-SETZ [ˈoːmʃə ɡəˈzɛts]"
+  "aus": "das OHM-sche ge-SETZ [ˈoːmʃə ɡəˈzɛts]",
+  "her_de": "nach Georg Simon Ohm (1789–1854), Lehrer für Mathematik und Physik, veröffentlicht 1827. das Gesetz ← setzen „festsetzen“",
+  "erk_de": "I = U / R: Der Strom steigt mit der Spannung und sinkt mit dem Widerstand. 1 Ω = 1 V / 1 A. Gilt genau nur für „ohmsche“ Widerstände (R bleibt gleich)."
  },
  {
   "w": "der Leitwert",
@@ -1828,7 +1847,9 @@ window.GLOSSAR_FACH = [
    ]
   ],
   "lek": "etage-1/03-ohmsches-gesetz.html",
-  "aus": "LEIT-wert [ˈlaɪ̯tˌveːɐ̯t]"
+  "aus": "LEIT-wert [ˈlaɪ̯tˌveːɐ̯t]",
+  "her_de": "leiten + der Wert → „die Größe des Leitens“. Einheit das Siemens (S) – nach Werner von Siemens (1816–1892).",
+  "erk_de": "Der Kehrwert des Widerstands: G = 1 / R. Je kleiner R, desto größer G. 1 S = 1 / Ω."
  },
  {
   "w": "die Kennlinie",
@@ -1936,7 +1957,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/01-ladung-strom-spannung.html",
   "aus": "LA-dung [ˈlaːdʊŋ]",
   "en": "the charge",
-  "aus_en": "[tʃɑːdʒ]"
+  "aus_en": "[tʃɑːdʒ]",
+  "her_de": "laden „beladen“ → die Ladung „die Fracht“: die „Fracht“ an Elektrizität, die ein Körper trägt.",
+  "erk_de": "Eigenschaft der Teilchen: das Proton ist positiv (+), das Elektron negativ (−). Formelzeichen Q, Einheit das Coulomb (C). Gleiche Ladungen stoßen sich ab, ungleiche ziehen sich an. In der Chemie: die Ladung eines Ions (Na⁺, Cl⁻)."
  },
  {
   "w": "das Coulomb",
@@ -1967,7 +1990,9 @@ window.GLOSSAR_FACH = [
   "aus": "ku-LÕ [kuˈlõː] (по-французски, «ку-ЛОН»)",
   "sag": "Kulong",
   "en": "the coulomb",
-  "aus_en": "[ˈkuːlɒm]"
+  "aus_en": "[ˈkuːlɒm]",
+  "her_de": "nach dem französischen Physiker Charles-Augustin de Coulomb (1736–1806), der das Gesetz der Kraft zwischen Ladungen fand (das coulombsche Gesetz, 1785).",
+  "erk_de": "Einheit der Ladung: 1 C = 1 A · 1 s – die Ladung, die bei 1 Ampere in 1 Sekunde fließt. Das sind etwa 6,24 · 10¹⁸ Elektronen. Aussprache französisch: ku-LÕ, ohne m und b."
  },
  {
   "w": "das Ampere",
@@ -1991,7 +2016,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/01-ladung-strom-spannung.html",
   "aus": "am-PÄR [amˈpɛːɐ̯]",
   "en": "the ampere / the amp",
-  "aus_en": "[ˈæmpeə]"
+  "aus_en": "[ˈæmpeə]",
+  "her_de": "nach dem französischen Physiker André-Marie Ampère (1775–1836). Im Deutschen ohne Akzent: Ampere.",
+  "erk_de": "Einheit der Stromstärke (I). 1 A = 1 C / 1 s: In jeder Sekunde fließt 1 Coulomb durch den Draht. Man misst mit dem Amperemeter – in Reihe."
  },
  {
   "w": "das Volt",
@@ -2014,7 +2041,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/01-ladung-strom-spannung.html",
   "aus": "VOLT [vɔlt]",
   "en": "the volt",
-  "aus_en": "[vəʊlt]"
+  "aus_en": "[vəʊlt]",
+  "her_de": "nach dem italienischen Physiker Alessandro Volta (1745–1827), der die erste Batterie baute (die Volta-Säule, 1800).",
+  "erk_de": "Einheit der Spannung (U). Batterie 1,5 V, Autobatterie 12 V, Steckdose 230 V."
  },
  {
   "w": "das Ohm",
@@ -2038,7 +2067,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/03-ohmsches-gesetz.html",
   "aus": "OHM [oːm]",
   "en": "the ohm",
-  "aus_en": "[əʊm]"
+  "aus_en": "[əʊm]",
+  "her_de": "nach dem deutschen Physiker Georg Simon Ohm (1789–1854). Das Zeichen ist der griechische Buchstabe das Omega (Ω).",
+  "erk_de": "Einheit des Widerstands (R). 1 Ω = 1 V / 1 A. Man nahm Ω, weil ein „O“ leicht mit der Null verwechselt wird."
  },
  {
   "w": "das Elektron",
@@ -2065,7 +2096,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/01-ladung-strom-spannung.html",
   "aus": "E-lek-tron [ˈeːlɛktʁɔn]",
   "en": "the electron",
-  "aus_en": "[ɪˈlektrɒn]"
+  "aus_en": "[ɪˈlektrɒn]",
+  "her_de": "griech. ēlektron „der Bernstein“. Geriebener Bernstein zieht Papierschnipsel an – daher die Elektrizität.",
+  "erk_de": "Negativ geladenes Teilchen in der Hülle des Atoms. Der Strom im Metall ist die Bewegung der Elektronen. Die Ladung eines Elektrons ist die Elementarladung."
  },
  {
   "w": "die Elementarladung",
@@ -2091,7 +2124,9 @@ window.GLOSSAR_FACH = [
   "lek": "etage-1/01-ladung-strom-spannung.html",
   "aus": "e-le-men-TAR-la-dung [elemɛnˈtaːɐ̯ˌlaːdʊŋ]",
   "en": "the elementary charge",
-  "aus_en": "[ˌelɪˈmentəri tʃɑːdʒ]"
+  "aus_en": "[ˌelɪˈmentəri tʃɑːdʒ]",
+  "her_de": "lat. elementum „der Grundstoff, der Anfang“ + die Ladung → „die Grundladung“",
+  "erk_de": "Die kleinste Ladung in der Natur – die Ladung eines Elektrons oder Protons: e = 1,6 · 10⁻¹⁹ C."
  },
  {
   "w": "die Amperestunde",

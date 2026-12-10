@@ -75,6 +75,7 @@
           </table>
           <p class="gd-sub">Im Deutschen sind die Buchstabennamen sächlich: <b>das</b> Alpha, <b>das</b> Phi, <b>das</b> Omega.</p>
         </details>
+        <div data-sprachwahl></div>
         <div class="gd-faecher" id="gdFaecher"></div>
         <input type="search" id="gdSuche" placeholder="🔍 Begriff suchen: Summand / Vertauschungsgesetz / напряжение …" autocomplete="off" />
         <p class="gd-sub" id="gdZahl"></p>
@@ -115,9 +116,10 @@
       });
 
       function zeichne() {
+        const de = !window.QSprache || window.QSprache.get() === "de";
         const q = norm($("gdSuche").value);
         const liste = G.filter((e) => (fach === "Alle" || fl(e).includes(fach)) &&
-          (!q || [e.w, e.auch, e.ru, e.erk, e.en].concat(e.k || []).some((x) => norm(x).includes(q))));
+          (!q || [e.w, e.auch, e.ru, e.erk, e.erk_de, e.en].concat(e.k || []).some((x) => norm(x).includes(q))));
         $("gdZahl").textContent = liste.length + " Begriffe";
         if (!liste.length) { $("gdListe").innerHTML = '<p class="gd-leer">Nichts gefunden / ничего не найдено.</p>'; return; }
         $("gdListe").innerHTML = liste.map((e) => {
@@ -125,12 +127,13 @@
           return `<div class="gd-eintrag ${offen === e.w ? "offen" : ""}" id="w-${esc(schluessel(e))}" data-w="${esc(e.w)}">
             <div class="gd-kopf"><span class="gd-punkt" style="background:${h[2]}" title="${esc(h[0])}"></span>
               <span class="gd-wort">${esc(e.w)}</span><span class="gd-aus">${esc(e.aus || "")}</span>${e.auch ? `<span class="gd-auch">= ${esc(e.auch)}</span>` : ""}
-              <span class="gd-ru">${esc(e.ru)}</span>${fl(e).map((f) => `<span class="gd-fach">${esc(f)}</span>`).join("")}</div>
+              ${de ? "" : `<span class="gd-ru">${esc(e.ru)}</span>`}${fl(e).map((f) => `<span class="gd-fach">${esc(f)}</span>`).join("")}</div>
             <div class="gd-body">
               ${e.auch ? `<div><b>Auch / другое название:</b> ${esc(e.auch)}</div>` : ""}
               ${h[0] ? `<span class="gd-her" style="background:${h[2]}">${esc(h[0])} · ${esc(h[1])}</span>` : ""}
-              <div><b>Herkunft / происхождение:</b> ${esc(e.her)}</div>
-              ${e.erk ? `<div style="margin-top:4px"><b>Erklärung / объяснение:</b> ${esc(e.erk)}</div>` : ""}
+              <div><b>${de ? "Herkunft:" : "Происхождение:"}</b> ${esc(de && e.her_de ? e.her_de : e.her)}</div>
+              ${(e.erk || e.erk_de) ? `<div style="margin-top:4px"><b>${de ? "Erklärung:" : "Объяснение:"}</b> ${esc(de && e.erk_de ? e.erk_de : e.erk)}</div>` : ""}
+              ${de && !e.erk_de ? `<div class="gd-sub">(noch nicht auf Deutsch – vorerst auf Russisch)</div>` : ""}
               ${e.ver ? `<div style="margin-top:4px"><b>Verwandt / родственные:</b> ${esc(e.ver)}</div>` : ""}
               ${e.aus ? `<div style="margin-top:4px"><b>Aussprache / произношение:</b> ${esc(e.aus)} <small>(БОЛЬШИЕ буквы – ударный слог)</small></div>` : ""}
               ${e.en ? `<div style="margin-top:4px"><b>Englisch / по-английски:</b> ${esc(e.en)} <span class="gd-aus">${esc(e.aus_en || "")}</span></div>` : ""}
@@ -173,6 +176,7 @@
       }
       zeichne(); ausHash();
       window.addEventListener("hashchange", ausHash);
+      document.addEventListener("q-sprache", zeichne);
     });
     </script>
   </body>

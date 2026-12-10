@@ -16,9 +16,43 @@
   if (window.__BEGRIFF_ERKLAERER__) return;
   window.__BEGRIFF_ERKLAERER__ = true;
 
-  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261203";
+  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261210";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // ---------- die Sprache der Erklärung (DE / RU; EN später) – 2026-12-10 ----------
+  // Gespeichert pro Gerät. Seiten zeigen Blöcke mit data-sp="de" / data-sp="ru" je nach Wahl.
+  // Ein Element mit [data-sprachwahl] bekommt automatisch die Knöpfe.
+  const SP_KEY = "Q_ERKL_SPRACHE", SPRACHEN = [["de", "🇩🇪 Deutsch"], ["ru", "🇷🇺 Русский"]];
+  function spGet() { try { const v = localStorage.getItem(SP_KEY); return v === "ru" ? "ru" : "de"; } catch (_) { return "de"; } }
+  function spSet(v) {
+    try { localStorage.setItem(SP_KEY, v); } catch (_) {}
+    document.documentElement.setAttribute("data-erkl", v);
+    document.querySelectorAll("[data-sprachwahl] button[data-sprache]").forEach((b) => b.classList.toggle("an", b.dataset.sprache === v));
+    document.dispatchEvent(new CustomEvent("q-sprache", { detail: v }));
+    if (typeof fenster !== "undefined" && fenster && !fenster.hidden && aktuell) zeigen(aktuell, festgehalten);
+  }
+  function spLeisten() {
+    document.querySelectorAll("[data-sprachwahl]").forEach((el) => {
+      if (el.dataset.gebaut) return; el.dataset.gebaut = "1";
+      el.classList.add("q-sprachwahl");
+      el.innerHTML = '<span class="qs-t">die Sprache der Erklärung:</span>' +
+        SPRACHEN.map(([k, n]) => `<button type="button" data-sprache="${k}" class="${k === spGet() ? "an" : ""}">${n}</button>`).join("");
+      el.addEventListener("click", (e) => { const b = e.target.closest("button[data-sprache]"); if (b) spSet(b.dataset.sprache); });
+    });
+  }
+  window.QSprache = { get: spGet, set: spSet };
+  document.documentElement.setAttribute("data-erkl", spGet());
+  (function () {
+    const st = document.createElement("style");
+    st.textContent = `html:not([data-erkl="ru"]) [data-sp="ru"],html[data-erkl="ru"] [data-sp="de"]{display:none!important}
+    .q-sprachwahl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+    .q-sprachwahl .qs-t{font-size:.9em;opacity:.75}
+    .q-sprachwahl button{border:1px solid var(--accent,#0969da);background:transparent;color:var(--accent,#0969da);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.95em}
+    .q-sprachwahl button.an{background:var(--accent,#0969da);color:#fff}`;
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", spLeisten); else spLeisten();
 
   function aktiv() {
     const b = document.body;
@@ -47,6 +81,9 @@
   #q-erkl .qe-e{margin:4px 0}
   #q-erkl .qe-auch{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.2);font-size:13px;opacity:.85}
   #q-erkl .qe-gl{margin-top:6px;font-size:14px}
+  #q-erkl .qe-spw{margin-top:6px;display:flex;gap:4px}
+  #q-erkl .qe-spw button{font-size:13px;padding:1px 6px}
+  #q-erkl .qe-spw button.an{font-weight:800;border-color:#e0a030}
   #q-erkl .qe-gl a{color:inherit;font-weight:700}
   @media print{#q-erkl{display:none}.q-begriff{text-decoration:none}}`;
 
@@ -130,6 +167,7 @@
       if (!k) return;
       if (k.dataset.qe === "zu") zu();
       if (k.dataset.qe === "sag") sagen(LISTE[+fenster.dataset.b]);
+      if (k.dataset.qe.indexOf("sp-") === 0) spSet(k.dataset.qe.slice(3));
     });
   }
 
@@ -154,9 +192,13 @@
          <button type="button" data-qe="sag" title="anhören / послушать">🔊</button>
          <button type="button" data-qe="zu" title="schließen">✕</button></div>
        ${b.sp ? `<div class="qe-sp">🗣 ${esc(b.sp)}</div>` : ""}
-       ${b.ru ? `<div class="qe-ru">🇷🇺 ${esc(b.ru)}</div>` : ""}
-       ${b.e ? `<div class="qe-e">${esc(b.e)}</div>` : ""}
-       ${b.auch ? `<div class="qe-auch">≈ ${esc(b.auch)}</div>` : ""}
+       ${spGet() === "de" && b.e_de
+         ? `<div class="qe-e">${esc(b.e_de)}</div>${b.auch_de ? `<div class="qe-auch">≈ ${esc(b.auch_de)}</div>` : ""}`
+         : `${b.ru ? `<div class="qe-ru">🇷🇺 ${esc(b.ru)}</div>` : ""}
+            ${b.e ? `<div class="qe-e">${esc(b.e)}</div>` : ""}
+            ${b.auch ? `<div class="qe-auch">≈ ${esc(b.auch)}</div>` : ""}
+            ${spGet() === "de" ? `<div class="qe-auch">(noch nicht auf Deutsch)</div>` : ""}`}
+       <div class="qe-spw">${SPRACHEN.map(([k, n]) => `<button type="button" data-qe="sp-${k}" class="${k === spGet() ? "an" : ""}">${n}</button>`).join("")}</div>
        <div class="qe-gl"><a href="/pages/faecher/glossar.html#w=${encodeURIComponent(String(b.t).replace(/\s*\(.*\)\s*$/, ""))}" target="_blank" rel="noopener">📘 im Glossar öffnen</a></div>`;
     fenster.hidden = false;
     // Platz suchen: unter dem Wort, sonst darüber
