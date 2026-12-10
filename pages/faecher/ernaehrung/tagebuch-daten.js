@@ -132,5 +132,18 @@ window.Q_TAGEBUCH = [
       { name: "das Kompott (компот), selbst gemacht", menge: "2 Gläser (≈ 500 ml)", g: 500, kh: 40, eiw: 0, fett: 0, kcal: 160 }
     ],
     notiz: "Brot: per Spracheingabe kam „1688 Scheiben“ – als 2 Scheiben gerechnet, bitte korrigieren. Kompott mit etwas Zucker geschätzt. Der Apfelkuchen ist die Hälfte der Kalorien dieser Mahlzeit. / Хлеб: диктовка дала «1688 ломтиков» — посчитано 2 ломтика, поправь. Пирог — половина калорий обеда."
+  },
+  {
+    datum: "2026-12-10",
+    zeit: "08:00",
+    mahlzeit: "das Frühstück",
+    essen: [
+      { name: "der Buchweizen (die Gretschka), gekocht", menge: "1 Tasse (≈ 200 g)", g: 200, kh: 40, eiw: 7, fett: 2, kcal: 185 },
+      { name: "das Kürbiskernöl", menge: "≈ 1 EL (≈ 10 g) – Menge geschätzt", g: 10, kh: 0, eiw: 0, fett: 10, kcal: 90 },
+      { name: "das Ei", menge: "1 Stück (≈ 55 g)", g: 55, kh: 0, eiw: 7, fett: 5, kcal: 78 },
+      { name: "der Kuchen", menge: "3 Stücke (≈ 250 g)", g: 250, kh: 85, eiw: 10, fett: 20, kcal: 560 },
+      { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
+    ],
+    notiz: "Der Buchweizen mit Kürbiskernöl und das Ei – ein gutes Frühstück. Der Kuchen bringt mehr Kalorien als alles andere zusammen. Kuchensorte unbekannt, wie Apfelkuchen gerechnet. / Гречка с тыквенным маслом и яйцо – хороший завтрак; кухен даёт больше калорий, чем всё остальное."
   }
 ];
