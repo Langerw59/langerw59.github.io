@@ -88,7 +88,7 @@
       const $ = (id) => document.getElementById(id);
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
       const norm = (s) => String(s || "").toLowerCase().replace(/^(der|die|das)\s+/, "").trim();
-      const HER = { lat: ["Latein", "из латыни", "#8250df"], griech: ["Griechisch", "из греческого", "#bf3989"], arab: ["Arabisch", "из арабского", "#9a6700"], germ: ["germanisch (Erbwort)", "германское слово", "#1a7f37"] };
+      const HER = { lat: ["Latein", "из латыни", "#8250df"], griech: ["Griechisch", "из греческого", "#bf3989"], arab: ["Arabisch", "из арабского", "#9a6700"], germ: ["germanisch (Erbwort)", "германское слово", "#1a7f37"], engl: ["Englisch", "из английского", "#0969da"] };
       const G = (window.GLOSSAR_FACH || []).slice().sort((a, b) => norm(a.w).localeCompare(norm(b.w), "de"));
       const fl = (e) => [].concat(e.fach || []);
       const FAECHER = ["Alle"].concat([...new Set(G.flatMap(fl))]);

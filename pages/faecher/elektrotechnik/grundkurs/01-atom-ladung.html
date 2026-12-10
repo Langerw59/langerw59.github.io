@@ -4,11 +4,13 @@
     <meta charset="utf-8" />
     <title>Modul 1: Das Atom, das Elektron, die Ladung – Grundkurs Elektrik</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- 2026-12-10: Grundkurs Modul 1 – erstellt mit Claude. Eigene Animation (SVG + JS), fertige Animationen nur verlinkt. -->
+    <!-- 2026-12-10: Grundkurs Modul 1 – erstellt mit Claude. Test am Ende: fragenpool.js + test.js. Eigene Animation (SVG + JS), fertige Animationen nur verlinkt. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
     <script src="../../../../core/js/tts_manager.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="test.js" defer></script>
     <script>try{document.documentElement.setAttribute("data-erkl",localStorage.getItem("Q_ERKL_SPRACHE")==="ru"?"ru":"de")}catch(e){}</script>
     <style>
       .kernsatz { font-size: 1.35em; font-weight: 700; text-align: center; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin: 12px 0 18px; }
@@ -38,7 +40,7 @@
         <p class="kernsatz" data-sp="ru">Всё состоит из атомов – и в каждом атоме есть электрические заряды: плюс и минус.</p>
 
         <!-- ===== Die Animation ===== -->
-        <h2>1. <span data-sp="de">Die Animation</span><span data-sp="ru">Анимация</span></h2>
+        <h2 id="abschnitt-animation">1. <span data-sp="de">Die Animation</span><span data-sp="ru">Анимация</span></h2>
         <div class="anim-box">
           <div class="knopf-zeile" id="modi">
             <button type="button" data-m="atom" class="an">⚛ <span data-sp="de">das Atom</span><span data-sp="ru">атом</span></button>
@@ -62,7 +64,7 @@
         </div>
 
         <!-- ===== Der Text zum Anhören ===== -->
-        <h2>2. <span data-sp="de">Der Text zum Anhören</span><span data-sp="ru">Текст для прослушивания</span></h2>
+        <h2 id="abschnitt-text">2. <span data-sp="de">Der Text zum Anhören</span><span data-sp="ru">Текст для прослушивания</span></h2>
         <div class="sprecher">
           <button type="button" id="vorlesen">▶ <span data-sp="de">Vorlesen</span><span data-sp="ru">Читать вслух</span></button>
           <button type="button" class="zweit" id="stopp">■ <span data-sp="de">Stopp</span><span data-sp="ru">Стоп</span></button>
@@ -143,7 +145,7 @@
         </ul>
 
         <!-- ===== In der Werkstatt ===== -->
-        <h2>4. <span data-sp="de">In der Werkstatt</span><span data-sp="ru">В мастерской</span></h2>
+        <h2 id="abschnitt-werkstatt">4. <span data-sp="de">In der Werkstatt</span><span data-sp="ru">В мастерской</span></h2>
         <div class="et-box" style="border-left-color:#9a6700">
           <h3>🚗 <span data-sp="de">Der Schlag beim Aussteigen</span><span data-sp="ru">Удар током при выходе из машины</span></h3>
           <p data-sp="ru">Когда выходишь из машины, одежда трётся о сиденье. При этом электроны переходят – человек <b>заряжается</b>.
@@ -174,7 +176,7 @@
         </div>
 
         <!-- ===== Die Wörter ===== -->
-        <h2>6. <span data-sp="de">Die Wörter</span><span data-sp="ru">Слова</span></h2>
+        <h2 id="abschnitt-woerter">6. <span data-sp="de">Die Wörter</span><span data-sp="ru">Слова</span></h2>
         <table class="et-woerter">
           <tr><td><span data-sp="de">das Atom</span><span data-sp="ru">атом<br><small>das Atom</small></span></td><td><span data-sp="de">der kleinste Baustein eines Stoffes</span><span data-sp="ru">мельчайшая частица вещества</span></td></tr>
           <tr><td><span data-sp="de">der Kern (der Atomkern)</span><span data-sp="ru">ядро (атомное ядро)<br><small>der Kern (der Atomkern)</small></span></td><td><span data-sp="de">die Mitte des Atoms: Protonen und Neutronen</span><span data-sp="ru">середина атома: протоны и нейтроны</span></td></tr>
@@ -187,6 +189,13 @@
           <tr><td><span data-sp="de">der Bernstein</span><span data-sp="ru">янтарь<br><small>der Bernstein</small></span></td><td><span data-sp="de">griechisch „élektron“ – daher das Wort Elektrizität</span><span data-sp="ru">по-гречески «élektron» – отсюда слово «электричество»</span></td></tr>
           <tr><td><span data-sp="de">die elektrostatische Entladung (ESD)</span><span data-sp="ru">электростатический разряд (ESD)<br><small>die elektrostatische Entladung</small></span></td><td><span data-sp="de">der kleine Funke beim Ladungsausgleich</span><span data-sp="ru">маленькая искра при выравнивании зарядов</span></td></tr>
         </table>
+
+        <!-- ===== Der Test ===== -->
+        <h2 id="abschnitt-test">7. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый.</span>
+          <span data-sp="de">Später kommen alle Fragen auch in das große</span><span data-sp="ru">Позже все вопросы попадут и в большой</span>
+          <a href="../../glossar.html#w=Quiz" target="_blank">📘 Elektro-Quiz</a>.</p>
+        <div class="et-test" data-modul="1"></div>
 
         <div class="et-nav">
           <a href="index.html">← <span data-sp="de">Grundkurs – Übersicht</span><span data-sp="ru">Базовый курс – обзор</span></a>

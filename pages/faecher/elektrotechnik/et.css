@@ -24,3 +24,29 @@
 .et-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 svg.et-bild { max-width: 100%; height: auto; display: block; margin: 12px auto; }
 svg.et-bild text { fill: var(--text-main); font-family: sans-serif; }
+
+/* ===== Der Test am Ende jedes Moduls (2026-12-10) ===== */
+.et-test { border: 2px solid var(--accent); border-radius: 14px; padding: 14px 18px; margin: 12px 0; background: var(--bg-surface); }
+.tt-knopf { font-size: 1.05em; font-weight: 700; padding: 9px 20px; border-radius: 10px; border: 0; background: var(--accent); color: #fff; cursor: pointer; margin-top: 10px; }
+.tt-bisher { color: var(--text-muted); }
+.tt-kopf { display: flex; justify-content: space-between; font-weight: 600; color: var(--text-muted); }
+.tt-balken { height: 8px; border-radius: 4px; background: var(--border-subtle); margin: 6px 0 12px; overflow: hidden; }
+.tt-balken div { height: 100%; background: var(--accent); transition: width .3s; }
+.tt-frage { font-size: 1.2em; font-weight: 700; margin: 8px 0 12px; }
+.tt-antworten { display: grid; gap: 8px; }
+.tt-zwei { grid-template-columns: 1fr 1fr; }
+.tt-antwort { text-align: left; font-size: 1.05em; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+.tt-antwort:not([disabled]):hover { border-color: var(--accent); }
+.tt-antwort.ok, .tt-zeile.ok { background: #dafbe1; border-color: #1a7f37; color: #0f3d1d; }
+.tt-antwort.falsch, .tt-zeile.falsch { background: #ffebe9; border-color: #cf222e; color: #5c0f14; }
+.tt-antwort.aus { opacity: .5; }
+.tt-zuord { display: grid; gap: 8px; }
+.tt-zeile { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: 10px; }
+.tt-zeile span { min-width: 150px; font-weight: 600; }
+.tt-zeile select { padding: 6px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); font-size: 1em; }
+.tt-rueck { margin-top: 12px; padding: 10px 14px; border-radius: 10px; }
+.tt-rueck.ok { background: #dafbe1; color: #0f3d1d; }
+.tt-rueck.falsch { background: #ffebe9; color: #5c0f14; }
+.tt-ergebnis { text-align: center; }
+.tt-prozent { font-size: 3em; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.tt-note { font-size: 1.3em; }

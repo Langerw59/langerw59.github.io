@@ -2706,5 +2706,40 @@ window.GLOSSAR_FACH = [
   "aus": "WIND-boi-tel [ˈvɪntˌbɔɪ̯tl̩]",
   "en": "the cream puff",
   "aus_en": "[kriːm pʌf]"
+ },
+ {
+  "w": "das Quiz",
+  "fach": "Elektrotechnik",
+  "ru": "викторина, квиз (игра в вопросы и ответы)",
+  "auch": "das Ratespiel, die Wissensabfrage",
+  "h": "engl",
+  "k": [
+   "Quiz",
+   "Elektro-Quiz",
+   "Quizsendung",
+   "Test",
+   "der Test",
+   "викторина",
+   "квиз"
+  ],
+  "her": "Из английского quiz. Происхождение самого английского слова неизвестно. Впервые записано около 1780 года, тогда оно значило «чудак, странный человек», а также «шутка, розыгрыш». Есть известная легенда: в 1791 году директор театра в Дублине Ричард Дейли поспорил, что за один день введёт в язык новое слово, и велел написать мелом «QUIZ» на стенах по всему городу. Но это сказка – слово уже было в ходу раньше. Значение «проверка знаний, опрос» появилось в середине XIX века в Америке (возможно, под влиянием inquisitive «любопытный»). В немецкий язык слово пришло в XX веке вместе с викторинами по радио и телевидению.",
+  "her_de": "Aus dem Englischen: quiz. Woher das englische Wort selbst kommt, weiß man nicht. Zuerst aufgeschrieben um 1780 – damals hieß es „komischer Kauz, Sonderling“ und auch „Scherz, Streich“. Eine bekannte Legende: 1791 soll der Dubliner Theaterdirektor Richard Daly gewettet haben, an einem Tag ein neues Wort in Umlauf zu bringen, und ließ „QUIZ“ mit Kreide an die Wände der Stadt schreiben. Das ist aber nur eine Geschichte – das Wort gab es schon vorher. Die Bedeutung „Wissensprüfung, Befragung“ entstand Mitte des 19. Jahrhunderts in Amerika (vielleicht beeinflusst von inquisitive – „neugierig“). Ins Deutsche kam das Wort im 20. Jahrhundert mit den Quizsendungen im Radio und Fernsehen.",
+  "erk": "Игра в вопросы и ответы, где проверяют знания – часто с очками, процентами или призами. Отличие: der Test – проверка в учёбе (в конце модуля), das Quiz – то же, но в виде игры, для удовольствия. Мн. число: die Quiz. Сопутствующее: der Quizmaster (ведущий), die Quizsendung (передача-викторина).",
+  "erk_de": "Ein Frage-und-Antwort-Spiel, bei dem man sein Wissen prüft – oft mit Punkten, Prozenten oder Preisen. Der Unterschied: der Test prüft das Gelernte (z. B. am Ende eines Moduls), das Quiz ist dasselbe als Spiel, zum Spaß. Die Mehrzahl: die Quiz. Dazu: der Quizmaster (der Spielleiter), die Quizsendung.",
+  "ver": "Ähnliche Wörter: der Test (aus dem Englischen, dort ← lat. testum „Tontopf“ für Metallproben), die Prüfung, die Lernkontrolle. Englisch quizzical „spöttisch, fragend“ stammt aus der alten Bedeutung „Sonderling“.",
+  "bsp": [
+   [
+    "Am Ende jedes Moduls gibt es einen kleinen Test, später ein großes Quiz.",
+    ""
+   ],
+   [
+    "Wer wird Millionär? ist ein bekanntes Quiz im Fernsehen.",
+    "Quizsendung"
+   ]
+  ],
+  "lek": "grundkurs/01-atom-ladung.html#abschnitt-test",
+  "aus": "KWISS [kvɪs]",
+  "en": "the quiz",
+  "aus_en": "[kwɪz]"
  }
 ];
