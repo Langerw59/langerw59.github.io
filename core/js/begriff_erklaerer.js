@@ -46,6 +46,8 @@
   #q-erkl .qe-ru{font-weight:700;margin:2px 0}
   #q-erkl .qe-e{margin:4px 0}
   #q-erkl .qe-auch{margin-top:6px;padding-top:6px;border-top:1px dashed rgba(0,0,0,.2);font-size:13px;opacity:.85}
+  #q-erkl .qe-gl{margin-top:6px;font-size:14px}
+  #q-erkl .qe-gl a{color:inherit;font-weight:700}
   @media print{#q-erkl{display:none}.q-begriff{text-decoration:none}}`;
 
   let LISTE = [], KARTE = new Map(), RE = null;
@@ -154,7 +156,8 @@
        ${b.sp ? `<div class="qe-sp">🗣 ${esc(b.sp)}</div>` : ""}
        ${b.ru ? `<div class="qe-ru">🇷🇺 ${esc(b.ru)}</div>` : ""}
        ${b.e ? `<div class="qe-e">${esc(b.e)}</div>` : ""}
-       ${b.auch ? `<div class="qe-auch">≈ ${esc(b.auch)}</div>` : ""}`;
+       ${b.auch ? `<div class="qe-auch">≈ ${esc(b.auch)}</div>` : ""}
+       <div class="qe-gl"><a href="/pages/faecher/glossar.html#w=${encodeURIComponent(String(b.t).replace(/\s*\(.*\)\s*$/, ""))}" target="_blank" rel="noopener">📘 im Glossar öffnen</a></div>`;
     fenster.hidden = false;
     // Platz suchen: unter dem Wort, sonst darüber
     const r = el.getBoundingClientRect();
