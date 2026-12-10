@@ -42,6 +42,23 @@
     nav.dataset.etagen = "1";
     nav.innerHTML = "";
 
+    // 2026-12-10: zwei Ansichten zum Ausprobieren – A „das Menü oben“ / B „die Seitenleiste links“
+    // RU: два вида на выбор – меню вверху (A) или колонка слева (B); запоминается на каждом устройстве
+    let modus = "menue";
+    try { modus = localStorage.getItem("q_navi_v1") === "leiste" ? "leiste" : "menue"; } catch (e) {}
+    const wechsel = document.createElement("button");
+    wechsel.type = "button";
+    wechsel.className = "nav-link etm__knopf etm__wechsel";
+    wechsel.innerHTML = modus === "leiste" ? "☰ <span class=\"etm__name\">die Seitenleiste</span>" : "▤ <span class=\"etm__name\">Leiste links</span>";
+    wechsel.title = modus === "leiste" ? "Seitenleiste auf/zu – lange drücken oder Doppelklick: zurück zum Menü oben" : "die Seitenleiste links zeigen (Ansicht B ausprobieren)";
+    nav.appendChild(wechsel);
+    const setzeModus = (m) => { try { localStorage.setItem("q_navi_v1", m); } catch (e) {} location.reload(); };
+    if (modus === "leiste") {
+      leisteBauen(kopf, nav, wechsel, () => setzeModus("menue"));
+      return;
+    }
+    wechsel.addEventListener("click", (ev) => { ev.stopPropagation(); setzeModus("leiste"); });
+
     const fenster = document.createElement("div");
     fenster.className = "etm__fenster etm__fenster--stufen";
     fenster.hidden = true;
@@ -186,6 +203,78 @@
     window.addEventListener("resize", () => { if (!fenster.hidden && knoepfe[offenId]) setzen(knoepfe[offenId]); });
     document.addEventListener("click", zu);
     document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") zu(); });
+  }
+
+
+  // ---------- Ansicht B: die Seitenleiste links (wie der Explorer in Windows) ----------
+  // Etage ▸ Fach ▸ Seiten; die aktuelle Seite ist markiert und ihr Fach aufgeklappt.
+  function leisteBauen(kopf, nav, wechsel, zumMenue) {
+    const merk = (() => { try { return JSON.parse(localStorage.getItem("q_leiste_auf_v1") || "{}"); } catch (e) { return {}; } })();
+    const merken = () => { try { localStorage.setItem("q_leiste_auf_v1", JSON.stringify(merk)); } catch (e) {} };
+    const link = (r) => {
+      const ist = istHier(r[1]);
+      const neu = r[5] === "neu" || r[6] === true || /^https?:/.test(r[1] || "");
+      return `<a href="${esc(r[1])}" class="sl__seite${ist ? " sl__hier" : ""}${r[3] === "idee" ? " etm__idee" : ""}"${neu ? ' target="_blank" rel="noopener"' : ""}${ist ? ' aria-current="page"' : ""}>${esc(r[0])}${neu ? " ↗" : ""}</a>`;
+    };
+    const ast = (key, titel, innen, hierDrin, klasse) =>
+      `<details class="${klasse}" data-k="${esc(key)}"${hierDrin || merk[key] ? " open" : ""}><summary>${titel}</summary><div class="sl__innen">${innen}</div></details>`;
+
+    let html = `<div class="sl__kopf"><a href="/index.html" class="sl__start${istHier("/index.html") ? " sl__hier" : ""}">🏠 die Startseite</a>
+      <button type="button" class="sl__zu" title="zurück zum Menü oben (Ansicht A)">▾ Menü oben</button></div>`;
+    for (const e of window.Q_ETAGEN) {
+      if (e.id === "eg") continue;
+      const eHier = e.gruppen.some(gruppeHier) || (e.eingang && istHier(e.eingang));
+      const gruppen = (e.eingang ? link(["➜ Eingang zur Etage", e.eingang]) : "") + e.gruppen.map((g) => {
+        const seiten = g.r.map((r) => Array.isArray(r[4])
+          ? ast(e.id + "/" + g.t + "/" + r[0], esc(r[0]), r[4].map(link).join(""), r[4].some((u) => istHier(u[1])), "sl__unter")
+          : link(r)).join("");
+        return ast(e.id + "/" + g.t, esc(g.t), seiten, gruppeHier(g), "sl__fach");
+      }).join("");
+      html += `<div class="sl__etage" style="--etm-farbe:${e.farbe}">` +
+        ast(e.id, `<span class="etm__nr">${esc(e.kurz)}</span> ${esc(e.name)}`, gruppen, eHier, "sl__etg") + `</div>`;
+    }
+    const S = window.Q_SPIELE || [];
+    if (S.length) {
+      const spHier = S.some((x) => istHier(x[4]));
+      html += `<div class="sl__etage" style="--etm-farbe:#c0563a">` + ast("spiele", "🎮 die Spiele",
+        S.map((x) => link([x[0] + " " + x[1], x[4], "", "", x[6] ? "neu" : ""])).join("") + link(["➜ das Spielzimmer", "/pages/spielzimmer.html"]),
+        spHier, "sl__etg") + `</div>`;
+    }
+    html += `<div class="sl__fuss">${link(["🏢 der Etagenplan", "/etagen.html"])}</div>`;
+
+    const leiste = document.createElement("aside");
+    leiste.className = "sl";
+    leiste.setAttribute("aria-label", "die Seitenleiste");
+    leiste.innerHTML = html;
+    document.body.appendChild(leiste);
+    document.body.classList.add("mit-leiste");
+
+    leiste.addEventListener("toggle", (ev) => {
+      const d = ev.target; if (!d.dataset || !d.dataset.k) return;
+      if (d.open) merk[d.dataset.k] = 1; else delete merk[d.dataset.k];
+      merken();
+    }, true);
+    leiste.querySelector(".sl__zu").addEventListener("click", zumMenue);
+
+    // Handy/Tablet: Leiste nur auf Knopfdruck; Computer: immer da
+    const klein = () => window.matchMedia("(max-width: 900px)").matches;
+    wechsel.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (klein()) document.body.classList.toggle("sl-offen");
+      else document.body.classList.toggle("sl-versteckt");
+    });
+    wechsel.addEventListener("dblclick", zumMenue);
+    leiste.addEventListener("click", (ev) => { if (ev.target.closest("a") && klein()) document.body.classList.remove("sl-offen"); });
+    document.addEventListener("click", (ev) => { if (klein() && !ev.target.closest(".sl")) document.body.classList.remove("sl-offen"); });
+
+    // die Leiste beginnt unter der Kopfleiste und rutscht beim Scrollen mit nach oben
+    const oben = () => { leiste.style.top = Math.max(0, kopf.getBoundingClientRect().bottom) + "px"; };
+    oben();
+    window.addEventListener("scroll", oben, { passive: true });
+    window.addEventListener("resize", oben);
+    setTimeout(oben, 500);
+    const hierEl = leiste.querySelector(".sl__hier");
+    if (hierEl) hierEl.scrollIntoView({ block: "center" });
   }
 
   function warten(n) {

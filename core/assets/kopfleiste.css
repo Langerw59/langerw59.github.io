@@ -375,3 +375,45 @@ body[data-kein-kopf] #ll-fab-nav { display: none !important; }
   .etm__stufe.offen > .etm__zeile .etm__weiter { transform: rotate(90deg); }
   .etm__zeile { padding: 11px 14px; font-size: 16px; }
 }
+
+/* ============================================================
+   2026-12-10: Ansicht B – die Seitenleiste links (etagen_menue.js, Schalter ▤ / ☰)
+   RU: вид B – колонка слева
+   ============================================================ */
+.etm__wechsel { font-size: 14px; }
+.sl {
+  position: fixed; left: 0; bottom: 0; top: 0; width: 280px; z-index: 8500; overflow-y: auto;
+  background: var(--k-bg, #fff); color: var(--k-text, #111827); border-right: 1px solid var(--k-rand, #d0d7e2);
+  font: 15px/1.35 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; padding: 8px 6px 40px;
+}
+body.mit-leiste { padding-left: 280px !important; }
+body.mit-leiste header.kopf2 { margin-left: -280px !important; }
+body.mit-leiste.sl-versteckt { padding-left: 0 !important; }
+body.mit-leiste.sl-versteckt header.kopf2 { margin-left: 0 !important; }
+body.sl-versteckt .sl { display: none; }
+.sl__kopf { display: flex; gap: 6px; align-items: center; margin: 0 4px 8px; }
+.sl__start { flex: 1; }
+.sl__zu { border: 1px solid var(--k-rand, #d0d7e2); background: transparent; color: var(--k-grau, #5b6475);
+  border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.sl details > summary { list-style: none; cursor: pointer; padding: 6px 8px; border-radius: 8px; display: flex; gap: 6px; align-items: center; }
+.sl details > summary::-webkit-details-marker { display: none; }
+.sl details > summary::before { content: "▸"; font-size: 11px; color: var(--etm-farbe); transition: transform .15s; width: 10px; }
+.sl details[open] > summary::before { transform: rotate(90deg); }
+.sl details > summary:hover { background: var(--k-akzent-hell, #dbeafe); }
+.sl__etg > summary { font-weight: 700; color: var(--etm-farbe); font-size: 15px; }
+.sl__etage { margin-bottom: 4px; }
+.sl__innen { margin-left: 12px; border-left: 2px solid color-mix(in srgb, var(--etm-farbe) 35%, transparent); padding-left: 4px; }
+.sl__fach > summary { font-weight: 600; font-size: 14px; }
+.sl__unter > summary { font-size: 14px; }
+.sl__seite, .sl__start { display: block; padding: 5px 8px; border-radius: 8px; font-size: 14px; text-decoration: none;
+  color: var(--k-text, #111827) !important; border-left: 3px solid transparent; }
+.sl__seite:hover, .sl__start:hover { background: var(--k-akzent-hell, #dbeafe); }
+.sl__hier { background: var(--k-akzent-hell, #dbeafe); border-left-color: var(--etm-farbe, #2f6fb3); font-weight: 700; }
+.sl__fuss { border-top: 1px solid var(--k-rand, #d0d7e2); margin-top: 8px; padding-top: 6px; }
+@media (max-width: 900px) {
+  body.mit-leiste { padding-left: 0 !important; }
+  body.mit-leiste header.kopf2 { margin-left: 0 !important; }
+  .sl { display: none; width: min(320px, 88vw); box-shadow: 0 10px 40px rgba(15, 23, 42, .3); }
+  body.sl-offen .sl { display: block; }
+  .sl__seite { padding: 8px; font-size: 16px; }
+}

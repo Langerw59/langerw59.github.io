@@ -45,6 +45,7 @@
       html[data-theme="dark"] .st-kern { color: #b9c8ff; }
       .st-name { font-size: 14px; color: #5b6475; }
       h2.st-h { font-size: 18px; margin: 22px 0 10px; }
+      .st-weiter { --f: #6b4fa3; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
       .st-etagen { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
       .st-etage { background: #fff; border: 1px solid #d9dee7; border-top: 6px solid var(--f); border-radius: 14px; padding: 14px 16px; }
       .st-etage h3 { margin: 0 0 8px; font-size: 19px; display: flex; gap: 8px; align-items: center; }
@@ -105,8 +106,10 @@
         <p class="st-kern">Denn Lernen bedeutet nicht nur, Wissen zu erwerben, sondern auch, es zu verstehen.</p>
       </details>
 
-      <h2 class="st-h">🏢 die Etagen</h2>
-      <section class="st-etagen" id="etagen"></section>
+      <!-- 2026-12-10: die Etagen-Kacheln entfernt – das Menü oben (oder die Seitenleiste) reicht.
+           Stattdessen: weitermachen, wo ich war (aus dem Kompass-Verlauf). -->
+      <h2 class="st-h">▶️ weitermachen – wo ich zuletzt war</h2>
+      <section class="st-weiter" id="weiter"></section>
 
       <!-- 2026-11-26: privat – nur mit PIN sichtbar (/core/js/privat.js) -->
       <div data-privat hidden>
@@ -143,20 +146,13 @@
         };
         const symbol = (id) => SYMBOL[id] ? `<svg class="st-sym" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYMBOL[id]}</svg>` : "";
 
-        // die Etagen als Kacheln (ohne Erdgeschoss und Keller)
-        const etagen = (window.Q_ETAGEN || []).filter((e) => !e.keller && e.id !== "eg");
-        document.getElementById("etagen").innerHTML = etagen.map((e) => {
-          const ziel = e.eingang || "#";
-          return `<article class="st-etage" style="--f:${e.farbe}">
-            <h3><span class="st-nr">${esc(e.kurz)}</span><span style="color:${e.farbe}">${symbol(e.id)}</span><a href="${esc(ziel)}">${esc(e.name)}</a></h3>
-            ${e.motto ? `<p class="st-motto">${esc(e.motto)}</p>` : ""}
-            ${e.gruppen.map((g) => {
-              const erster = g.r.flatMap((r) => (Array.isArray(r[4]) ? r[4] : [r])).find((r) => r[1]);
-              const inhalt = g.r.map((r) => String(r[0]).replace(/^[^A-Za-zÄÖÜäöü0-9]+/, "")).slice(0, 3).join(" · ");
-              return erster ? `<a class="st-gruppe" href="${esc(erster[1])}"${/^https?:/.test(erster[1]) ? ' target="_blank" rel="noopener"' : ""}>${esc(g.t)}<small>${esc(inhalt)}</small></a>` : "";
-            }).join("")}
-          </article>`;
-        }).join("");
+        // weitermachen: die letzten 6 Seiten (localStorage "q_verlauf_v1", vom Kompass gespeichert)
+        let verlauf = [];
+        try { verlauf = JSON.parse(localStorage.getItem("q_verlauf_v1") || "[]"); } catch (e) {}
+        verlauf = verlauf.filter((v) => v && v.url && !/^\/(index\.html)?$/.test(v.url.replace(/#.*$/, ""))).slice(0, 6);
+        document.getElementById("weiter").innerHTML = verlauf.length
+          ? verlauf.map((v) => `<a class="st-gruppe" href="${esc(v.url)}">${esc(v.t)}</a>`).join("")
+          : `<p class="st-motto">Noch nichts besucht – oben im Menü eine Etage wählen.</p>`;
 
         // die Lernzeit aus der Lernuhr (localStorage "lernuhr_log_v1": { "JJJJ-MM-TT": { Name: Sekunden } })
         // alte Stoppuhr (lernuhr_log_v1) + neue automatische Lernbilanz (q_lernzeit_v1)
