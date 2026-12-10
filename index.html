@@ -44,6 +44,9 @@
       .st-kern { font-style: italic; color: #2f4f86; border-left: 4px solid #6b4fa3; padding-left: 12px; }
       html[data-theme="dark"] .st-kern { color: #b9c8ff; }
       .st-name { font-size: 14px; color: #5b6475; }
+      .st-ueber { margin: 26px 0 0; font-size: 15px; text-align: center; }
+      .st-ueber a { color: #4b3a8f; }
+      html[data-theme="dark"] .st-ueber a { color: #c4b5fd; }
       h2.st-h { font-size: 18px; margin: 22px 0 10px; }
       .st-weiter { --f: #6b4fa3; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
       .st-etagen { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
@@ -82,34 +85,22 @@
         </div>
         <div class="st-schnell">
           <a href="/pages/language_lab/stundenplan/index.html" data-privat hidden>🗓️ der Stundenplan</a>
-          <a href="/etagen.html">🏢 der Etagenplan</a>
         </div>
       </section>
 
-      <details class="st-idee" id="stIdee">
-        <summary>ℹ️ Über Quantura <span class="st-auf">– aufklappen / zuklappen</span></summary>
-        <h2>Was ist Quantura?</h2>
-        <p>Quantura ist ein digitales Lernhaus, das verschiedene Wissensgebiete, Lernmethoden und praktische Anwendungen unter einem Dach vereint.</p>
-        <p>Dahinter steht eine einfache, aber faszinierende Idee: Ob Sprachen, Mathematik, Naturwissenschaften oder Technik – überall
-          begegnen uns Strukturen, Regeln und Gesetzmäßigkeiten. Selbst eine Sprache folgt einer inneren Logik: Zeitform, Satzbau,
-          Wortstellung und der Kasus nach einer Präposition sind keine Zufälle, sondern Regeln. Sie zu erkennen, ist der Schlüssel zum Verstehen.</p>
-        <p class="st-kern">Wer Strukturen erkennt, versteht Zusammenhänge. Wer Zusammenhänge versteht, lernt nachhaltig.</p>
 
-        <h2>Was bedeutet der Name Quantura?</h2>
-        <p>Der Name Quantura verbindet zwei Begriffe:</p>
-        <ul>
-          <li><b>Quant</b> – die Menge, das Maß.</li>
-          <li><b>Hora</b> (lateinisch) – die Stunde, die Zeit.</li>
-        </ul>
-        <p>Quantura steht für bewusstes und strukturiertes Lernen, messbare Lernfortschritte und einen sinnvollen Umgang
-          mit der Zeit, die wir in unsere Bildung investieren.</p>
-        <p class="st-kern">Denn Lernen bedeutet nicht nur, Wissen zu erwerben, sondern auch, es zu verstehen.</p>
-      </details>
-
-      <!-- 2026-12-10: die Etagen-Kacheln entfernt – das Menü oben (oder die Seitenleiste) reicht.
-           Stattdessen: weitermachen, wo ich war (aus dem Kompass-Verlauf). -->
+      <!-- 2026-12-10: Startseite aufgeräumt – zuerst das, was man jeden Tag braucht.
+           RU: главная упрощена – сначала то, что нужно каждый день; текст «Über Quantura» на отдельной странице. -->
       <h2 class="st-h">▶️ weitermachen – wo ich zuletzt war</h2>
       <section class="st-weiter" id="weiter"></section>
+
+      <h2 class="st-h">☀️ heute – das Wichtigste</h2>
+      <section class="st-weiter st-heute">
+        <a class="st-gruppe" href="/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/index.html">🇩🇪⇄🇬🇧 der Sprachführer<small>die Karteikarten Deutsch ⇄ English</small></a>
+        <a class="st-gruppe" href="/pages/language_lab/grammatik/index.html">📐 die Grammatik<small>ca. 15 Minuten – die Regeln, Level 1</small></a>
+        <a class="st-gruppe" href="/pages/faecher/elektrotechnik/grundkurs/index.html">⚡ der Grundkurs Elektrotechnik<small>Elektrik für die Werkstatt – weiter mit dem nächsten Modul</small></a>
+        <a class="st-gruppe" href="/pages/language_lab/tagestest/index.html">📝 der Tagestest<small>kurz prüfen, was hängen geblieben ist</small></a>
+      </section>
 
       <!-- 2026-11-26: privat – nur mit PIN sichtbar (/core/js/privat.js) -->
       <div data-privat hidden>
@@ -121,6 +112,7 @@
           <a href="/pages/language_lab/stundenplan/index.html">➜ die Lernbilanz (der Stundenplan)</a></p>
       </section>
       </div>
+      <p class="st-ueber"><a href="/pages/ueber-quantura.html">ℹ️ Über Quantura – was ist Quantura, was bedeutet der Name?</a></p>
     </main>
 
     <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
@@ -128,16 +120,6 @@
     <script>
       (function () {
         const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-        // Info-Block: beim ersten Besuch offen, danach zugeklappt (Zustand wird gemerkt)
-        const idee = document.getElementById("stIdee");
-        try {
-          const z = localStorage.getItem("q_start_info");
-          idee.open = z === null ? true : z === "auf";
-          // Merken erst nach dem Laden (sonst zählt das automatische Öffnen mit)
-          setTimeout(() => idee.addEventListener("toggle", () => { try { localStorage.setItem("q_start_info", idee.open ? "auf" : "zu"); } catch (e) {} }), 300);
-          if (z === null) localStorage.setItem("q_start_info", "zu");
-        } catch (e) { idee.open = true; }
-
         // kleine Linien-Symbole je Etage (wie Lucide-Icons)
         const SYMBOL = {
           e3: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',

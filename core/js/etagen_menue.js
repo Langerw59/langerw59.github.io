@@ -261,7 +261,9 @@
         const seiten = g.r.map((r) => Array.isArray(r[4])
           ? ast(e.id + "/" + g.t + "/" + r[0], `<span class="sl__text">${esc(r[0])}</span>`, r[4].map(link).join(""), r[4].some((u) => istHier(u[1])), "sl__unter")
           : link(r)).join("");
-        const anzahl = g.r.flatMap(alle).filter((r) => r[1] && r[3] !== "idee").length;
+        const nurIdeen = g.r.flatMap(alle).filter((r) => r[1]);
+        // 2026-12-10: Gruppe nur aus Ideen (z. B. „Ideen und ruhende Fächer“) – trotzdem echte Zahl zeigen statt 0
+        const anzahl = nurIdeen.filter((r) => r[3] !== "idee").length || nurIdeen.length;
         return ast(e.id + "/" + g.t, `<span class="sl__ico" aria-hidden="true">${ICO[g.t] || "•"}</span><span class="sl__text">${esc(g.t)}</span><span class="sl__zahl">${anzahl}</span>`, seiten, gruppeHier(g), "sl__fach");
       }).join("");
       html += `<div class="sl__etage" style="--etm-farbe:${e.farbe}">` +

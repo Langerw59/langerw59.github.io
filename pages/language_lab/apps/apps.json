@@ -28,8 +28,8 @@
     "title": "Quadratgleichung",
     "category": "mathe",
     "description": "Rechner & Training mit 10 Aufgaben, offline-fähig.",
-    "href": "/pages/language_lab/apps/mathe/quadratgleichung/",
-    "icon": "/pages/language_lab/apps/mathe/quadratgleichung/icons/icon-192.png"
+    "href": "/pages/faecher/mathematik/quadratgleichung/",
+    "icon": "/pages/faecher/mathematik/quadratgleichung/icons/icon-192.png"
   },
   {
     "id": "auto_kauf_assistent",

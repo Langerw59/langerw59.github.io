@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
     marker = {};
     karte = L.map(box, { scrollWheelZoom: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(karte);
     const punkte = [];
     Object.entries(g.orte).forEach(([id, o]) => {

@@ -52,7 +52,7 @@ window.Q_ETAGEN = [
         ["💳 der Kreditrechner","/pages/faecher/mathematik/finanzmathematik/kredit.html","Rate, Zinsen, Tilgungsplan"],
         ["🐷 das Sparbuch","/pages/faecher/mathematik/finanzmathematik/sparbuch.html","Zinseszins, ansparen oder Kredit?"],
         ["🚗 die Autokosten – wann kaufen?","/pages/faecher/mathematik/finanzmathematik/autokosten.html","Wertverlust und Reparaturen"]]],
-      ["🧮 der Rechner: die quadratische Gleichung","/pages/language_lab/apps/mathe/quadratgleichung/index.html"]]},
+      ["🧮 der Rechner: die quadratische Gleichung","/pages/faecher/mathematik/quadratgleichung/index.html"]]},
     { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
       ["⚡ der Grundkurs – Elektrik für die Werkstatt","","9 Module, der Reihe nach","",[
@@ -93,8 +93,7 @@ window.Q_ETAGEN = [
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
       ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],
-      ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"],
-      ["🎮 das Spielzimmer","/pages/spielzimmer.html","alle Spiele aus allen Etagen"]]},
+      ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"]]},
     { t:"Ideen und ruhende Fächer", r:[
       ["die Überlebenskunst","/pages/faecher/ueberlebenskunst/index.html","noch leer","idee"],
       ["die Informatik (HTML, CSS, JavaScript)","/pages/faecher/informatik/index.html","ruht – 10 Web-Lektionen","idee"]]}
@@ -119,7 +118,8 @@ window.Q_ETAGEN = [
  { id:"eg", kurz:"EG", nr:"Erdgeschoss", name:"der Eingang", farbe:"#6b4fa3", eingang:"/index.html",
    gruppen:[
     { t:"Start", r:[
-      ["🏠 die Startseite – was ist Quantura?","/index.html"],
+      ["🏠 die Startseite","/index.html"],
+      ["ℹ️ Über Quantura – was ist Quantura?","/pages/ueber-quantura.html"],
       ["🎮 das Spielzimmer – alle Spiele an einem Ort","/pages/spielzimmer.html","Spiele, Filme, Baukästen, Quiz"],
       ["🗓️ der Stundenplan","/pages/language_lab/stundenplan/index.html","was heute dran ist","privat"],
       ["🏢 der Etagenplan – alles auf einer Seite","/etagen.html"]]}
