@@ -11,6 +11,7 @@
     <script src="/core/js/etagen_daten.js"></script>
     <script src="/core/js/core_init.js" defer></script>
     <script src="/core/js/privat.js" defer></script>
+    <script src="/core/js/vorleser.js" defer></script>
     <style>
       .st { width: 100%; box-sizing: border-box; max-width: 1060px; margin: 0 auto; padding: 22px 14px 40px; }
       .st-held { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
@@ -18,6 +19,8 @@
       .st-held .st-banner h1 { margin: 0; font-size: 40px; letter-spacing: .5px; color: #fff; }
       .st-banner .st-logik { margin: 6px 0 10px; font-size: 20px; font-weight: 700; color: #a9b8ff; }
       .st-held .st-banner .st-spruch { margin: 0; font-size: 15px; color: #c9cce6; }
+      .st-held .st-banner .st-motto-oben { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.18);
+        font-size: 18px; font-style: italic; font-weight: 600; color: #ffd98a; letter-spacing: .2px; }
       .st-schnell { flex-direction: column; }
       @media (max-width: 760px) { .st-schnell { flex-direction: row; } }
       .st-schnell { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -83,6 +86,8 @@
           <h1>Quantura</h1>
           <p class="st-logik">Die Logik des Lernens</p>
           <p class="st-spruch">Wissen verstehen. Strukturen erkennen. Zusammenhänge entdecken.</p>
+          <!-- 2026-12-10: das Motto auch oben (bleibt zusätzlich in der Fußzeile). RU: девиз теперь и наверху. -->
+          <p class="st-motto-oben">„Alles wird klar, wenn es messbar wird.“</p>
         </div>
         <div class="st-schnell">
           <a href="/pages/language_lab/stundenplan/index.html" data-privat hidden>🗓️ der Stundenplan</a>
@@ -97,6 +102,9 @@
            RU: для гостей блок открыт, для меня (с PIN) – свёрнут. -->
       <details class="st-idee" id="stIdee">
         <summary>ℹ️ Über Quantura <span class="st-auf">– aufklappen / zuklappen</span></summary>
+        <!-- 2026-12-10: der Vorleser – Text anhören, das gesprochene Wort wird gelb markiert.
+             RU: кнопка «Anhören» – текст читается вслух, текущее слово подсвечивается. -->
+        <div data-vorlesen-leiste data-ziel="#stIdee"></div>
         <picture class="st-bild">
           <source srcset="core/assets/bilder/quantura-lernhaus.webp" type="image/webp">
           <img src="core/assets/bilder/quantura-lernhaus.jpg" width="1448" height="1086" loading="lazy"
