@@ -7,119 +7,49 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <link rel="stylesheet" href="et.css" />
     <script src="../../../core/js/core_init.js" defer></script>
+    <!-- 2026-12-10: aufgeräumt. Die ganze Gliederung steht im Menü (links bzw. oben) –
+         hier nur noch: was ist das Fach, und die drei Teile. Alte Pläne (Kurs 2, Etage 2–6,
+         der Kursplan, die Ideen) entfernt – in der GitHub-Historie noch vorhanden.
+         RU: вся структура – в меню; здесь только коротко о фахе и три части. -->
+    <style>
+      .et-teile { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+      .et-teil { display: block; padding: 16px 18px; border-radius: 14px; text-decoration: none; color: inherit;
+        border: 1px solid #d9dee7; border-top: 6px solid var(--f); background: #fff; }
+      .et-teil:hover { background: color-mix(in srgb, var(--f) 10%, #fff); border-color: var(--f); }
+      .et-teil b { display: block; font-size: 19px; margin-bottom: 6px; color: var(--f); }
+      .et-teil span { display: block; font-size: 14px; color: #5b6475; }
+      .et-teil .ru { font-style: italic; margin-top: 6px; }
+      .et-teil--haupt { grid-column: 1 / -1; }
+      html[data-theme="dark"] .et-teil { background: #1d222b; border-color: #353c48; }
+      html[data-theme="dark"] .et-teil span { color: #9ca3af; }
+    </style>
   </head>
   <body>
     <main class="page-wrapper">
       <div class="card">
-        <h1>Elektrotechnik</h1>
+        <h1>⚡ die Elektrotechnik</h1>
         <p class="hint-text">
-          Von den Grundlagen bis zum Arduino – Etage für Etage. Jede Lektion: die Theorie, ein Beispiel,
-          die Aufgaben mit Lösung, der Alltag.<br />
-          <span class="ru">От основ до Arduino – этаж за этажом.</span>
+          Ein Weg: zuerst der Grundkurs, dann die Fälle in der Werkstatt. Die Hilfsmittel nimmt man, wenn man sie braucht.<br />
+          <span class="ru">Один путь: сначала Grundkurs, потом случаи в мастерской. Hilfsmittel – когда понадобятся.</span>
         </p>
 
-        <section class="et-etage">
-          <h2>⚡ Grundkurs Elektrik für die Werkstatt</h2>
-          <div class="ru">краткий курс-справочник для электромеханика: 9 модулей, анимации, текст с озвучкой</div>
-          <ul class="et-list">
-            <li><a href="grundkurs/index.html">⚡ Grundkurs – alle Module</a>
-              <span class="tag">vom Atom bis zum Bauteil – nur so viel Theorie, wie man für die Reparatur braucht</span></li>
-            <li><a href="grundkurs/01-atom-ladung.html">Modul 1: Das Atom, das Elektron, die Ladung</a>
-              <span class="tag">die Animation, der Text zum Anhören, der Bernstein, ESD am Steuergerät</span></li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Die Kurse</h2>
-          <div class="ru">курсы – по учебнику Frielingsdorf / Lintermann / Bach</div>
-          <ul class="et-list">
-            <li><a href="kurs-1-mathematik/index.html">🧮 Kurs 1 – die Mathematik für die Elektrotechnik</a>
-              <span class="tag">die Rechenarten, Brüche, Potenzen, Dreisatz, Gleichungen, Funktionen, Winkelfunktionen</span></li>
-            <li>⚡ Kurs 2 – die Grundlagen der Elektrotechnik <span class="tag">= Etage 1 unten (der Strom, der Widerstand, das ohmsche Gesetz …) – die Mathe-Lektionen aus Kurs 1 kommen dazu, wenn sie gebraucht werden</span></li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>🔧 Die Werkstatt – die Fehlersuche nach Schaltplan</h2>
-          <div class="ru">мастерская: настоящие поломки в машине и дома – электротехника как прикладная наука</div>
-          <ul class="et-list">
-            <li><a href="werkstatt/index.html">🔧 Die Werkstatt – alle Fälle</a>
-              <span class="tag">das Symptom → der Schaltplan → das Messen → die Reparatur</span></li>
-            <li><a href="werkstatt/01-geblaesevorwiderstand.html">Fall 1: Das Gebläse läuft nur auf Stufe 4</a>
-              <span class="tag">der Gebläsevorwiderstand · die Simulation · das Diagnose-Spiel 🎲</span></li>
-            <li><a href="werkstatt/02-relais.html">Fall 2: Es klickt, aber nichts passiert – das Relais</a>
-              <span class="tag">85/86/30/87 · der Spannungsfall · das Diagnose-Spiel 🎲</span></li>
-          </ul>
-        </section>
-
-        <ul class="et-list" style="margin-top:16px">
-          <li><a href="../wegweiser/index.html">🧭 Der Wegweiser</a> <span class="tag">Simulationen und Videos: PhET, Walter Fendt, Falstad, LEIFI, Pavel Viktor</span></li>
-          <li><a href="../glossar.html">📘 Das Fachglossar – Mathematik und Elektrotechnik</a> <span class="tag">все термины курсов: артикль, второе название, происхождение</span></li>
-          <li><a href="kursplan.html">📚 Der Kursplan – Wiederholung nach dem Lehrbuch</a> <span class="tag">10 Module, Buchseiten, Häkchen „wiederholt“ / план повторения и курса</span></li>
-          <li><a href="labortagebuch.html">🔬 Mein Labortagebuch</a> <span class="tag">мой лабораторный дневник – опыты с фото</span></li>
-          <li><a href="ideen.html">💡 Ideen – vorerst beiseitegelegt</a> <span class="tag">16 Lektionen „Strom zum Anfassen“, Gedanken</span></li>
-        </ul>
-
-        <section class="et-etage">
-          <h2>Etage 1 – die Grundlagen</h2>
-          <div class="ru">основы</div>
-          <p class="hint-text">Der Weg: <b>die Mathematik genau dann, wenn sie gebraucht wird</b> (🧮). Математика – маленьким уроком прямо перед тем уроком электротехники, которому она нужна.</p>
-          <ul class="et-list">
-            <li><a href="etage-1/01-ladung-strom-spannung.html">1. die Ladung, der Strom, die Spannung</a>
-              <span class="tag">das Wassermodell, der erste Versuch mit dem Multimeter, der Akku-Rechner</span></li>
-            <li><a href="etage-1/02-leiter-widerstand.html">2. der Leiter und der Widerstand</a>
-              <span class="tag">das Material, die Länge, der Querschnitt, die Temperatur</span></li>
-            <li><a href="etage-1/03-ohmsches-gesetz.html">3. das ohmsche Gesetz</a>
-              <span class="tag">das Formeldreieck, mA und kΩ, die Kennlinie, der Rechner, der Trainer · 🧮 <a href="kurs-1-mathematik/09-formeln-umstellen.html">Formeln umstellen</a></span></li>
-            <li class="bald">4. das Messen mit dem Multimeter <span class="tag">in Vorbereitung · U, I, R messen – die Praxis zum ohmschen Gesetz</span></li>
-            <li class="bald">5. die Reihenschaltung und die Parallelschaltung <span class="tag">in Vorbereitung · 🧮 das Rechnen mit Brüchen (1/R = 1/R₁ + 1/R₂)</span></li>
-            <li class="bald">6. die Leistung, die Arbeit, der Wirkungsgrad <span class="tag">in Vorbereitung · 🧮 der Dreisatz, die Prozentrechnung</span></li>
-            <li class="bald">7. die Leitungsberechnung: der Spannungsfall, der Querschnitt <span class="tag">in Vorbereitung · z. B. das Kabel zur Garage – alles aus Lektion 2, 3 und 6 zusammen</span></li>
-            <li class="bald">8. die Kirchhoffschen Regeln, der Spannungsteiler <span class="tag">in Vorbereitung · 🧮 das Gleichungssystem · → Sensoren am Arduino</span></li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Etage 2 – das Feld und der Magnetismus</h2>
-          <div class="ru">поле и магнетизм</div>
-          <ul class="et-list">
-            <li class="bald">der Kondensator, die Spule, die Induktion, der Transformator</li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Etage 3 – der Wechselstrom</h2>
-          <div class="ru">переменный ток</div>
-          <ul class="et-list">
-            <li class="bald">der Effektivwert, der Drehstrom (400 V), die Sicherung, der FI-Schalter, die Sicherheit</li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Etage 4 – die Elektronik</h2>
-          <div class="ru">электроника</div>
-          <ul class="et-list">
-            <li class="bald">die Diode, der Transistor, der Operationsverstärker, die integrierte Schaltung</li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Etage 5 – die Digitaltechnik</h2>
-          <div class="ru">цифровая техника</div>
-          <ul class="et-list">
-            <li class="bald">die Logikgatter (UND, ODER, NICHT), die Zahlensysteme (→ Informatik)</li>
-          </ul>
-        </section>
-
-        <section class="et-etage">
-          <h2>Etage 6 – der Arduino</h2>
-          <div class="ru">Arduino и программирование</div>
-          <ul class="et-list">
-            <li class="bald">die LED, der Taster, die Sensoren, kleine Projekte</li>
-          </ul>
-        </section>
-
-        <p style="margin-top: 24px"><a href="/pages/faecher/index.html">← Zurück zur Fächer-Übersicht</a></p>
+        <div class="et-teile">
+          <a class="et-teil et-teil--haupt" href="grundkurs/index.html" style="--f:#2f8a5b">
+            <b>1 · der Grundkurs – Elektrik für die Werkstatt</b>
+            <span>9 Module der Reihe nach: vom Atom bis zum Bauteil – nur so viel Theorie, wie man für die Reparatur braucht.</span>
+            <span class="ru">9 модулей по порядку – справочник для электромеханика.</span>
+          </a>
+          <a class="et-teil" href="werkstatt/index.html" style="--f:#b0742a">
+            <b>2 · die Werkstatt</b>
+            <span>die Fehlersuche nach Schaltplan: das Symptom → der Schaltplan → das Messen → die Reparatur.</span>
+            <span class="ru">настоящие поломки – практика после Grundkurs.</span>
+          </a>
+          <a class="et-teil" href="kurs-1-mathematik/index.html" style="--f:#2f6fb3">
+            <b>🧰 die Hilfsmittel</b>
+            <span>die Mathematik, das Fachglossar, der Wegweiser, mein Labortagebuch – im Menü unter „die Hilfsmittel“.</span>
+            <span class="ru">математика, глоссарий, ссылки, лабораторный дневник.</span>
+          </a>
+        </div>
       </div>
     </main>
   </body>

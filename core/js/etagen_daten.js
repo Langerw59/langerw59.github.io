@@ -53,11 +53,23 @@ window.Q_ETAGEN = [
         ["🐷 das Sparbuch","/pages/faecher/mathematik/finanzmathematik/sparbuch.html","Zinseszins, ansparen oder Kredit?"],
         ["🚗 die Autokosten – wann kaufen?","/pages/faecher/mathematik/finanzmathematik/autokosten.html","Wertverlust und Reparaturen"]]],
       ["🧮 der Rechner: die quadratische Gleichung","/pages/language_lab/apps/mathe/quadratgleichung/index.html"]]},
-    { t:"die Elektrotechnik", r:[
+    { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
-      ["Kurs 1 – die Mathematik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html"],
-      ["der Kursplan","/pages/faecher/elektrotechnik/kursplan.html","nach dem Lehrbuch"],
-      ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html"]]},
+      ["⚡ der Grundkurs – Elektrik für die Werkstatt","","9 Module, der Reihe nach","",[
+        ["die Übersicht – alle 9 Module","/pages/faecher/elektrotechnik/grundkurs/index.html","was fertig ist, was kommt"],
+        ["Modul 1 – das Atom, das Elektron, die Ladung","/pages/faecher/elektrotechnik/grundkurs/01-atom-ladung.html"],
+        ["Vertiefung: die Ladung, der Strom, die Spannung","/pages/faecher/elektrotechnik/etage-1/01-ladung-strom-spannung.html","gehört zu Modul 2"],
+        ["Vertiefung: der Leiter und der Widerstand","/pages/faecher/elektrotechnik/etage-1/02-leiter-widerstand.html","gehört zu Modul 3"],
+        ["Vertiefung: das ohmsche Gesetz","/pages/faecher/elektrotechnik/etage-1/03-ohmsches-gesetz.html","gehört zu Modul 4"]]],
+      ["🔧 die Werkstatt – die Fehlersuche","","echte Fälle aus Auto und Haus","",[
+        ["die Übersicht – alle Fälle","/pages/faecher/elektrotechnik/werkstatt/index.html"],
+        ["Fall 1 – das Gebläse läuft nur auf Stufe 4","/pages/faecher/elektrotechnik/werkstatt/01-geblaesevorwiderstand.html"],
+        ["Fall 2 – es klickt, aber nichts passiert (das Relais)","/pages/faecher/elektrotechnik/werkstatt/02-relais.html"]]],
+      ["🧰 die Hilfsmittel","","Mathematik, Wörter, Links, Versuche","",[
+        ["🧮 die Mathematik für die Elektrotechnik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html","wenn ein Modul sie braucht"],
+        ["📘 das Fachglossar","/pages/faecher/glossar.html"],
+        ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen und Videos"],
+        ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html"]]]]},
     { t:"die Physik", r:[
       ["die Physik – Übersicht","/pages/faecher/physik/index.html"],
       ["die Kanonenkugel (Simulation)","/pages/faecher/physik-oberstufe/kanonenkugel_physik.html"]]},

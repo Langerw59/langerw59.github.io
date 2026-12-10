@@ -23,6 +23,10 @@
       html[data-theme="dark"] .ll-bereich { background: #1d222b; border-color: #353c48; border-top-color: #4ade80; }
       html[data-theme="dark"] .ll-bereich a { background: #252b35; border-color: #353c48; border-left-color: #4ade80; color: #e8ebf1; }
       html[data-theme="dark"] .ll-bereich a small, html[data-theme="dark"] .ll-info, html[data-theme="dark"] .ll-kopf p { color: #a3acbb; }
+      .ll-kachel { display: block; text-decoration: none; color: inherit; }
+      .ll-kachel:hover { filter: brightness(0.97); outline: 2px solid currentColor; outline-offset: -2px; }
+      .ll-kachel h2 { color: #111827; }
+      html[data-theme="dark"] .ll-kachel h2 { color: #e8ebf1; }
     </style>
   </head>
   <body>
@@ -44,9 +48,12 @@
         const e3 = (window.Q_ETAGEN || []).find((e) => e.id === "e2");
         if (!e3) return;
         document.getElementById("bereiche").innerHTML = e3.gruppen.map((g) => {
-          const links = g.r.flatMap((r) => (Array.isArray(r[4]) ? r[4] : [r]));
-          return `<article class="ll-bereich"><h2>${esc(g.t)}</h2>${g.info ? `<p class="ll-info">${esc(g.info)}</p>` : ""}
-            ${links.map((r) => `<a href="${esc(r[1])}"${r[5] === "neu" ? ' target="_blank" rel="noopener" data-neues-fenster' : ""}${r[3] === "idee" ? ' style="opacity:.6"' : ""}>${esc(r[0])}${r[2] ? `<small>${esc(r[2])}</small>` : ""}</a>`).join("")}</article>`;
+          // 2026-12-10: nur EINE Kachel je Bereich – die einzelnen Seiten stehen im Menü (links/oben)
+          // RU: одна плитка на раздел; отдельные страницы – в меню
+          const links = g.r.flatMap((r) => (Array.isArray(r[4]) ? r[4] : [r])).filter((r) => r[1] && r[3] !== "idee");
+          if (!links.length) return "";
+          const inhalt = g.r.map((r) => String(r[0]).replace(/^[^A-Za-zÄÖÜäöü0-9]+/, "").replace(/ – Übersicht$/, "")).slice(0, 4).join(" · ");
+          return `<a class="ll-bereich ll-kachel" href="${esc(links[0][1])}"><h2>${esc(g.t)}</h2>${g.info ? `<p class="ll-info">${esc(g.info)}</p>` : ""}<p class="ll-info"><small>${esc(inhalt)}</small></p></a>`;
         }).join("");
       })();
     </script>

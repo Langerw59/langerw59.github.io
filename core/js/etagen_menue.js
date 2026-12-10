@@ -44,8 +44,9 @@
 
     // 2026-12-10: zwei Ansichten zum Ausprobieren – A „das Menü oben“ / B „die Seitenleiste links“
     // RU: два вида на выбор – меню вверху (A) или колонка слева (B); запоминается на каждом устройстве
-    let modus = "menue";
-    try { modus = localStorage.getItem("q_navi_v1") === "leiste" ? "leiste" : "menue"; } catch (e) {}
+    // seit 2026-12-10 ist die Seitenleiste der Normalfall; „Menü oben“ nur noch, wenn man es ausdrücklich wählt
+    let modus = "leiste";
+    try { modus = localStorage.getItem("q_navi_v1") === "menue" ? "menue" : "leiste"; } catch (e) {}
     const wechsel = document.createElement("button");
     wechsel.type = "button";
     wechsel.className = "nav-link etm__knopf etm__wechsel";
@@ -203,12 +204,16 @@
       if (e.keller || e.id === "eg") continue;
       const g = e.gruppen.find(gruppeHier);
       if (!g) continue;
-      const links = g.r.flatMap(alle).filter((r) => r[1] && r[3] !== "idee");
+      // ein Untermenü (z. B. „der Grundkurs“) erscheint als EIN Reiter – er führt zu seiner ersten Seite
+      // und ist markiert, wenn man auf irgendeiner seiner Seiten ist. RU: подменю = одна вкладка
+      const links = g.r.map((r) => Array.isArray(r[4])
+        ? [r[0], (r[4].find((u) => u[1]) || [])[1], "", "", "", "", r[4].some((u) => istHier(u[1]))]
+        : r).filter((r) => r[1] && r[3] !== "idee");
       const leiste = document.createElement("div");
       leiste.className = "etm__bereich";
       leiste.style.setProperty("--etm-farbe", e.farbe);
       leiste.innerHTML = `<div class="etm__bereich-innen"><span class="etm__bereich-name"><span class="etm__nr">${esc(e.kurz)}</span><span class="etm__weg">${esc(e.name)} ›</span> ${esc(g.t)}:</span>${
-        links.map((r) => `<a href="${esc(r[1])}" class="etm__reiter${istHier(r[1]) ? " etm__reiter--hier" : ""}"${/^https?:/.test(r[1]) || r[5] === "neu" ? ' target="_blank" rel="noopener"' : ""}>${esc(r[0])}</a>`).join("")}</div>`;
+        links.map((r) => `<a href="${esc(r[1])}" class="etm__reiter${istHier(r[1]) || r[6] === true ? " etm__reiter--hier" : ""}"${/^https?:/.test(r[1]) || r[5] === "neu" ? ' target="_blank" rel="noopener"' : ""}>${esc(r[0])}</a>`).join("")}</div>`;
       kopf.appendChild(leiste);
       break;
     }
