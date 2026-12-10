@@ -339,9 +339,10 @@
 // 2026-12-03: der Kompass 🧭 (Wo bin ich? · der Merkzettel · zuletzt besucht · das Spielzimmer)
 //             und der Begriff-Erklärer (Fachwörter/Formeln: Maus darüber → Erklärung)
 // RU: компас (где я, заметки, недавние) и объяснялка терминов при наведении
+// 2026-12-10: dazu die Wikipedia-Vorschau (Links mit data-wiki: Bild, Lebensjahre, 2–3 Sätze)
 // ------------------------------------------------------------
 (function loadKompassUndErklaerer() {
-  [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"]].forEach(([src, flag]) => {
+  [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"], ["/core/js/wiki_vorschau.js", "__WIKI_VORSCHAU__"]].forEach(([src, flag]) => {
     if (window[flag] || document.querySelector(`script[src^="${src}"]`)) return;
     const s = document.createElement("script");
     s.src = src + "?v=20261203";
