@@ -12,6 +12,7 @@
     <script src="/core/js/core_init.js" defer></script>
     <script src="/core/js/privat.js" defer></script>
     <script src="/core/js/vorleser.js" defer></script>
+    <script src="/core/js/suche.js" defer></script>
     <style>
       .st { width: 100%; box-sizing: border-box; max-width: 1060px; margin: 0 auto; padding: 22px 14px 40px; }
       .st-held { display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
@@ -93,6 +94,10 @@
           <a href="/pages/language_lab/stundenplan/index.html" data-privat hidden>🗓️ der Stundenplan</a>
         </div>
       </section>
+
+      <!-- 2026-12-11: die Suche – schon beim Tippen Vorschläge aus allen Etagen (auch Synonyme, kleine Tippfehler).
+           RU: поиск с подсказками по всем страницам (/core/js/suche.js). -->
+      <div data-suche></div>
 
 
       <!-- 2026-12-10: Startseite aufgeräumt – zuerst das, was man jeden Tag braucht.
