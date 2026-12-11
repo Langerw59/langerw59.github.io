@@ -46,7 +46,7 @@ window.WORTDETEKTIV_WURZELN = [
 { id:"scribere", gr:"lat_verb", emo:"✍️", w:"scribere", form:"scribo, scripsi, scriptum", l:"la",
   bed:"писать",
   de:["schreiben","die Schrift","das Skript","das Manuskript","die Beschreibung"],
-  en:["script","describe","manuscript","scribble"],
+  en:["script","describe","manuscript","scribble","prescription","subscribe"],
   it:["scrivere","lo scritto"],
   ru:["скрипт","манускрипт"],
   her:"Немецкое schreiben – очень старое заимствование: германцы взяли его у римлян вместе с самим искусством письма. Das Manuskript = manus «рука» + scriptum «написанное» – буквально «рукопись». Русское «рукопись» – это калька (Lehnübersetzung) того же слова." },
