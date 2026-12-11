@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .ra-tab { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95em; }
       .ra-tab th, .ra-tab td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: center; vertical-align: middle; }
@@ -208,48 +210,10 @@
           <div class="tr-stand" id="trStand"></div>
         </div>
 
-        <!-- ===== 5. Aufgaben ===== -->
-        <h2>5. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – die Zahlenart</h4>
-          <p>Zu welcher kleinsten Menge (ℕ, ℤ, ℚ, ℝ, ℂ) gehört die Zahl? a) 7 &nbsp; b) −7 &nbsp; c) 0,4 &nbsp; d) √9 &nbsp; e) √5 &nbsp; f) −⅔ &nbsp; g) √(−4)</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) ℕ &nbsp; b) ℤ &nbsp; c) ℚ (0,4 = 2/5) &nbsp; d) ℕ – √9 = 3! &nbsp; e) ℝ (irrational) &nbsp; f) ℚ &nbsp; g) ℂ – √(−4) = 2i</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – ordnen</h4>
-          <p>Ordne der Größe nach (die kleinste zuerst): 2; −5; 0; −0,5; 1,5; −2</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">−5 &lt; −2 &lt; −0,5 &lt; 0 &lt; 1,5 &lt; 2. Je weiter links auf der Zahlengeraden, desto kleiner – auch wenn der Betrag größer ist!</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – addieren und subtrahieren</h4>
-          <p>a) −8 + 3 &nbsp; b) −8 − 3 &nbsp; c) 4 − (−9) &nbsp; d) −6 − (−6) &nbsp; e) −2 + (−7)</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) <b>−5</b> &nbsp; b) <b>−11</b> &nbsp; c) 4 + 9 = <b>13</b> &nbsp; d) −6 + 6 = <b>0</b> &nbsp; e) −2 − 7 = <b>−9</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – multiplizieren und dividieren</h4>
-          <p>a) (−6) · 7 &nbsp; b) (−5) · (−8) &nbsp; c) (−48) : 6 &nbsp; d) (−2)³ &nbsp; e) (−2)⁴</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) <b>−42</b> &nbsp; b) <b>40</b> &nbsp; c) <b>−8</b> &nbsp; d) <b>−8</b> (ungerade Anzahl Minus → minus) &nbsp; e) <b>16</b> (gerade Anzahl → plus)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – die Temperatur</h4>
-          <p>Morgens in Willich −4 °C, mittags +3 °C. Um wie viel Grad ist es wärmer geworden?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Δϑ = 3 − (−4) = 3 + 4 = <b>7 K</b> (Temperaturunterschiede gibt man in Kelvin an; 7 K = 7 °C Unterschied).</div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt-test">5. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="m2"></div>
 
         <!-- ===== 6. Elektrotechnik ===== -->
         <h2>6. Die Anwendung in der Elektrotechnik</h2>

@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .sp-svg { width: 100%; max-width: 560px; display: block; margin: 10px auto; }
       .sp-svg text { font-family: sans-serif; fill: var(--text-main); font-size: 13px; }
@@ -50,7 +52,7 @@
         <p class="hint-text inhalt"><b>der Inhalt:</b>
           <a href="#a1">1. Das Symptom</a> · <a href="#a2">2. Der Schaltplan</a> · <a href="#a3">3. Die Rechnung</a> ·
           <a href="#a4">4. Die Simulation</a> · <a href="#a5">5. Das Messen</a> · <a href="#a6">6. Das Diagnose-Spiel</a> ·
-          <a href="#a7">7. Neuere Autos: die Gebläseendstufe</a> · <a href="#a8">8. Die Mechanik</a> · <a href="#a9">9. Die Aufgaben</a> · <a href="#a10">10. Die Wörter</a></p>
+          <a href="#a7">7. Neuere Autos: die Gebläseendstufe</a> · <a href="#a8">8. Die Mechanik</a> · <a href="#a9">9. Der Test</a> · <a href="#a10">10. Die Wörter</a></p>
 
         <!-- ===== 1 ===== -->
         <h2 id="a1">1. Das Symptom</h2>
@@ -204,30 +206,10 @@
         <p class="hint-text">Обычно в ногах пассажира, за или под бардачком, прямо в воздушном канале. Часто 2 винта и разъём. Номер детали – на старой детали. Перед работой посмотреть видео именно по своей модели.</p>
 
         <!-- ===== 9 ===== -->
-        <h2 id="a9">9. Die Aufgaben</h2>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1</h4>
-          <p>Nur Stufe 1 geht nicht, 2, 3 und 4 gehen. Welche zwei Ursachen sind möglich, und mit welcher Messung unterscheidest du sie?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            R1 ist unterbrochen <b>oder</b> der Schalterkontakt 1 ist verbrannt. Messung am abgezogenen Stecker: Anschluss 1 → Motor-Anschluss.
-            ∞ (OL) → R1 kaputt (der Vorwiderstand). Ca. 2,5 Ω → der Widerstand ist gut, der Fehler liegt im Schalter oder Kabel.
-          </div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2</h4>
-          <p>Auf Stufe 4 misst du 18 A statt sonst ca. 12 A. Was bedeutet das für die Reparatur?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            Der Motor ist schwergängig (das Lager). Er zieht zu viel Strom → der Vorwiderstand wird zu heiß → die Thermosicherung brennt wieder durch.
-            Also <b>den Motor</b> reinigen/tauschen, nicht nur den Vorwiderstand.
-          </div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 (das ohmsche Gesetz)</h4>
-          <p>Ein Ersatz-Vorwiderstand hat für Stufe 2 insgesamt 1,0 Ω statt 1,2 Ω. Wie groß ist der Strom auf Stufe 2 (Motor 1 Ω, 12 V), und wie viel Leistung wird im Vorwiderstand frei?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            R<sub>ges</sub> = 1,0 + 1,0 = 2,0 Ω → I = 12 V / 2,0 Ω = <b>6 A</b>. P = I² · R = 36 · 1,0 = <b>36 W</b>. Das Gebläse dreht auf Stufe 2 etwas schneller als vorher (6 A statt 5,5 A).
-          </div></details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="a9">9. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="w1"></div>
 
         <!-- ===== 10 ===== -->
         <h2 id="a10">10. Die Wörter</h2>

@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .sp-svg { width: 100%; max-width: 560px; display: block; margin: 10px auto; }
       .sp-svg text { font-family: sans-serif; fill: var(--text-main); font-size: 13px; }
@@ -52,7 +54,7 @@
           <a href="#a1">1. Das Symptom</a> · <a href="#a2">2. Die Klemmen</a> · <a href="#a3">3. Der Schaltplan</a> ·
           <a href="#a4">4. Die Rechnung</a> · <a href="#a5">5. Die Simulation</a> · <a href="#a6">6. Das Messen</a> ·
           <a href="#a7">7. Das Diagnose-Spiel</a> · <a href="#a8">8. Die Freilaufdiode und das Wechselrelais</a> · <a href="#a9">9. Die Mechanik</a> ·
-          <a href="#a10">10. Die Aufgaben</a> · <a href="#a11">11. Die Wörter</a></p>
+          <a href="#a10">10. Der Test</a> · <a href="#a11">11. Die Wörter</a></p>
 
         <!-- ===== 1 ===== -->
         <h2 id="a1">1. Das Symptom</h2>
@@ -249,37 +251,10 @@
         <p class="hint-text">Реле почти всегда в блоке предохранителей, просто вставлено – без винтов. Вытаскивать специальными щипцами или покачивая пальцами. Какое реле за что отвечает – на крышке блока или в инструкции.</p>
 
         <!-- ===== 10 ===== -->
-        <h2 id="a10">10. Die Aufgaben</h2>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 (das ohmsche Gesetz)</h4>
-          <p>Eine Relaisspule hat 90 Ω, die Bordspannung beträgt 14 V (Motor läuft). Wie groß sind der Steuerstrom und die Leistung der Spule?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            I = U / R = 14 V / 90 Ω ≈ <b>0,16 A</b>. P = U · I = 14 V · 0,16 A ≈ <b>2,2 W</b> (oder P = U² / R = 196 / 90 ≈ 2,2 W). Deshalb wird ein Relais bei langem Betrieb handwarm.
-          </div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 (der Spannungsfall)</h4>
-          <p>Die Kraftstoffpumpe braucht 6 A. Das Kabel vom Relais zur Pumpe ist 5 m lang (hin), die Masse geht über die Karosserie. Welcher Querschnitt ist nötig,
-            damit höchstens 0,3 V verloren gehen? (ρ = 0,0178 Ω·mm²/m)</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            R<sub>max</sub> = U / I = 0,3 V / 6 A = 0,05 Ω. A = ρ · l / R = 0,0178 · 5 / 0,05 ≈ <b>1,8 mm²</b> → man nimmt <b>2,5 mm²</b> (der nächste Normquerschnitt; 1,5 mm² wäre zu wenig).
-          </div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 (die Diagnose)</h4>
-          <p>Das Relais klickt, die Hupe ist still. Im Sockel an Klemme 30: 12,4 V. Mit der Drahtbrücke 30 ↔ 87 tönt die Hupe. Wo ist der Fehler?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            Der Laststromkreis (F2, Kabel, Hupe) ist in Ordnung, die Spule auch (es klickt). Also: <b>der Kontakt 30–87 im Relais ist verbrannt</b>. Das Relais tauschen.
-          </div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 (das Verständnis)</h4>
-          <p>Warum liegt bei den meisten Relais die Klemme 85 an Masse und nicht 86?</p>
-          <details><summary>die Lösung</summary><div class="loesung">
-            Das ist nur eine Gewohnheit (eine Konvention). Ohne Diode ist die Spule ungepolt – man könnte sie auch umgekehrt anschließen. Mit Freilaufdiode <b>muss</b> 86 = + und 85 = − sein.
-            Oft schaltet übrigens das Steuergerät nicht das Plus, sondern <b>die Masse an 85</b> (ein Transistor nach Masse) – dann liegt an 86 immer Plus.
-          </div></details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="a10">10. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="w2"></div>
 
         <!-- ===== 11 ===== -->
         <h2 id="a11">11. Die Wörter</h2>

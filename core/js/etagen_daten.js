@@ -89,7 +89,7 @@ window.Q_ETAGEN = [
       ["🫀 die Anatomie – Übersicht","/pages/faecher/anatomie/index.html","der Körper des Menschen, das Verdauungssystem"]]},
     { t:"die Technik", r:[
       ["⚙️ die Technik – Übersicht","/pages/faecher/technik/index.html","wie Maschinen funktionieren"],
-      ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer"]]},
+      ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer, der Test"]]},
     { t:"die Astronomie", r:[
       ["🔭 die Astronomie – Übersicht","/pages/faecher/astronomie/index.html","der Himmel für alle – Liebhaber-Astronomie","","neu"],
       ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
@@ -148,7 +148,7 @@ window.Q_SPIELE = [
   ["🐭", "die Mausefalle", "die Sprachen", "die Geschichte", "/stories/maus/maus_index.html", "mit Bildern und Sprachausgabe"],
   ["⚛️", "der Atom-Baukasten", "die Chemie", "der Baukasten", "/pages/faecher/chemie/02-atom.html#baukasten", "Protonen, Neutronen, Elektronen zusammenbauen"],
   ["🧪", "das Periodensystem", "die Chemie", "zum Ausprobieren", "/pages/faecher/chemie/03-periodensystem.html", "Elemente antippen"],
-  ["⚙️", "der Zahnrad-Trainer", "die Technik", "das Spiel", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung – Aufgaben"],
+  ["⚙️", "der Zahnrad-Trainer", "die Technik", "das Spiel", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung – Trainer und Test"],
   ["💥", "die Kanonenkugel", "die Physik", "die Simulation", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf"],
   ["🍽️", "das Abendessen-Spiel", "die Ernährung", "das Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level"],
   ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],

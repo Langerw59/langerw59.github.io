@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .ra-tab { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95em; }
       .ra-tab th, .ra-tab td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: center; vertical-align: middle; }
@@ -42,7 +44,7 @@
           <a href="#t4">4. mal 5 und mal 25</a> ·
           <a href="#t5">5. das Quadrat in der Nähe von 50</a> ·
           <a href="#t6">6. die Teilbarkeitsregeln</a> ·
-          <a href="#t7">7. Zum Ansehen</a></p>
+          <a href="#t-test">7. Der Test</a> · <a href="#t7">8. Zum Ansehen</a></p>
 
         <div class="tr-box">
           <div class="tr-zeile">
@@ -149,18 +151,13 @@
           <p>→ <a href="03-primzahlen.html#abschnitt2">Lektion 3 – 2. Die Teilbarkeitsregeln</a></p>
         </div>
 
-        <!-- ===== Übungen ===== -->
-        <div class="et-aufgabe">
-          <h4>Zum Üben – im Kopf rechnen (считать в уме)</h4>
-          <p class="bsp">a) 45² &nbsp; b) 95² &nbsp; c) 52 · 58 &nbsp; d) 43 · 11 &nbsp; e) 78 · 11 &nbsp; f) 64 · 25 &nbsp; g) 54² &nbsp; h) 47²</p>
-          <details><summary>die Lösungen</summary>
-            <div class="loesung">a) 4 · 5 = 20 → 2 025 &nbsp; b) 9 · 10 = 90 → 9 025 &nbsp; c) 5 · 6 = 30, 2 · 8 = 16 → 3 016 &nbsp;
-              d) 4 | 7 | 3 → 473 &nbsp; e) 7 | 15 | 8 → 858 &nbsp; f) 6 400 : 4 = 1 600 &nbsp; g) 29 | 16 → 2 916 &nbsp; h) 22 | 09 → 2 209</div>
-          </details>
-        </div>
+        <!-- ===== 7: Der Test (2026-12-11: ersetzt „Zum Üben“ – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="t-test">7. <span data-sp="de">Der Test – im Kopf rechnen</span><span data-sp="ru">Тест – считать в уме</span></h2>
+        <p class="hint-text"><span data-sp="de">Alle Tricks durcheinander. Mit Zeit wird es spannend!</span><span data-sp="ru">Все приёмы вперемешку. На время – интереснее!</span></p>
+        <div class="et-test" data-modul="tricks"></div>
 
-        <!-- ===== 7 ===== -->
-        <h2 id="t7">7. Zum Ansehen</h2>
+        <!-- ===== 8 ===== -->
+        <h2 id="t7">8. Zum Ansehen</h2>
         <ul class="et-list">
           <li><a href="https://de.wikipedia.org/w/index.php?search=Vedische+Mathematik" target="_blank" rel="noopener">Wikipedia – die Vedische Mathematik</a></li>
           <li><a href="https://de.wikipedia.org/w/index.php?search=Trachtenberg+Schnellrechnen" target="_blank" rel="noopener">Wikipedia – das Trachtenberg-System</a></li>

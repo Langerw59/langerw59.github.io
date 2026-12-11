@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <link rel="stylesheet" href="../elektrotechnik/et.css" />
     <script src="../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../core/js/q_test.js" defer></script>
     <style>
       .gt-bild { width: 100%; max-width: 760px; height: auto; display: block; margin: 8px auto; }
       .gt-bild .rad1 { fill: #e8a33d; } .gt-bild .rad2 { fill: #4a90c2; } .gt-bild .radz { fill: #9aa3b0; }
@@ -160,65 +162,10 @@
             Zwei Stufen → zweimal Richtungswechsel → Abtrieb dreht <b>wie der Motor</b>.</p>
         </div>
 
-        <h2>4. Die Aufgaben mit Lösung</h2>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – ins Schnelle</h4>
-          <p>Das Antriebsrad hat 40 Zähne und dreht mit 300 1/min. Das Abtriebsrad hat 20 Zähne. Berechne i und n₂.</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i = 20 / 40 = <b>0,5</b> (i &lt; 1 → ins Schnelle) · n₂ = 300 / 0,5 = <b>600 1/min</b>. Das Abtriebsrad dreht doppelt so schnell, hat aber nur die halbe Kraft.</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – das Zwischenrad</h4>
-          <p>z₁ = 20, Zwischenrad z<sub>Z</sub> = 50, z₂ = 40, n₁ = 1000 1/min. Berechne n₂. In welche Richtung dreht Rad 2?</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            Das Zwischenrad kürzt sich heraus: i = 40 / 20 = <b>2</b> · n₂ = 1000 / 2 = <b>500 1/min</b>.
-            Drei Räder in einer Reihe → Rad 2 dreht in <b>dieselbe</b> Richtung wie Rad 1.</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – die Zähnezahl gesucht</h4>
-          <p>Ein Motor dreht mit 1440 1/min, die Maschine braucht 360 1/min. Das Ritzel hat 18 Zähne. Wie viele Zähne braucht das große Rad?</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i = n₁ / n₂ = 1440 / 360 = <b>4</b> · z₂ = i · z₁ = 4 · 18 = <b>72 Zähne</b>.</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – drei Stufen</h4>
-          <p>Ein dreistufiges Getriebe: i₁ = 2, i₂ = 3, i₃ = 4. Der Motor dreht mit 1440 1/min und hat 2 Nm. Berechne i<sub>ges</sub>, n<sub>ab</sub> und M<sub>ab</sub>.</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i<sub>ges</sub> = 2 · 3 · 4 = <b>24</b> · n<sub>ab</sub> = 1440 / 24 = <b>60 1/min</b> (= 1 Umdrehung pro Sekunde) · M<sub>ab</sub> = 2 · 24 = <b>48 Nm</b>.
-            Drei Stufen → dreimal Richtungswechsel → Abtrieb dreht <b>entgegengesetzt</b> zum Motor.</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – die Uhr</h4>
-          <p>Vom Minutenzeiger zum Stundenzeiger braucht man i = 12 (der Minutenzeiger dreht 12-mal, der Stundenzeiger einmal).
-            Stufe 1: 10 → 30 Zähne. Stufe 2: das Ritzel hat 8 Zähne. Wie viele Zähne hat das letzte Rad?</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i₁ = 30 / 10 = 3 · i₂ = i<sub>ges</sub> / i₁ = 12 / 3 = 4 · z₄ = 4 · 8 = <b>32 Zähne</b>.</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – das Fahrrad</h4>
-          <p>Vorne das Kettenblatt: 44 Zähne, hinten das Ritzel: 11 Zähne. Der Radumfang ist 2,10 m.
-            Man tritt 60-mal pro Minute (die Trittfrequenz). Wie schnell fährt man? Und mit dem Ritzel 22?</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i = 11 / 44 = <b>0,25</b> (ins Schnelle) → das Hinterrad dreht 4-mal pro Kurbelumdrehung: n = 60 / 0,25 = 240 1/min.<br />
-            Weg pro Minute: 240 · 2,10 m = 504 m → pro Stunde 504 · 60 = 30 240 m ≈ <b>30,2 km/h</b>.<br />
-            Mit dem Ritzel 22: i = 0,5 → 120 1/min → ≈ <b>15,1 km/h</b> (bergauf leichter, aber langsamer).</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 7 – das Auto (für Profis)</h4>
-          <p>Der Motor dreht mit 3000 1/min. Im 5. Gang ist die Gangübersetzung i<sub>G</sub> = 0,8, die Achsübersetzung (das Differential) i<sub>A</sub> = 3,5.
-            Der Reifen hat einen Abrollumfang von 1,95 m. Wie schnell fährt das Auto? Und im 1. Gang (i<sub>G</sub> = 3,6)?</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            i<sub>ges</sub> = 0,8 · 3,5 = <b>2,8</b> · n<sub>Rad</sub> = 3000 / 2,8 ≈ 1071 1/min<br />
-            v = 1071 · 1,95 m · 60 / 1000 ≈ <b>125 km/h</b>.<br />
-            1. Gang: i<sub>ges</sub> = 3,6 · 3,5 = 12,6 · n<sub>Rad</sub> ≈ 238 1/min · v ≈ <b>28 km/h</b> – dafür 12,6-faches Drehmoment am Rad (Anfahren!).</div></details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 8 – der Modul und der Achsabstand (für Profis)</h4>
-          <p>Damit zwei Räder zusammenpassen, müssen sie <b>denselben Modul m</b> haben (die „Zahngröße“). Es gilt: Teilkreisdurchmesser d = m · z,
-            Achsabstand a = m · (z₁ + z₂) / 2. Berechne d₁, d₂ und a für m = 2 mm, z₁ = 20, z₂ = 40.</p>
-          <details><summary>Lösung zeigen</summary><div class="loesung">
-            d₁ = 2 · 20 = <b>40 mm</b> · d₂ = 2 · 40 = <b>80 mm</b> · a = 2 · (20 + 40) / 2 = <b>60 mm</b> (= (d₁ + d₂) / 2).</div></details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt-test">4. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="t1"></div>
 
         <h2>5. Der Aufgaben-Trainer</h2>
         <p class="hint-text">Тренажёр: случайные задачи – введи ответ (запятая или точка – всё равно).</p>

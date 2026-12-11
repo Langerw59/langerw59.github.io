@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .ra-tab { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95em; }
       .ra-tab th, .ra-tab td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: center; vertical-align: middle; }
@@ -118,61 +120,10 @@
           <div class="tr-stand" id="trStand"></div>
         </div>
 
-        <!-- ===== 5. Aufgaben ===== -->
-        <h2>5. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – die Namen</h4>
-          <p>Bei 45 : 9 = 5: Wie heißen die drei Zahlen (mit Artikel)? Und bei 4³ = 64?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">45 – der Dividend, 9 – der Divisor, 5 – der Quotient.<br />
-              4 – die Basis, 3 – der Exponent, 64 – der Potenzwert.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – die Reihenfolge</h4>
-          <p>a) 18 − 3 · 4 &nbsp; b) (18 − 3) · 4 &nbsp; c) 36 : 6 · 3 &nbsp; d) 2 · 3² &nbsp; e) (2 · 3)²</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) 18 − 12 = <b>6</b> &nbsp; b) 15 · 4 = <b>60</b> &nbsp; c) 6 · 3 = <b>18</b> (von links!) &nbsp;
-              d) 2 · 9 = <b>18</b> &nbsp; e) 6² = <b>36</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – die Klammer auflösen</h4>
-          <p>a) 5 · (x + 4) &nbsp; b) 3 · (2a − 7) &nbsp; c) −2 · (x − 6)</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) 5x + 20 &nbsp; b) 6a − 21 &nbsp; c) −2x + 12 (minus mal minus = plus!)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – ausklammern</h4>
-          <p>a) 4x + 12 &nbsp; b) 15a − 10b &nbsp; c) R₁ · I + R₂ · I</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) 4 · (x + 3) &nbsp; b) 5 · (3a − 2b) &nbsp; c) I · (R₁ + R₂) – das ist schon die Reihenschaltung aus der Elektrotechnik!</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – Kopfrechnen mit den Gesetzen</h4>
-          <p>a) 25 · 17 · 4 &nbsp; b) 9 · 102 &nbsp; c) 46 + 79 + 54</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) (25 · 4) · 17 = 100 · 17 = <b>1700</b> (Kommutativ- und Assoziativgesetz)<br />
-              b) 9 · (100 + 2) = 900 + 18 = <b>918</b> (Distributivgesetz)<br />
-              c) (46 + 54) + 79 = 100 + 79 = <b>179</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – der Fehler</h4>
-          <p>Ein Schüler rechnet: 10 − 4 + 2 = 10 − 6 = 4. Was ist falsch?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Plus und Minus sind gleiche Stufe → von links nach rechts: 10 − 4 = 6, dann 6 + 2 = <b>8</b>.
-              Wer zuerst 4 + 2 rechnet, setzt in Gedanken eine Klammer, die nicht da ist.</div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt-test">5. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="m1"></div>
 
         <!-- ===== 6. Elektrotechnik ===== -->
         <h2>6. Die Anwendung in der Elektrotechnik</h2>

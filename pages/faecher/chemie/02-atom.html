@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <link rel="stylesheet" href="../elektrotechnik/et.css" />
     <script src="../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../core/js/q_test.js" defer></script>
     <script src="elemente.js"></script>
     <script src="elemente_alle.js?v=20261203"></script>
     <style>
@@ -124,58 +126,10 @@
           <p>📸 Foto ins <a href="../elektrotechnik/labortagebuch.html">Labortagebuch</a>.</p>
         </div>
 
-        <h2>5. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – die Teilchen</h4>
-          <p>Welches Teilchen ist positiv, welches negativ, welches neutral? Welche sitzen im Kern?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">das Proton +, das Elektron −, das Neutron 0. Im Kern: Protonen und Neutronen (zusammen: die Nukleonen).</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – das Chlor</h4>
-          <p>Das Chlor hat Z = 17 und (meist) A = 35. Wie viele Protonen, Neutronen, Elektronen? Wie viele Außenelektronen?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">p = 17, e = 17, n = 35 − 17 = 18. Schalen 2 – 8 – 7 → <b>7 Außenelektronen</b> – ihm fehlt genau eins bis 8.
-              <br />Das Natrium hat eins zu viel, das Chlor eins zu wenig – kein Wunder, dass sie zusammen das Kochsalz NaCl bilden!</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – welches Element?</h4>
-          <p>Ein Atom hat 14 Protonen und 14 Neutronen. Welches Element ist es, und wo steckt es in deinem Haus?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Z = 14 → <b>das Silicium</b> (A = 28). In jedem Chip, jedem Transistor, in der Solarzelle und im Sand/Glas.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – das Isotop</h4>
-          <p>Der „schwere Wasserstoff“ (das Deuterium) hat A = 2. Wie viele Neutronen hat er? Ist es noch Wasserstoff?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">n = 2 − 1 = 1 Neutron. Ja, es ist Wasserstoff, weil es <b>1 Proton</b> hat – die Protonenzahl bestimmt das Element.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – die Schalen</h4>
-          <p>Schreibe die Schalen-Besetzung für den Sauerstoff (Z = 8), das Magnesium (Z = 12) und das Argon (Z = 18).</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">O: 2 – 6 (6 Außenelektronen)<br />Mg: 2 – 8 – 2 (2 Außenelektronen)<br />Ar: 2 – 8 – 8 (8 – die Schale ist voll: ein Edelgas, reagiert fast nie)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – zum Nachdenken</h4>
-          <p>Wenn das Atom fast leer ist – warum fällt meine Hand dann nicht durch den Tisch?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Die Elektronenhüllen der Atome in der Hand und im Tisch sind beide <b>negativ</b> geladen und stoßen sich ab.
-              Man „berührt“ eigentlich nie etwas – man spürt die elektrische Abstoßung.
-              <span class="ru">Отталкиваются электронные оболочки – одинаковые заряды.</span></div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt-test">5. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="c2"></div>
 
         <h2>6. Zum Ansehen und Ausprobieren</h2>
         <ul class="et-list">

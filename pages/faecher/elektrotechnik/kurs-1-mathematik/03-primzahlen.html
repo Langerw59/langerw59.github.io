@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .ra-tab { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95em; }
       .ra-tab th, .ra-tab td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: center; vertical-align: middle; }
@@ -45,7 +47,7 @@
         <h1>Die Teiler, die Teilbarkeitsregeln, die Primzahlen, ggT und kgV</h1>
         <p class="hint-text">Делители, простые числа, НОД и НОК – фундамент для дробей: без них не сократить дробь и не найти общий знаменатель.</p>
 
-        <p class="hint-text inhalt"><b>der Inhalt:</b> <a href="#abschnitt1">1. Der Teiler und das Vielfache</a> · <a href="#abschnitt2">2. Die Teilbarkeitsregeln</a> · <a href="#abschnitt3">3. Die Primzahlen</a> · <a href="#abschnitt4">4. Die Primfaktorzerlegung</a> · <a href="#abschnitt5">5. Der ggT und das kgV</a> · <a href="#abschnitt6">6. Der Trainer – ggT, kgV, Primfaktoren</a> · <a href="#abschnitt7">7. Die Aufgaben</a> · <a href="#abschnitt8">8. Die Anwendung in der Elektrotechnik</a> · <a href="#abschnitt9">9. Zum Ansehen</a></p>
+        <p class="hint-text inhalt"><b>der Inhalt:</b> <a href="#abschnitt1">1. Der Teiler und das Vielfache</a> · <a href="#abschnitt2">2. Die Teilbarkeitsregeln</a> · <a href="#abschnitt3">3. Die Primzahlen</a> · <a href="#abschnitt4">4. Die Primfaktorzerlegung</a> · <a href="#abschnitt5">5. Der ggT und das kgV</a> · <a href="#abschnitt6">6. Der Trainer – ggT, kgV, Primfaktoren</a> · <a href="#abschnitt7">7. Der Test</a> · <a href="#abschnitt8">8. Die Anwendung in der Elektrotechnik</a> · <a href="#abschnitt9">9. Zum Ansehen</a></p>
 
         <!-- ===== 1. Teiler und Vielfache ===== -->
         <h2 id="abschnitt1">1. Der Teiler und das Vielfache</h2>
@@ -213,38 +215,10 @@
           <div class="tr-stand" id="trStand"></div>
         </div>
 
-        <!-- ===== 7. Aufgaben ===== -->
-        <h2 id="abschnitt7">7. Die Aufgaben</h2>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – Primzahl oder nicht?</h4>
-          <p>a) 1 &nbsp; b) 2 &nbsp; c) 27 &nbsp; d) 29 &nbsp; e) 51 &nbsp; f) 97</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) nein – nur ein Teiler &nbsp; b) ja &nbsp; c) nein – 27 = 3 · 9 &nbsp; d) ja &nbsp;
-              e) nein – Quersumme 6 → 51 = 3 · 17 (eine Falle!) &nbsp; f) ja</div>
-          </details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – die Primfaktorzerlegung</h4>
-          <p>a) 36 &nbsp; b) 84 &nbsp; c) 150 &nbsp; d) 1000</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) 2² · 3² &nbsp; b) 2² · 3 · 7 &nbsp; c) 2 · 3 · 5² &nbsp; d) 2³ · 5³ (1000 = 10³ = (2 · 5)³)</div>
-          </details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – ggT und kgV</h4>
-          <p>a) ggT(18; 24) &nbsp; b) kgV(18; 24) &nbsp; c) ggT(35; 12) &nbsp; d) kgV(8; 12; 18)</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">18 = 2 · 3², &nbsp; 24 = 2³ · 3<br />
-              a) 2 · 3 = <b>6</b> &nbsp; b) 2³ · 3² = <b>72</b> &nbsp; c) <b>1</b> – 35 und 12 sind teilerfremd &nbsp; d) 2³ · 3² = <b>72</b></div>
-          </details>
-        </div>
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – der Kabelrest</h4>
-          <p>Zwei Kabel, 48 m und 60 m lang, sollen in <b>gleich lange</b> Stücke geschnitten werden – ohne Rest, so lang wie möglich. Wie lang ist ein Stück? Wie viele Stücke gibt es?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">ggT(48; 60) = <b>12 m</b> → 48 : 12 = 4 und 60 : 12 = 5 → <b>9 Stücke</b>.</div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt7">7. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="m3"></div>
 
         <!-- ===== 8. Elektrotechnik ===== -->
         <h2 id="abschnitt8">8. Die Anwendung in der Elektrotechnik</h2>

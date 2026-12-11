@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <link rel="stylesheet" href="../et.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../../core/js/q_test.js" defer></script>
     <style>
       .fu-tab { width: 100%; border-collapse: collapse; margin: 10px 0; }
       .fu-tab th, .fu-tab td { border: 1px solid var(--border-subtle); padding: 6px 8px; text-align: center; }
@@ -48,7 +50,7 @@
         <p class="hint-text inhalt"><b>der Inhalt:</b>
           <a href="#a1">1. Die Wörter</a> · <a href="#a2">2. Die Regel: die Waage</a> · <a href="#a3">3. Die Gegenoperationen</a> ·
           <a href="#a4">4. Das Rezept</a> · <a href="#a5">5. Die Beispiele</a> · <a href="#a6">6. Der Trainer</a> ·
-          <a href="#a7">7. Die Aufgaben</a> · <a href="#a8">8. Die Anwendung in der Elektrotechnik</a></p>
+          <a href="#a7">7. Der Test</a> · <a href="#a8">8. Die Anwendung in der Elektrotechnik</a></p>
 
         <!-- ===== 1. Wörter ===== -->
         <h2 id="a1">1. Die Wörter</h2>
@@ -180,68 +182,10 @@
           <div class="tr-stand" id="trStand"></div>
         </div>
 
-        <!-- ===== 7. Aufgaben ===== -->
-        <h2 id="a7">7. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – zum Aufwärmen</h4>
-          <p>Löse nach <i>x</i> auf: &nbsp; a) 3x + 4 = 19 &nbsp; b) x / 5 − 2 = 6 &nbsp; c) 2(x − 3) = 14</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) 3x = 15 → <b>x = 5</b> &nbsp; b) x / 5 = 8 → <b>x = 40</b> &nbsp; c) x − 3 = 7 → <b>x = 10</b><br />
-              (Bei c) zuerst durch 2 teilen – von außen nach innen.)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – die Ladung</h4>
-          <p>Q = I · t. Stelle nach <i>t</i> um. Wie lange dauert es, bis ein Akku mit 2 Ah bei 0,5 A leer ist?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung"><b>t = Q / I</b> = 2 Ah / 0,5 A = <b>4 h</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – die Leistung</h4>
-          <p>P = U · I. Ein Heizlüfter hat 2000 W an 230 V. Wie groß ist der Strom? Stelle zuerst um.</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung"><b>I = P / U</b> = 2000 W / 230 V ≈ <b>8,7 A</b> (die Sicherung 16 A hält).</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – der Querschnitt</h4>
-          <p>R = ρ · l / A. Eine Kupferleitung (ρ = 0,0178) soll bei 40 m Gesamtlänge höchstens 0,3 Ω haben. Welcher Querschnitt ist nötig?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung"><b>A = ρ · l / R</b> = 0,0178 · 40 / 0,3 ≈ 2,37 mm² → genormt: <b>2,5 mm²</b>.<br />
-              (Das ist schon die Leitungsberechnung – Elektrotechnik, Lektion 7!)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – mit Wurzel</h4>
-          <p>P = U² / R. Stelle nach <i>U</i> um. Welche Spannung braucht ein Widerstand von 100 Ω für 4 W?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">P = U² / R &nbsp;| ·R → P · R = U² &nbsp;| √ → <b>U = √(P · R)</b> = √(4 · 100) = √400 = <b>20 V</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – die warme Wicklung rückwärts</h4>
-          <p>Eine Kupferwicklung (α = 0,0039 1/K) hat kalt (20 °C) 10 Ω, warm 11,56 Ω. Wie warm ist sie?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">ΔT = (R<sub>T</sub> / R<sub>20</sub> − 1) / α = (11,56 / 10 − 1) / 0,0039 = 0,156 / 0,0039 = 40 K<br />
-              → Temperatur = 20 °C + 40 K = <b>60 °C</b></div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 7 – Vorschau: die Parallelschaltung</h4>
-          <p>1/R = 1/R₁ + 1/R₂. Wie groß ist R für R₁ = 6 Ω und R₂ = 3 Ω? (Dafür braucht man <b>die Brüche</b> – Kurs 1, Lektion 4!)</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">1/R = 1/6 + 2/6 = 3/6 = 1/2 → der Kehrwert: <b>R = 2 Ω</b>.<br />
-              Merke: Am Ende <b>den Kehrwert</b> bilden (die Brüche umdrehen) – auf beiden Seiten!</div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="a7">7. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="m9"></div>
 
         <!-- ===== 8. Anwendung ===== -->
         <h2 id="a8">8. Die Anwendung in der Elektrotechnik</h2>

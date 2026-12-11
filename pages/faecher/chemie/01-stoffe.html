@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <link rel="stylesheet" href="../elektrotechnik/et.css" />
     <script src="../../../core/js/core_init.js" defer></script>
+    <script src="fragenpool.js" defer></script>
+    <script src="../../../core/js/q_test.js" defer></script>
     <style>
       .sort-karte { font-size: 1.3em; font-weight: 700; text-align: center; margin: 10px 0; }
       .sort-knoepfe { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -155,60 +157,10 @@
           <p>📸 Ergebnis mit Foto ins <a href="../elektrotechnik/labortagebuch.html">Labortagebuch</a> eintragen.</p>
         </div>
 
-        <h2>5. Die Aufgaben</h2>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 1 – der Körper oder der Stoff?</h4>
-          <p>Ordne: der Nagel, das Kupfer, die Flasche, das Glas, der Ring, das Gold, das Kabel, der Kunststoff.</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Körper: der Nagel, die Flasche, der Ring, das Kabel<br />Stoffe: das Kupfer, das Glas, das Gold, der Kunststoff</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 2 – homogen oder heterogen?</h4>
-          <p>die Luft, die Milch, das Messing, Sand im Wasser, der Tee (ohne Blätter), der Nebel</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">homogen: die Luft, das Messing, der Tee<br />heterogen: die Milch (unter dem Mikroskop sieht man Fetttröpfchen), Sand im Wasser, der Nebel</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 3 – physikalisch oder chemisch?</h4>
-          <p>a) Das Wasser kocht. b) Das Eisen rostet. c) Der Zucker löst sich im Tee. d) Der Kuchen backt. e) Das Lötzinn schmilzt. f) Das Benzin verbrennt im Motor.</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">physikalisch: a, c, e (der Stoff bleibt derselbe)<br />chemisch: b, d, f (es entstehen neue Stoffe: der Rost, die Kruste, die Abgase)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 4 – aus der Werkstatt</h4>
-          <p>Warum soll man in das Bügeleisen oder in die Scheibenwaschanlage lieber <b>destilliertes Wasser</b> geben als Leitungswasser?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Leitungswasser ist ein <b>Gemisch</b> – darin sind Kalk und andere Salze gelöst. Wenn das Wasser verdampft, bleiben sie als Belag zurück
-              (Eindampfen!) und verstopfen die Düsen. Destilliertes Wasser ist fast ein <b>Reinstoff</b> und lässt nichts zurück.</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 5 – das Trennverfahren wählen</h4>
-          <p>Wie trennt man: a) Öl und Wasser, b) Alkohol und Wasser, c) Erbsen und Linsen, d) Eisen-Späne und Aluminium-Späne?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">a) Dekantieren / Abschöpfen (das Öl schwimmt oben – die Dichte)<br />
-              b) Destillieren (der Alkohol siedet schon bei 78 °C)<br />c) Sieben (die Größe)<br />
-              d) Magnetscheiden – das Eisen wird angezogen, das Aluminium nicht. (Übrigens: der Rost ist kaum magnetisch – er ist eine <b>Verbindung</b> aus Eisen und Sauerstoff mit neuen Eigenschaften.)</div>
-          </details>
-        </div>
-
-        <div class="et-aufgabe">
-          <h4>Aufgabe 6 – zum Nachdenken</h4>
-          <p>Das Wasser (H₂O) besteht aus Wasserstoff und Sauerstoff. Beide sind Gase, und Wasserstoff brennt sogar. Warum löscht Wasser dann das Feuer?</p>
-          <details><summary>Lösung zeigen</summary>
-            <div class="loesung">Wasser ist kein Gemisch, sondern eine <b>Verbindung</b> – ein neuer Stoff mit ganz neuen Eigenschaften.
-              Der Wasserstoff hat schon „gebrannt“ (mit Sauerstoff reagiert) – das Ergebnis dieses Brennens ist eben das Wasser.
-              <span class="ru">Вода – это «уже сгоревший» водород. Свойства соединения не похожи на свойства элементов.</span></div>
-          </details>
-        </div>
+        <!-- ===== Der Test (2026-12-11: ersetzt die Aufgaben – sofort mit Bewertung, Zeit wählbar) ===== -->
+        <h2 id="abschnitt-test">5. <span data-sp="de">Der Test</span><span data-sp="ru">Тест</span></h2>
+        <p class="hint-text"><span data-sp="de">Prüfe dich selbst – so oft du willst. Die Reihenfolge ist jedes Mal neu. Mit oder ohne Zeit.</span><span data-sp="ru">Проверь себя – сколько угодно раз. Порядок вопросов каждый раз новый. На время или без времени.</span></p>
+        <div class="et-test" data-modul="c1"></div>
 
         <h2>6. Zum Ansehen</h2>
         <ul class="et-list">
