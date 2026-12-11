@@ -407,6 +407,32 @@ function doCheck() {
   if (zielText !== ziele[0]) {
     r.html += `<div class="sbInfo">ℹ️ Auch richtig! Auf der Karte steht: „${esc(ziele[0])}“ / тоже верно, на карточке: «${esc(ziele[0])}»</div>`;
   }
+  // 2026-12-11: „Sind Sie sicher?“ – nur das Fragezeichen am Ende ist falsch (z. B. „It's 8 o'clock?“).
+  //   Einmal pro Karte warnen, ohne zu zählen; der Nutzer kann korrigieren.
+  //   Noch einmal Enter ohne Änderung = normal prüfen (zählt).
+  // RU: «Вы уверены?» – неверен только вопросительный знак в конце. Один раз на карточку
+  //     предупредить, ошибку не засчитывать. Enter ещё раз без исправления = обычная проверка.
+  if (karte.versuche === 0 && !karte.gewarnt && r.urteil !== "richtig") {
+    const endT = (zielText.match(/[.!?]+\s*$/) || [""])[0].trim();
+    const endU = (typed.match(/[.!?]+\s*$/) || [""])[0].trim();
+    if (endT.includes("?") !== endU.includes("?")) {
+      const repariert = typed.replace(/[.!?]+\s*$/, "") + endT;
+      if (pruefe(zielText, repariert).urteil === "richtig") {
+        karte.gewarnt = true;
+        const frage = endU.includes("?")
+          ? "Am Ende steht das Fragezeichen (?). Ist das wirklich eine Frage? / В конце стоит «?». Это точно вопрос?"
+          : "Am Ende fehlt das Fragezeichen (?)? Ist das vielleicht eine Frage? / Может, это вопрос и нужен «?»?";
+        if (res) {
+          res.className = "schreibErgebnis is-zeichen";
+          res.innerHTML = `<div class="sbTitel">🤔 Sind Sie sicher? / Вы уверены?</div>` +
+            `<div class="sbZeile">${frage}</div>` +
+            `<div class="sbInfo">Korrigieren und Enter – oder noch einmal Enter, wenn es so richtig ist. Zählt noch nicht als Fehler. / Исправьте и Enter – ошибка пока не засчитана.</div>`;
+        }
+        if (inp) inp.focus();
+        return;
+      }
+    }
+  }
   checked = r;
   const ok = r.urteil === "richtig";
   karte.versuche += 1;
