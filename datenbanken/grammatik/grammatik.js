@@ -1543,6 +1543,8 @@ window.GRAMMATIK = {
         "ПОЧЕМУ НЕ one. one – das Zahlwort (числительное) «один», его используют, когда важно количество: I have one appointment, not two (у меня одна встреча, а не две). an – просто «какой-то, один из многих», количество не подчёркивается. В немецком ein делает обе работы (артикль и числительное), в английском они разделились на a/an и one.",
         "ПОЧЕМУ an, А НЕ on. Это два разных слова. on – die Präposition (предлог) «на, auf, an»: on the table – auf dem Tisch. an – артикль. Путаница идёт из немецкого: немецкий предлог an по-английски чаще всего on или at (an der Wand – on the wall). ИСТОРИЯ: древнеангл. ān «один» разделилось на две формы. Под ударением долгое ā стало ō – отсюда числительное one (пишется с o, читается [wʌn]). Без ударения гласный сократился – отсюда артикль an [ən]. Так что one и an – родные братья, а on к ним не относится. Тот же корень в alone (all + one, «совсем один») и only (one + -ly).",
         "НЕМЕЦКИЙ: der Akkusativ. Да, einen Termin – das Akkusativobjekt (Wen? Was? habe ich? – einen Termin). Глагол haben требует Akkusativ. der Termin – мужской род (das Maskulinum), поэтому ein → einen. Женский и средний род в Akkusativ не меняются: Ich habe eine Frage, ich habe ein Auto.",
+        "2026-12-11 · ЛОВУШКА «ОДИН ТЕРМИН». Логика «a appointment = один термин, как a car» понятна, но a/an выбирается не по смыслу, а только по ЗВУКУ СЛЕДУЮЩЕГО СЛОВА. Смысл у a и an одинаковый. Причина – der Hiatus (das Zusammentreffen zweier Vokale · стечение гласных, зияние): «a appointment» = два гласных подряд [ə-ə], язык спотыкается. n работает как мостик (≈ немецкое «Wie geht's?» вместо «Wie geht es?» – ради удобства речи). В немецком ein/eine меняется по роду и падежу, в английском a/an – только по звуку.",
+        "ВАЖНО: РЕШАЕТ СЛЕДУЮЩЕЕ СЛОВО, А НЕ СУЩЕСТВИТЕЛЬНОЕ. Если перед существительным стоит прилагательное (das Adjektiv), артикль смотрит на него: an appointment, но a new appointment; a car, но an old car; an hour, но a whole hour.",
         "АНГЛИЙСКИЙ БЕЗ ПАДЕЖЕЙ. В английском у артикля нет падежей и рода: an appointment в любой роли (подлежащее или дополнение). Роль слова показывает только порядок слов (см. «die Fälle im Vergleich»)."
       ],
       tabelle: {
@@ -1554,16 +1556,19 @@ window.GRAMMATIK = {
           ["an hour", "[aʊ] – der Vokal (h stumm)", "eine Stunde"],
           ["a university", "[j] – der Konsonant", "eine Universität"],
           ["an umbrella", "[ʌ] – der Vokal", "ein Regenschirm"],
-          ["one appointment", "das Zahlwort – genau eins", "ein (einziger) Termin"]
+          ["one appointment", "das Zahlwort – genau eins", "ein (einziger) Termin"],
+          ["a new appointment", "[n] – das Adjektiv entscheidet", "ein neuer Termin"],
+          ["an old car", "[əʊ] – das Adjektiv entscheidet", "ein altes Auto"]
         ]
       },
       beispiele: [
         { en: "I have an appointment.", de: "Ich habe einen Termin.", ru: "У меня назначена встреча.", hinweis: "an – перед гласным звуком · einen – der Akkusativ (der Termin)" },
         { en: "I have a question.", de: "Ich habe eine Frage.", ru: "У меня вопрос.", hinweis: "a – перед согласным · die Frage → eine (не меняется)" },
         { en: "I'll be there in an hour.", de: "Ich bin in einer Stunde da.", ru: "Я буду через час.", hinweis: "h не читается → an" },
+        { en: "I have a new appointment.", de: "Ich habe einen neuen Termin.", ru: "У меня новая запись.", hinweis: "new начинается с согласного → a" },
         { en: "I have one appointment today, not two.", de: "Ich habe heute nur einen Termin, nicht zwei.", ru: "Сегодня у меня одна встреча, а не две.", hinweis: "one – количество" }
       ],
-      merke: "a / an = ein (ohne Kasus): an vor Vokal-LAUT (an appointment, an hour), a vor Konsonant-LAUT (a car, a university). one = das Zahlwort. Deutsch: Ich habe einen Termin – der Akkusativ, maskulin → einen."
+      merke: "a / an = ein (ohne Kasus): an vor Vokal-LAUT (an appointment, an hour), a vor Konsonant-LAUT (a car, a university). Es zählt der Laut des NÄCHSTEN Wortes (a new appointment, an old car). one = das Zahlwort. Deutsch: Ich habe einen Termin – der Akkusativ, maskulin → einen."
     },
     {
       // 2026-11-25: mit Claude – Frage: родительный = Genitiv? творительный/предложный = Genitiv? Wie finde ich den Fall?
