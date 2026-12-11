@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>die Datensicherung – den Lernstand übertragen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <!-- 2026-12-11: Umzug GitHub Pages → Cloudflare Pages (quantura.pages.dev).
+         Der Lernstand (Karteikarten-Boxen, Lernbilanz, Glossar, Einstellungen …)
+         liegt im Browser (localStorage) und gehört zur jeweiligen Adresse.
+         Diese Seite speichert ALLES in eine Datei und lädt es auf der neuen Adresse wieder.
+         RU: перенос прогресса со старого адреса на новый – сохранить в файл / загрузить из файла. -->
+    <script src="/core/js/etagen_daten.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .ds { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; box-sizing: border-box; }
+      .ds h1 { margin: 0 0 6px; }
+      .ds .unter { margin: 0 0 18px; color: #5b6475; }
+      .ds-karte { background: #fff; border: 1px solid #d9dee7; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+      .ds-karte h2 { margin: 0 0 8px; font-size: 20px; }
+      .ds-karte p { margin: 6px 0; line-height: 1.55; }
+      .ds-knopf { display: inline-block; font-size: 18px; padding: 12px 20px; border-radius: 12px; border: 0;
+                  background: #4b3fb5; color: #fff; cursor: pointer; margin-top: 8px; }
+      .ds-knopf.zwei { background: #15803d; }
+      .ds-meldung { margin-top: 10px; font-weight: 600; }
+      .ok { color: #15803d; } .fehler { color: #b91c1c; }
+      .ds-adresse { font-family: monospace; background: #eef1f6; padding: 2px 6px; border-radius: 6px; }
+      [data-theme="dark"] .ds-karte { background: #1f2430; border-color: #374151; }
+    </style>
+  </head>
+  <body>
+    <main class="ds">
+      <h1>💾 die Datensicherung</h1>
+      <p class="unter">den Lernstand von einer Adresse zur anderen übertragen (z. B. von github.io zu pages.dev)</p>
+
+      <div class="ds-karte">
+        <p>Sie sind gerade auf: <span class="ds-adresse" id="hier"></span></p>
+        <p>Gespeicherte Einträge auf dieser Adresse: <b id="anzahl">0</b></p>
+      </div>
+
+      <div class="ds-karte">
+        <h2>① den Lernstand speichern</h2>
+        <p>Auf der <b>alten</b> Adresse drücken. Es entsteht eine Datei
+           <span class="ds-adresse">quantura-lernstand-….json</span> im Ordner „Downloads“
+           (am iPhone: in der App „Dateien“).</p>
+        <button class="ds-knopf" id="speichern">💾 den Lernstand speichern</button>
+        <div class="ds-meldung" id="m1"></div>
+      </div>
+
+      <div class="ds-karte">
+        <h2>② den Lernstand laden</h2>
+        <p>Auf der <b>neuen</b> Adresse drücken und die gespeicherte Datei auswählen.
+           Vorhandene Einträge mit gleichem Namen werden überschrieben.</p>
+        <button class="ds-knopf zwei" id="laden">📂 den Lernstand laden</button>
+        <input type="file" id="datei" accept=".json,application/json" hidden />
+        <div class="ds-meldung" id="m2"></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        $("hier").textContent = location.host;
+        function zaehlen() { try { $("anzahl").textContent = localStorage.length; } catch (e) { $("anzahl").textContent = "?"; } }
+        zaehlen();
+
+        $("speichern").onclick = function () {
+          try {
+            var daten = {};
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              daten[k] = localStorage.getItem(k);
+            }
+            var paket = { quantura: 1, von: location.host, datum: new Date().toISOString(), daten: daten };
+            var blob = new Blob([JSON.stringify(paket)], { type: "application/json" });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "quantura-lernstand-" + location.host.replace(/[^a-z0-9]+/gi, "-") + "-" +
+                         new Date().toISOString().slice(0, 10) + ".json";
+            document.body.appendChild(a); a.click(); a.remove();
+            $("m1").className = "ds-meldung ok";
+            $("m1").textContent = "✓ gespeichert: " + Object.keys(daten).length + " Einträge.";
+          } catch (e) {
+            $("m1").className = "ds-meldung fehler";
+            $("m1").textContent = "✗ Fehler beim Speichern: " + e.message;
+          }
+        };
+
+        $("laden").onclick = function () { $("datei").click(); };
+        $("datei").onchange = function () {
+          var f = this.files && this.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            try {
+              var paket = JSON.parse(r.result);
+              if (!paket || paket.quantura !== 1 || typeof paket.daten !== "object") throw new Error("keine Quantura-Datei");
+              var n = 0;
+              Object.keys(paket.daten).forEach(function (k) { localStorage.setItem(k, paket.daten[k]); n++; });
+              zaehlen();
+              $("m2").className = "ds-meldung ok";
+              $("m2").textContent = "✓ geladen: " + n + " Einträge (von " + paket.von + ", " +
+                                    String(paket.datum).slice(0, 10) + "). Fertig!";
+            } catch (e) {
+              $("m2").className = "ds-meldung fehler";
+              $("m2").textContent = "✗ Fehler beim Laden: " + e.message;
+            }
+          };
+          r.readAsText(f);
+        };
+      })();
+    </script>
+  </body>
+</html>
