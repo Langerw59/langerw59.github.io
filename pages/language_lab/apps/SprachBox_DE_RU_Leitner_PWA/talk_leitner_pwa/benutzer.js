@@ -29,6 +29,8 @@
   const rawGet = proto.getItem;
   const rawSet = proto.setItem;
   const rawRemove = proto.removeItem;
+  // 2026-12-11: unveränderte Original-Funktionen für das Benutzerkonto (core/js/konto.js)
+  if (!window.__Q_RAW_STORAGE__) window.__Q_RAW_STORAGE__ = { get: rawGet, set: rawSet, remove: rawRemove };
 
   function readProfiles() {
     try {

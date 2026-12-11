@@ -72,6 +72,16 @@
     document.head.appendChild(link);
   })();
 
+  // DE: das Benutzerkonto (2026-12-11) – 👤 oben, Lernstand pro Benutzer auf allen Geräten
+  // RU: вход пользователя и синхронизация прогресса
+  (function ensureKonto() {
+    const src = "/core/js/konto.js";
+    if (window.__Q_KONTO__ || document.querySelector(`script[src="${src}"]`)) return;
+    const s = document.createElement("script");
+    s.src = src;
+    document.head.appendChild(s);
+  })();
+
   // DE: Farbwächter (2026-11-05) – passt fremde feste Farben an Hell/Dunkel an,
   //     damit alle Seiten gleich aussehen und alles lesbar bleibt.
   // RU: «страж цвета» – одинаковый светлый/тёмный фон на всех страницах.

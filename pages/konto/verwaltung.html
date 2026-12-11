@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>die Verwaltung – die Benutzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <!-- 2026-12-11: nur für den Verwalter: Einladungscode, Benutzerliste, PIN zurücksetzen, löschen.
+         RU: только для администратора: код приглашения, список, сброс PIN. -->
+    <script src="/core/js/etagen_daten.js"></script>
+    <script src="/core/js/konto.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .vw { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; box-sizing: border-box; }
+      .vw h1 { margin: 0 0 6px; }
+      .vw-karte { background: #fff; border: 1px solid #d9dee7; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+      .vw-karte h2 { margin: 0 0 10px; font-size: 20px; }
+      .vw input { font-size: 18px; padding: 8px 10px; border: 1px solid #cfd6e2; border-radius: 9px; }
+      .vw button { font-size: 16px; padding: 8px 14px; border-radius: 10px; border: 0; background: #4b3fb5; color: #fff; cursor: pointer; }
+      .vw button.rot { background: #b91c1c; }
+      .vw button.grau { background: #6b7280; }
+      .vw table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .vw th, .vw td { padding: 8px 6px; border-bottom: 1px solid #e3e7ee; text-align: left; vertical-align: middle; }
+      .vw-meldung { margin-top: 8px; font-weight: 600; min-height: 1.2em; }
+      .ok { color: #15803d; } .fehler { color: #b91c1c; }
+      .code-gross { font-size: 26px; font-family: monospace; font-weight: 700; letter-spacing: 2px; }
+      [data-theme="dark"] .vw-karte { background: #1f2430; border-color: #374151; }
+    </style>
+  </head>
+  <body>
+    <main class="vw">
+      <h1>🔑 die Verwaltung</h1>
+      <p id="kein" class="fehler" hidden>Diese Seite ist nur für den Verwalter. <a href="/pages/konto/index.html">➜ zur Anmeldung</a></p>
+
+      <div id="inhalt" hidden>
+        <div class="vw-karte">
+          <h2>der Einladungscode</h2>
+          <p>Wer diesen Code kennt, kann sich selbst registrieren (Name + eigene PIN).
+             Ohne Code ist die Registrierung geschlossen.</p>
+          <p>Jetzt: <span class="code-gross" id="codeJetzt">–</span></p>
+          <input id="codeNeu" type="text" maxlength="40" placeholder="neuer Code, z. B. Q-Familie-2026" />
+          <button id="codeSpeichern">💾 speichern</button>
+          <button id="codeZu" class="grau">🔒 Registrierung schließen</button>
+          <div class="vw-meldung" id="mCode"></div>
+          <p><small>Tipp: den Code in Bitwarden speichern. Wenn er „ausgeplaudert“ wurde, einfach einen neuen festlegen –
+             wer schon registriert ist, kann sich weiter anmelden.</small></p>
+        </div>
+
+        <div class="vw-karte">
+          <h2>die Benutzer</h2>
+          <table>
+            <thead><tr><th>der Name</th><th>seit</th><th>zuletzt</th><th></th></tr></thead>
+            <tbody id="liste"></tbody>
+          </table>
+          <div class="vw-meldung" id="mListe"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const K = window.__Q_KONTO__;
+        const $ = (id) => document.getElementById(id);
+        const meld = (id, t, gut) => { $(id).className = "vw-meldung " + (gut ? "ok" : "fehler"); $(id).textContent = t; };
+        const datum = (ms) => ms ? new Date(ms).toLocaleDateString("de-DE") : "–";
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+        async function laden() {
+          const j = await K.api("admin/uebersicht");
+          if (!j.ok) { $("kein").hidden = false; $("inhalt").hidden = true; return; }
+          $("inhalt").hidden = false;
+          $("codeJetzt").textContent = j.code || "– (geschlossen)";
+          $("liste").innerHTML = j.benutzer.map((b) => `
+            <tr>
+              <td><b>${esc(b.name)}</b>${b.verwalter ? " 🔑" : ""}${b.gesperrt_bis > Date.now() ? " ⛔ gesperrt" : ""}</td>
+              <td>${datum(b.seit)}</td>
+              <td>${datum(b.zuletzt)}</td>
+              <td>
+                <button data-pin="${b.id}" data-name="${esc(b.name)}">🔢 neue PIN</button>
+                ${b.verwalter ? "" : `<button class="rot" data-weg="${b.id}" data-name="${esc(b.name)}">🗑 löschen</button>`}
+              </td>
+            </tr>`).join("");
+        }
+
+        $("codeSpeichern").onclick = async () => {
+          const c = $("codeNeu").value.trim();
+          if (c.length < 4) { meld("mCode", "✗ mindestens 4 Zeichen", false); return; }
+          const j = await K.api("admin/code", { code: c });
+          if (j.ok) { meld("mCode", "✓ gespeichert", true); $("codeNeu").value = ""; laden(); }
+          else meld("mCode", "✗ " + j.fehler, false);
+        };
+        $("codeZu").onclick = async () => {
+          const j = await K.api("admin/code", { code: "" });
+          if (j.ok) { meld("mCode", "✓ Registrierung geschlossen", true); laden(); }
+        };
+
+        $("liste").onclick = async (ev) => {
+          const b = ev.target.closest("button");
+          if (!b) return;
+          if (b.dataset.pin) {
+            const pin = prompt("Neue PIN für " + b.dataset.name + " (4 bis 8 Ziffern):");
+            if (!pin) return;
+            const j = await K.api("admin/pin", { id: Number(b.dataset.pin), pin: pin.trim() });
+            meld("mListe", j.ok ? "✓ neue PIN für " + b.dataset.name + " gespeichert" : "✗ " + j.fehler, j.ok);
+          }
+          if (b.dataset.weg) {
+            if (!confirm(b.dataset.name + " und den ganzen Lernstand endgültig löschen?")) return;
+            const j = await K.api("admin/loeschen", { id: Number(b.dataset.weg) });
+            meld("mListe", j.ok ? "✓ gelöscht" : "✗ " + j.fehler, j.ok);
+            laden();
+          }
+        };
+
+        laden();
+      })();
+    </script>
+  </body>
+</html>

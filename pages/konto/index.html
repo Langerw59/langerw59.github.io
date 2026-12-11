@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>das Benutzerkonto – die Anmeldung</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <!-- 2026-12-11: die Anmeldung (Name + PIN), die Registrierung (mit Einladungscode).
+         RU: вход и регистрация; прогресс каждого хранится в базе и виден на всех устройствах. -->
+    <script src="/core/js/etagen_daten.js"></script>
+    <script src="/core/js/konto.js"></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .ko { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; box-sizing: border-box; }
+      .ko h1 { margin: 0 0 6px; }
+      .ko .unter { margin: 0 0 18px; color: #5b6475; }
+      .ko-karte { background: #fff; border: 1px solid #d9dee7; border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+      .ko-karte h2 { margin: 0 0 10px; font-size: 20px; }
+      .ko label { display: block; margin: 10px 0 4px; font-weight: 600; }
+      .ko input { width: 100%; box-sizing: border-box; font-size: 20px; padding: 10px 12px; border: 1px solid #cfd6e2; border-radius: 10px; }
+      .ko input.pin { letter-spacing: 6px; }
+      .ko-knopf { display: inline-block; font-size: 18px; padding: 12px 20px; border-radius: 12px; border: 0;
+                  background: #4b3fb5; color: #fff; cursor: pointer; margin-top: 14px; text-decoration: none; }
+      .ko-knopf.grau { background: #6b7280; }
+      .ko-knopf.gruen { background: #15803d; }
+      .ko-meldung { margin-top: 10px; font-weight: 600; min-height: 1.2em; }
+      .ok { color: #15803d; } .fehler { color: #b91c1c; }
+      .ko-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+      .ko-tabs button { flex: 1; font-size: 16px; padding: 10px; border-radius: 10px; border: 1px solid #cfd6e2; background: #f3f5f9; cursor: pointer; }
+      .ko-tabs button.an { background: #4b3fb5; color: #fff; border-color: #4b3fb5; }
+      .ko small.hinweis { color: #5b6475; display: block; margin-top: 4px; }
+      [data-theme="dark"] .ko-karte { background: #1f2430; border-color: #374151; }
+      [data-theme="dark"] .ko-tabs button:not(.an) { background: #2a3140; color: #e5e7eb; border-color: #374151; }
+    </style>
+  </head>
+  <body>
+    <main class="ko">
+      <h1>👤 das Benutzerkonto</h1>
+      <p class="unter">Jeder hat seinen eigenen Lernstand – auf jedem Gerät.</p>
+
+      <!-- noch keine Datenbank -->
+      <div class="ko-karte" id="keineDb" hidden>
+        <h2>⏳ noch nicht eingerichtet</h2>
+        <p>Die Datenbank für die Benutzerkonten ist noch nicht eingerichtet. Bis dahin funktioniert alles wie bisher –
+           der Lernstand bleibt auf diesem Gerät.</p>
+      </div>
+
+      <!-- angemeldet -->
+      <div class="ko-karte" id="istAn" hidden>
+        <h2>Angemeldet als <span id="anName"></span></h2>
+        <p>Der Lernstand wird automatisch gespeichert und ist auf allen Geräten gleich.</p>
+        <a class="ko-knopf gruen" href="/index.html">➜ zur Startseite</a>
+        <a class="ko-knopf" id="adminLink" href="/pages/konto/verwaltung.html" hidden>🔑 die Verwaltung</a>
+        <br />
+        <button class="ko-knopf grau" id="abmelden">🚪 abmelden</button>
+        <small class="hinweis">Abmelden, wenn jemand anderes dieses Gerät benutzen will.
+          Danach ist das Gerät leer, der Lernstand bleibt in der Datenbank.</small>
+        <div class="ko-meldung" id="mAb"></div>
+      </div>
+
+      <!-- nicht angemeldet -->
+      <div class="ko-karte" id="istAus" hidden>
+        <div class="ko-tabs">
+          <button type="button" id="tabAn" class="an">die Anmeldung</button>
+          <button type="button" id="tabReg">neu registrieren</button>
+        </div>
+
+        <form id="formAn" autocomplete="off">
+          <label for="anN">der Name</label>
+          <input id="anN" type="text" maxlength="30" autocapitalize="words" required />
+          <label for="anP">die PIN</label>
+          <input id="anP" class="pin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" required />
+          <button class="ko-knopf" type="submit">➜ anmelden</button>
+          <div class="ko-meldung" id="mAn"></div>
+        </form>
+
+        <form id="formReg" autocomplete="off" hidden>
+          <p id="ersterHinweis" hidden><b>Sie sind der erste Benutzer</b> und werden der Verwalter
+             (Sie legen danach den Einladungscode für die Familie fest).</p>
+          <label for="regN">der Name</label>
+          <input id="regN" type="text" maxlength="30" autocapitalize="words" required />
+          <label for="regP">die PIN <small>(4 bis 8 Ziffern – gut merken!)</small></label>
+          <input id="regP" class="pin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" required />
+          <label for="regP2">die PIN noch einmal</label>
+          <input id="regP2" class="pin" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" required />
+          <div id="codeFeld">
+            <label for="regC">der Einladungscode</label>
+            <input id="regC" type="text" maxlength="40" autocapitalize="off" />
+            <small class="hinweis">Den Code bekommt man vom Verwalter.</small>
+          </div>
+          <button class="ko-knopf" type="submit">➕ registrieren</button>
+          <div class="ko-meldung" id="mReg"></div>
+        </form>
+      </div>
+
+      <!-- Frage: Daten dieses Geräts übernehmen? -->
+      <div class="ko-karte" id="frageUebernehmen" hidden>
+        <h2>Auf diesem Gerät gibt es schon Lerndaten</h2>
+        <p>Hier sind <b id="lokalAnzahl"></b> Einträge gespeichert (z. B. Karteikarten-Boxen).
+           Gehören sie <b id="frageName"></b>?</p>
+        <button class="ko-knopf gruen" id="jaUeber">✓ ja, übernehmen</button>
+        <button class="ko-knopf grau" id="neinLeer">✗ nein, leer anfangen</button>
+        <div class="ko-meldung" id="mFrage"></div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const K = window.__Q_KONTO__;
+        const $ = (id) => document.getElementById(id);
+        const zeige = (id, an) => { $(id).hidden = !an; };
+        const meld = (id, text, gut) => { $(id).className = "ko-meldung " + (gut ? "ok" : "fehler"); $(id).textContent = text; };
+
+        async function aufbauen() {
+          const st = await K.datenbank();
+          if (!st || !st.datenbank) { zeige("keineDb", true); return; }
+          if (K.angemeldet()) {
+            const ich = await K.api("ich");
+            if (ich.angemeldet) {
+              $("anName").textContent = ich.name;
+              zeige("adminLink", !!ich.verwalter);
+              zeige("istAn", true);
+              return;
+            }
+          }
+          zeige("istAus", true);
+          if (st.ersterBenutzer) {
+            reiter(false);
+            zeige("ersterHinweis", true);
+            zeige("codeFeld", false);
+          }
+        }
+        function reiter(anmelden) {
+          $("tabAn").classList.toggle("an", anmelden);
+          $("tabReg").classList.toggle("an", !anmelden);
+          zeige("formAn", anmelden);
+          zeige("formReg", !anmelden);
+        }
+        $("tabAn").onclick = () => reiter(true);
+        $("tabReg").onclick = () => reiter(false);
+
+        // nach erfolgreicher Anmeldung: evtl. fragen, ob die Gerätedaten dazugehören
+        async function weiter(name) {
+          const d = await K.api("daten?seit=0");
+          const lokal = K.lokaleDatenAnzahl();
+          if (d.ok && d.anzahl === 0 && lokal > 0) {
+            zeige("istAus", false);
+            $("lokalAnzahl").textContent = lokal;
+            $("frageName").textContent = name;
+            zeige("frageUebernehmen", true);
+            $("jaUeber").onclick = () => fertig(name, true);
+            $("neinLeer").onclick = () => fertig(name, false);
+            return;
+          }
+          await fertig(name, false);
+        }
+        async function fertig(name, uebernehmen) {
+          try {
+            await K.nachAnmeldung(name, uebernehmen);
+            location.href = "/index.html";
+          } catch (e) {
+            meld("mFrage", "✗ " + e.message, false);
+            meld("mAn", "✗ " + e.message, false);
+          }
+        }
+
+        $("formAn").onsubmit = async (ev) => {
+          ev.preventDefault();
+          meld("mAn", "…", true);
+          const name = $("anN").value.trim(), pin = $("anP").value.trim();
+          const j = await K.api("anmelden", { name, pin });
+          if (!j.ok) { meld("mAn", "✗ " + (j.fehler || "Fehler"), false); return; }
+          await weiter(j.name);
+        };
+
+        $("formReg").onsubmit = async (ev) => {
+          ev.preventDefault();
+          const name = $("regN").value.trim(), pin = $("regP").value.trim();
+          if (pin !== $("regP2").value.trim()) { meld("mReg", "✗ Die beiden PINs sind nicht gleich.", false); return; }
+          meld("mReg", "…", true);
+          const j = await K.api("registrieren", { name, pin, code: $("regC").value.trim() });
+          if (!j.ok) { meld("mReg", "✗ " + (j.fehler || "Fehler"), false); return; }
+          if (j.verwalter) {
+            // der erste Benutzer: Daten dieses Geräts übernehmen, dann zur Verwaltung (Einladungscode festlegen)
+            try { await K.nachAnmeldung(j.name, true); } catch (_) {}
+            location.href = "/pages/konto/verwaltung.html";
+            return;
+          }
+          await weiter(j.name);
+        };
+
+        $("abmelden").onclick = async () => {
+          meld("mAb", "…", true);
+          await K.abmelden();
+          location.href = "/index.html";
+        };
+
+        aufbauen();
+      })();
+    </script>
+  </body>
+</html>

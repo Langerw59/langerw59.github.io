@@ -24,6 +24,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // 2026-12-11: das Benutzerkonto (/api/…) nie aus dem Cache
+  try { if (new URL(event.request.url).pathname.startsWith("/api/")) return; } catch (_) {}
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   const isIndex =

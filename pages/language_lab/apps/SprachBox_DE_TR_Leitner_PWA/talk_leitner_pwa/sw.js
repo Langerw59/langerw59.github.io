@@ -36,6 +36,8 @@ self.addEventListener("message", (event) => {
 
 // Cache-first for same-origin, runtime cache for JSON
 self.addEventListener("fetch", (event) => {
+  // 2026-12-11: das Benutzerkonto (/api/…) nie aus dem Cache
+  try { if (new URL(event.request.url).pathname.startsWith("/api/")) return; } catch (_) {}
   const req = event.request;
   const url = new URL(req.url);
 
