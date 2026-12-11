@@ -58,6 +58,7 @@
     "/pages/language_lab/stundenplan": "Stundenplan Lernbilanz Lernzeit Statistik Plan",
     "/pages/spielzimmer": "Spiele spielen Spielzimmer Quiz",
     "/etagen.html": "Übersicht alles Plan Etagenplan",
+    "/pages/sicherung.html": "Datensicherung Sicherung Lernstand speichern laden Backup Umzug",
     "/pages/language_lab/apps/tools/auto-kauf-assistent": "Auto Autokauf Checkliste Gebrauchtwagen",
     "https://claude.ai/artifact/316pXHXSPa2jNCCFBJ32mA": "Auto Kosten Vergleich",
     "https://claude.ai/artifact/KvNP4xakr67qjxerUz2nai": "Auto Kredit Rabatt Zinsen",

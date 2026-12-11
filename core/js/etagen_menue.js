@@ -276,7 +276,7 @@
         S.map((x) => link([x[0] + " " + x[1], x[4], "", "", x[6] ? "neu" : ""])).join("") + link(["➜ das Spielzimmer", "/pages/spielzimmer.html"]),
         spHier, "sl__etg") + `</div>`;
     }
-    html += `<div class="sl__fuss">${link(["der Etagenplan – alles auf einer Seite", "/etagen.html"])}</div>`;
+    html += `<div class="sl__fuss">${link(["der Etagenplan – alles auf einer Seite", "/etagen.html"])}<br>${link(["💾 die Datensicherung", "/pages/sicherung.html"])}</div>`;
 
     const leiste = document.createElement("aside");
     leiste.className = "sl";
