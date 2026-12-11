@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Der Tierkreis – die Sternbilder des Zodiaks – Astronomie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-11: Astronomie, Etage 1 – der Tierkreis: 12 (13) Sternbilder, Namen DE/LA/RU/EN, Daten, Herkunft, Geburtstags-Rechner – mit Claude -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <link rel="stylesheet" href="astro.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> › <a href="index.html">die Astronomie</a> › der Tierkreis</p>
+        <h1>♈ Der Tierkreis – die 12 (13!) Sternbilder</h1>
+        <p class="hint-text">Зодиак: созвездия, через которые за год «проходит» Солнце. Названия на четырёх языках, даты и откуда пришли имена.</p>
+
+        <div class="et-box">
+          <h3>Was ist der Tierkreis? / Что такое зодиак?</h3>
+          <p>Die Erde läuft in einem Jahr um die Sonne. Von uns aus gesehen wandert die Sonne deshalb vor den Sternen entlang einer Linie –
+            <b>die Ekliptik</b>. Die Sternbilder an dieser Linie heißen <b>der Tierkreis</b>.
+            <span class="ru">Земля за год обходит Солнце, поэтому нам кажется, что Солнце движется на фоне созвездий. Эти созвездия – зодиак.</span></p>
+          <p><b>der Zodiak</b> ← griechisch <i>zōdiakòs kýklos</i> „der Kreis der Tierchen“ (<i>zōdion</i> „das Tierchen“, wie <b>der Zoo</b>).
+            Das deutsche <b>der Tierkreis</b> ist eine <b>Lehnübersetzung</b> (калька) davon. Fast alle Zeichen sind Tiere oder Menschen –
+            nur die <b>Waage</b> ist ein Ding.</p>
+        </div>
+
+        <!-- ===== Geburtstags-Rechner ===== -->
+        <div class="astro-rechner">
+          <h3 style="margin-top:0">🎂 Wo stand die Sonne an deinem Geburtstag?</h3>
+          <p class="ru">Выберите день рождения – и узнайте свой знак по гороскопу и где Солнце было НА САМОМ ДЕЛЕ. Часто это разные созвездия!</p>
+          <select id="tag" aria-label="der Tag"></select>
+          <select id="monat" aria-label="der Monat"></select>
+          <button type="button" id="los">Zeigen ✨</button>
+          <div class="astro-ergebnis" id="ergebnis"></div>
+        </div>
+
+        <h2>Die Sternbilder des Tierkreises</h2>
+        <p class="ru">«Солнце там» – когда Солнце на самом деле стоит в созвездии (по границам, принятым астрономами в 1930 году). «Знак гороскопа» – даты астрологии, придуманные около 2000 лет назад. Даты примерные (± 1 день).</p>
+        <div class="astro-scroll">
+        <table class="astro-tab" id="tabelle">
+          <tr><th></th><th>Deutsch</th><th>Latein</th><th>Русский</th><th>English</th><th>die Sonne dort<br><span class="klein">(Astronomie)</span></th><th>das Sternzeichen<br><span class="klein">(Horoskop)</span></th><th>woher der Name</th></tr>
+        </table>
+        </div>
+
+        <div class="et-box">
+          <h3>Warum stimmen die Daten nicht? – die Präzession</h3>
+          <p>Die Erdachse dreht sich langsam wie ein <b>Kreisel</b> (der Kreisel = юла) – ein ganzer Kreis dauert etwa <b>26 000 Jahre</b>.
+            Das heißt <b>die Präzession</b> (lat. <i>praecedere</i> „vorangehen“). Entdeckt hat sie der Grieche <b>Hipparchos</b> um 130 v. Chr.</p>
+          <p class="ru">Земная ось медленно «качается», как юла. Поэтому за 2000 лет даты сдвинулись почти на месяц: кто «по гороскопу» Овен, у того Солнце на самом деле стояло в Рыбах. Гороскопы этого не учитывают – астрономы учитывают.</p>
+          <p><b>Und das 13. Sternbild?</b> Die Sonne läuft Ende November auch durch <b>den Schlangenträger</b> (Ophiuchus) –
+            im Horoskop gibt es ihn nicht, weil man 12 gleiche Teile wollte (12 Monate).
+            <span class="ru">Змееносец – 13-е созвездие на пути Солнца, но в гороскопе его нет.</span></p>
+        </div>
+
+        <h2>🧭 Zum Ansehen / Посмотреть</h2>
+        <ul class="et-list">
+          <li><a href="https://de.wikipedia.org/wiki/Tierkreis" target="_blank" rel="noopener">📖 Wikipedia – der Tierkreis</a></li>
+          <li><a href="https://de.wikipedia.org/wiki/Pr%C3%A4zession" target="_blank" rel="noopener">📖 Wikipedia – die Präzession</a> <span class="tag">с анимацией оси-юлы</span></li>
+          <li><a href="https://stellarium-web.org/" target="_blank" rel="noopener">🌐 Stellarium Web</a> <span class="tag">найти созвездие: значок лупы, ввести «Taurus», «Gemini» …</span></li>
+          <li><a href="/pages/language_lab/wortdetektiv/index.html" target="_blank" rel="noopener">📜 die Etymologie – Wortgeschichte</a> <span class="tag">ещё больше историй слов</span></li>
+        </ul>
+
+        <div class="et-nav"><a href="himmel-willich.html">← der Himmel über Willich</a><a href="teleskop.html">das Teleskop →</a></div>
+      </div>
+    </main>
+
+    <script>
+    // 2026-12-11: Tabelle und Geburtstags-Rechner / таблица и калькулятор дня рождения
+    // ab: [Monat, Tag] – ab diesem Tag steht die Sonne dort (Astronomie, IAU-Grenzen, ca.)
+    // zz: [Monat, Tag] – ab diesem Tag gilt das Sternzeichen (Horoskop, ca.); null = kein Sternzeichen
+    const TK = [
+      { s:"♈", de:"der Widder",   la:"Aries",       ru:"Овен",      en:"Aries",       ab:[4,18],  zz:[3,21],  her:"der Widder mit dem goldenen Fell – das Goldene Vlies der Argonauten-Sage" },
+      { s:"♉", de:"der Stier",    la:"Taurus",      ru:"Телец",     en:"Taurus",      ab:[5,13],  zz:[4,21],  her:"Zeus als Stier entführt Europa. Das rote Auge: Aldebaran (arabisch „der Folgende“ – er folgt den Plejaden)" },
+      { s:"♊", de:"die Zwillinge",la:"Gemini",      ru:"Близнецы",  en:"Gemini",      ab:[6,21],  zz:[5,21],  her:"die Zwillingsbrüder Kastor und Pollux; zwei helle Sterne tragen ihre Namen" },
+      { s:"♋", de:"der Krebs",    la:"Cancer",      ru:"Рак",       en:"Cancer",      ab:[7,20],  zz:[6,22],  her:"der Krebs, den Herakles zertrat. Auch die Krankheit „der Krebs“ hat den Namen vom Tier: der griechische Arzt Hippokrates verglich die Adern eines Tumors mit Krebsbeinen" },
+      { s:"♌", de:"der Löwe",     la:"Leo",         ru:"Лев",       en:"Leo",         ab:[8,10],  zz:[7,23],  her:"der Nemeische Löwe des Herakles. Der hellste Stern: Regulus (lat. „der kleine König“)" },
+      { s:"♍", de:"die Jungfrau", la:"Virgo",       ru:"Дева",      en:"Virgo",       ab:[9,16],  zz:[8,23],  her:"die Göttin der Ernte mit der Ähre; der hellste Stern Spica heißt lat. „die Ähre“" },
+      { s:"♎", de:"die Waage",    la:"Libra",       ru:"Весы",      en:"Libra",       ab:[10,30], zz:[9,23],  her:"das einzige Ding im Tierkreis. Früher die „Scheren“ des Skorpions – die Sternnamen sagen es noch: Zuben-el-genubi = arabisch „die südliche Schere“" },
+      { s:"♏", de:"der Skorpion", la:"Scorpius",    ru:"Скорпион",  en:"Scorpius",    ab:[11,23], zz:[10,23], her:"der Skorpion, der den Jäger Orion tötete – deshalb stehen sie nie zugleich am Himmel. Der rote Antares = „Gegen-Ares“, der Rivale des Mars" },
+      { s:"⛎", de:"der Schlangenträger", la:"Ophiuchus", ru:"Змееносец", en:"Ophiuchus", ab:[11,29], zz:null, extra:true, her:"griech. óphis „die Schlange“ + échein „halten“: der Arzt Asklepios mit der Schlange – daher der Äskulapstab der Ärzte und Apotheken" },
+      { s:"♐", de:"der Schütze",  la:"Sagittarius", ru:"Стрелец",   en:"Sagittarius", ab:[12,17], zz:[11,22], her:"ein Kentaur (halb Mensch, halb Pferd) mit Pfeil und Bogen; lat. sagitta „der Pfeil“. In seiner Richtung liegt die Mitte unserer Milchstraße" },
+      { s:"♑", de:"der Steinbock",la:"Capricornus", ru:"Козерог",   en:"Capricorn",   ab:[1,20],  zz:[12,22], her:"lat. capra „die Ziege“ + cornu „das Horn“: der Ziegengehörnte, halb Ziege, halb Fisch" },
+      { s:"♒", de:"der Wassermann",la:"Aquarius",   ru:"Водолей",   en:"Aquarius",    ab:[2,16],  zz:[1,20],  her:"lat. aqua „das Wasser“ (wie das Aquarium): ein Mann, der Wasser aus einem Krug gießt" },
+      { s:"♓", de:"die Fische",   la:"Pisces",      ru:"Рыбы",      en:"Pisces",      ab:[3,11],  zz:[2,19],  her:"zwei Fische, mit einem Band verbunden – Aphrodite und Eros auf der Flucht. Hier steht heute der Frühlingspunkt" }
+    ];
+    const MON = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+    const fmt = (d) => d ? `ab ${d[1]}. ${MON[d[0]-1]}` : "— (keins)";
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+    // Tabelle
+    const tab = document.getElementById("tabelle");
+    TK.forEach((x) => {
+      const tr = document.createElement("tr");
+      if (x.extra) tr.className = "extra";
+      tr.innerHTML = `<td class="sym">${x.s}</td><td><b>${esc(x.de)}</b></td><td><i>${esc(x.la)}</i></td><td>${esc(x.ru)}</td><td>${esc(x.en)}</td>` +
+        `<td>${fmt(x.ab)}</td><td>${x.zz ? fmt(x.zz) : "<span class='klein'>nicht im Horoskop</span>"}</td><td class="klein">${esc(x.her)}</td>`;
+      tab.appendChild(tr);
+    });
+
+    // Rechner: das letzte Element, dessen Startdatum ≤ Geburtstag ist (über den Jahreswechsel)
+    const nr = (m, t) => m * 100 + t;
+    function finde(liste, feld, m, t) {
+      const l = liste.filter((x) => x[feld]).slice().sort((a, b) => nr(...a[feld]) - nr(...b[feld]));
+      let treffer = l[l.length - 1];           // Jahresanfang: gehört zum letzten vom Vorjahr
+      l.forEach((x) => { if (nr(...x[feld]) <= nr(m, t)) treffer = x; });
+      return treffer;
+    }
+    const selT = document.getElementById("tag"), selM = document.getElementById("monat");
+    for (let i = 1; i <= 31; i++) selT.add(new Option(i + ".", i));
+    MON.forEach((n, i) => selM.add(new Option(n, i + 1)));
+    const heute = new Date(); selT.value = heute.getDate(); selM.value = heute.getMonth() + 1;
+    document.getElementById("los").addEventListener("click", () => {
+      const m = +selM.value, t = +selT.value;
+      const astro = finde(TK, "ab", m, t), horo = finde(TK, "zz", m, t);
+      const gleich = astro === horo;
+      document.getElementById("ergebnis").innerHTML =
+        `Das Sternzeichen im Horoskop: <span class="gross">${horo.s} ${esc(horo.de)}</span><br>` +
+        `Die Sonne stand wirklich im Sternbild: <span class="gross">${astro.s} ${esc(astro.de)}</span><br>` +
+        (gleich ? "✅ Hier stimmt das Horoskop mit dem Himmel überein. <span class='ru'>Совпадает!</span>"
+          : `🤔 Nicht gleich! Das macht <b>die Präzession</b> – die Daten haben sich in 2000 Jahren verschoben. <span class='ru'>Не совпадает – из-за прецессии.</span>`) +
+        (astro.extra ? "<br>⛎ Du bist im <b>13. Sternbild</b> geboren – das kennt kein Horoskop!" : "") +
+        `<br><span class="klein">${esc(astro.de)} = ${esc(astro.ru)} · ${esc(astro.en)} · lat. ${esc(astro.la)}</span>`;
+    });
+    </script>
+  </body>
+</html>

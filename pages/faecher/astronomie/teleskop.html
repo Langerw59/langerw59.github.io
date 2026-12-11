@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Das Teleskop – die erste Beobachtung – Astronomie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-11: Astronomie, Etage 1 – das Teleskop vom Dachboden: Aufbau, Vergrößerung, erste Ziele – mit Claude -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <link rel="stylesheet" href="astro.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> › <a href="index.html">die Astronomie</a> › das Teleskop</p>
+        <h1>🔭 Das Teleskop – die erste Beobachtung</h1>
+        <p class="hint-text">Телескоп с чердака: из чего он состоит, как навести, почему «слишком сильное увеличение» мешает, и на что смотреть в первый вечер.</p>
+
+        <div class="astro-warnung">
+          <b>⚠️ Niemals in die Sonne schauen!</b> Auch nicht kurz, auch nicht mit dem kleinen Sucher. Das Teleskop sammelt das Licht –
+          das Auge wird sofort und für immer verletzt. Kinder nie allein mit dem Teleskop am Tag lassen.
+          <br><span class="ru">Никогда не наводить на Солнце – мгновенная и неизлечимая слепота. Детей днём с телескопом одних не оставлять.</span>
+        </div>
+
+        <h2>1. Die Teile / Из чего состоит</h2>
+        <table class="et-woerter">
+          <tr><td><b>das Objektiv</b> (die Linse) oder <b>der Hauptspiegel</b></td><td>объектив или главное зеркало – собирает свет</td></tr>
+          <tr><td><b>der Refraktor</b> = das Linsenteleskop</td><td>линзовый телескоп (длинная труба, смотрят сзади)</td></tr>
+          <tr><td><b>der Reflektor</b> = das Spiegelteleskop</td><td>зеркальный (толстая труба, смотрят сбоку у переднего конца)</td></tr>
+          <tr><td><b>das Okular</b> ← lat. <i>oculus</i> „das Auge“</td><td>окуляр – маленькая сменная «линза для глаза»</td></tr>
+          <tr><td><b>die Barlowlinse</b></td><td>линза Барлоу – удваивает увеличение (часто «слишком сильно»)</td></tr>
+          <tr><td><b>der Sucher</b></td><td>искатель – маленькая трубка сбоку для наведения</td></tr>
+          <tr><td><b>die Montierung</b>, <b>das Stativ</b></td><td>монтировка и тренога</td></tr>
+        </table>
+
+        <h2>2. Die Vergrößerung – ein bisschen Mathematik</h2>
+        <div class="et-formel">die Vergrößerung = Brennweite des Teleskops ÷ Brennweite des Okulars</div>
+        <p>Die Zahlen stehen auf dem Teleskop (z. B. <b>f = 900 mm</b>) und auf jedem Okular (z. B. <b>25 mm</b>, <b>10 mm</b>, <b>4 mm</b>).
+          <span class="ru">Фокусное расстояние написано на трубе и на каждом окуляре.</span></p>
+        <div class="astro-rechner">
+          <b>Rechner / калькулятор:</b><br>
+          Teleskop f = <select id="fT"></select> mm &nbsp; Okular f = <select id="fO"></select> mm &nbsp;
+          <label><input type="checkbox" id="barlow"> mit Barlowlinse ×2</label>
+          <div class="astro-ergebnis" id="vErg"></div>
+        </div>
+        <div class="et-box">
+          <h3>Warum „sehr stark“ nicht gut ist</h3>
+          <p>Mehr Vergrößerung = das Bild wird <b>größer, aber dunkler und unschärfer</b>, und jedes Zittern wird mitvergrößert.
+            Faustregel: <b>höchstens 2 × Öffnung in mm</b> (bei 70 mm Öffnung also etwa 140-fach).
+          <p class="ru">Поэтому всегда <b>начинать с самого слабого увеличения</b> (окуляр с самым БОЛЬШИМ числом, напр. 25 mm) – найти объект, поставить в центр, и только потом менять окуляр на более сильный.</p>
+        </div>
+
+        <h2>3. Der erste Abend – Schritt für Schritt</h2>
+        <ol>
+          <li><b>Am Tag üben:</b> auf einen <b>weit entfernten</b> Kirchturm oder Mast richten (nie zur Sonne!). Mit dem 25-mm-Okular scharf stellen.</li>
+          <li><b>Den Sucher justieren:</b> Der Turm ist in der Mitte des Teleskops → an den Schräubchen des Suchers drehen, bis er auch im Sucher in der Mitte ist.
+            <span class="ru">Самый важный шаг – без него ночью ничего не найти.</span></li>
+          <li><b>Abends 30 Minuten vorher</b> das Teleskop nach draußen stellen – es muss <b>auskühlen</b>, sonst flimmert das Bild.</li>
+          <li><b>Zuerst der Mond</b> – groß, hell, leicht zu finden. Am schönsten <b>nicht</b> bei Vollmond, sondern bei Halbmond: an der Licht-Schatten-Grenze
+            (<b>der Terminator</b>) sieht man die Krater plastisch.</li>
+          <li>Danach die Planeten und die Plejaden (siehe unten).</li>
+        </ol>
+
+        <h2>4. Die ersten Ziele / Первые цели</h2>
+        <div class="astro-ziel">
+          <div><b>🌓 der Mond</b><br>die Krater, die Berge, die „Meere“ (das Mare). <span class="ru">Кратеры у границы света и тени.</span></div>
+          <div><b>🪐 der Jupiter</b><br>wie ein heller Stern; im Teleskop eine kleine Scheibe mit <b>4 Monden</b> in einer Reihe – genau die hat <b>Galileo Galilei</b> 1610 entdeckt.
+            <span class="ru">Луны меняют положение от вечера к вечеру!</span></div>
+          <div><b>🪐 der Saturn</b><br>schon bei 50-facher Vergrößerung sieht man <b>die Ringe</b>. Für Kinder der „Wow-Moment“.</div>
+          <div><b>✨ die Plejaden</b><br>mit dem <b>schwächsten</b> Okular: statt 7 sieht man Dutzende Sterne.</div>
+        </div>
+        <p>Wo die Planeten gerade stehen, zeigt <a href="https://stellarium-web.org/" target="_blank" rel="noopener">Stellarium Web</a>
+          (Suche: „Jupiter“, „Saturn“). <span class="ru">Планеты всё время перемещаются – смотреть в Stellarium.</span></p>
+
+        <div class="et-box">
+          <h3>📷 Ihr Teleskop</h3>
+          <p class="ru">Напишите мне марку и модель (или сфотографируйте табличку на трубе и коробку с окулярами) – тогда сюда добавлю инструкцию именно к вашему телескопу и пересчитаю увеличения.</p>
+        </div>
+
+        <h2>🧭 Zum Ansehen</h2>
+        <ul class="et-list">
+          <li><a href="https://de.wikipedia.org/wiki/Teleskop" target="_blank" rel="noopener">📖 Wikipedia – das Teleskop</a></li>
+          <li><a href="https://www.youtube.com/results?search_query=Teleskop+Sucher+justieren+Anf%C3%A4nger" target="_blank" rel="noopener">▶️ YouTube – den Sucher justieren (Anfänger)</a></li>
+          <li><a href="https://www.youtube.com/results?search_query=Teleskop+erste+Beobachtung+Mond+Anf%C3%A4nger" target="_blank" rel="noopener">▶️ YouTube – die erste Beobachtung</a></li>
+        </ul>
+
+        <div class="et-nav"><a href="tierkreis.html">← der Tierkreis</a><a href="index.html">die Astronomie – Übersicht →</a></div>
+      </div>
+    </main>
+    <script>
+    // 2026-12-11: Vergrößerungs-Rechner / калькулятор увеличения
+    const fT = document.getElementById("fT"), fO = document.getElementById("fO"), bar = document.getElementById("barlow"), erg = document.getElementById("vErg");
+    [400, 500, 600, 700, 750, 800, 900, 1000, 1200, 1500].forEach((v) => fT.add(new Option(v, v)));
+    [32, 25, 20, 12.5, 10, 9, 6, 4].forEach((v) => fO.add(new Option(v, v)));
+    fT.value = 900; fO.value = 25;
+    function rechne() {
+      const v = Math.round((+fT.value / +fO.value) * (bar.checked ? 2 : 1));
+      const urteil = v <= 60 ? "👍 gut zum Suchen und für den ganzen Mond" : v <= 150 ? "👍 gut für Mondkrater, Jupiter, Saturn" : "⚠️ sehr stark – meist dunkel und unscharf";
+      erg.innerHTML = `die Vergrößerung: <span class="gross">${v}-fach</span><br>${urteil}`;
+    }
+    [fT, fO, bar].forEach((e) => e.addEventListener("change", rechne)); rechne();
+    </script>
+  </body>
+</html>

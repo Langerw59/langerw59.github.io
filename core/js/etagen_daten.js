@@ -90,6 +90,11 @@ window.Q_ETAGEN = [
     { t:"die Technik", r:[
       ["⚙️ die Technik – Übersicht","/pages/faecher/technik/index.html","wie Maschinen funktionieren"],
       ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer"]]},
+    { t:"die Astronomie", r:[
+      ["🔭 die Astronomie – Übersicht","/pages/faecher/astronomie/index.html","der Himmel für alle – Liebhaber-Astronomie","","neu"],
+      ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
+      ["♈ der Tierkreis","/pages/faecher/astronomie/tierkreis.html","12 (13) Sternbilder, 🎂 Geburtstags-Rechner"],
+      ["🔭 das Teleskop","/pages/faecher/astronomie/teleskop.html","die erste Beobachtung, die Vergrößerung"]]},
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
       ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],

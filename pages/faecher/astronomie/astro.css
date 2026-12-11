@@ -1,0 +1,18 @@
+/* 2026-12-11: die Astronomie – eigene Ergänzungen zu et.css */
+.ru { color: var(--text-muted); font-style: italic; }
+.astro-tab { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95em; }
+.astro-tab th, .astro-tab td { border-bottom: 1px solid var(--border-subtle); padding: 6px 8px; text-align: left; vertical-align: top; }
+.astro-tab th { background: var(--accent-soft); }
+.astro-tab td.sym { font-size: 1.5em; text-align: center; }
+.astro-tab tr.extra td { background: rgba(230, 162, 60, .12); }
+.astro-tab .klein { font-size: .85em; color: var(--text-muted); }
+.astro-scroll { overflow-x: auto; }
+.astro-rechner { border: 2px solid var(--accent); border-radius: 14px; padding: 14px 18px; margin: 14px 0; background: var(--bg-surface); }
+.astro-rechner select, .astro-rechner button { font-size: 1.05em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); margin: 4px 6px 4px 0; }
+.astro-rechner button { background: var(--accent); color: #fff; border: 0; cursor: pointer; font-weight: 700; }
+.astro-ergebnis { margin-top: 10px; font-size: 1.1em; line-height: 1.6; }
+.astro-ergebnis .gross { font-size: 1.5em; font-weight: 700; }
+.astro-warnung { border: 2px solid #d1242f; border-radius: 10px; padding: 10px 14px; margin: 12px 0; background: rgba(209, 36, 47, .07); }
+.astro-ziel { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+.astro-ziel div { border: 1px solid var(--border-subtle); border-radius: 10px; padding: 10px 12px; background: var(--bg-surface); }
+.astro-ziel b { font-size: 1.05em; }
