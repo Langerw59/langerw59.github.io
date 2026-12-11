@@ -7,6 +7,7 @@
 <!-- 2026-11-12: umbenannt in „Die Etymologie – Wortgeschichte“ (früher: der Wortdetektiv; Ordnername bleibt wortdetektiv)
      2026-12-09: Link zum Wissenschafts-Quiz (/pages/language_lab/wissenschafts-quiz/)
      2026-11-19: neue Gruppe „die Wortwurzeln“ (datenbanken/wortdetektiv/wurzeln.js)
+     2026-12-11: „die Wörter über Wörter“ – Lexikon der Fachbegriffe (datenbanken/wortdetektiv/sprachbegriffe.js)
      2026-11-04: Wortdetektiv – erstellt mit Claude
      DE: Geschichten der Wörter mit Karte, Wort-Spuren und „Mehr erfahren“-Links.
      RU: Истории слов: карта, «улики» (родственные слова), ссылки «узнать больше».
@@ -19,6 +20,7 @@
 <script src="../../../datenbanken/wortdetektiv/pflanzen.js" defer></script>  <!-- 2026-11-05: Pflanzen-Lexikon -->
 <script src="../../../datenbanken/wortdetektiv/werkstatt.js" defer></script>  <!-- 2026-11-05: Werkstatt-Lexikon (DE/IT/RU/EN) -->
 <script src="../../../datenbanken/wortdetektiv/wurzeln.js" defer></script>  <!-- 2026-11-19: die Wortwurzeln (Latein/Griechisch) -->
+<script src="../../../datenbanken/wortdetektiv/sprachbegriffe.js" defer></script>  <!-- 2026-12-11: Wörter über Wörter – die Fachbegriffe (die -onym-Familie …) -->
 <style>
   :root{--bg:#f4f1ea;--card:#fff;--ink:#1d2433;--muted:#5b6475;--line:#d9d3c5;--acc:#6b4fa3;--acc2:#b0742a;--ort:#2f6fb3}
   *{box-sizing:border-box}
@@ -158,7 +160,10 @@ document.addEventListener("DOMContentLoaded", function () {
       zweit: "it", bilder: true, laden: true },
     // 2026-11-19: die Wortwurzeln – lateinische und griechische Wurzeln
     wurzeln: { daten: window.WORTDETEKTIV_WURZELN || [], gruppen: window.WORTDETEKTIV_WURZELGRUPPEN || [], icon: "🌱", titel: "die Wortwurzeln",
-      lead: "Корни слов: латинский или греческий корень и его значение, немецкие слова с артиклем, английские, итальянские и русские слова-«мостики». Нажмите на слово – оно прозвучит на своём языке.", wort: "Wurzeln", typ: "wurzel" }
+      lead: "Корни слов: латинский или греческий корень и его значение, немецкие слова с артиклем, английские, итальянские и русские слова-«мостики». Нажмите на слово – оно прозвучит на своём языке.", wort: "Wurzeln", typ: "wurzel" },
+    // 2026-12-11: Wörter über Wörter – die Fachbegriffe der Sprache (die -onym-Familie, die Rechtschreibung, das Gedächtnis)
+    woerter: { daten: window.WORTDETEKTIV_SPRACHBEGRIFFE || [], gruppen: window.WORTDETEKTIV_SPRACHGRUPPEN || [], icon: "🔤", titel: "die Fachbegriffe der Sprache",
+      lead: "Термины о словах: синоним, антоним, пароним, омоним, орфография, апостроф, Eselsbrücke … – с греческими и латинскими корнями и примерами на немецком, английском, итальянском и русском. Нажмите на слово – оно прозвучит.", wort: "Begriffe", typ: "wurzel" }
   };
   const WERK = LEXIKA.werkstatt.daten;
 

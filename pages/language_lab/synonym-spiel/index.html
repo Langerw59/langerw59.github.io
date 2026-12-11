@@ -11,10 +11,13 @@
          2026-12-07: Modus „✍️ schreiben“ – das Synonym/Antonym eintippen (prüft Groß-/Kleinschreibung, Artikel, kleine Tippfehler)
          2026-12-08: Modus „📝 der Lückensatz“ – im Beispielsatz (Feld bsp) das Wort durch das Synonym/Gegenteil ersetzen
          2026-12-10: 📊 die letzten 7 Tage – Antworten (richtig/falsch) und Minuten pro Tag im Menü
-         2026-12-11: iPhone quer – das Quiz und die Paare passen ohne Scrollen auf den Bildschirm -->
+         2026-12-11: iPhone quer – das Quiz und die Paare passen ohne Scrollen auf den Bildschirm
+         2026-12-11: Modus „≈ die Paronyme“ – leicht verwechselbare Wörter (weather / water …) wählen oder schreiben,
+                     mit der Eselsbrücke. Daten: /datenbanken/synonyme/paronyme.js -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
+    <script src="/datenbanken/synonyme/paronyme.js"></script>
     <script src="/core/js/spiel_audio.js"></script>
     <script src="/core/js/core_init.js" defer></script>
     <style>
@@ -118,12 +121,21 @@
         .paare button { padding: 9px 6px; font-size: 1.05rem; }
         .erkl { margin-top: 5px; }
       }
+      /* 2026-12-11: die Paronyme */
+      .parBed { font-size: 1.35rem; font-weight: 700; }
+      .parSatz { font-size: 1.15rem; margin-top: 6px; font-weight: 400; }
+      .parSatz .luecke { display: inline-block; min-width: 4.5em; border-bottom: 3px solid var(--accent); }
+      .parSatz mark { padding: 0 4px; border-radius: 4px; }
+      .parTab { margin: 8px auto 0; text-align: left; max-width: 640px; }
+      .parTab div { padding: 6px 8px; border-left: 4px solid var(--border-subtle); margin: 4px 0; }
+      .parTab div.ziel { border-left-color: var(--accent); background: rgba(0,0,0,.03); }
+      .parTab .esel { font-size: .92rem; }
     </style>
   </head>
   <body>
     <main class="sy">
       <h1>🔁 Das Synonym-Spiel – gleich oder Gegenteil?</h1>
-      <p class="klein">das Synonym = <b>gleiche</b> Bedeutung (=) · das Antonym = das <b>Gegenteil</b> (≠)</p>
+      <p class="klein">das Synonym = <b>gleiche</b> Bedeutung (=) · das Antonym = das <b>Gegenteil</b> (≠) · das Paronym = <b>ähnlich, aber anders</b> (≈)</p>
 
       <!-- ===== das Menü ===== -->
       <div id="menue">
@@ -132,6 +144,7 @@
           <button type="button" data-v="paare">🧩 die Paare</button>
           <button type="button" data-v="schreiben">✍️ schreiben</button>
           <button type="button" data-v="luecke">📝 der Lückensatz</button>
+          <button type="button" data-v="paronyme">≈ die Paronyme</button>
           <button type="button" data-v="fehler">🔁 meine Fehler <span id="fehlerZahl"></span></button>
           <button type="button" data-v="liste">📋 die Wortliste</button>
         </div>
@@ -142,6 +155,7 @@
         <div id="einstellungen">
           <div class="wahl" id="sprache"><span>die Sprache</span><button type="button" data-v="de" class="an">🇩🇪 Deutsch</button><button type="button" data-v="en">🇬🇧 English</button></div>
           <div class="wahl" id="art"><span>die Aufgabe</span><button type="button" data-v="mix" class="an">gemischt</button><button type="button" data-v="syn">= Synonyme</button><button type="button" data-v="ant">≠ Antonyme</button></div>
+          <div class="wahl" id="parArt"><span>die Aufgabe</span><button type="button" data-v="wahl" class="an">👆 wählen</button><button type="button" data-v="schreib">✍️ schreiben (hören)</button></div>
           <div class="wahl" id="wortart"><span>die Wortart</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="v">die Verben</button><button type="button" data-v="a">die Adjektive</button><button type="button" data-v="n">die Nomen</button><button type="button" data-v="x">andere</button></div>
           <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
           <div class="wahl" id="tempo"><span>die Uhr</span><button type="button" data-v="0">ohne Uhr</button><button type="button" data-v="10" class="an">10 Sekunden</button><button type="button" data-v="6">6 Sekunden ⚡</button></div>
@@ -218,7 +232,7 @@
 
         // ---------- die Einstellungen (werden gemerkt) ----------
         const EIN_KEY = "q_synonym_einst_v2";
-        let E = { modus: "quiz", sprache: "de", art: "mix", wortart: "alle", stufe: "1", tempo: "10", laenge: "10", ton: "1", auto: "1" };
+        let E = { modus: "quiz", sprache: "de", art: "mix", parArt: "wahl", wortart: "alle", stufe: "1", tempo: "10", laenge: "10", ton: "1", auto: "1" };
         try { Object.assign(E, JSON.parse(localStorage.getItem(EIN_KEY) || "{}")); } catch (e) {}
         const merken = () => { try { localStorage.setItem(EIN_KEY, JSON.stringify(E)); } catch (e) {} };
 
@@ -314,8 +328,13 @@
         // ---------- der Rekord ----------
         const REK_KEY = "q_synonym_rekord";
         const rekord = () => { try { return JSON.parse(localStorage.getItem(REK_KEY) || "{}"); } catch (e) { return {}; } };
-        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : E.modus === "schreiben" ? "schreiben_" : E.modus === "luecke" ? "luecke_" : "") + E.sprache;
-        const ohneUhr = () => E.modus === "fehler" || E.modus === "schreiben" || E.modus === "luecke";
+        const rekSchluessel = () => (E.modus === "paare" ? "paare_" : E.modus === "schreiben" ? "schreiben_" : E.modus === "luecke" ? "luecke_" : E.modus === "paronyme" ? "paronyme_" + E.parArt + "_" : "") + E.sprache;
+        const ohneUhr = () => E.modus === "fehler" || E.modus === "schreiben" || E.modus === "luecke" || E.modus === "paronyme";
+
+        // ---------- 2026-12-11: die Paronyme (≈ ähnlich, aber anders) ----------
+        const P = window.PARONYME || { de: [], en: [] };
+        ["de", "en"].forEach((sp) => (P[sp] || []).forEach((g) => { g.w = "≈ " + g.woerter.map((x) => x.w).join(" / "); }));
+        const parAuswahl = () => (P[E.sprache] || []).filter((g) => E.stufe === "2" || g.st === 1);
 
         // ---------- welche Wörter (Filter Wortart und Stufe) ----------
         const auswahl = () => D[E.sprache].filter((x) => (E.wortart === "alle" || x.wa === E.wortart) && (E.stufe === "2" || x.st === 1) && (E.modus !== "luecke" || x.bsp));
@@ -324,7 +343,11 @@
         const satzText = (x, ersatz) => { const t = x.bsp.replace(/\*([^*]+)\*/, (m, w) => sprechText(ersatz ?? w)); return t.charAt(0).toUpperCase() + t.slice(1); };
         const satzHtml = (x, ersatz, klasse) => { let gross = x.bsp.startsWith("*");
           return esc(x.bsp).replace(/\*([^*]+)\*/, (m, w) => { let t = ersatz ?? w; if (gross) t = t.charAt(0).toUpperCase() + t.slice(1); return `<mark class="lw ${klasse || ""}">${esc(t)}</mark>`; }); };
-        const vorlesen = () => frage && sprich(E.modus === "luecke" && frage.x.bsp ? satzText(frage.x) : frage.x.w);
+        const vorlesen = () => {
+          if (!frage) return;
+          if (frage.par) return sprich(E.parArt === "schreib" || gesperrt ? frage.ziel.w : parSatzText(frage.ziel));  // beim Wählen: der ganze Satz
+          sprich(E.modus === "luecke" && frage.x.bsp ? satzText(frage.x) : frage.x.w);
+        };
 
         // ---------- wer gehört mit wem zusammen (damit kein falscher Knopf zufällig auch richtig ist) ----------
         let NACHBARN = {};
@@ -373,6 +396,7 @@
         knoepfe("modus", "modus", menueZeigen);
         knoepfe("sprache", "sprache", () => { nachbarnBauen(); menueZeigen(); });
         knoepfe("art", "art", menueZeigen);
+        knoepfe("parArt", "parArt", menueZeigen);
         knoepfe("wortart", "wortart", menueZeigen);
         knoepfe("stufe", "stufe", menueZeigen);
         knoepfe("tempo", "tempo");
@@ -387,6 +411,7 @@
           paare: "Zwei Spalten: tippe links ein Wort und rechts seinen Partner. So schnell wie möglich!",
           luecke: "Ein kurzer Satz – ersetze das markierte Wort durch das Synonym oder das Gegenteil. Ohne Uhr. Nur Wörter mit Beispielsatz.",
           schreiben: "Schreib das Synonym oder das Gegenteil selbst – ohne Uhr. Achte auf Groß-/Kleinschreibung und bei Nomen auf den Artikel (der/die/das, the).",
+          paronyme: "≈ Wörter, die man leicht verwechselt (weather / water, little / letter, das / dass …). Wählen oder nach dem Hören schreiben – danach kommt die Eselsbrücke. Ohne Uhr.",
           fehler: "Nur die Wörter, die du falsch hattest. 2 × hintereinander richtig – dann verschwindet das Wort aus der Liste.",
           liste: "Alle Wörter auf einen Blick – zum Ansehen und Anhören."
         };
@@ -399,16 +424,18 @@
           $("einstellungen").hidden = liste;
           $("wortliste").hidden = !liste;
           // im Modus „Fehler“ und „Paare“ passen nicht alle Knöpfe
-          $("tempo").hidden = E.modus === "paare" || E.modus === "schreiben" || E.modus === "luecke";
+          const par = E.modus === "paronyme";
+          $("tempo").hidden = E.modus === "paare" || E.modus === "schreiben" || E.modus === "luecke" || par;
+          $("art").hidden = par; $("parArt").hidden = !par;
           $("laenge").hidden = E.modus === "paare";
-          $("wortart").hidden = E.modus === "fehler";
+          $("wortart").hidden = E.modus === "fehler" || par;
           $("stufe").hidden = E.modus === "fehler";
           const offen = D[E.sprache].filter((x) => istOffen(x.w)).length;
           $("fehlerZahl").textContent = offen ? `(${offen})` : "";
-          const anzahl = E.modus === "fehler" ? offen : auswahl().length;
+          const anzahl = E.modus === "fehler" ? offen : par ? parAuswahl().length : auswahl().length;
           $("start").disabled = anzahl < (E.modus === "paare" ? 5 : 1);
           $("start").textContent = E.modus === "fehler" ? (offen ? `▶ ${offen} Fehlerwörter üben` : "🎉 keine Fehlerwörter") :
-            E.modus === "paare" ? "▶ Los geht's – 3 Runden Paare" : `▶ Los geht's – ${anzahl} Wörter zur Auswahl`;
+            E.modus === "paare" ? "▶ Los geht's – 3 Runden Paare" : par ? `▶ Los geht's – ${anzahl} Paronym-Gruppen` : `▶ Los geht's – ${anzahl} Wörter zur Auswahl`;
           const r = rekord()[rekSchluessel()];
           $("rekord").textContent = r ? (E.modus === "paare" ? `🏆 deine schnellste Zeit (${E.sprache.toUpperCase()}): ${r} s` : `🏆 dein Rekord (${E.sprache.toUpperCase()}): ${r} Punkte`) : "";
           const alle = D[E.sprache], gm = alle.filter((x) => gemeistert(x.w)).length;
@@ -480,6 +507,7 @@
         }
 
         function startQuiz(nurFehler) {
+          if (E.modus === "paronyme") return startPar();
           let quelle = nurFehler ? D[E.sprache].filter((x) => istOffen(x.w)) : auswahl();
           // fällige und noch nicht gemeisterte Wörter kommen zuerst (Wiederholung nach Abständen)
           quelle = nachDringlichkeit(quelle);
@@ -535,6 +563,7 @@
         $("optionen").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) antwort(b); });
 
         function antwort(b) {
+          if (frage && frage.par) return parAntwort(b ? frage.optionen[+b.dataset.o] : null, b);
           if (gesperrt) return; gesperrt = true; clearInterval(timer);
           const x0 = frage;
           const gewaehlt = b ? frage.optionen[+b.dataset.o] : null;
@@ -615,6 +644,7 @@
         }
 
         function schreibAntwort() {
+          if (frage && frage.par) return parSchreib();
           if (gesperrt || E.modus !== "schreiben") return;
           const f = $("eingabe"); if (!sauber(f.value)) { f.focus(); return; }
           gesperrt = true; f.disabled = true; $("pruefen").disabled = true;
@@ -655,7 +685,107 @@
           f.focus(); f.setSelectionRange(a + 1, a + 1);
         });
 
-        function weiter() { wartet = false; nr++; nr < runde.length ? zeige() : endeQuiz(); }
+        function weiter() { wartet = false; nr++; nr < runde.length ? (runde[nr].par ? zeigePar() : zeige()) : endeQuiz(); }
+
+        // ======================= 2026-12-11: die Paronyme =======================
+        // RU: паронимы – выбрать правильное слово или написать его после прослушивания; потом Eselsbrücke
+        const parSatzText = (z) => z.bsp ? z.bsp.replace(/\*([^*]+)\*/, "$1") : z.w;
+        const parSatzHtml = (z, zeigen) => z.bsp ? esc(z.bsp).replace(/\*([^*]+)\*/, (m, w) => zeigen ? `<mark class="lw s">${esc(w)}</mark>` : `<span class="luecke">&nbsp;</span>`) : "";
+        const parGleich = (a, b) => E.sprache === "de" ? a === b : a.toLowerCase() === b.toLowerCase();   // Deutsch: groß/klein zählt (Stadt / statt)
+
+        function startPar() {
+          const gruppen = nachDringlichkeit(parAuswahl());
+          if (!gruppen.length) return;
+          const n = +E.laenge;
+          runde = [];
+          for (let i = 0; i < n; i++) {
+            const g = gruppen[i % gruppen.length];
+            // bei Wiederholung der Gruppe möglichst ein anderes Wort fragen
+            const schon = runde.filter((f) => f.g === g).map((f) => f.ziel);
+            const frei = g.woerter.filter((z) => !schon.includes(z));
+            const ziel = misch(frei.length ? frei : g.woerter)[0];
+            runde.push({ par: true, g, ziel, x: { w: g.w, ru: ziel.ru }, loesung: ziel.w, optionen: misch(g.woerter.map((z) => z.w)) });
+          }
+          nr = 0; punkte = 0; richtig = 0; falsch = []; serie = 0; besteSerie = 0;
+          $("menue").hidden = true; $("ende").hidden = true; $("spiel").hidden = false;
+          querOben("spiel");
+          zeigePar();
+        }
+
+        function zeigePar() {
+          frage = runde[nr]; gesperrt = false; wartet = false;
+          const z = frage.ziel, schreib = E.parArt === "schreib";
+          $("aufgabe").innerHTML = schreib ? 'Hör zu und <b class="syn">schreib</b> das Wort (≈ Achtung, das Paronym!):'
+            : 'Welches Wort ist richtig? <span class="klein">(≈ ähnlich, aber anders)</span>';
+          $("wort").innerHTML = `<div class="parBed">${esc(z.bed)}</div>` + (z.bsp ? `<div class="parSatz">${parSatzHtml(z, false)}</div>` : "");
+          $("wort").classList.add("satz");
+          $("hilfe").textContent = ""; $("hilfeKnopf").hidden = false;
+          $("erkl").innerHTML = ""; $("weiter").hidden = true;
+          $("optionen").innerHTML = frage.optionen.map((o, i) => `<button type="button" data-o="${i}"><span class="nr">${i + 1}</span>${esc(o)}</button>`).join("");
+          $("frageNr").textContent = `Frage ${nr + 1} / ${runde.length}`;
+          $("punkte").textContent = `⭐ ${punkte}`;
+          $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
+          clearInterval(timer); $("uhr").style.width = "100%"; $("uhr").parentNode.style.visibility = "hidden";
+          $("optionen").hidden = schreib; $("schreibBox").hidden = !schreib;
+          $("umlaute").hidden = E.sprache !== "de";
+          $("tastenText").textContent = schreib ? "⌨️ Enter = prüfen / weiter · S = noch einmal hören · Esc = abbrechen"
+            : `⌨️ Tasten 1–${frage.optionen.length} = antworten · Enter = weiter · S = anhören · Esc = abbrechen`;
+          if (schreib) {
+            const f = $("eingabe"); f.value = ""; f.className = ""; f.disabled = false; $("pruefen").disabled = false; setTimeout(() => f.focus(), 50);
+            if (E.auto === "1") sprich(z.w);   // beim Schreiben: das Wort vorlesen (wie ein Diktat)
+          }
+          t0 = Date.now();
+        }
+
+        function parErkl(kopf) {
+          const g = frage.g, z = frage.ziel;
+          return kopf + `<div class="parSatz">📝 ${parSatzHtml(z, true)}</div>` +
+            `<div class="parTab">` + g.woerter.map((w) =>
+              `<div class="${w === z ? "ziel" : ""}"><b>${esc(w.w)}</b> = ${esc(w.bed)} <span class="klein">(${esc(w.ru)})</span><br><span class="esel">🌉 die Eselsbrücke: ${esc(w.esel)}</span></div>`).join("") +
+            (g.hin ? `<div class="klein">💡 ${esc(g.hin)}</div>` : "") + `</div>`;
+        }
+
+        function parFertig(ok, kopf) {
+          vermerk(frage.g.w, ok);
+          if (ok) {
+            richtig++; serie++; besteSerie = Math.max(besteSerie, serie);
+            const faktor = serie >= 5 ? 2 : serie >= 3 ? 1.5 : 1, plus = Math.round((E.parArt === "schreib" ? 15 : 10) * faktor);
+            punkte += plus; ton(serie === 3 || serie === 5 || serie === 10 ? "serie" : "ja");
+            kopf = `✅ Richtig! +${plus}` + (faktor > 1 ? ` <span class="serie">(🔥 Serie ×${faktor})</span>` : "");
+          } else { serie = 0; falsch.push(frage); ton("nein"); }
+          $("punkte").textContent = `⭐ ${punkte}`;
+          $("serie").textContent = serie >= 2 ? `🔥 ${serie}` : "";
+          $("erkl").innerHTML = parErkl(kopf);
+          if (E.auto === "1") sprich(parSatzText(frage.ziel));
+          // auch bei richtig: warten, damit die Eselsbrücke gelesen werden kann / ждём, чтобы прочитать подсказку
+          wartet = true; $("weiter").hidden = false; $("weiter").focus();
+        }
+
+        function parAntwort(gewaehlt, b) {
+          if (gesperrt) return; gesperrt = true;
+          const ok = gewaehlt === frage.loesung;
+          [...$("optionen").children].forEach((x) => { if (frage.optionen[+x.dataset.o] === frage.loesung) x.classList.add("ja"); });
+          if (b && !ok) b.classList.add("nein");
+          const anders = frage.g.woerter.find((w) => w.w === gewaehlt);
+          parFertig(ok, ok ? "" : `❌ Leider nicht. „${esc(gewaehlt)}“ heißt: ${esc(anders ? anders.bed : "")} – gesucht war <b>${esc(frage.loesung)}</b>.`);
+        }
+
+        function parSchreib() {
+          if (gesperrt) return;
+          const f = $("eingabe"), ein = sauber(f.value);
+          if (!ein) { f.focus(); return; }
+          gesperrt = true; f.disabled = true; $("pruefen").disabled = true;
+          const z = frage.ziel, ok = parGleich(ein, z.w);
+          f.className = ok ? "ja" : "nein";
+          let kopf = "";
+          if (!ok) {
+            const anders = frage.g.woerter.find((w) => w !== z && parGleich(ein, w.w));
+            if (anders) kopf = `❌ <span class="falle">Das ist das andere Wort: <b>${esc(anders.w)}</b> = ${esc(anders.bed)}.</span> Gesucht: <b>${esc(z.w)}</b>`;
+            else if (ein.toLowerCase() === z.w.toLowerCase()) kopf = `❌ Achte auf die Groß-/Kleinschreibung: <b>${esc(z.w)}</b>`;
+            else kopf = `❌ Richtig geschrieben: <b>${markiere(ein, z.w)}</b> <span class="klein">(du: ${esc(ein)})</span>`;
+          }
+          parFertig(ok, kopf);
+        }
         $("weiter").onclick = weiter;
 
         function endeQuiz() {
@@ -666,7 +796,7 @@
           $("sterne").textContent = "⭐".repeat(st) + "☆".repeat(3 - st);
           $("endPunkte").textContent = punkte + " Punkte";
           let neu = false;
-          if (E.modus === "quiz" || E.modus === "schreiben" || E.modus === "luecke") {
+          if (E.modus === "quiz" || E.modus === "schreiben" || E.modus === "luecke" || E.modus === "paronyme") {
             const r = rekord(), k = rekSchluessel();
             if (!r[k] || punkte > r[k]) { r[k] = punkte; neu = true; try { localStorage.setItem(REK_KEY, JSON.stringify(r)); } catch (e) {} }
           }
@@ -675,6 +805,12 @@
         }
 
         function nachlernen(liste) {
+          if (runde.length && runde[0].par) {
+            const gr = [...new Set(falsch.map((f) => f.g))];
+            $("nachlernen").innerHTML = gr.length ? "<b>Diese Paronyme noch einmal ansehen:</b>" + gr.map((g) =>
+              `<li>${g.woerter.map((w) => `<b>${esc(w.w)}</b> = ${esc(w.bed)}`).join(" · ")}<br><span class="klein">🌉 ${g.woerter.map((w) => esc(w.esel)).join(" · ")}</span></li>`).join("") : "<li>Alles gewusst! 🎉</li>";
+            return;
+          }
           const eindeutig = [...new Set(liste)];
           $("nachlernen").innerHTML = eindeutig.length ? "<b>Diese Wörter noch einmal ansehen</b> (sie stehen jetzt unter 🔁 meine Fehler):" + eindeutig.map((x) =>
             `<li><b>${esc(x.w)}</b> <span class="klein">(${esc(x.ru)})</span>: ${x.syn.length ? "= " + esc(x.syn.join(", ")) : ""} ${x.ant.length ? " ≠ " + esc(x.ant.join(", ")) : ""}</li>`).join("") : "<li>Alles gewusst! 🎉</li>";
