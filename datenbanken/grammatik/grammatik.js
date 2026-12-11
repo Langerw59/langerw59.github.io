@@ -480,7 +480,9 @@ window.GRAMMATIK = {
         "Чистое be (без изменений) стоит только после will, can, must: It will be ready. It can be ready. Так же в немецком: es wird fertig sein, es kann fertig sein.",
         "Зачем be в «It will be ready»? ready (готов, fertig) – не глагол, а прилагательное. В английском предложении обязательно нужен глагол, поэтому: will + be + ready. По-русски «будет готово», по-английски дословно «будет быть готово».",
         "Вопрос: will ставим перед it. It will be ready. → When will it be ready? Так же в немецком: Es wird … → Wann wird es …?",
-        "В разговорном немецком чаще говорят просто Wann ist es fertig? (das Präsens вместо будущего) или Wann wird es fertig? (здесь werden – самостоятельный глагол «становиться»). Английское When will it be ready? – обычная разговорная фраза, совсем не книжная."
+        "В разговорном немецком чаще говорят просто Wann ist es fertig? (das Präsens вместо будущего) или Wann wird es fertig? (здесь werden – самостоятельный глагол «становиться»). Английское When will it be ready? – обычная разговорная фраза, совсем не книжная.",
+        "2026-12-11 · ГДЕ ОШИБКА В РАССУЖДЕНИИ «When is that ready?». Мысль идёт из немецкого: Wann ist es fertig? – там das Präsens (настоящее время) спокойно означает будущее. В английском так нельзя: если речь о будущем, нужен will (исключение – расписание: When does the train leave?). When is it ready? значит скорее «когда оно (обычно/по расписанию) готово?». Вторая причина – русское «будет»: одно слово, а внутри два смысла – «в будущем» + «быть». Английский раскладывает его на два слова: будет = will (в будущем) + be (быть). Поэтому be и кажется лишним – по-русски его не слышно.",
+        "АЛГОРИТМ (3 шага): 1) Когда? Сейчас → is, было → was, будет → will be. 2) После ready, late, at home, happy (прилагательное или место) нужен глагол be – английский предложение без глагола не строит. 3) Вопрос: will вперёд, перед it: It will be ready → When will it be ready? (как в немецком: Es wird fertig sein → Wann wird es fertig sein?)."
       ],
       tabelle: {
         kopf: ["die Gegenwart · сейчас", "die Vergangenheit · было", "die Zukunft · будет"],
@@ -502,7 +504,9 @@ window.GRAMMATIK = {
         { en: "It is ready.", de: "Es ist fertig.", ru: "Это готово.", hinweis: "is – сейчас" },
         { en: "It was ready.", de: "Es war fertig.", ru: "Это было готово.", hinweis: "was – было" },
         { en: "I am at home.", de: "Ich bin zu Hause.", ru: "Я дома.", hinweis: "по-русски «есть» не говорим, по-английски am обязательно" },
-        { en: "It can be cold.", de: "Es kann kalt sein.", ru: "Может быть холодно.", hinweis: "can + be" }
+        { en: "It can be cold.", de: "Es kann kalt sein.", ru: "Может быть холодно.", hinweis: "can + be" },
+        { en: "When will you be at home?", de: "Wann bist du zu Hause?", ru: "Когда ты будешь дома?", hinweis: "будешь = will + be · DE: Präsens, EN: will" },
+        { en: "Will it be expensive?", de: "Wird es teuer sein? (Ist es teuer?)", ru: "Это будет дорого?", hinweis: "Ja/Nein-Frage: Will вперёд" }
       ],
       merke: "Один be в предложении: либо он меняется сам (am / is / are / was / were), либо перед ним will / can / must – тогда просто be. Неправильно: It is be ready."
     },
