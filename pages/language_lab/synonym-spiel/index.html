@@ -10,7 +10,8 @@
          2026-12-06: das Wort des Tages im Menü (jeden Tag ein anderes Wort, mit 🔊)
          2026-12-07: Modus „✍️ schreiben“ – das Synonym/Antonym eintippen (prüft Groß-/Kleinschreibung, Artikel, kleine Tippfehler)
          2026-12-08: Modus „📝 der Lückensatz“ – im Beispielsatz (Feld bsp) das Wort durch das Synonym/Gegenteil ersetzen
-         2026-12-10: 📊 die letzten 7 Tage – Antworten (richtig/falsch) und Minuten pro Tag im Menü -->
+         2026-12-10: 📊 die letzten 7 Tage – Antworten (richtig/falsch) und Minuten pro Tag im Menü
+         2026-12-11: iPhone quer – das Quiz und die Paare passen ohne Scrollen auf den Bildschirm -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
@@ -105,6 +106,18 @@
       .tage7 .heute .tz b { color: var(--accent); }
       .woche .summe { text-align: center; margin-top: 6px; font-size: .92rem; }
       @media (max-height: 500px) { .wort { font-size: 1.9rem; margin: 0; } .optionen button { padding: 9px 8px; } .erkl { min-height: 1.2em; } }
+      /* 2026-12-11: das iPhone quer – alles ohne Scrollen: die Paare in 2 × 2 Spalten, weniger Rand, keine Tasten-Zeile */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .karte { padding: 8px 12px; margin-top: 4px; }
+        .aufgabe { margin-top: 0; font-size: 1rem; }
+        .tasten { display: none; }
+        .weiter { margin-top: 4px; padding: 8px 22px; }
+        .paare { gap: 6px 14px; margin-top: 4px; }
+        .paare .sp { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .paare #rechts { border-left: 2px dashed var(--border-subtle); padding-left: 14px; }
+        .paare button { padding: 9px 6px; font-size: 1.05rem; }
+        .erkl { margin-top: 5px; }
+      }
     </style>
   </head>
   <body>
@@ -475,9 +488,16 @@
           if (!runde.length) return;
           nr = 0; punkte = 0; richtig = 0; falsch = []; serie = 0; besteSerie = 0;
           $("menue").hidden = true; $("ende").hidden = true; $("spiel").hidden = false;
+          querOben("spiel");
           zeige();
         }
 
+        // 2026-12-11: das iPhone quer – die Spielkarte ganz nach oben schieben (Überschrift aus dem Bild)
+        function querOben(id) {
+          if (!matchMedia("(max-height: 500px) and (orientation: landscape)").matches) return;
+          const k = $(id).querySelector(".karte");
+          requestAnimationFrame(() => { try { window.scrollTo(0, k.getBoundingClientRect().top + window.scrollY - 2); } catch (e) {} });
+        }
         function zeige() {
           frage = runde[nr]; gesperrt = false; wartet = false;
           $("aufgabe").innerHTML = frage.typ === "syn" ? 'Finde das <b class="syn">Synonym</b> (= gleiche Bedeutung) zu:' : 'Finde das <b class="ant">Antonym</b> (≠ das Gegenteil) zu:';
@@ -667,6 +687,7 @@
         function startPaare() {
           pRunde = 0; pFehler = 0; pFalsch = []; pStart = Date.now();
           $("menue").hidden = true; $("ende").hidden = true; $("paarSpiel").hidden = false;
+          querOben("paarSpiel");
           clearInterval(pTimer);
           pTimer = setInterval(() => ($("paarUhr").textContent = `⏱ ${Math.round((Date.now() - pStart) / 1000)} s`), 250);
           paarRunde(0);

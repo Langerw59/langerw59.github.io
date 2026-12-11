@@ -7,6 +7,7 @@
 // 2026-12-08 · +9 Wörter (Alltag, das Wetter, das Haus) und das Feld bsp: DE 139, EN 103
 // 2026-12-09 · +10 Wörter (die Elektrotechnik, das Wetter, Alltag); „rarely“ in die englische Liste verschoben: DE 145, EN 107
 // 2026-12-10 · +10 Wörter (das Essen, die Werkstatt): DE 150, EN 113
+// 2026-12-11 · +10 Wörter (das Haus, Alltag): DE 154, EN 119
 //   bsp – Beispielsatz für den Lückensatz; das Wort steht zwischen *Sternchen*. Der Satz muss mit jedem Synonym und Gegenteil passen.
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
@@ -45,6 +46,7 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "laufen", ru: "бежать", syn: ["rennen", "eilen"], ant: ["stehen bleiben"] },
   { wa: "v", st: 1, w: "schicken", ru: "посылать", syn: ["senden", "verschicken"], ant: ["empfangen", "bekommen"] },
   { wa: "v", st: 1, w: "einschalten", ru: "включать", syn: ["anschalten", "anmachen"], ant: ["ausschalten", "abschalten"], hin: "trennbares Verb: Ich schalte das Licht ein." },
+  { wa: "v", st: 1, w: "ausschalten", ru: "выключать", syn: ["abschalten", "ausmachen"], ant: ["einschalten", "anmachen"], hin: "trennbares Verb: Ich schalte das Licht aus. ausmachen = umgangssprachlich", bsp: "Du kannst das Licht jetzt *ausschalten*." },
   { wa: "v", st: 1, w: "steigen", ru: "подниматься", syn: ["klettern"], ant: ["fallen", "sinken"] },
   { wa: "v", st: 1, w: "leben", ru: "жить", syn: ["existieren"], ant: ["sterben"] },
   { wa: "v", st: 1, w: "essen", ru: "есть, кушать", syn: ["speisen", "futtern"], ant: [], hin: "futtern = umgangssprachlich, speisen = gehoben" },
@@ -82,6 +84,7 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "alt", ru: "старый", syn: ["betagt", "bejahrt"], ant: ["jung", "neu"] },
   { wa: "a", st: 1, w: "warm", ru: "тёплый", syn: ["mild"], ant: ["kalt", "kühl"] },
   { wa: "a", st: 1, w: "voll", ru: "полный", syn: ["gefüllt"], ant: ["leer"], bsp: "Die Flasche ist *voll*." },
+  { wa: "a", st: 1, w: "leer", ru: "пустой", syn: [], ant: ["voll", "gefüllt"], bsp: "Die Flasche ist *leer*." },
   { wa: "a", st: 1, w: "sauer", ru: "кислый", syn: ["säuerlich"], ant: ["süß"], hin: "auch: sauer sein = verärgert sein" },
   { wa: "a", st: 1, w: "gesund", ru: "здоровый", syn: ["fit", "wohlauf"], ant: ["krank"] },
   { wa: "a", st: 1, w: "bekannt", ru: "известный", syn: ["berühmt", "populär"], ant: ["unbekannt", "fremd"] },
@@ -162,6 +165,8 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "der Sturm", ru: "буря, шторм", syn: ["das Unwetter"], ant: ["die Windstille"], hin: "das Wetter: der Sturm → stürmisch" },
   { wa: "n", st: 1, w: "die Geschwindigkeit", ru: "скорость", syn: ["das Tempo"], ant: [], hin: "das Auto: die Höchstgeschwindigkeit = das Tempolimit" },
   { wa: "n", st: 1, w: "der Ausgang", ru: "выход", syn: [], ant: ["der Eingang"], hin: "die Ausfahrt = der Ausgang für Autos" },
+  { wa: "n", st: 1, w: "der Eingang", ru: "вход", syn: [], ant: ["der Ausgang"], hin: "das Haus: der Haupteingang = der wichtigste Eingang; die Einfahrt = für Autos" },
+  { wa: "n", st: 1, w: "das Sofa", ru: "диван", syn: ["die Couch"], ant: [], hin: "das Haus: die Couch kommt aus dem Englischen" },
   { wa: "n", st: 1, w: "der Strom", ru: "электрический ток, электричество", syn: ["die Elektrizität"], ant: [], hin: "die Elektrotechnik; der Strom heißt auch: ein großer Fluss", bsp: "*Der Strom* ist teuer geworden." },
   { wa: "n", st: 1, w: "die Ruhe", ru: "покой, тишина", syn: ["die Stille"], ant: ["der Lärm", "die Unruhe"], hin: "Ruhe, bitte! = Seid bitte still!", bsp: "*Die Ruhe* im Wald tut gut." },
   { wa: "n", st: 2, w: "die Mahlzeit", ru: "приём пищи, еда", syn: ["das Essen"], ant: [], hin: "„Mahlzeit!“ = Gruß in der Mittagspause (umgangssprachlich)" },
@@ -216,6 +221,8 @@ window.SYNONYME = {
   { wa: "v", st: 1, w: "lend", ru: "давать взаймы", syn: [], ant: ["borrow"], hin: "lend = (ver)leihen, geben · borrow = sich leihen, nehmen" },
   { wa: "v", st: 1, w: "turn off", ru: "выключать", syn: ["switch off"], ant: ["turn on", "switch on"], hin: "die Elektrotechnik; phrasal verb: turn the light off", bsp: "Please *turn off* the light." },
   { wa: "v", st: 2, w: "tighten", ru: "затягивать (винт, гайку)", syn: [], ant: ["loosen"], hin: "die Werkstatt: tighten a screw = eine Schraube festziehen", bsp: "Please *tighten* the screw." },
+  { wa: "v", st: 1, w: "throw away", ru: "выбрасывать", syn: ["discard"], ant: ["keep"], hin: "Phrasal Verb: throw it away; discard = gehoben", bsp: "Can I *throw away* this newspaper?" },
+  { wa: "v", st: 1, w: "push", ru: "толкать; нажимать", syn: [], ant: ["pull"], hin: "an Türen: PUSH = drücken, PULL = ziehen", bsp: "You must *push* the door." },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"], bsp: "Their house is *big*." },
@@ -261,6 +268,8 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "raw", ru: "сырой (не варёный)", syn: ["uncooked"], ant: ["cooked"], bsp: "The meat is still *raw*." },
   { wa: "a", st: 1, w: "hungry", ru: "голодный", syn: [], ant: ["full"], hin: "I am hungry = ich habe Hunger (nicht: I have hunger)", bsp: "After work I am always *hungry*." },
   { wa: "a", st: 2, w: "loose", ru: "свободный, болтающийся (о винте)", syn: [], ant: ["tight"], hin: "Achtung: loose [luːs] = locker, lose [luːz] = verlieren", bsp: "The screw is *loose*." },
+  { wa: "a", st: 1, w: "empty", ru: "пустой", syn: [], ant: ["full"], bsp: "The bottle is *empty*." },
+  { wa: "a", st: 1, w: "dirty", ru: "грязный", syn: ["unclean"], ant: ["clean"], bsp: "My hands are *dirty*." },
 
   // ---------- nouns (mit the) ----------
   { wa: "n", st: 1, w: "the mistake", ru: "ошибка", syn: ["the error", "the fault"], ant: [], bsp: "*The mistake* was small." },
@@ -289,6 +298,8 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "the flat", ru: "квартира", syn: ["the apartment"], ant: [], hin: "das Haus: flat = britisch, apartment = amerikanisch", bsp: "*The flat* is small but cosy." },
   { wa: "n", st: 2, w: "the power cut", ru: "отключение электричества", syn: ["the power failure", "the blackout"], ant: [], hin: "britisch; amerikanisch: the power outage", bsp: "*The power cut* lasted two hours." },
   { wa: "n", st: 2, w: "the spanner", ru: "гаечный ключ", syn: ["the wrench"], ant: [], hin: "die Werkstatt: spanner = britisch, wrench = amerikanisch" },
+  { wa: "n", st: 1, w: "the entrance", ru: "вход", syn: ["the way in"], ant: ["the exit", "the way out"], hin: "das Haus: the front door = die Haustür", bsp: "Let's meet at *the entrance*." },
+  { wa: "n", st: 1, w: "the sofa", ru: "диван", syn: ["the couch"], ant: [], hin: "das Haus: settee = britisch, eher altmodisch", bsp: "The cat is sleeping on *the sofa*." },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"], bsp: "I *often* drink tea." },
