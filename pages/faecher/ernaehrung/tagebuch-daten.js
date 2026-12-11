@@ -180,8 +180,9 @@ window.Q_TAGEBUCH = [
     essen: [
       { name: "der Borschtsch (mit Sauerkraut)", menge: "1 Teller (≈ 350 g)", g: 350, kh: 16, eiw: 9, fett: 8, kcal: 175 },
       { name: "der Hafer (gekocht, овёс)", menge: "kleine Portion (≈ 150 g) – Menge geschätzt", g: 150, kh: 18, eiw: 4, fett: 2, kcal: 105 },
-      { name: "das Gemüse-Gulasch: der Fenchel mit der Zwiebel und der Zucchini (von gestern)", menge: "1 kleiner Teller (≈ 200 g)", g: 200, kh: 12, eiw: 3, fett: 5, kcal: 100 }
+      { name: "das Gemüse-Gulasch: der Fenchel mit der Zwiebel und der Zucchini (von gestern)", menge: "1 kleiner Teller (≈ 200 g)", g: 200, kh: 12, eiw: 3, fett: 5, kcal: 100 },
+      { name: "das Kompott (eigene Beeren und gekaufte Äpfel), leicht gesüßt", menge: "1 Tasse (≈ 250 ml)", g: 250, kh: 18, eiw: 0, fett: 0, kcal: 70 }
     ],
-    notiz: "Leichtes, gutes Mittagessen (≈ 380 kcal) – fast nur Gemüse und Getreide. Der Hafer schmeckt nicht, ist aber gesund. / Лёгкий хороший обед – почти только овощи и злаки; овёс невкусный, но полезный."
+    notiz: "Leichtes, gutes Mittagessen (≈ 450 kcal) – fast nur Gemüse und Getreide. Der Hafer schmeckt nicht, ist aber gesund. Das Kompott nur leicht süß. / Лёгкий хороший обед – почти только овощи и злаки; овёс невкусный, но полезный; компот несильно сладкий."
   }
 ];
