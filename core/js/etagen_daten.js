@@ -108,7 +108,7 @@ window.Q_ETAGEN = [
       ["🚗 der Auto-Kauf-Assistent","/pages/language_lab/apps/tools/auto-kauf-assistent/index.html","die Checkliste (auf dieser Seite)"]]},
     { t:"der Alltag", r:[
       ["👨‍👩‍👧 der Familienplaner","https://claude.ai/artifact/FZc51ozqHHEh9Wc9x1GVma","Aufgaben, Pläne, Fristen"],
-      ["🏕️ der Urlaubsplaner","https://claude.ai/artifact/LqDTW7b4LzbcM7PdLE9sFm","in Claude"],
+      ["🏕️ der Urlaubsplaner","/pages/programme/urlaubsplaner/index.html","Reise, Campingplätze, Ausflüge – auf dieser Seite"],
       ["☀️ das Morgen-Briefing","https://claude.ai/artifact/WcPhutG3FNYSpvvSsLY29r","in Claude"],
       ["🗺️ die Projektkarte","https://claude.ai/artifact/Hge72bF1dtNkXHQihGKecw","alle Projekte und Ideen"]]},
     { t:"das Lernen", r:[
