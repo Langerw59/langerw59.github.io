@@ -145,5 +145,32 @@ window.Q_TAGEBUCH = [
       { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 }
     ],
     notiz: "Der Buchweizen mit Kürbiskernöl und das Ei – ein gutes Frühstück. Der Kuchen bringt mehr Kalorien als alles andere zusammen. Kuchensorte unbekannt, wie Apfelkuchen gerechnet. / Гречка с тыквенным маслом и яйцо – хороший завтрак; кухен даёт больше калорий, чем всё остальное."
+  },
+  {
+    datum: "2026-12-10",
+    zeit: "14:30",
+    mahlzeit: "das Mittagessen",
+    essen: [
+      { name: "der Borschtsch (mit Sauerkraut)", menge: "1 Teller (≈ 350 g)", g: 350, kh: 16, eiw: 9, fett: 8, kcal: 175 },
+      { name: "der Fenchel mit Buchweizen (Gretschka)", menge: "1 Portion (≈ 250 g) – Menge geschätzt", g: 250, kh: 35, eiw: 6, fett: 4, kcal: 200 },
+      { name: "der Tee, ohne Zucker", menge: "1 Becher", g: 300, kh: 0, eiw: 0, fett: 0, kcal: 2 },
+      { name: "die süßen Waffeln", menge: "≈ 150 g", g: 150, kh: 95, eiw: 8, fett: 42, kcal: 790 }
+    ],
+    beschwerden: "Kein Sodbrennen, in der Nacht gut geschlafen. / Изжоги не было, спал нормально.",
+    notiz: "Borschtsch und Fenchel mit Buchweizen – gut. Die Waffeln (≈ 150 g) bringen doppelt so viele Kalorien wie der Rest der Mahlzeit; besser 2–3 Stück (30–40 g). / Вафли ≈ 150 г дают вдвое больше калорий, чем весь остальной обед; лучше 2–3 штуки."
+  },
+  {
+    datum: "2026-12-11",
+    zeit: "09:00",
+    mahlzeit: "das Frühstück",
+    essen: [
+      { name: "der Haferbrei (die Haferflocken, mit Wasser)", menge: "1 Teller (≈ 50 g Flocken) – Menge geschätzt", g: 250, kh: 30, eiw: 7, fett: 3, kcal: 185 },
+      { name: "das Toastbrot", menge: "1 Scheibe (≈ 30 g)", g: 30, kh: 14, eiw: 2, fett: 1, kcal: 80 },
+      { name: "der Kräuter-Aufstrich", menge: "≈ 20 g", g: 20, kh: 1, eiw: 1, fett: 4, kcal: 50 },
+      { name: "der Kaffee mit Milch", menge: "1 Becher (≈ 50 ml Milch)", g: 300, kh: 3, eiw: 2, fett: 2, kcal: 35 },
+      { name: "der Kunsthonig", menge: "ganz wenig (≈ 5 g)", g: 5, kh: 4, eiw: 0, fett: 0, kcal: 16 }
+    ],
+    beschwerden: "Befinden bis jetzt gut. / Пока самочувствие хорошее.",
+    notiz: "Leichtes, gutes Frühstück (≈ 365 kcal). Kaffee: früher öfter Sodbrennen danach – heute beobachten. / Лёгкий хороший завтрак; после кофе раньше бывала изжога – понаблюдать."
   }
 ];
