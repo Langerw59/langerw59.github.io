@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=20261117e" />
+  <link rel="stylesheet" href="./styles.css?v=20261211r" />
   <!-- 2026-11-05: der Benutzer – eigener Fortschritt pro Name / у каждого пользователя свой прогресс (vor app.js laden!) -->
   <script src="./benutzer.js?v=20261106d"></script>
   <script src="../../../shared_data/sprachfuehrer_phrase_adapter.js" defer></script>
@@ -187,6 +187,15 @@
             <option value="diktat">Diktat (Deutsch hören + schreiben)</option>
           </select>
         </label>
+        <!-- 2026-12-11: die Reihenfolge – der Reihe nach / gemischt (wie DE↔EN) -->
+        <label class="field">
+          <span>🔀 Reihenfolge</span>
+          <select id="selReihenfolge" title="Neue Lektionen kommen immer der Reihe nach. Beim Wiederholen kann gemischt werden.">
+            <option value="reihe">Der Reihe nach</option>
+            <option value="lektion">Gemischt innerhalb der Lektion</option>
+            <option value="alle">Gemischt aus allen Lektionen</option>
+          </select>
+        </label>
         <label class="field">
           <span>⭐ Filter / Starred</span>
           <select id="selStarFilter">
@@ -293,6 +302,8 @@
         Die nächste Lektion kommt erst, wenn du alle Sätze einmal <b>gewusst</b> hast. Höchstens 2 neue Lektionen pro Tag.<br>
         <b>Gewusst</b> → Karte wandert eine Box nach rechts (längerer Abstand). <b>Nicht gewusst</b> → zurück in Box 1, und sie kommt gleich nochmal.
         <b>⭐ Merken</b> → Satz gefällt dir / willst du extra üben (Filter „Gemerkt“).
+        <br><b>Tastatur:</b> Box anklicken → <b>Enter</b> = sofort starten. <b>Leertaste</b> = Box an/aus. Auf der Karte: <b>Enter</b> = Gewusst, noch einmal <b>Enter</b> = Weiter.
+        <br><b>↩ Korrektur</b> (Taste <b>K</b>): zu schnell „Gewusst“ gedrückt? Die Karte steigt dann nicht auf, bleibt in ihrer Box und kommt in diesem Durchgang noch einmal. Geht auch noch für die vorige Karte.
       </div>
     </section>
 
@@ -431,7 +442,7 @@
       <!-- 2026-11-17: Englisch schreiben (Sprachführer + Diktat zusammen) / написать английский вариант -->
       <div id="schreibBox" class="schreibBox" hidden>
         <div class="schreibZeile">
-          <input id="inpSchreiben" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="Deutsch schreiben … (Enter = prüfen)" />
+          <input id="inpSchreiben" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="Deutsch schreiben … (Enter = prüfen · leer + Enter = gewusst)" />
           <button id="btnSchreibHoeren" class="btn ghost" type="button" title="Deutsch noch einmal hören">🔊</button>
           <button id="btnSchreibHinweis" class="btn ghost" type="button" title="Russischen Satz zeigen" hidden>👁 RU</button>
           <button id="btnSchreibPruefen" class="btn primary" type="button">✔ Prüfen</button>
@@ -465,6 +476,7 @@
           <button id="btnForgot" class="btn ghost" type="button">Vergessen / Forgotten</button>
           <button id="btnNo" class="btn danger">Nicht gewusst</button>
           <button id="btnYes" class="btn success">Gewusst</button>
+          <button id="btnKorrektur" class="btn ghost" type="button" hidden title="Ehrlich korrigieren: doch nicht sicher gewusst – Karte bleibt in ihrer Box und kommt gleich noch einmal (Taste K)">↩ Korrektur: doch nicht sicher</button>
           <button id="btnNext" class="btn primary" hidden>Weiter / Next</button>
         </div>
       </div>
@@ -560,6 +572,6 @@
   </div>
 
   <script src="../../../shared_data/mnemo_panel.js?v=20261107"></script>
-  <script src="./app.js?v=20261125a" type="module"></script>
+  <script src="./app.js?v=20261211r" type="module"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // 2026-11-17: der Schreib-Modus (Karte auf Englisch schreiben) / режим письма
-import { initSchreiben, schreibenNeueKarte, schreibenNeueSitzung, schreibenSitzungEnde, getSchreibModus } from "./schreiben.js?v=20261125a";
+import { initSchreiben, schreibenNeueKarte, schreibenNeueSitzung, schreibenSitzungEnde, getSchreibModus } from "./schreiben.js?v=20261211r";
 // 2026-02-23 | RU: Pochtinka stabilnosti + 3 rezhima (Daily/Level/Review).
 // 2026-02-23 | DE: Stabilisierung + 3 Modi (Daily/Level/Review), minimal-invasiv.
 // 2026-02-23 | EN: Stability fixes + 3 modes (Daily/Level/Review), minimal changes.
@@ -138,6 +138,7 @@ const els = {
   no: $("btnNo"),
   forgot: $("btnForgot"),
   next: $("btnNext"),
+  korrektur: $("btnKorrektur"),
   speak: $("btnSpeak"),
   cardSlow: $("btnCardSlow"),
   cardNormal: $("btnCardNormal"),
@@ -424,6 +425,7 @@ const state = {
     voiceDe: "", // 2026-11-02: gewaehlte Stimme (voiceURI), "" = Auto
     voiceEn: "",
     audioSource: "auto", // auto = mp3 wenn vorhanden, sonst Browser | synth = nur Browser-Stimme
+    reihenfolge: "reihe", // 2026-12-09: reihe = der Reihe nach | lektion = gemischt innerhalb der Lektion | alle = gemischt aus allen Lektionen
   },
   ui: {
     mode: "level", // daily | level | review
@@ -645,6 +647,14 @@ function setBoxFocus(boxes) {
   updateBoxFocusUi();
   renderBoxes();
   updateButtonsEnabled();
+}
+function startFromKeyboard() {
+  if (els.start && els.start.disabled) {
+    info("Deck noch nicht bereit.");
+    return;
+  }
+  if (els.boxPanel && !els.boxPanel.hidden) els.boxPanel.hidden = true;
+  startSession({ kind: "level" });
 }
 function toggleBoxFocus(box) {
   const n = clamp(Number(box) || 1, 1, BOX_COUNT);
@@ -3183,7 +3193,15 @@ function renderBoxes() {
     };
     div.addEventListener("click", onToggle);
     div.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
+      // 2026-12-11: Enter = sofort starten (Box wählen + Enter), Leertaste = Box an/aus
+      // RU: Enter = сразу старт (выбрал бокс и Enter), пробел = выбрать/снять бокс
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        startFromKeyboard();
+        return;
+      }
+      if (e.key !== " ") return;
       e.preventDefault();
       onToggle();
     });
@@ -3231,6 +3249,30 @@ function buildQueue({ onlyBox = null, focusBoxes = null, dueOnly = false, limit 
 
   // Sort: lowest boxes first (Box 1 before Box 5)
   due.sort((a, b) => a.box - b.box);
+
+  // 2026-12-09: die Reihenfolge der Wiederholung (das serielle Lernen vs. das verschachtelte Lernen)
+  //   reihe   = der Reihe nach (wie bisher)
+  //   lektion = innerhalb jeder Lektion gemischt, die Lektionen bleiben in ihrer Reihenfolge
+  //   alle    = innerhalb jeder Box ganz gemischt (über alle Lektionen)
+  // Box 1 kommt immer zuerst. Eine NEUE Lektion kommt immer der Reihe nach.
+  const modus = state.settings.reihenfolge || "reihe";
+  if (modus !== "reihe" && due.length > 1) {
+    const nachBox = new Map();
+    for (const x of due) { if (!nachBox.has(x.box)) nachBox.set(x.box, []); nachBox.get(x.box).push(x); }
+    const neu = [];
+    for (const box of [...nachBox.keys()].sort((a, b) => a - b)) {
+      const gruppe = nachBox.get(box);
+      if (modus === "alle") {
+        neu.push(...shuffleInPlace(gruppe.slice()));
+      } else {
+        const nachLektion = new Map();
+        for (const x of gruppe) { const l = x.it.lesson || ""; if (!nachLektion.has(l)) nachLektion.set(l, []); nachLektion.get(l).push(x); }
+        for (const teil of nachLektion.values()) neu.push(...shuffleInPlace(teil.slice()));
+      }
+    }
+    due.length = 0;
+    due.push(...neu);
+  }
 
   const queue = due.map((x) => x.it);
 
@@ -3443,6 +3485,8 @@ function startSession({ onlyBox = null, focusBoxes = null, kind = "level", dueOn
   state.session.queue = queue;
   state.session.kind = kind;
   state.session.stats = { right: 0, wrong: 0, moved: 0 };
+  state.session.lastGrade = null; // 2026-12-11
+  updateKorrekturBtn();
   state.session.retries = {};
   schreibenNeueSitzung(); // 2026-11-17
 
@@ -3545,6 +3589,11 @@ function grade(known, opts = {}) {
   }
 
   const newBox = known ? clamp(currentBox + 1, 1, BOX_COUNT) : 1;
+  // 2026-12-11: für die Korrektur merken, wie die Karte vorher stand
+  // RU: запоминаем прежнее состояние карточки – для честной корректуры
+  state.session.lastGrade = known
+    ? { id, it, wasNew: !state.prog.meta[id], prevBox: currentBox, prevDue: m.due, newBox, corrected: false }
+    : null;
   if (!known) requeueForRetry(it);
   if (state.session.stats) {
     if (known) state.session.stats.right += 1;
@@ -3561,6 +3610,49 @@ function grade(known, opts = {}) {
   state.session.awaitingNext = true;
   setRatingEnabled(false);
   setNextVisible(true);
+  updateKorrekturBtn();
+}
+
+// 2026-12-11: ehrliche Korrektur – „Gewusst“ war zu schnell gedrückt.
+// Die Karte steigt nicht auf (bleibt in ihrer alten Box), ist gleich wieder fällig
+// und kommt in diesem Durchgang noch einmal. Geht für die aktuelle oder die vorige Karte.
+// RU: честная корректура – «знаю» нажал зря. Карточка не поднимается (остаётся в прежнем боксе),
+//     снова к повторению и ещё раз появится в этом тесте. Работает для текущей или предыдущей карточки.
+function correctLastGrade() {
+  const lg = state.session.lastGrade;
+  if (!lg || lg.corrected) return;
+  const m = state.prog.meta[lg.id] || { box: 1, due: now() };
+  const box = lg.wasNew ? 1 : clamp(lg.prevBox, 1, BOX_COUNT);
+  m.box = box;
+  m.due = now() + 5 * 60 * 1000;
+  state.prog.meta[lg.id] = m;
+  saveProgress();
+
+  const st = state.session.stats;
+  if (st) {
+    st.right = Math.max(0, st.right - 1);
+    st.wrong += 1;
+    if (lg.newBox !== lg.prevBox) st.moved = Math.max(0, st.moved - 1);
+  }
+  if (state.session.retries) delete state.session.retries[lg.id]; // sicher noch einmal / точно ещё раз
+  requeueForRetry(lg.it);
+
+  if (state.session.currentId === lg.id && els.pillBox) els.pillBox.textContent = `Box ${box}`;
+  lg.corrected = true;
+  updateKorrekturBtn();
+  info(`Korrigiert ✅ Karte bleibt in Box ${box} und kommt in diesem Durchgang noch einmal.`);
+}
+
+function updateKorrekturBtn() {
+  if (!els.korrektur) return;
+  const lg = state.session.lastGrade;
+  const show = !!(lg && !lg.corrected);
+  els.korrektur.hidden = !show;
+  if (show) {
+    els.korrektur.textContent = state.session.currentId === lg.id
+      ? "↩ Korrektur: doch nicht sicher"
+      : "↩ Vorige Karte korrigieren";
+  }
 }
 
 function gradeForgotten() {
@@ -3592,8 +3684,10 @@ function gradeForgotten() {
   if (els.pillBox) els.pillBox.textContent = `Box ${newBox}`;
   state.session.gradedCurrent = true;
   state.session.awaitingNext = true;
+  state.session.lastGrade = null;
   setRatingEnabled(false);
   setNextVisible(true);
+  updateKorrekturBtn();
 }
 
 function onFlip() {
@@ -3630,6 +3724,7 @@ function onNextCard() {
   setNextVisible(false);
   setRatingEnabled(true);
   nextCard();
+  updateKorrekturBtn(); // vorige Karte bleibt korrigierbar / предыдущую можно исправить
 }
 
 // ---------- settings: hash + localStorage ----------
@@ -4359,6 +4454,7 @@ async function registerSW() {
 async function init() {
   await ensureBgRegistry();
   loadSettings();
+  { const selR = document.getElementById("selReihenfolge"); if (selR) selR.value = state.settings.reihenfolge || "reihe"; } // 2026-12-09
   loadBgPrefs();
   loadBoxFocus();
   loadDeckTextOverrides();
@@ -4684,6 +4780,7 @@ async function init() {
     toggleStarForCard(id);
   });
   on(els.forgot, "click", gradeForgotten);
+  on(els.korrektur, "click", correctLastGrade); // 2026-12-11
   on(els.mnemoBtn, "click", editCurrentMnemo);
 
   on(els.speak, "click", speakCurrentCard);
@@ -4721,9 +4818,29 @@ async function init() {
       e.preventDefault();
       onFlip();
     }
+    // 2026-12-11: K = Korrektur / K = корректура
+    if (e.key === "k" || e.key === "K") { correctLastGrade(); return; }
     if (e.key === "ArrowLeft") grade(false);
     if (e.key === "ArrowRight") grade(true);
-    if (e.key === "Enter") onNextCard();
+    // 2026-12-08: Enter = „Gewusst“ (Antwort zeigen + vorlesen), noch einmal Enter = „Weiter“
+    // RU: Enter = «знаю» (показать ответ и озвучить), ещё раз Enter = «дальше».
+    //     «Nicht gewusst» – кнопкой мышью, потом Enter = дальше.
+    if (e.key === "Enter") {
+      e.preventDefault(); // kein doppelter Klick auf einen Knopf mit Fokus / не нажимать кнопку в фокусе второй раз
+      if (state.session.awaitingNext) onNextCard();
+      else grade(true);
+    }
+  });
+
+  // 2026-12-11: Enter außerhalb der Karteikarten = Start mit der gewählten Box
+  // RU: Enter вне карточек = старт с выбранным боксом (не нужно жать «Start (Box X)»)
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.defaultPrevented) return;
+    if (els.modal && !els.modal.hidden) return;
+    const tg = e.target;
+    if (tg && (["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tg.tagName) || tg.isContentEditable)) return;
+    e.preventDefault();
+    startFromKeyboard();
   });
 
   // pause timer if tab hidden
@@ -4800,3 +4917,17 @@ init().catch((e) => {
     debugLog(msg);
   } catch (_) {}
 });
+
+
+// 2026-12-09: der Schalter „die Reihenfolge“ – der Reihe nach / gemischt
+(function reihenfolgeSchalter() {
+  const sel = document.getElementById("selReihenfolge");
+  if (!sel) return;
+  sel.value = state.settings.reihenfolge || "reihe";
+  sel.addEventListener("change", () => {
+    state.settings.reihenfolge = sel.value;
+    saveSettings();
+    const text = { reihe: "Reihenfolge: der Reihe nach", lektion: "Reihenfolge: gemischt innerhalb der Lektion", alle: "Reihenfolge: gemischt aus allen Lektionen" }[sel.value];
+    if (text) info(text + " – gilt ab dem nächsten Start.");
+  });
+})();

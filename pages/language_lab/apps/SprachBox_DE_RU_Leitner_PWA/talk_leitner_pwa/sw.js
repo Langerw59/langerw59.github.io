@@ -11,7 +11,7 @@
 // 2026-11-17: der Schreib-Modus (schreiben.js).
 // 2026-11-17: Spickzettel ?z=, Leseregel stummes E (shining).
 // 2026-11-25: Schreiben-Knopf RU → DE (statt DE → EN).
-const CACHE = "sprachbox-rude-v2"; // 2026-11-24: Sprachführer RU → DE (eigener Cache)
+const CACHE = "sprachbox-rude-v3"; // 2026-11-24: Sprachführer RU → DE (eigener Cache)
 const CORE = [
   "./",
   "./index.html",

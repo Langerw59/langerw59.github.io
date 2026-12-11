@@ -407,6 +407,52 @@ function doCheck() {
   if (zielText !== ziele[0]) {
     r.html += `<div class="sbInfo">ℹ️ Auch richtig! Auf der Karte steht: „${esc(ziele[0])}“ / тоже верно, на карточке: «${esc(ziele[0])}»</div>`;
   }
+  // 2026-12-11: „Sind Sie sicher?“ – nur das Fragezeichen am Ende ist falsch (z. B. „It's 8 o'clock?“).
+  //   Einmal pro Karte warnen, ohne zu zählen; der Nutzer kann korrigieren.
+  //   Noch einmal Enter ohne Änderung = normal prüfen (zählt).
+  // RU: «Вы уверены?» – неверен только вопросительный знак в конце. Один раз на карточку
+  //     предупредить, ошибку не засчитывать. Enter ещё раз без исправления = обычная проверка.
+  if (karte.versuche === 0 && !karte.gewarnt && r.urteil !== "richtig") {
+    const endT = (zielText.match(/[.!?]+\s*$/) || [""])[0].trim();
+    const endU = (typed.match(/[.!?]+\s*$/) || [""])[0].trim();
+    if (endT.includes("?") !== endU.includes("?")) {
+      const repariert = typed.replace(/[.!?]+\s*$/, "") + endT;
+      if (pruefe(zielText, repariert).urteil === "richtig") {
+        karte.gewarnt = true;
+        const frage = endU.includes("?")
+          ? "Am Ende steht das Fragezeichen (?). Ist das wirklich eine Frage? / В конце стоит «?». Это точно вопрос?"
+          : "Am Ende fehlt das Fragezeichen (?)? Ist das vielleicht eine Frage? / Может, это вопрос и нужен «?»?";
+        if (res) {
+          res.className = "schreibErgebnis is-zeichen";
+          res.innerHTML = `<div class="sbTitel">🤔 Sind Sie sicher? / Вы уверены?</div>` +
+            `<div class="sbZeile">${frage}</div>` +
+            `<div class="sbInfo">Korrigieren und Enter – oder noch einmal Enter, wenn es so richtig ist. Zählt noch nicht als Fehler. / Исправьте и Enter – ошибка пока не засчитана.</div>`;
+        }
+        if (inp) inp.focus();
+        return;
+      }
+    }
+  }
+  // 2026-12-11: „Sind Sie sicher?“ auch bei Tippfehlern (z. B. „drepair“ statt „repair“):
+  //   nur kleine Vertipper, sonst alles richtig → einmal pro Karte warnen, ohne zu zählen.
+  //   Das verdächtige Wort (so wie getippt) wird gezeigt, die richtige Lösung NICHT.
+  // RU: «Вы уверены?» и при опечатке (лишняя/пропущенная буква). Один раз на карточку,
+  //     ошибка не засчитывается; показываем ваше слово с опиской, но не правильный ответ.
+  if (karte.versuche === 0 && !karte.tippGewarnt && r.urteil === "fast") {
+    const tw = compareWords(zielText), uw = compareWords(typed);
+    const verdacht = align(tw, uw).filter((o) => o.t === "typo").map((o) => o.typed);
+    if (verdacht.length) {
+      karte.tippGewarnt = true;
+      if (res) {
+        res.className = "schreibErgebnis is-fast";
+        res.innerHTML = `<div class="sbTitel">🤔 Sind Sie sicher? Bitte noch einmal Buchstabe für Buchstabe prüfen / Вы уверены? Проверьте буквы ещё раз</div>` +
+          `<div class="sbZeile">Verdächtig / подозрительно: ${verdacht.map((w) => `<span class="sbTypo"><u>${esc(w)}</u></span>`).join(", ")}</div>` +
+          `<div class="sbInfo">Korrigieren und Enter – oder noch einmal Enter, wenn es so richtig ist. Zählt noch nicht als Fehler. / Исправьте и Enter – ошибка пока не засчитана.</div>`;
+      }
+      if (inp) inp.focus();
+      return;
+    }
+  }
   checked = r;
   const ok = r.urteil === "richtig";
   karte.versuche += 1;
@@ -467,6 +513,18 @@ function pleaseVarianten(z) {
 //     Enter без исправления – дальше (карточка «не знал» и вернётся на повторение).
 //     «Gewusst» засчитывается, только если с первой попытки всё правильно.
 function onEnter() {
+  // 2026-12-08: leeres Feld + Enter = „Gewusst“ ohne Schreiben (schnell durchgehen),
+  //             noch einmal Enter = „Weiter“
+  // RU: пустое поле + Enter = «знаю» без письма (быстрый просмотр), ещё раз Enter = «дальше»
+  if (!checked && !($("inpSchreiben")?.value || "").trim()) {
+    if (api?.isAwaitingNext?.()) {
+      api?.stopSpeech?.();
+      api?.next?.();
+    } else {
+      api?.grade?.(true);
+    }
+    return;
+  }
   if (!checked) return doCheck();
   api?.stopSpeech?.();
   if (!api?.isAwaitingNext?.()) api?.grade?.(karte.ersterOk === true, { silent: true });
