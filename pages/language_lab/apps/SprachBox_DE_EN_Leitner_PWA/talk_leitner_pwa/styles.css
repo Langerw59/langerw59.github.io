@@ -1229,3 +1229,6 @@ body.mode-bg .bgPreviewThumb{
 .sbZeichenWahl{ cursor: pointer; white-space: nowrap; }
 @media (orientation: landscape) and (max-height: 560px){ .schreibFuss{ display: none; } }
 .sbGross{ color: var(--good); font-weight: 700; text-decoration: underline wavy var(--bad); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* 2026-12-11: Knopf „↩ Korrektur“ – ehrlich korrigieren / честная корректура */
+#btnKorrektur{ grid-column: 1 / -1; border: 2px solid #e6a23c; color: inherit; font-weight: 700; }

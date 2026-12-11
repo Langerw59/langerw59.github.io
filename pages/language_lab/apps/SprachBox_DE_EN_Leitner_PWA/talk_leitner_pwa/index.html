@@ -318,6 +318,7 @@
         <b>Gewusst</b> → Karte wandert eine Box nach rechts (längerer Abstand). <b>Nicht gewusst</b> → zurück in Box 1, und sie kommt gleich nochmal.
         <b>⭐ Merken</b> → Satz gefällt dir / willst du extra üben (Filter „Gemerkt“).
         <br><b>Tastatur:</b> Box anklicken → <b>Enter</b> = sofort starten. <b>Leertaste</b> = Box an/aus.
+        <br><b>↩ Korrektur</b> (Taste <b>K</b>): zu schnell „Gewusst“ gedrückt? Die Karte steigt dann nicht auf, bleibt in ihrer Box und kommt in diesem Durchgang noch einmal. Geht auch noch für die vorige Karte.
       </div>
     </section>
 
@@ -490,6 +491,7 @@
           <button id="btnForgot" class="btn ghost" type="button">Vergessen / Forgotten</button>
           <button id="btnNo" class="btn danger">Nicht gewusst</button>
           <button id="btnYes" class="btn success">Gewusst</button>
+          <button id="btnKorrektur" class="btn ghost" type="button" hidden title="Ehrlich korrigieren: doch nicht sicher gewusst – Karte bleibt in ihrer Box und kommt gleich noch einmal (Taste K)">↩ Korrektur: doch nicht sicher</button>
           <button id="btnNext" class="btn primary" hidden>Weiter / Next</button>
         </div>
       </div>
@@ -585,6 +587,6 @@
   </div>
 
   <script src="../../../shared_data/mnemo_panel.js?v=20261107"></script>
-  <script src="./app.js?v=20261211a" type="module"></script>
+  <script src="./app.js?v=20261211b" type="module"></script>
 </body>
 </html>

@@ -138,6 +138,7 @@ const els = {
   no: $("btnNo"),
   forgot: $("btnForgot"),
   next: $("btnNext"),
+  korrektur: $("btnKorrektur"),
   speak: $("btnSpeak"),
   cardSlow: $("btnCardSlow"),
   cardNormal: $("btnCardNormal"),
@@ -3477,6 +3478,8 @@ function startSession({ onlyBox = null, focusBoxes = null, kind = "level", dueOn
   state.session.queue = queue;
   state.session.kind = kind;
   state.session.stats = { right: 0, wrong: 0, moved: 0 };
+  state.session.lastGrade = null; // 2026-12-11
+  updateKorrekturBtn();
   state.session.retries = {};
   schreibenNeueSitzung(); // 2026-11-17
 
@@ -3579,6 +3582,11 @@ function grade(known, opts = {}) {
   }
 
   const newBox = known ? clamp(currentBox + 1, 1, BOX_COUNT) : 1;
+  // 2026-12-11: für die Korrektur merken, wie die Karte vorher stand
+  // RU: запоминаем прежнее состояние карточки – для честной корректуры
+  state.session.lastGrade = known
+    ? { id, it, wasNew: !state.prog.meta[id], prevBox: currentBox, prevDue: m.due, newBox, corrected: false }
+    : null;
   if (!known) requeueForRetry(it);
   if (state.session.stats) {
     if (known) state.session.stats.right += 1;
@@ -3595,6 +3603,49 @@ function grade(known, opts = {}) {
   state.session.awaitingNext = true;
   setRatingEnabled(false);
   setNextVisible(true);
+  updateKorrekturBtn();
+}
+
+// 2026-12-11: ehrliche Korrektur – „Gewusst“ war zu schnell gedrückt.
+// Die Karte steigt nicht auf (bleibt in ihrer alten Box), ist gleich wieder fällig
+// und kommt in diesem Durchgang noch einmal. Geht für die aktuelle oder die vorige Karte.
+// RU: честная корректура – «знаю» нажал зря. Карточка не поднимается (остаётся в прежнем боксе),
+//     снова к повторению и ещё раз появится в этом тесте. Работает для текущей или предыдущей карточки.
+function correctLastGrade() {
+  const lg = state.session.lastGrade;
+  if (!lg || lg.corrected) return;
+  const m = state.prog.meta[lg.id] || { box: 1, due: now() };
+  const box = lg.wasNew ? 1 : clamp(lg.prevBox, 1, BOX_COUNT);
+  m.box = box;
+  m.due = now() + 5 * 60 * 1000;
+  state.prog.meta[lg.id] = m;
+  saveProgress();
+
+  const st = state.session.stats;
+  if (st) {
+    st.right = Math.max(0, st.right - 1);
+    st.wrong += 1;
+    if (lg.newBox !== lg.prevBox) st.moved = Math.max(0, st.moved - 1);
+  }
+  if (state.session.retries) delete state.session.retries[lg.id]; // sicher noch einmal / точно ещё раз
+  requeueForRetry(lg.it);
+
+  if (state.session.currentId === lg.id && els.pillBox) els.pillBox.textContent = `Box ${box}`;
+  lg.corrected = true;
+  updateKorrekturBtn();
+  info(`Korrigiert ✅ Karte bleibt in Box ${box} und kommt in diesem Durchgang noch einmal.`);
+}
+
+function updateKorrekturBtn() {
+  if (!els.korrektur) return;
+  const lg = state.session.lastGrade;
+  const show = !!(lg && !lg.corrected);
+  els.korrektur.hidden = !show;
+  if (show) {
+    els.korrektur.textContent = state.session.currentId === lg.id
+      ? "↩ Korrektur: doch nicht sicher"
+      : "↩ Vorige Karte korrigieren";
+  }
 }
 
 function gradeForgotten() {
@@ -3626,8 +3677,10 @@ function gradeForgotten() {
   if (els.pillBox) els.pillBox.textContent = `Box ${newBox}`;
   state.session.gradedCurrent = true;
   state.session.awaitingNext = true;
+  state.session.lastGrade = null;
   setRatingEnabled(false);
   setNextVisible(true);
+  updateKorrekturBtn();
 }
 
 function onFlip() {
@@ -3664,6 +3717,7 @@ function onNextCard() {
   setNextVisible(false);
   setRatingEnabled(true);
   nextCard();
+  updateKorrekturBtn(); // vorige Karte bleibt korrigierbar / предыдущую можно исправить
 }
 
 // ---------- settings: hash + localStorage ----------
@@ -4716,6 +4770,7 @@ async function init() {
     toggleStarForCard(id);
   });
   on(els.forgot, "click", gradeForgotten);
+  on(els.korrektur, "click", correctLastGrade); // 2026-12-11
   on(els.mnemoBtn, "click", editCurrentMnemo);
 
   on(els.speak, "click", speakCurrentCard);
@@ -4753,6 +4808,8 @@ async function init() {
       e.preventDefault();
       onFlip();
     }
+    // 2026-12-11: K = Korrektur / K = корректура
+    if (e.key === "k" || e.key === "K") { correctLastGrade(); return; }
     if (e.key === "ArrowLeft") grade(false);
     if (e.key === "ArrowRight") grade(true);
     // 2026-12-08: Enter = „Gewusst“ (Antwort zeigen + vorlesen), noch einmal Enter = „Weiter“
