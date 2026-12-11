@@ -644,6 +644,14 @@ function setBoxFocus(boxes) {
   renderBoxes();
   updateButtonsEnabled();
 }
+function startFromKeyboard() {
+  if (els.start && els.start.disabled) {
+    info("Deck noch nicht bereit.");
+    return;
+  }
+  if (els.boxPanel && !els.boxPanel.hidden) els.boxPanel.hidden = true;
+  startSession({ kind: "level" });
+}
 function toggleBoxFocus(box) {
   const n = clamp(Number(box) || 1, 1, BOX_COUNT);
   const cur = normalizeBoxFocusList(state.boxFocus);
@@ -3177,7 +3185,15 @@ function renderBoxes() {
     };
     div.addEventListener("click", onToggle);
     div.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter" && e.key !== " ") return;
+      // 2026-12-11: Enter = sofort starten (Box wählen + Enter), Leertaste = Box an/aus
+      // RU: Enter = сразу старт (выбрал бокс и Enter), пробел = выбрать/снять бокс
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        startFromKeyboard();
+        return;
+      }
+      if (e.key !== " ") return;
       e.preventDefault();
       onToggle();
     });
@@ -4747,6 +4763,17 @@ async function init() {
       if (state.session.awaitingNext) onNextCard();
       else grade(true);
     }
+  });
+
+  // 2026-12-11: Enter außerhalb der Karteikarten = Start mit der gewählten Box
+  // RU: Enter вне карточек = старт с выбранным боксом (не нужно жать «Start (Box X)»)
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.defaultPrevented) return;
+    if (els.modal && !els.modal.hidden) return;
+    const tg = e.target;
+    if (tg && (["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tg.tagName) || tg.isContentEditable)) return;
+    e.preventDefault();
+    startFromKeyboard();
   });
 
   // pause timer if tab hidden
