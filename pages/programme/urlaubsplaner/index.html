@@ -87,75 +87,62 @@
   .ziel .zn{font-weight:650;font-size:17px}
   .ziel .ue{font-size:15px;margin-top:3px}
   .ziel a{color:var(--accent)}
-  #kopfLeiste{position:sticky;top:0;z-index:60;background:#1f2a24;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-  #kopfLeiste .kInnen{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-  .logoIcon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#f1c40f;font-size:26px}
-  .logoText{font-size:22px;font-weight:700;line-height:1.1}
-  .logoText small{display:block;font-size:13px;font-weight:400;opacity:.8}
-  #zurueckBtn{font-size:19px;padding:10px 14px;background:#fff;color:#1f2a24;font-weight:700;border-radius:10px;white-space:nowrap}
-  #zurueckBtn.leer{opacity:.45}
-  #kopfLeiste .logo{margin-right:auto}
-  #detail .dKopf button,#detail .dFuss button{width:100%;font-size:20px;padding:12px;font-weight:700}
-  #detail .dFuss{padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
-  #menuBtn{font-size:19px;padding:10px 16px;background:#f1c40f;color:#1f2a24;font-weight:700;border-radius:10px}
-  #menuPanel{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);overflow:auto}
-  #menuPanel.on{display:block}
-  #menuPanel .mBox{background:var(--bg);max-width:820px;margin:0 auto;min-height:100%;padding:12px 16px 30px}
-  @media(min-width:760px){#menuPanel .mBox{margin:30px auto;min-height:0;border-radius:14px}}
-  #menuPanel .mKopf{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:19px}
-  #menuPanel .mKopf button{font-size:17px;background:#fff;color:var(--ink);border:1px solid #999}
-  #menuPanel h3{margin:16px 0 8px;font-size:18px}
-  #menuPanel .mGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-  #menuPanel .mGrid button{background:#fff;color:var(--ink);border:2px solid #1f6feb;border-radius:12px;padding:12px;font-size:18px;text-align:left;font-weight:600}
-  #menuPanel .mGrid button small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:2px}
-  #menuPanel .mGrid button.gross{grid-column:1/-1;background:#fff8e1;border-color:#d4a106;font-size:20px}
-  @media(max-width:520px){.logoText small{display:none}.logoText{font-size:18px}.logoIcon{width:36px;height:36px;font-size:20px}#zurueckBtn,#menuBtn{font-size:17px;padding:9px 10px}}
-  @media(max-width:380px){.logoText{display:none}}
+  /* 2026-12-11: eigene Kopfleiste entfernt – jetzt die Quantura-Kopfleiste + Seitenleiste links + Navi-Knöpfe (core_init.js).
+     Das Menü des Urlaubsplaners ist eine Leiste mit Aufklapp-Menüs (die Dropdowns).
+     RU: вместо своей шапки – шапка Quantura, меню слева и кнопки навигации; меню планировщика – выпадающие списки. */
+  #uplLeiste{position:sticky;top:0;z-index:60;background:#1f2a24;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);border-radius:0 0 12px 12px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;min-height:48px;box-sizing:border-box}
+  #uplLeiste .uTitel{font-size:19px;font-weight:700;margin-right:8px;white-space:nowrap;cursor:pointer}
+  #uplLeiste .dd{position:relative}
+  #uplLeiste .ddKnopf,#uplLeiste .uEinzel{font-size:17px;padding:9px 14px;background:#2f3d35;color:#fff;border:1px solid #4b5f53;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+  #uplLeiste .ddKnopf:hover,#uplLeiste .dd.auf .ddKnopf,#uplLeiste .uEinzel:hover{background:#f1c40f;color:#1f2a24;border-color:#f1c40f}
+  #uplLeiste .ddMenue{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:80;min-width:270px}
+  #uplLeiste .ddMenue .ddBox{background:#fff;color:#111827;border:1px solid #cfd6cf;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:6px;max-height:70vh;overflow:auto}
+  #uplLeiste .dd.auf .ddMenue{display:block}
+  @media (hover:hover){#uplLeiste .dd:hover .ddMenue{display:block}}
+  #uplLeiste .ddMenue button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;font-size:17px;color:#111827;cursor:pointer;font-weight:600}
+  #uplLeiste .ddMenue button small{display:block;font-size:13px;font-weight:400;color:#5b6475}
+  #uplLeiste .ddMenue button:hover{background:#fff4c2}
+  #uplLeiste .ddMenue hr{border:0;border-top:1px solid #e3e7e3;margin:4px 6px}
+  @media(max-width:600px){#uplLeiste .uTitel{display:none}#uplLeiste .ddKnopf,#uplLeiste .uEinzel{font-size:16px;padding:8px 10px}
+    #uplLeiste .dd:last-of-type .ddMenue{left:auto;right:0}}
+  html[data-theme="dark"] #uplLeiste .ddMenue .ddBox{background:#1d222b;border-color:#353c48}
+  html[data-theme="dark"] #uplLeiste .ddMenue button{color:#e8ebf1}
+  html[data-theme="dark"] #uplLeiste .ddMenue button:hover{background:#3a3420}
 </style>
   <!-- 2026-12-11: private Seite – nur mit PIN (der Privatbereich) -->
   <script src="/core/js/privat.js" defer></script>
+  <script src="/core/js/core_init.js" defer></script>
 </head>
 <body data-privat-seite>
-<div id="kopfLeiste">
-  <div class="kInnen">
-    <button id="zurueckBtn" type="button" aria-label="zurück">← zurück</button>
-    <a href="#" id="logoLink" class="logo" aria-label="nach oben"><span class="logoIcon">🧳</span><span class="logoText">Urlaubsplaner<small>die Reise für die ganze Familie</small></span></a>
-    <button id="menuBtn" type="button" aria-expanded="false">☰ das Menü</button>
-  </div>
-</div>
-<div id="menuPanel" role="dialog" aria-modal="true" aria-label="das Menü">
-  <div class="mBox">
-    <div class="mKopf"><b>☰ das Menü – was möchten Sie sehen?</b><button type="button" id="menuZu">✕ Schließen</button></div>
-    <h3>🧳 die Reise planen</h3>
-    <div class="mGrid">
+<nav id="uplLeiste" aria-label="das Menü des Urlaubsplaners">
+  <span class="uTitel" id="uTitel" title="nach oben">🧳 der Urlaubsplaner</span>
+  <div class="dd"><button class="ddKnopf" type="button" aria-haspopup="true">🧳 die Reise ▾</button>
+    <div class="ddMenue"><div class="ddBox">
       <button data-go="reise">🔎 die Reise<small>wohin, wann, wer?</small></button>
       <button data-go="karte">🗺️ die Karte<small>alles auf der Karte</small></button>
-      <button data-go="anreise">🚗 die Anreise<small>Weg und Kosten</small></button>
-      <button data-go="unterkunft">🏕️ die Unterkunft<small>Campingplätze, Hotels</small></button>
-      <button data-go="ausfluege">🎯 die Ausflüge<small>alle Ziele</small></button>
+      <button data-go="anreise">🚗 die Anreise<small>der Weg und die Kosten</small></button>
+      <button data-go="unterkunft">🏕️ die Unterkunft<small>die Campingplätze, die Hotels</small></button>
       <button data-go="umgebung">🔍 in der Nähe<small>lohnt sich der Ort?</small></button>
-    </div>
-    <h3>🚐 der Wohnwagen</h3>
-    <div class="mGrid">
-      <button data-kat="wwkauf" class="gross">🚐 Wohnwagen kaufen<small>die Händler und die Caravan-Messen – ab Willich sortiert</small></button>
-    </div>
-    <h3>🎯 die Ausflüge nach Thema</h3>
-    <div class="mGrid">
+    </div></div></div>
+  <div class="dd"><button class="ddKnopf" type="button" aria-haspopup="true">🎯 die Ausflüge ▾</button>
+    <div class="ddMenue"><div class="ddBox">
+      <button data-go="ausfluege">🎯 alle Ausflüge</button>
+      <hr>
       <button data-kat="kinder">🎠 für Kinder</button>
-      <button data-kat="wissen">🏛️ Museen &amp; Wissen</button>
-      <button data-kat="burg">🏰 Burgen &amp; Schlösser</button>
-      <button data-kat="kurort">💧 Kurorte &amp; Bäder</button>
-      <button data-kat="therme">♨️ Thermen</button>
-      <button data-kat="fahrt">🚋 Bahnen &amp; Verleih</button>
-      <button data-kat="winter">❄️ Winter &amp; Weihnachten</button>
-      <button data-kat="messe">📅 Messen &amp; Ausstellungen<small>Bauen, Haus, Garten, Oldtimer</small></button>
-      <button data-kat="seh">★ Sehenswürdigkeiten</button>
-    </div>
-  </div>
-</div>
+      <button data-kat="wissen">🏛️ die Museen &amp; das Wissen</button>
+      <button data-kat="burg">🏰 die Burgen &amp; die Schlösser</button>
+      <button data-kat="kurort">💧 die Kurorte &amp; die Bäder</button>
+      <button data-kat="therme">♨️ die Thermen</button>
+      <button data-kat="fahrt">🚋 die Bahnen &amp; der Verleih</button>
+      <button data-kat="winter">❄️ der Winter &amp; Weihnachten</button>
+      <button data-kat="messe">📅 die Messen &amp; die Ausstellungen<small>Bauen, Haus, Garten, Oldtimer</small></button>
+      <button data-kat="seh">★ die Sehenswürdigkeiten</button>
+    </div></div></div>
+  <button class="uEinzel" type="button" data-kat="wwkauf" title="die Händler und die Caravan-Messen – ab Willich sortiert">🚐 Wohnwagen kaufen</button>
+</nav>
 <header>
-  <p class="sub">Reise planen für die ganze Familie: die Anreise (Auto, Wohnwagen, Bahn, Flugzeug), die Unterkunft (Campingplatz, Ferienwohnung, Hotel) und die Ausflüge – mit Preisen. Oben rechts im „☰ das Menü“ finden Sie alles.</p>
+  <p class="sub">Reise planen für die ganze Familie: die Anreise (Auto, Wohnwagen, Bahn, Flugzeug), die Unterkunft (Campingplatz, Ferienwohnung, Hotel) und die Ausflüge – mit Preisen. Oben in der dunklen Leiste finden Sie alles (die Menüs klappen auf).</p>
 </header>
 <main>
   <section id="reiseBox" style="background:#fff;border:3px solid #1f6feb;border-radius:14px;padding:12px;margin:8px 0">
@@ -1225,22 +1212,24 @@ try {
 }
 </script>
 <script>
+/* 2026-12-11: die Aufklapp-Menüs (Dropdowns) – mit der Maus darüberfahren oder antippen. RU: выпадающие меню. */
 (function(){
-  var p=document.getElementById("menuPanel"), b=document.getElementById("menuBtn");
-  function auf(){ p.classList.add("on"); b.setAttribute("aria-expanded","true"); }
-  function zu(){ p.classList.remove("on"); b.setAttribute("aria-expanded","false"); }
-  function hin(id){ var el=document.getElementById(id); if(!el) return; var k=document.getElementById("kopfLeiste"), t=document.getElementById("tabBar"); var off=(k?k.offsetHeight:60)+(id!=="reiseBox"&&id!=="karte"&&id!=="tabBar"&&t?t.offsetHeight:0)+10; var y=el.getBoundingClientRect().top+window.pageYOffset-off; window.scrollTo({top:y,behavior:"smooth"}); }
-  b.onclick=auf; document.getElementById("menuZu").onclick=zu;
-  p.addEventListener("click",function(e){ if(e.target===p) zu(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") zu(); });
-  document.getElementById("logoLink").onclick=function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:"smooth"}); };
-  p.querySelectorAll("button[data-go]").forEach(function(x){ x.onclick=function(){ var g=x.dataset.go; zu();
+  var leiste=document.getElementById("uplLeiste");
+  var dds=leiste.querySelectorAll(".dd");
+  function alleZu(aus){ dds.forEach(function(d){ if(d!==aus) d.classList.remove("auf"); }); }
+  dds.forEach(function(d){ d.querySelector(".ddKnopf").onclick=function(e){ e.stopPropagation(); var war=d.classList.contains("auf"); alleZu(); d.classList.toggle("auf",!war); }; });
+  document.addEventListener("click",function(e){ if(!leiste.contains(e.target)) alleZu(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") alleZu(); });
+  function hin(id){ var el=document.getElementById(id); if(!el) return; var t=document.getElementById("tabBar"); var off=leiste.offsetHeight+(id!=="reiseBox"&&id!=="karte"&&id!=="tabBar"&&t?t.offsetHeight:0)+10; var y=el.getBoundingClientRect().top+window.pageYOffset-off; window.scrollTo({top:y,behavior:"smooth"}); }
+  function fertig(x){ alleZu(); if(document.activeElement) document.activeElement.blur(); var d=x.closest(".dd"); if(d){ d.classList.add("zu-kurz"); d.querySelector(".ddMenue").style.display="none"; setTimeout(function(){ d.querySelector(".ddMenue").style.display=""; },400); } }
+  document.getElementById("uTitel").onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
+  leiste.querySelectorAll("button[data-go]").forEach(function(x){ x.onclick=function(){ var g=x.dataset.go; fertig(x);
     if(g==="reise") return hin("reiseBox");
     if(g==="karte") return hin("karte");
     if(window.__zeigeTab) window.__zeigeTab(g);
     if(g==="ausfluege" && window.__zielFilter) window.__zielFilter("alle");
     hin("tabBar"); }; });
-  p.querySelectorAll("button[data-kat]").forEach(function(x){ x.onclick=function(){ var k=x.dataset.kat; zu();
+  leiste.querySelectorAll("button[data-kat]").forEach(function(x){ x.onclick=function(){ var k=x.dataset.kat; fertig(x);
     if(k==="wwkauf"){ var c=document.getElementById("zeigWW"); if(c && !c.checked){ c.checked=true; c.dispatchEvent(new Event("change")); } }
     if(window.__zeigeTab) window.__zeigeTab("ausfluege");
     if(window.__zielFilter) window.__zielFilter(k);
@@ -1250,14 +1239,13 @@ try {
 <script>
 (function(){
   var stapel=[], gepusht=0, ignorierePop=0;
-  var det=document.getElementById("detail"), men=document.getElementById("menuPanel"), zb=document.getElementById("zurueckBtn");
+  var det=document.getElementById("detail");
   function aktTab(){ var t=null; document.querySelectorAll(".tabPanel").forEach(function(p){ if(p.style.display!=="none" && !t) t=p.id.replace("panel-",""); }); return t; }
   function bild(){ return {tab:aktTab(), filter:(window.__getZielFilter?window.__getZielFilter():null), y:window.pageYOffset}; }
-  function anzeige(){ var etwas = stapel.length>0 || det.classList.contains("on") || men.classList.contains("on") || window.pageYOffset>200; zb.classList.toggle("leer",!etwas); }
+  function anzeige(){}
   function hist(){ try{ history.pushState({upl:Date.now()},""); gepusht++; }catch(e){} }
   function merke(){ var b=bild(), l=stapel[stapel.length-1]; if(l && l.tab===b.tab && l.filter===b.filter && Math.abs(l.y-b.y)<5) return; stapel.push(b); if(stapel.length>40) stapel.shift(); hist(); anzeige(); }
   function intern(ausPop){
-    if(men.classList.contains("on")){ beobachte.ausPop=ausPop?1:0; document.getElementById("menuZu").click(); return; }
     if(det.classList.contains("on")){ beobachte.ausPop=ausPop?1:0; document.getElementById("dZu").click(); return; }
     var s=stapel.pop();
     if(s){ if(s.tab && s.tab!==aktTab() && window.__zeigeTab) window.__zeigeTab(s.tab);
@@ -1268,7 +1256,7 @@ try {
   }
   // vor jeder Navigation den jetzigen Zustand merken
   document.addEventListener("click",function(e){
-    var t=e.target.closest && e.target.closest('.tabBtn, #zielChips .chip, #menuPanel button[data-go], #menuPanel button[data-kat], .weiterBtn, #btnListe, a.nahCP, #popGo');
+    var t=e.target.closest && e.target.closest('.tabBtn, #zielChips .chip, #uplLeiste button[data-go], #uplLeiste button[data-kat], .weiterBtn, #btnListe, a.nahCP, #popGo');
     if(t && !(det.contains(t))) merke();
   },true);
   // Fenster (Details, Menü) öffnen = ein Schritt; Schließen über eigenen Knopf nimmt den Schritt wieder weg
@@ -1276,13 +1264,12 @@ try {
     new MutationObserver(function(){ var ist=el.classList.contains("on"); if(ist===war) return; war=ist;
       if(ist){ hist(); } else if(beobachte.ausPop){ beobachte.ausPop=0; } else if(gepusht>0){ ignorierePop++; gepusht--; try{ history.back(); }catch(e){} }
       anzeige(); }).observe(el,{attributes:true,attributeFilter:["class"]}); }
-  beobachte(det); beobachte(men);
+  beobachte(det);
   window.addEventListener("popstate",function(){
     if(ignorierePop>0){ ignorierePop--; return; }
     if(gepusht>0) gepusht--;
     intern(true);
   });
-  zb.onclick=function(){ if(gepusht>0){ try{ history.back(); return; }catch(e){} } intern(false); };
   document.getElementById("dZu2").onclick=function(){ document.getElementById("dZu").click(); };
   window.addEventListener("scroll",function(){ anzeige(); },{passive:true});
   anzeige();
