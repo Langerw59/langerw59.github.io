@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 – Schreiben: „Sind Sie sicher?“ auch bei Tippfehlern
+- Kleiner Vertipper (z. B. „drepair“ statt „repair“), sonst alles richtig → beim 1. Versuch erst Warnung mit dem verdächtigen Wort, zählt noch nicht als Fehler; korrigieren + Enter oder noch einmal Enter
+- RU: при опечатке сначала «Вы уверены?», очки не теряются. Cache sprachbox-v74
+
 ## 2026-12-08 – Enter = „Gewusst“, noch einmal Enter = „Weiter“
 - Taste Enter auf der deutschen Karte: zählt als „Gewusst“ (Antwort wird gezeigt und vorgelesen); noch einmal Enter → nächste Karte
 - „Nicht gewusst“ mit der Maus, danach Enter = Weiter
