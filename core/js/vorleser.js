@@ -118,16 +118,16 @@
       <label class="vl-info">das Tempo
         <select data-a="tempo">
           <option value="0.8">langsam</option>
-          <option value="0.95" selected>normal</option>
-          <option value="1.15">schnell</option>
+          <option value="0.95">normal</option>
+          <option value="1.15" selected>schnell</option>
         </select></label>
       <span class="vl-info">· beim Vorlesen: auf ein Wort tippen = ab dort weiter</span>`;
     const bStart = leiste.querySelector('[data-a="start"]');
     const bStopp = leiste.querySelector('[data-a="stopp"]');
     const selTempo = leiste.querySelector('[data-a="tempo"]');
-    try { const t = localStorage.getItem("q_vorleser_tempo"); if (t) selTempo.value = t; } catch (e) {}
+    try { const t = localStorage.getItem("q_vorleser_tempo_v2"); if (t) selTempo.value = t; } catch (e) {}
     selTempo.addEventListener("change", () => {
-      try { localStorage.setItem("q_vorleser_tempo", selTempo.value); } catch (e) {}
+      try { localStorage.setItem("q_vorleser_tempo_v2", selTempo.value); } catch (e) {}
       if (zustand === "spricht") { const i = satzNr; anhalten(); lesen(i); }
     });
 
@@ -169,7 +169,7 @@
       zustand = "spricht"; knoepfe();
       const meinLauf = ++lauf;
       const s = saetze[ab];
-      const tempo = Number(selTempo.value) || 0.95;
+      const tempo = Number(selTempo.value) || 1.15;
       const u = new SpeechSynthesisUtterance(s.text);
       u.lang = "de-DE"; u.rate = tempo;
       const v = stimme(); if (v) u.voice = v;
