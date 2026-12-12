@@ -95,10 +95,6 @@ window.Q_ETAGEN = [
       ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
       ["♈ der Tierkreis","/pages/faecher/astronomie/tierkreis.html","12 (13) Sternbilder, 🎂 Geburtstags-Rechner"],
       ["🔭 das Teleskop","/pages/faecher/astronomie/teleskop.html","die erste Beobachtung, die Vergrößerung"]]},
-    /* 2026-12-12: das Kulturerbe – die Literatur, die Malerei, die Architektur, die Musik, die großen Menschen */
-    { t:"das Kulturerbe", info:"was die Menschheit geschaffen hat – kurz gefasst und wo man es sieht", r:[
-      ["🏛️ das Kulturerbe – Übersicht und Karte","/pages/faecher/kulturerbe/index.html","die Malerei, die Architektur, die Musik, die großen Menschen"],
-      ["📚 die Literatur – Weltliteratur kurz gefasst","/pages/faecher/kulturerbe/literatur/index.html","Klassiker in 3–4 Sätzen, mit Film und Hörbuch"]]},
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
       ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],
@@ -106,6 +102,18 @@ window.Q_ETAGEN = [
     { t:"Ideen und ruhende Fächer", r:[
       ["die Überlebenskunst","/pages/faecher/ueberlebenskunst/index.html","noch leer","idee"],
       ["die Informatik (HTML, CSS, JavaScript)","/pages/faecher/informatik/index.html","ruht – 10 Web-Lektionen","idee"]]}
+   ]},
+ /* 2026-12-12: das Kulturerbe – eigener Bereich in der Seitenleiste (Wunsch: neben Language Lab, Fächer, Spiele)
+    RU: «Культурное наследие» – отдельный раздел в боковой панели. */
+ { id:"ke", kurz:"🏛️", nr:"das Kulturerbe", name:"das Kulturerbe", motto:"was die Menschheit geschaffen hat", farbe:"#8a5a2b", eingang:"/pages/faecher/kulturerbe/index.html",
+   gruppen:[
+    { t:"das Kulturerbe", info:"kurz gefasst – und wo man es sehen oder hören kann", r:[
+      ["🗺️ alles auf der Karte","/pages/faecher/kulturerbe/index.html#alle","die Übersicht, sortiert nach der Entfernung"],
+      ["📚 die Literatur","/pages/faecher/kulturerbe/literatur/index.html","Weltliteratur kurz gefasst – mit Film und Hörbuch"],
+      ["🎨 die Malerei","/pages/faecher/kulturerbe/index.html#mal","die berühmten Bilder und wo sie hängen"],
+      ["🏛️ die Architektur","/pages/faecher/kulturerbe/index.html#arch","Dome, Schlösser, Burgen – UNESCO-Welterbe"],
+      ["🎵 die Musik","/pages/faecher/kulturerbe/index.html#mus","Komponisten und Werke zum Anhören"],
+      ["👤 die großen Menschen","/pages/faecher/kulturerbe/index.html#mensch","Leibniz, Gauß, Luther … – wo sie lebten"]]}
    ]},
  { id:"e1", privat:true, kurz:"1", nr:"1. Etage", name:"die Programme", motto:"Wissen praktisch anwenden", farbe:"#b0742a",
    info:"Programme, die Claude gebaut hat – sie öffnen in Claude (Anmeldung nötig)",

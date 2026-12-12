@@ -68,7 +68,7 @@
   <body>
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="/pages/faecher/index.html">die Fächer</a> › das Kulturerbe</p>
+        <p class="hint-text"><a href="/index.html">die Startseite</a> › das Kulturerbe</p>
         <h1>🏛️ das Kulturerbe</h1>
         <p class="hint-text">Was die Menschheit geschaffen hat – kurz gefasst, in 2–3 Sätzen. Und vor allem: <b>wo</b> man es sehen
           oder hören kann und wie weit es von Willich ist.</p>
@@ -133,19 +133,27 @@
       Object.keys(BEREICHE).forEach((k) => {
         const n = k === "alle" ? E.length : k === "lit" ? W.length : E.filter((x) => x.b === k).length;
         const el = document.createElement(k === "lit" ? "a" : "button");
-        el.className = "ke-bereich" + (k === "alle" ? " an" : "");
+        el.className = "ke-bereich";
+        el.dataset.b = k;
         el.innerHTML = `<span class="gross">${BEREICHE[k][0]}</span><b>${BEREICHE[k][1]}</b><small>${n} ${k === "lit" ? "Werke →" : "Karten"}</small>`;
         if (k === "lit") { el.href = "literatur/index.html"; }
         else {
           el.type = "button";
-          el.addEventListener("click", () => {
-            filter.b = k;
-            bHost.querySelectorAll("button.ke-bereich").forEach((x) => x.classList.toggle("an", x === el));
-            zeigen();
-          });
+          el.addEventListener("click", () => { bereichWaehlen(k); history.replaceState(null, "", "#" + k); });
         }
         bHost.appendChild(el);
       });
+
+      // der Bereich aus der Adresse (#mal, #arch, #mus, #mensch) – für die Links in der Seitenleiste
+      function bereichWaehlen(k) {
+        if (!BEREICHE[k] || k === "lit") k = "alle";
+        filter.b = k;
+        bHost.querySelectorAll("button.ke-bereich").forEach((x) => x.classList.toggle("an", x.dataset.b === k));
+        if (typeof zeigen === "function" && karteFertig) zeigen();
+      }
+      let karteFertig = false;
+      bereichWaehlen((location.hash || "#alle").slice(1));
+      window.addEventListener("hashchange", () => bereichWaehlen((location.hash || "#alle").slice(1)));
 
       // ---- Filter ----
       const lHost = document.getElementById("fLand");
@@ -273,6 +281,7 @@
           if (punkte.length) karte.fitBounds(punkte.concat([basis]), { padding: [30, 30], maxZoom: 9 });
         }
       }
+      karteFertig = true;
       zeigen();
     });
     </script>
