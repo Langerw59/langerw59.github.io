@@ -13,6 +13,7 @@
 //   such  – Suchwörter für Wikipedia (optional, sonst der Titel)
 //   hoer  – Suchwörter für YouTube (Musik zum Anhören, optional)
 //   kunst – true: Link zu Google Arts & Culture (Bilder in hoher Auflösung)
+//   mehr  – { text, url } Link zu einer eigenen Quantura-Seite (optional)
 // ============================================================
 window.Q_ERBE = [
   /* ===================== 🎨 die Malerei ===================== */
@@ -210,7 +211,7 @@ window.Q_ERBE = [
     de:"Ein Steinblock mit demselben Text in drei Schriften: Hieroglyphen, demotisch und Griechisch. Französische Soldaten fanden ihn 1799. Mit seiner Hilfe entzifferte Jean-François Champollion 1822 die Hieroglyphen.",
     ru:"Каменная плита с одним и тем же текстом тремя письменами: иероглифами, демотическим письмом и по-гречески. Её нашли французские солдаты в 1799 году. С её помощью Жан-Франсуа Шампольон в 1822 году расшифровал иероглифы.",
     merk:{ de:"Nach dem Stein heißt die Raumsonde „Rosetta“ (ESA): Sie sollte die Geheimnisse eines Kometen „entziffern“. Ihr Landegerät „Philae“ setzte 2014 als erstes auf einem Kometen auf.", ru:"В его честь названа космическая миссия ЕКА «Розетта»: она должна была «расшифровать» тайны кометы. Её посадочный модуль «Филы» в 2014 году первым сел на комету." },
-    such:"Stein von Rosette", ort:{ name:"London – das British Museum", lat:51.5194, lon:-0.1270 } },
+    such:"Stein von Rosette", mehr:{ text:"☄️ die Rosetta-Mission", url:"/pages/faecher/astronomie/rosetta.html" }, ort:{ name:"London – das British Museum", lat:51.5194, lon:-0.1270 } },
 
   { id:"terrakotta", b:"art", land:"cn", unesco:true, titel:"Die Terrakotta-Armee", wer:"der erste Kaiser Chinas, Qin Shihuangdi", zeit:"um 210 v. Chr.",
     de:"Über 8000 lebensgroße Soldaten aus gebranntem Ton bewachen das Grab des ersten Kaisers. Jedes Gesicht ist anders. Bauern fanden sie 1974, als sie einen Brunnen gruben.",

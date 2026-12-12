@@ -242,6 +242,7 @@
             <a class="ke-klein" href="${route}" target="_blank" rel="noopener">🧭 der Weg</a>
             <a class="ke-klein" href="https://de.wikipedia.org/w/index.php?search=${enc(x.such || x.titel)}" target="_blank" rel="noopener">📖 Wikipedia</a>
             ${x.kunst ? `<a class="ke-klein" href="https://artsandculture.google.com/search?q=${enc(x.titel + " " + x.wer.split(" (")[0])}" target="_blank" rel="noopener">🖼️ das Bild</a>` : ""}
+            ${x.mehr ? `<a class="ke-klein" href="${esc(x.mehr.url)}">${esc(x.mehr.text)}</a>` : ""}
             ${x.hoer ? `<a class="ke-klein" href="https://www.youtube.com/results?search_query=${enc(x.hoer)}" target="_blank" rel="noopener">🎧 anhören</a>` : ""}
           </div>
           <div class="ke-stati">

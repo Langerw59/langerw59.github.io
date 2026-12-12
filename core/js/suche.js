@@ -28,6 +28,7 @@
     "/pages/language_lab/lesetrainer": "lesen Text Fabel Hahn Fuchs",
     "/stories/maus": "Geschichte Maus Mausefalle lesen Bilder",
     "/pages/language_lab/weisheiten": "Sprüche Aphorismen Bibel Sprichwort Lebensweisheit",
+    "/pages/faecher/astronomie/rosetta": "Rosetta Philae Komet Kometen Raumsonde Sonde Weltraum Raumfahrt ESA Swing-by Landung Tschurjumow Gerassimenko",
     "/pages/faecher/kulturerbe/index": "Kulturerbe Kultur Erbe UNESCO Welterbe Malerei Gemälde Bild Bilder Museum Galerie Architektur Dom Kirche Schloss Burg Musik Komponist Konzert Oper große Menschen Gelehrte Erfinder Sehenswürdigkeit Ausflug Reise Leibniz Gauß Bach Beethoven Dresden Madonna Artefakt Artefakte Rätsel Archäologie Weltwunder Pyramide Maya Nazca Himmelsscheibe Nebra Antikythera Batterie Rosette Voynich Stonehenge",
     "/pages/faecher/kulturerbe/literatur": "Literatur Weltliteratur Klassiker Klassik Bücher Buch Roman Hörbuch Hörbücher Film Filme lesen Inhalt Zusammenfassung Kurzfassung Zitat Zitate geflügelte Worte Shakespeare Goethe Strugazki",
     "/pages/language_lab/lieder": "Lied Lieder Song singen Yesterday",

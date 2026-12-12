@@ -94,7 +94,8 @@ window.Q_ETAGEN = [
       ["🔭 die Astronomie – Übersicht","/pages/faecher/astronomie/index.html","der Himmel für alle – Liebhaber-Astronomie","","neu"],
       ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
       ["♈ der Tierkreis","/pages/faecher/astronomie/tierkreis.html","12 (13) Sternbilder, 🎂 Geburtstags-Rechner"],
-      ["🔭 das Teleskop","/pages/faecher/astronomie/teleskop.html","die erste Beobachtung, die Vergrößerung"]]},
+      ["🔭 das Teleskop","/pages/faecher/astronomie/teleskop.html","die erste Beobachtung, die Vergrößerung"],
+      ["☄️ die Rosetta-Mission","/pages/faecher/astronomie/rosetta.html","Landung auf einem Kometen, das Swing-by"]]},
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
       ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],

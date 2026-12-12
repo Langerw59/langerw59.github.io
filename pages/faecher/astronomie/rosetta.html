@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Die Rosetta-Mission – Landung auf einem Kometen – Astronomie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-12: Astronomie – die Rosetta-Mission (ESA): der Komet 67P/Tschurjumow-Gerassimenko, das Swing-by,
+         der Lander Philae (1 Gramm auf dem Kometen), Zeitleiste, Rechner, Videos – mit Claude.
+         RU: миссия «Розетта»: комета Чурюмова–Герасименко, гравитационные манёвры, посадочный модуль «Филы». -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../elektrotechnik/et.css" />
+    <link rel="stylesheet" href="astro.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+    <script src="../../../core/js/vorleser.js" defer></script>
+    <style>
+      .ro-zeit { width:100%; border-collapse:collapse; margin:8px 0; }
+      .ro-zeit td { border-bottom:1px solid var(--border-subtle); padding:7px 8px; vertical-align:top; }
+      .ro-zeit td:first-child { white-space:nowrap; font-weight:700; width:1%; }
+      .ro-zeit tr.gross td { background:var(--accent-soft); }
+      .ro-rechner { border:2px solid var(--accent); border-radius:14px; padding:12px 16px; margin:14px 0; }
+      .ro-rechner input { font-size:1.1em; width:7em; padding:6px 8px; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); }
+      .ro-ergebnis { font-size:1.2em; font-weight:700; margin-top:8px; color:var(--accent-strong); }
+      .ru { color:var(--text-muted); }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">Fächer</a> › <a href="index.html">die Astronomie</a> › die Rosetta-Mission</p>
+        <div id="lesetext">
+        <h1>☄️ Die Rosetta-Mission – Landung auf einem Kometen</h1>
+        <p class="hint-text" data-nicht-vorlesen>Миссия «Розетта» (2004–2016): десять лет полёта к комете, гравитационные манёвры и первая в истории посадка на ядро кометы.</p>
+        <div data-vorlesen-leiste data-ziel="#lesetext"></div>
+
+        <div class="et-box">
+          <h2>Worum geht es?</h2>
+          <p>Die europäische Raumsonde <b>Rosetta</b> flog über zehn Jahre zu einem Kometen, umkreiste ihn zwei Jahre lang und setzte das kleine Landegerät <b>Philae</b> auf ihm ab – zum ersten Mal in der Geschichte. Kometen sind Reste aus der Entstehungszeit des Sonnensystems, vor 4,6 Milliarden Jahren. Man hoffte, in ihnen zu lesen wie in einem Archiv.</p>
+          <p class="ru" data-nicht-vorlesen>Европейский зонд «Розетта» больше десяти лет летел к комете, два года кружил вокруг неё и впервые в истории посадил на неё маленький модуль «Филы». Кометы – остатки времён рождения Солнечной системы 4,6 млрд лет назад; в них надеялись «прочитать» её историю, как в архиве.</p>
+          <p><b>Warum der Name?</b> Nach dem <a href="/pages/faecher/kulturerbe/index.html#art">Stein von Rosette</a>, mit dem man die ägyptischen Hieroglyphen entzifferte. Der Lander heißt nach der Nilinsel <b>Philae</b>: Ein Obelisk von dort half ebenfalls beim Entziffern. Die Idee: Rosetta soll das Rätsel der Kometen „entziffern“.</p>
+          <p class="ru" data-nicht-vorlesen>Название – в честь Розеттского камня, по которому расшифровали иероглифы. Модуль «Филы» назван по острову на Ниле: обелиск оттуда тоже помог расшифровке.</p>
+        </div>
+
+        <h2>Der Komet 67P/Tschurjumow-Gerassimenko</h2>
+        <p>Entdeckt wurde er im Herbst 1969 von <b>Klim Tschurjumow</b> und <b>Swetlana Gerassimenko</b> – als winziges Pünktchen auf einer Fotoplatte, aufgenommen in <b>Alma-Ata</b> in Kasachstan. Der Kern ist etwa 4 km groß und sieht aus wie eine Badeente aus zwei zusammengeklebten Brocken. Er umkreist die Sonne in etwa 6,5 Jahren.</p>
+        <p class="ru" data-nicht-vorlesen>Комету открыли осенью 1969 года Клим Чурюмов и Светлана Герасименко – крошечная точка на фотопластинке, снятой в Алма-Ате. Ядро около 4 км и похоже на резиновую уточку из двух слипшихся глыб. Период обращения – около 6,5 лет.</p>
+        <p><b>der Komet</b> ← griechisch <i>komḗtēs</i> „der Langhaarige“ (<i>kómē</i> „das Haar“): Sein Schweif sieht aus wie wehendes Haar. Deutsch auch: <b>der Schweifstern</b>.</p>
+
+        <h2>Das Swing-by – Schwung holen bei den Planeten</h2>
+        <p>Keine Rakete ist stark genug, um direkt zum Kometen zu fliegen. Deshalb flog Rosetta viermal ganz nah an einem Planeten vorbei: dreimal an der Erde, einmal am Mars. Der Planet zieht die Sonde mit seiner Schwerkraft mit und gibt ihr einen winzigen Teil seiner Bewegungsenergie ab – wie ein Kind, das auf ein fahrendes Karussell springt und mit mehr Schwung wieder abspringt. Den Planeten bremst das kaum merklich, die Sonde wird viel schneller – ganz ohne Treibstoff.</p>
+        <p class="ru" data-nicht-vorlesen>Гравитационный манёвр (Swing-by, «пращá»): зонд пролетает рядом с планетой, она «тянет» его своим притяжением и отдаёт крошечную часть своей энергии движения – как ребёнок, запрыгнувший на вращающуюся карусель и спрыгнувший с бóльшим разгоном. Без топлива.</p>
+        <p><b>das Swing-by</b> ← englisch <i>to swing by</i> „vorbeischwingen“. Gleiche Bedeutung: <b>das Fly-by</b>, <b>die Gravitationsumlenkung</b>, <b>das Schwerkraftmanöver</b> (≈ russisch гравитационный манёвр).</p>
+
+        <h2>Die Zeitleiste</h2>
+        <table class="ro-zeit">
+          <tr><td>2. März 2004</td><td>Start mit einer Ariane-5-Rakete in Kourou (Französisch-Guayana)</td></tr>
+          <tr><td>März 2005</td><td>1. Swing-by an der Erde – man konnte die Sonde mit dem Fernglas sehen</td></tr>
+          <tr><td>25. Februar 2007</td><td>Swing-by am Mars</td></tr>
+          <tr><td>November 2007</td><td>2. Swing-by an der Erde</td></tr>
+          <tr><td>5. September 2008</td><td>Vorbeiflug am Asteroiden Šteins</td></tr>
+          <tr><td>November 2009</td><td>3. Swing-by an der Erde</td></tr>
+          <tr><td>10. Juli 2010</td><td>Vorbeiflug am Asteroiden Lutetia</td></tr>
+          <tr><td>2011 – 2014</td><td>Winterschlaf: zweieinhalb Jahre fast alles ausgeschaltet, weit weg von der Sonne. Am 20. Januar 2014 wacht Rosetta auf.</td></tr>
+          <tr class="gross"><td>6. August 2014</td><td>Ankunft am Kometen</td></tr>
+          <tr class="gross"><td>12. November 2014</td><td>Philae landet als erstes Gerät auf einem Kometen</td></tr>
+          <tr><td>13. August 2015</td><td>Der Komet ist der Sonne am nächsten (das Perihel) – er dampft und sprüht Staub</td></tr>
+          <tr class="gross"><td>30. September 2016</td><td>Ende: Rosetta landet langsam selbst auf dem Kometen</td></tr>
+        </table>
+
+        <h2>Die Landung von Philae – ein Krimi</h2>
+        <p>Philae ist etwa so groß wie eine Waschmaschine und wiegt auf der Erde 100 Kilogramm. Gesteuert wurde die Landung aus dem Lander-Kontrollzentrum des DLR in <b>Köln</b>, die ganze Mission aus <b>Darmstadt</b>. Philae setzte nur wenige Meter neben der geplanten Stelle auf – aber die Harpunen, die ihn festhalten sollten, zündeten nicht. Er hüpfte zweimal hoch und blieb erst nach etwa zwei Stunden im Schatten einer Felswand liegen. Mit der Batterie arbeitete er gut 60 Stunden und schickte seine Messungen noch zur Erde. 2016 fand Rosetta ihn auf Fotos – eingeklemmt in einer Felsspalte.</p>
+        <p class="ru" data-nicht-vorlesen>«Филы» размером со стиральную машину и весит на Земле 100 кг. Посадкой управляли из центра DLR в Кёльне, всей миссией – из Дармштадта. Модуль сел в нескольких метрах от цели, но гарпуны не сработали: он дважды подпрыгнул и остановился только через два часа в тени скалы. На батарее он проработал около 60 часов и успел передать данные. В 2016 году «Розетта» нашла его на снимках – застрявшим в расщелине.</p>
+
+        <div class="ro-rechner" data-nicht-vorlesen>
+          <h3 style="margin-top:0">⚖️ Was wiegst du auf dem Kometen?</h3>
+          <p class="ru">Сила тяжести на комете примерно в 100 000 раз слабее земной. Поэтому 100-килограммовый «Филы» весил там как листок бумаги – около одного грамма.</p>
+          <label>meine Masse auf der Erde: <input type="number" id="masse" value="80" min="1" max="500"> kg</label>
+          <div class="ro-ergebnis" id="gewicht"></div>
+          <p class="hint-text">Mit einem kräftigen Sprung käme man ins All – die Fluchtgeschwindigkeit liegt bei nur etwa 1 m/s (ein langsamer Schritt).</p>
+        </div>
+
+        <h2>Was hat man herausgefunden?</h2>
+        <ul>
+          <li>Der Komet riecht nach faulen Eiern und Pferdestall – Schwefelwasserstoff und Ammoniak.</li>
+          <li>Er enthält überraschend viel Sauerstoff und organische Stoffe, darunter die Aminosäure Glycin – ein Baustein des Lebens.</li>
+          <li>Sein Wasser ist anders als das Wasser der Erde – unser Wasser kam also wohl nicht von solchen Kometen.</li>
+        </ul>
+        <p class="ru" data-nicht-vorlesen>Комета пахнет тухлыми яйцами и конюшней (сероводород, аммиак); в ней неожиданно много кислорода и органики, включая аминокислоту глицин – «кирпичик жизни». Её вода отличается от земной – значит, наша вода вряд ли пришла с таких комет.</p>
+        </div>
+
+        <h2>🧭 Zum Ansehen / Посмотреть</h2>
+        <ul class="et-list">
+          <li><a href="https://www.youtube.com/results?search_query=Rosetta+Philae+Landung+Dokumentation" target="_blank" rel="noopener">🎬 YouTube: Dokumentationen zur Landung</a> <span class="tag">документальные фильмы</span></li>
+          <li><a href="https://www.youtube.com/results?search_query=ESA+Ambition+Rosetta+Kurzfilm" target="_blank" rel="noopener">🎬 „Ambition“ – der Kurzfilm der ESA</a> <span class="tag">красивый короткий фильм ЕКА (2014)</span></li>
+          <li><a href="https://www.youtube.com/results?search_query=%D0%A0%D0%BE%D0%B7%D0%B5%D1%82%D1%82%D0%B0+%D0%A4%D0%B8%D0%BB%D1%8B+%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D0%B0+%D1%84%D0%B8%D0%BB%D1%8C%D0%BC" target="_blank" rel="noopener">🎬 YouTube: Filme auf Russisch</a> <span class="tag">фильмы по-русски</span></li>
+          <li><a href="https://www.esa.int/Space_in_Member_States/Germany/Ueberblick_Der_Komet_und_die_Mission" target="_blank" rel="noopener">🌐 ESA – der Überblick (deutsch)</a></li>
+          <li><a href="https://www.dlr.de/de/forschung-und-transfer/projekte-und-missionen/rosetta" target="_blank" rel="noopener">🌐 DLR – Rosetta und Philae (Köln)</a></li>
+          <li><a href="https://de.wikipedia.org/wiki/Rosetta_(Sonde)" target="_blank" rel="noopener">📖 Wikipedia – Rosetta (Sonde)</a></li>
+          <li><a href="https://de.wikipedia.org/wiki/Swing-by" target="_blank" rel="noopener">📖 Wikipedia – das Swing-by</a> <span class="tag">с анимацией</span></li>
+        </ul>
+        <div class="et-nav"><a href="teleskop.html">← das Teleskop</a><a href="index.html">die Astronomie – Übersicht →</a></div>
+      </div>
+    </main>
+    <script>
+    // 2026-12-12: Rechner: Gewicht auf dem Kometen / вес на комете
+    // g auf 67P ≈ 0,0001 m/s² (je nach Ort verschieden) – Erde 9,81 m/s²
+    (function () {
+      const ein = document.getElementById("masse"), aus = document.getElementById("gewicht");
+      function rechnen() {
+        const m = Math.max(0, Number(ein.value) || 0);
+        const gramm = m * 1000 * (0.0001 / 9.81);   // wie viel Gramm eine Waage auf der Erde zeigen würde
+        aus.textContent = `≈ ${gramm.toLocaleString("de-DE", { maximumFractionDigits: 1 })} Gramm – so viel wie ${gramm < 1.5 ? "ein Blatt Papier" : gramm < 6 ? "eine Münze" : "ein Brief"}.`;
+      }
+      ein.addEventListener("input", rechnen); rechnen();
+    })();
+    </script>
+  </body>
+</html>

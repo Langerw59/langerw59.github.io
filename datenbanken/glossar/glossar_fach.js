@@ -2741,5 +2741,62 @@ window.GLOSSAR_FACH = [
   "aus": "KWISS [kvɪs]",
   "en": "the quiz",
   "aus_en": "[kwɪz]"
+ },
+ {
+  "w": "der Komet",
+  "fach": "Astronomie",
+  "auch": "der Schweifstern",
+  "k": [
+   "Komet",
+   "Kometen",
+   "Schweifstern"
+  ],
+  "ru": "комета",
+  "h": "griech",
+  "her": "греч. komḗtēs «длинноволосый» ← kómē «волосы»: хвост кометы похож на развевающиеся волосы. Немецкое der Schweifstern – дословно «звезда с хвостом».",
+  "her_de": "griechisch komḗtēs „der Langhaarige“ ← kómē „das Haar“: der Schweif sieht aus wie wehendes Haar.",
+  "erk": "Глыба изо льда, пыли и камня, оставшаяся с рождения Солнечной системы. Возле Солнца лёд испаряется – появляются кома (облако) и хвост.",
+  "erk_de": "ein Brocken aus Eis, Staub und Gestein aus der Entstehungszeit des Sonnensystems. Nahe der Sonne verdampft das Eis – es entstehen die Koma (die Hülle) und der Schweif.",
+  "ver": "DE die Koma (die Hülle des Kometen) · EN comet · RU комета, кома",
+  "bsp": [
+   [
+    "Der Komet 67P/Tschurjumow-Gerassimenko ist etwa 4 km groß.",
+    "die Rosetta-Mission"
+   ]
+  ],
+  "lek": "../astronomie/rosetta.html",
+  "en": "the comet",
+  "aus_en": "[ˈkɒmɪt]"
+ },
+ {
+  "w": "das Swing-by",
+  "fach": [
+   "Astronomie",
+   "Technik"
+  ],
+  "auch": "das Fly-by, die Gravitationsumlenkung, das Schwerkraftmanöver",
+  "k": [
+   "Swing-by",
+   "Swingby",
+   "Fly-by",
+   "Gravitationsumlenkung",
+   "Schwerkraftmanöver"
+  ],
+  "ru": "гравитационный манёвр («праща»)",
+  "h": "engl",
+  "her": "англ. to swing by – дословно «пролететь мимо, качнувшись». Русское «гравитационный манёвр»; в шутку – «праща».",
+  "her_de": "englisch to swing by „vorbeischwingen“.",
+  "erk": "Зонд пролетает близко к планете; её притяжение разворачивает и разгоняет его – планета отдаёт ничтожную часть своей энергии движения. Так «Розетта» получила скорость без топлива.",
+  "erk_de": "Eine Sonde fliegt nah an einem Planeten vorbei; seine Schwerkraft lenkt sie um und macht sie schneller – der Planet gibt einen winzigen Teil seiner Bewegungsenergie ab. So holte Rosetta Schwung ohne Treibstoff.",
+  "ver": "DE schwingen, der Schwung · EN swing, fly-by, gravity assist · RU гравитационный манёвр",
+  "bsp": [
+   [
+    "Rosetta machte vier Swing-bys: dreimal an der Erde, einmal am Mars.",
+    ""
+   ]
+  ],
+  "lek": "../astronomie/rosetta.html",
+  "en": "the swing-by / gravity assist",
+  "aus_en": "[ˈswɪŋ baɪ]"
  }
 ];
