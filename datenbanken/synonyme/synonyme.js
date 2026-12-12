@@ -8,6 +8,7 @@
 // 2026-12-09 · +10 Wörter (die Elektrotechnik, das Wetter, Alltag); „rarely“ in die englische Liste verschoben: DE 145, EN 107
 // 2026-12-10 · +10 Wörter (das Essen, die Werkstatt): DE 150, EN 113
 // 2026-12-11 · +10 Wörter (das Haus, Alltag): DE 154, EN 119
+// 2026-12-12 · +10 Wörter (das Wetter, das Auto, Alltag): DE 160, EN 123
 //   bsp – Beispielsatz für den Lückensatz; das Wort steht zwischen *Sternchen*. Der Satz muss mit jedem Synonym und Gegenteil passen.
 // DE: Jedes Wort mit gleichbedeutenden Wörtern (das Synonym) und Gegenteilen (das Antonym).
 //     Substantive immer mit Artikel. ru = Übersetzung als Hilfe.
@@ -70,6 +71,7 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "erhöhen", ru: "повышать", syn: ["steigern", "anheben"], ant: ["senken"], hin: "oft bei Preisen und der Miete", bsp: "Der Vermieter will die Miete *erhöhen*." },
   { wa: "v", st: 1, w: "anziehen", ru: "надевать", syn: [], ant: ["ausziehen"], hin: "trennbares Verb: Ich ziehe die Jacke an.", bsp: "Ich muss noch die Jacke *anziehen*." },
   { wa: "v", st: 2, w: "festziehen", ru: "затягивать (винт, гайку)", syn: ["anziehen"], ant: ["lockern", "lösen"], hin: "trennbares Verb: Ich ziehe die Schraube fest. Die Werkstatt: anziehen = festziehen", bsp: "Ich muss die Schraube *festziehen*." },
+  { wa: "v", st: 1, w: "aufwachen", ru: "просыпаться", syn: ["wach werden", "erwachen"], ant: ["einschlafen"], hin: "trennbar: Ich wache um 6 Uhr auf. erwachen = gehoben" },
 
   // ---------- die Adjektive ----------
   { wa: "a", st: 1, w: "schnell", ru: "быстрый", syn: ["rasch", "flink", "zügig"], ant: ["langsam"], bsp: "Er läuft *schnell* nach Hause." },
@@ -129,6 +131,8 @@ window.SYNONYME = {
   { wa: "a", st: 1, w: "windig", ru: "ветреный", syn: [], ant: ["windstill"], hin: "das Wetter: der Wind → windig", bsp: "Heute ist es sehr *windig*." },
   { wa: "a", st: 1, w: "lecker", ru: "вкусный", syn: ["köstlich"], ant: ["eklig"], hin: "köstlich = gehoben; eklig = umgangssprachlich", bsp: "Die Suppe ist *lecker*." },
   { wa: "a", st: 1, w: "roh", ru: "сырой (не варёный)", syn: [], ant: ["gekocht"], hin: "das Essen: roh = nicht gekocht (nicht verwechseln mit nass)", bsp: "Das Fleisch ist noch *roh*." },
+  { wa: "a", st: 1, w: "traurig", ru: "грустный", syn: ["betrübt", "unglücklich"], ant: ["froh", "fröhlich", "glücklich"], hin: "betrübt = gehoben", bsp: "Das Kind ist heute sehr *traurig*." },
+  { wa: "a", st: 1, w: "kostenlos", ru: "бесплатный", syn: ["gratis", "umsonst"], ant: ["kostenpflichtig"], hin: "Vorsicht: umsonst heißt auch „vergeblich“ (Ich habe umsonst gewartet.)", bsp: "Der Eintritt ist *kostenlos*." },
 
   // ---------- die Nomen (immer mit Artikel) ----------
   { wa: "n", st: 1, w: "der Arzt", ru: "врач", syn: ["der Doktor", "der Mediziner"], ant: [], bsp: "*Der Arzt* kommt um zehn Uhr." },
@@ -170,6 +174,8 @@ window.SYNONYME = {
   { wa: "n", st: 1, w: "der Strom", ru: "электрический ток, электричество", syn: ["die Elektrizität"], ant: [], hin: "die Elektrotechnik; der Strom heißt auch: ein großer Fluss", bsp: "*Der Strom* ist teuer geworden." },
   { wa: "n", st: 1, w: "die Ruhe", ru: "покой, тишина", syn: ["die Stille"], ant: ["der Lärm", "die Unruhe"], hin: "Ruhe, bitte! = Seid bitte still!", bsp: "*Die Ruhe* im Wald tut gut." },
   { wa: "n", st: 2, w: "die Mahlzeit", ru: "приём пищи, еда", syn: ["das Essen"], ant: [], hin: "„Mahlzeit!“ = Gruß in der Mittagspause (umgangssprachlich)" },
+  { wa: "n", st: 1, w: "die Kälte", ru: "холод", syn: [], ant: ["die Wärme", "die Hitze"], hin: "das Wetter: kalt → die Kälte (wie warm → die Wärme)", bsp: "Ich mag *die Kälte* nicht." },
+  { wa: "n", st: 2, w: "die Reifenpanne", ru: "прокол шины", syn: ["der Platten"], ant: [], hin: "das Auto: der Platten = umgangssprachlich (Ich habe einen Platten.)" },
 
   // ---------- andere Wörter (die Adverbien usw.) ----------
   { wa: "x", st: 1, w: "oft", ru: "часто", syn: ["häufig", "öfters"], ant: ["selten", "nie"], bsp: "Ich trinke *oft* Tee." },
@@ -183,7 +189,8 @@ window.SYNONYME = {
   { wa: "x", st: 1, w: "sofort", ru: "сразу", syn: ["gleich", "sogleich"], ant: ["später"], bsp: "Komm bitte *sofort*!" },
   { wa: "x", st: 1, w: "gern", ru: "охотно", syn: ["mit Vergnügen"], ant: ["ungern"] },
   { wa: "x", st: 1, w: "manchmal", ru: "иногда", syn: ["ab und zu", "gelegentlich"], ant: [] },
-  { wa: "x", st: 2, w: "bald", ru: "скоро", syn: ["demnächst", "in Kürze"], ant: [] }
+  { wa: "x", st: 2, w: "bald", ru: "скоро", syn: ["demnächst", "in Kürze"], ant: [] },
+  { wa: "x", st: 1, w: "draußen", ru: "снаружи, на улице", syn: ["im Freien"], ant: ["drinnen"], bsp: "Die Kinder spielen *draußen*." }
  ],
 
  en: [
@@ -223,6 +230,7 @@ window.SYNONYME = {
   { wa: "v", st: 2, w: "tighten", ru: "затягивать (винт, гайку)", syn: [], ant: ["loosen"], hin: "die Werkstatt: tighten a screw = eine Schraube festziehen", bsp: "Please *tighten* the screw." },
   { wa: "v", st: 1, w: "throw away", ru: "выбрасывать", syn: ["discard"], ant: ["keep"], hin: "Phrasal Verb: throw it away; discard = gehoben", bsp: "Can I *throw away* this newspaper?" },
   { wa: "v", st: 1, w: "push", ru: "толкать; нажимать", syn: [], ant: ["pull"], hin: "an Türen: PUSH = drücken, PULL = ziehen", bsp: "You must *push* the door." },
+  { wa: "v", st: 1, w: "wake up", ru: "просыпаться", syn: ["awake"], ant: ["fall asleep"], hin: "phrasal verb: I wake up at six. awake = eher gehoben (awoke – awoken)" },
 
   // ---------- adjectives ----------
   { wa: "a", st: 1, w: "big", ru: "большой", syn: ["large", "huge"], ant: ["small", "little"], bsp: "Their house is *big*." },
@@ -270,6 +278,7 @@ window.SYNONYME = {
   { wa: "a", st: 2, w: "loose", ru: "свободный, болтающийся (о винте)", syn: [], ant: ["tight"], hin: "Achtung: loose [luːs] = locker, lose [luːz] = verlieren", bsp: "The screw is *loose*." },
   { wa: "a", st: 1, w: "empty", ru: "пустой", syn: [], ant: ["full"], bsp: "The bottle is *empty*." },
   { wa: "a", st: 1, w: "dirty", ru: "грязный", syn: ["unclean"], ant: ["clean"], bsp: "My hands are *dirty*." },
+  { wa: "a", st: 1, w: "sad", ru: "грустный", syn: ["unhappy"], ant: ["happy", "cheerful"], bsp: "She looks *sad* today." },
 
   // ---------- nouns (mit the) ----------
   { wa: "n", st: 1, w: "the mistake", ru: "ошибка", syn: ["the error", "the fault"], ant: [], bsp: "*The mistake* was small." },
@@ -300,6 +309,7 @@ window.SYNONYME = {
   { wa: "n", st: 2, w: "the spanner", ru: "гаечный ключ", syn: ["the wrench"], ant: [], hin: "die Werkstatt: spanner = britisch, wrench = amerikanisch" },
   { wa: "n", st: 1, w: "the entrance", ru: "вход", syn: ["the way in"], ant: ["the exit", "the way out"], hin: "das Haus: the front door = die Haustür", bsp: "Let's meet at *the entrance*." },
   { wa: "n", st: 1, w: "the sofa", ru: "диван", syn: ["the couch"], ant: [], hin: "das Haus: settee = britisch, eher altmodisch", bsp: "The cat is sleeping on *the sofa*." },
+  { wa: "n", st: 2, w: "the flat tyre", ru: "спущенная шина", syn: ["the puncture"], ant: [], hin: "das Auto: britisch tyre, amerikanisch tire; puncture = britisch" },
 
   // ---------- other words ----------
   { wa: "x", st: 1, w: "often", ru: "часто", syn: ["frequently"], ant: ["rarely", "seldom", "never"], bsp: "I *often* drink tea." },
@@ -312,6 +322,7 @@ window.SYNONYME = {
   { wa: "x", st: 1, w: "immediately", ru: "немедленно", syn: ["at once", "right away"], ant: ["later"], bsp: "Please come *immediately*!" },
   { wa: "x", st: 1, w: "quickly", ru: "быстро", syn: ["rapidly", "fast"], ant: ["slowly"], hin: "fast ist auch ein Adverb: He runs fast.", bsp: "He ran home *quickly*." },
   { wa: "x", st: 2, w: "soon", ru: "скоро", syn: ["shortly"], ant: [] },
-  { wa: "x", st: 1, w: "rarely", ru: "редко", syn: ["seldom"], ant: ["often", "frequently"], hin: "steht vor dem Verb: I rarely drink coffee.", bsp: "I *rarely* drink coffee." }
+  { wa: "x", st: 1, w: "rarely", ru: "редко", syn: ["seldom"], ant: ["often", "frequently"], hin: "steht vor dem Verb: I rarely drink coffee.", bsp: "I *rarely* drink coffee." },
+  { wa: "x", st: 1, w: "outside", ru: "снаружи, на улице", syn: ["outdoors"], ant: ["inside", "indoors"], bsp: "The children are playing *outside*." }
  ]
 };

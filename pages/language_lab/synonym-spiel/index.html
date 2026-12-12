@@ -13,7 +13,8 @@
          2026-12-10: 📊 die letzten 7 Tage – Antworten (richtig/falsch) und Minuten pro Tag im Menü
          2026-12-11: iPhone quer – das Quiz und die Paare passen ohne Scrollen auf den Bildschirm
          2026-12-11: Modus „≈ die Paronyme“ – leicht verwechselbare Wörter (weather / water …) wählen oder schreiben,
-                     mit der Eselsbrücke. Daten: /datenbanken/synonyme/paronyme.js -->
+                     mit der Eselsbrücke. Daten: /datenbanken/synonyme/paronyme.js
+         2026-12-12: die Wortliste mit Filter – alle · 🆕 noch nie gespielt · 🕒 heute fällig · ❌ zu üben · ✅ gemeistert (mit Anzahl) -->
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script>window.Q_LERN_BEREICH = "das Synonym-Spiel"; // 2026-12-05: eigene Zeile in der Lernbilanz (Ziel 10–20 min am Tag)</script>
     <script src="/datenbanken/synonyme/synonyme.js"></script>
@@ -77,6 +78,7 @@
       .tabelle { width: 100%; border-collapse: collapse; text-align: left; font-size: .97rem; }
       .tabelle th, .tabelle td { border-bottom: 1px solid var(--border-subtle); padding: 6px 5px; vertical-align: top; }
       .tabelle td.s { color: #2f8a5b; } .tabelle td.a { color: #d9534f; }
+      @media (max-width: 520px) { .tabelle { font-size: .88rem; } .tabelle th, .tabelle td { padding: 5px 3px; overflow-wrap: anywhere; } #lfilter button { padding: 5px 9px; font-size: .88rem; } }
       .suche { width: 100%; max-width: 360px; padding: 9px 12px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-main); }
       .tasten { margin-top: 10px; }
       .tag { display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 6px auto 2px; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--border-subtle); background: var(--bg-surface); font-weight: 600; }
@@ -174,7 +176,8 @@
         <div id="wortliste" hidden>
           <div class="karte">
             <input type="search" class="suche" id="suche" placeholder="das Wort suchen …" />
-            <p class="klein">✅ = gemeistert (3 × hintereinander richtig) · ❌ = noch einmal üben · 🔊 = anhören</p>
+            <div class="wahl" id="lfilter"><button type="button" data-v="alle">alle</button><button type="button" data-v="neu">🆕 neu</button><button type="button" data-v="faellig">🕒 fällig</button><button type="button" data-v="offen">❌ üben</button><button type="button" data-v="gut">✅ gemeistert</button></div>
+            <p class="klein">🆕 = noch nie gespielt · 🕒 = heute wieder dran · ✅ = gemeistert (3 × hintereinander richtig) · ❌ = noch einmal üben · 🔊 = anhören</p>
             <table class="tabelle"><thead><tr><th>das Wort</th><th>= gleich</th><th>≠ Gegenteil</th><th></th></tr></thead><tbody id="tabelle"></tbody></table>
           </div>
         </div>
@@ -232,7 +235,7 @@
 
         // ---------- die Einstellungen (werden gemerkt) ----------
         const EIN_KEY = "q_synonym_einst_v2";
-        let E = { modus: "quiz", sprache: "de", art: "mix", parArt: "wahl", wortart: "alle", stufe: "1", tempo: "10", laenge: "10", ton: "1", auto: "1" };
+        let E = { modus: "quiz", sprache: "de", art: "mix", parArt: "wahl", wortart: "alle", stufe: "1", tempo: "10", laenge: "10", ton: "1", auto: "1", lfilter: "alle" };
         try { Object.assign(E, JSON.parse(localStorage.getItem(EIN_KEY) || "{}")); } catch (e) {}
         const merken = () => { try { localStorage.setItem(EIN_KEY, JSON.stringify(E)); } catch (e) {} };
 
@@ -466,15 +469,29 @@
         // ---------- die Wortliste ----------
         function tabelleZeigen() {
           const q = $("suche").value.trim().toLowerCase();
-          const zeilen = D[E.sprache].filter((x) => !q || [x.w, x.ru, ...x.syn, ...x.ant].join(" ").toLowerCase().includes(q));
+          // der Filter (2026-12-12): welche Wörter zeigen?
+          const neu = (w) => !(ST[E.sprache] || {})[w];
+          const FILTER = { alle: () => true, neu: (x) => neu(x.w), faellig: (x) => faellig(x.w), offen: (x) => istOffen(x.w), gut: (x) => gemeistert(x.w) };
+          const passt = FILTER[E.lfilter] || FILTER.alle;
+          [...$("lfilter").querySelectorAll("[data-v]")].forEach((b) => {
+            const n = D[E.sprache].filter(FILTER[b.dataset.v]).length;
+            b.dataset.t = b.dataset.t || b.textContent;
+            b.textContent = `${b.dataset.t} (${n})`;
+            b.classList.toggle("an", b.dataset.v === (FILTER[E.lfilter] ? E.lfilter : "alle"));
+          });
+          const zeilen = D[E.sprache].filter((x) => passt(x) && (!q || [x.w, x.ru, ...x.syn, ...x.ant].join(" ").toLowerCase().includes(q)));
           $("tabelle").innerHTML = zeilen.map((x, i) => {
-            const zeichen = gemeistert(x.w) ? " ✅" : istOffen(x.w) ? " ❌" : "";
+            const zeichen = (gemeistert(x.w) ? " ✅" : istOffen(x.w) ? " ❌" : neu(x.w) ? " 🆕" : "") + (faellig(x.w) ? " 🕒" : "");
             return `<tr><td><b>${esc(x.w)}</b>${zeichen}<br><span class="klein">${esc(x.ru)}</span>${x.hin ? `<br><span class="klein">💡 ${esc(x.hin)}</span>` : ""}</td>` +
               `<td class="s">${esc(x.syn.join(", ") || "–")}</td><td class="a">${esc(x.ant.join(", ") || "–")}</td>` +
               `<td><button type="button" class="laut" data-i="${D[E.sprache].indexOf(x)}" title="anhören">🔊</button></td></tr>`;
           }).join("") || `<tr><td colspan="4">Nichts gefunden.</td></tr>`;
         }
         $("suche").addEventListener("input", tabelleZeigen);
+        $("lfilter").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-v]"); if (!b) return;
+          E.lfilter = b.dataset.v; merken(); tabelleZeigen();
+        });
         $("tabelle").addEventListener("click", (e) => {
           const b = e.target.closest("[data-i]"); if (!b) return;
           const x = D[E.sprache][+b.dataset.i];
