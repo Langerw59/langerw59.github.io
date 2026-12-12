@@ -113,7 +113,15 @@ window.Q_ETAGEN = [
       ["🚗 der Auto-Kauf-Assistent","/pages/language_lab/apps/tools/auto-kauf-assistent/index.html","die Checkliste (auf dieser Seite)"]]},
     { t:"der Alltag", r:[
       ["👨‍👩‍👧 der Familienplaner","https://claude.ai/artifact/FZc51ozqHHEh9Wc9x1GVma","Aufgaben, Pläne, Fristen"],
-      ["🏕️ der Urlaubsplaner","/pages/programme/urlaubsplaner/index.html","Reise, Campingplätze, Ausflüge – auf dieser Seite"],
+      ["🏕️ der Urlaubsplaner","","die Reise, die Campingplätze, die Ausflüge","",[
+        /* 2026-12-12: die Teile des Urlaubsplaners direkt in der Seitenleiste (#Anker) */
+        ["🔎 die Reise – wohin, wann, wer?","/pages/programme/urlaubsplaner/index.html#reise"],
+        ["🗺️ die Karte","/pages/programme/urlaubsplaner/index.html#karte"],
+        ["🚗 die Anreise","/pages/programme/urlaubsplaner/index.html#anreise","der Weg und die Kosten"],
+        ["🏕️ die Unterkunft","/pages/programme/urlaubsplaner/index.html#unterkunft","die Campingplätze, die Hotels"],
+        ["🎯 die Ausflüge","/pages/programme/urlaubsplaner/index.html#ausfluege","alle Ziele, nach Thema"],
+        ["🔍 in der Nähe","/pages/programme/urlaubsplaner/index.html#umgebung","lohnt sich der Ort?"],
+        ["🚐 Wohnwagen kaufen","/pages/programme/urlaubsplaner/index.html#wwkauf","die Händler und die Messen"]]],
       ["☀️ das Morgen-Briefing","https://claude.ai/artifact/WcPhutG3FNYSpvvSsLY29r","in Claude"],
       ["🗺️ die Projektkarte","https://claude.ai/artifact/Hge72bF1dtNkXHQihGKecw","alle Projekte und Ideen"]]},
     { t:"das Lernen", r:[

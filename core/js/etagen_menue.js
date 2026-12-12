@@ -17,12 +17,29 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pfadOhneIndex = (p) => p.replace(/#.*$/, "").replace(/\/index\.html$/, "/");
   const hier = pfadOhneIndex(window.location.pathname);
-  const hierHash = window.location.hash;
+  // 2026-12-12: mit #Anker (z. B. der Urlaubsplaner) wird nur der passende Punkt markiert;
+  // ohne Anker in der Adresse der erste Anker-Punkt dieser Seite (nicht alle auf einmal).
+  // RU: подсвечивается только нужный пункт с #якорем, а не все сразу.
+  let hierHash = window.location.hash;
+  const ersterAnker = {};
   const istHier = (url) => {
     if (!url || pfadOhneIndex(url) !== hier) return false;
     const h = (url.match(/#.*$/) || [""])[0];
-    return !h || !hierHash || h === hierHash;
+    if (!h) return true;
+    if (!hierHash) { ersterAnker[hier] = ersterAnker[hier] || h; return h === ersterAnker[hier]; }
+    return h === hierHash;
   };
+  // Anker wechselt ohne neues Laden der Seite → Markierung in der Seitenleiste nachziehen
+  window.addEventListener("hashchange", () => {
+    hierHash = window.location.hash;
+    document.querySelectorAll(".sl a[href], .etm a[href]").forEach((a) => {
+      const u = a.getAttribute("href") || "";
+      if (!/#/.test(u) || pfadOhneIndex(u) !== hier) return;
+      const ja = istHier(u);
+      a.classList.toggle(a.classList.contains("sl__seite") ? "sl__hier" : "etm__ist-hier", ja);
+      if (ja) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  });
   const alle = (r) => (Array.isArray(r[4]) ? r[4] : [r]);
   const gruppeHier = (g) => g.r.some((r) => alle(r).some((u) => istHier(u[1])));
   const schmal = () => window.matchMedia("(max-width: 760px), (hover: none)").matches;

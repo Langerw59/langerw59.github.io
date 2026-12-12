@@ -1223,17 +1223,26 @@ try {
   function hin(id){ var el=document.getElementById(id); if(!el) return; var t=document.getElementById("tabBar"); var off=leiste.offsetHeight+(id!=="reiseBox"&&id!=="karte"&&id!=="tabBar"&&t?t.offsetHeight:0)+10; var y=el.getBoundingClientRect().top+window.pageYOffset-off; window.scrollTo({top:y,behavior:"smooth"}); }
   function fertig(x){ alleZu(); if(document.activeElement) document.activeElement.blur(); var d=x.closest(".dd"); if(d){ d.classList.add("zu-kurz"); d.querySelector(".ddMenue").style.display="none"; setTimeout(function(){ d.querySelector(".ddMenue").style.display=""; },400); } }
   document.getElementById("uTitel").onclick=function(){ window.scrollTo({top:0,behavior:"smooth"}); };
-  leiste.querySelectorAll("button[data-go]").forEach(function(x){ x.onclick=function(){ var g=x.dataset.go; fertig(x);
+  function geh(g){
     if(g==="reise") return hin("reiseBox");
     if(g==="karte") return hin("karte");
     if(window.__zeigeTab) window.__zeigeTab(g);
     if(g==="ausfluege" && window.__zielFilter) window.__zielFilter("alle");
-    hin("tabBar"); }; });
-  leiste.querySelectorAll("button[data-kat]").forEach(function(x){ x.onclick=function(){ var k=x.dataset.kat; fertig(x);
+    hin("tabBar"); }
+  function kat(k){
     if(k==="wwkauf"){ var c=document.getElementById("zeigWW"); if(c && !c.checked){ c.checked=true; c.dispatchEvent(new Event("change")); } }
     if(window.__zeigeTab) window.__zeigeTab("ausfluege");
     if(window.__zielFilter) window.__zielFilter(k);
-    hin("zieleBox"); }; });
+    hin("zieleBox"); }
+  leiste.querySelectorAll("button[data-go]").forEach(function(x){ x.onclick=function(){ fertig(x); geh(x.dataset.go); }; });
+  leiste.querySelectorAll("button[data-kat]").forEach(function(x){ x.onclick=function(){ fertig(x); kat(x.dataset.kat); }; });
+  /* 2026-12-12: Sprung über den #Anker (aus der Seitenleiste links), z. B. …/index.html#ausfluege
+     RU: переход по #якорю из левой колонки */
+  var GO=["reise","karte","anreise","unterkunft","ausfluege","umgebung"];
+  function nachAnker(){ var h=(location.hash||"").slice(1); window.__uplHash=location.hash; if(!h) return;
+    if(GO.indexOf(h)>=0) geh(h); else if(leiste.querySelector('button[data-kat="'+h+'"]')) kat(h); }
+  window.addEventListener("hashchange",function(){ setTimeout(nachAnker,30); });
+  window.addEventListener("load",function(){ if(location.hash) setTimeout(nachAnker,600); });
 })();
 </script>
 <script>
@@ -1266,6 +1275,7 @@ try {
       anzeige(); }).observe(el,{attributes:true,attributeFilter:["class"]}); }
   beobachte(det);
   window.addEventListener("popstate",function(){
+    if(location.hash && location.hash!==window.__uplHash){ return; } /* Anker-Sprung: macht der hashchange */
     if(ignorierePop>0){ ignorierePop--; return; }
     if(gepusht>0) gepusht--;
     intern(true);
