@@ -16,6 +16,7 @@
     <script src="/core/js/core_init.js" defer></script>
     <script src="erbe.js" defer></script>
     <script src="literatur/werke.js" defer></script>
+    <script src="/core/js/vorleser.js" defer></script>
     <style>
       .ke-bereiche { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:14px 0 8px; }
       .ke-bereich { border:2px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:14px;
@@ -44,9 +45,12 @@
       .ke-titel { font-size:1.2em; font-weight:700; margin:6px 0 0; line-height:1.25; }
       .ke-wer { margin:2px 0 8px; color:var(--text-muted); }
       .ke-text { margin:0; line-height:1.5; }
+      .ke-merk p { margin:0; }
+      .ke-karte .vl-leiste { margin:0; }
       .ke-merk { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:.95em; }
       .ke-ort { margin-top:10px; font-size:.95em; }
-      .ke-ort .km { color:var(--text-muted); }
+      .ke-ort { margin-bottom:0; }
+      .ke-karte .km { color:var(--text-muted); font-size:.9em; }
       .ke-zeile { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
       .ke-klein { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:8px;
                   padding:4px 9px; font:inherit; font-size:.85em; cursor:pointer; text-decoration:none; }
@@ -211,14 +215,20 @@
         const route = `https://www.google.com/maps/dir/?api=1&origin=${basis.join(",")}&destination=${x.ort.lat},${x.ort.lon}`;
         el.innerHTML = `
           <div class="ke-meta"><span>${BEREICHE[x.b][0]} ${L0[0]} ${esc(x.zeit)}</span>${x.unesco ? '<span class="ke-unesco">UNESCO-Welterbe</span>' : ""}</div>
-          <h2 class="ke-titel">${esc(x.titel)}</h2>
-          <p class="ke-wer">${esc(x.wer)}</p>
-          <p class="ke-text">${esc(x.de)}</p>
-          <p class="ke-ru">${esc(x.ru)}</p>
-          ${x.merk ? `<div class="ke-merk">💡 ${esc(x.merk.de)}<span class="ke-ru">${esc(x.merk.ru)}</span></div>` : ""}
-          <div class="ke-ort">📍 <b>${esc(x.ort.name)}</b> <span class="km">· ≈ ${d} km von ${esc(basisName)}</span></div>
-          <div class="ke-zeile">
+          <div class="ke-zeile" style="margin-top:4px">
+            <div data-vorlesen-leiste data-kompakt data-ziel="#lese-${x.id}"></div>
             <button type="button" class="ke-klein" data-ru>Russisch</button>
+          </div>
+          <div id="lese-${x.id}">
+            <h2 class="ke-titel">${esc(x.titel)}</h2>
+            <p class="ke-wer">${esc(x.wer)}</p>
+            <p class="ke-text">${esc(x.de)}</p>
+            <p class="ke-ru" data-nicht-vorlesen>${esc(x.ru)}</p>
+            ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.de)}</p><p class="ke-ru" data-nicht-vorlesen>${esc(x.merk.ru)}</p></div>` : ""}
+            <p class="ke-ort">📍 Wo? ${esc(x.ort.name)}.</p>
+            <div class="km">≈ ${d} km von ${esc(basisName)}</div>
+          </div>
+          <div class="ke-zeile">
             <button type="button" class="ke-klein" data-karte>🗺️ auf der Karte</button>
             <a class="ke-klein" href="${route}" target="_blank" rel="noopener">🧭 der Weg</a>
             <a class="ke-klein" href="https://de.wikipedia.org/w/index.php?search=${enc(x.such || x.titel)}" target="_blank" rel="noopener">📖 Wikipedia</a>
@@ -246,8 +256,10 @@
           return true;
         }).sort((a, b) => km(basis, [a.ort.lat, a.ort.lon]) - km(basis, [b.ort.lat, b.ort.lon]));
         const liste = document.getElementById("liste");
+        if (window.Q_VORLESER_STOPP) window.Q_VORLESER_STOPP();
         liste.innerHTML = "";
         treffer.forEach((x) => liste.appendChild(karteBauen(x)));
+        if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(liste);
         document.getElementById("anzahl").textContent = `${treffer.length} Karten`;
         if (karte) {
           schicht.clearLayers();

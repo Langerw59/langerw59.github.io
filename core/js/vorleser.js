@@ -99,7 +99,9 @@
         txt += w.textContent;
       });
       // Anführungszeichen und Pfeile nicht vorlesen (gleiche Länge, damit die Positionen stimmen)
-      s.text = txt.replace(/[„“"«»→←◀▶–]/g, " ");
+      s.text = txt.replace(/[„“"«»→←◀▶–]/g, " ")
+        // 2026-12-12: Bildzeichen (📍 💡 💬 …) nicht vorlesen – gleiche Länge behalten
+        .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, (m) => " ".repeat(m.length));
     });
     return saetze;
   }
@@ -112,7 +114,14 @@
       return;
     }
     leiste.classList.add("vl-leiste");
-    leiste.innerHTML = `
+    // 2026-12-12: kompakte Leiste (nur 🔊 und ⏹) für viele kleine Karten, z. B. im Kulturerbe
+    // RU: компактная панель – только кнопки, темп берётся из сохранённой настройки.
+    const kompakt = leiste.hasAttribute("data-kompakt");
+    if (kompakt) leiste.innerHTML = `
+      <button type="button" class="vl-haupt" data-a="start">🔊 Anhören</button>
+      <button type="button" data-a="stopp" hidden>⏹ Stopp</button>
+      <select data-a="tempo" hidden><option value="0.8">langsam</option><option value="0.95">normal</option><option value="1.15" selected>schnell</option></select>`;
+    else leiste.innerHTML = `
       <button type="button" class="vl-haupt" data-a="start">🔊 Anhören</button>
       <button type="button" data-a="stopp" hidden>⏹ Stopp</button>
       <label class="vl-info">das Tempo
@@ -213,8 +222,11 @@
       zustand = "aus"; satzNr = 0; markiere(null); satzMarke(null); knoepfe();
     }
 
+    // 2026-12-12: startet eine andere Leiste, hört diese auf / другая панель начала читать – эта останавливается
+    document.addEventListener("vl-start", (e) => { if (e.detail !== leiste && zustand !== "aus") beenden(); });
     bStart.addEventListener("click", () => {
       if (zustand === "spricht") { anhalten(); zustand = "pause"; knoepfe(); return; } // Pause = am Satzanfang weiter
+      document.dispatchEvent(new CustomEvent("vl-start", { detail: leiste }));
       try { speechSynthesis.cancel(); } catch (e) {}
       lesen(zustand === "pause" ? satzNr : 0);
     });
@@ -236,6 +248,13 @@
   }
 
   function start() { document.querySelectorAll("[data-vorlesen-leiste]").forEach(einrichten); }
+  // 2026-12-12: für Seiten, die ihre Karten erst später bauen (Filter): neue Leisten nachträglich einrichten
+  // RU: для карточек, которые строятся позже – подключить новые панели.
+  window.Q_VORLESER_EINRICHTEN = function (wurzel) {
+    (wurzel || document).querySelectorAll("[data-vorlesen-leiste]:not(.vl-leiste)").forEach(einrichten);
+  };
+  // beim Neuzeichnen der Karten verschwindet die Leiste – dann das Vorlesen beenden
+  window.Q_VORLESER_STOPP = function () { try { speechSynthesis.cancel(); } catch (e) {} };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

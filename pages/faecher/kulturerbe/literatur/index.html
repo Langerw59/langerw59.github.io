@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/core/assets/style.css" />
     <script src="/core/js/core_init.js" defer></script>
     <script src="werke.js" defer></script>
+    <script src="/core/js/vorleser.js" defer></script>
     <style>
       .wl-kopf h1 { margin-bottom: 2px; }
       .wl-stand { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0 4px; font-weight:600; }
@@ -43,7 +44,9 @@
       .wl-zeile { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
       .wl-zitat { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; }
       .wl-zitat q { font-weight:700; font-style:italic; }
-      .wl-zitat .wo { display:block; font-size:.88em; color:var(--text-muted); margin-top:3px; }
+      .wl-zitat p { margin:0; }
+      .wl-karte .vl-leiste { margin:0; }
+      .wl-zitat .wo { font-size:.88em; color:var(--text-muted); margin-top:3px; }
       .wl-medien { margin-top:10px; font-size:.92em; }
       .wl-medien a { text-decoration:none; }
       .wl-stati { display:flex; gap:6px; margin-top:auto; padding-top:10px; flex-wrap:wrap; }
@@ -187,24 +190,26 @@
         const s = stand[w.id];
         const L = LAENDER[w.land] || ["🌍", ""];
         const G = GATTUNGEN[w.g] || [w.g];
-        const z = w.z ? `<div class="wl-zitat">💬 <q>${esc(w.z.de)}</q>
-            <span class="ru-text">«${esc(w.z.ru)}»</span>
-            <span class="wo">${esc(w.z.wo)}</span>
-            <span class="wo ru-text">${esc(w.z.woru)}</span></div>` : "";
+        const z = w.z ? `<div class="wl-zitat"><p>💬 Das geflügelte Wort: <q>${esc(w.z.de)}</q></p>
+            <p class="ru-text" data-nicht-vorlesen>«${esc(w.z.ru)}»</p>
+            <p class="wo">${esc(w.z.wo)}</p>
+            <p class="wo ru-text" data-nicht-vorlesen>${esc(w.z.woru)}</p></div>` : "";
         const el = document.createElement("article");
         el.className = "wl-karte" + (kenne(w) ? " kenne" : s.w ? " will" : "");
         el.innerHTML = `
           <div class="wl-meta"><span>${L[0]} ${esc(L[1])} · ${jahrText(w.jahr)}</span><span class="wl-gattung">${esc(G[0])}</span></div>
-          <h2 class="wl-titel">${esc(w.titel)}</h2>
-          <p class="wl-autor">${esc(w.autor)}</p>
-          <p class="wl-orig">${esc(w.orig)}</p>
-          <p class="wl-text">${esc(w.de)}</p>
-          <p class="wl-ru ru-text">${esc(w.ru)}</p>
-          <div class="wl-zeile">
+          <div class="wl-zeile" style="margin-top:4px">
+            <div data-vorlesen-leiste data-kompakt data-ziel="#lese-${w.id}"></div>
             <button type="button" class="wl-klein" data-ru>Russisch</button>
-            <button type="button" class="wl-klein" data-vorlesen title="vorlesen">🔊 vorlesen</button>
           </div>
-          ${z}
+          <div id="lese-${w.id}">
+            <h2 class="wl-titel">${esc(w.titel)}</h2>
+            <p class="wl-autor">von ${esc(w.autor)}</p>
+            <p class="wl-orig" data-nicht-vorlesen>${esc(w.orig)}</p>
+            <p class="wl-text">${esc(w.de)}</p>
+            <p class="wl-ru ru-text" data-nicht-vorlesen>${esc(w.ru)}</p>
+            ${z}
+          </div>
           <div class="wl-medien">
             🎬 <b>der Film:</b> ${esc(w.film || "—")}<br>
             <div class="wl-zeile">
@@ -221,15 +226,6 @@
         el.querySelector("[data-ru]").addEventListener("click", () => {
           el.classList.toggle("ru-an");
         });
-        el.querySelector("[data-vorlesen]").addEventListener("click", () => {
-          if (!("speechSynthesis" in window)) return;
-          speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(w.titel + ". " + w.de);
-          u.lang = "de-DE"; u.rate = 0.9;
-          const st = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("de"));
-          if (st) u.voice = st;
-          speechSynthesis.speak(u);
-        });
         el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
           const k = b.dataset.s;
           s[k] = s[k] ? 0 : 1;
@@ -240,6 +236,7 @@
 
       function zeigen() {
         const liste = document.getElementById("liste");
+        if (window.Q_VORLESER_STOPP) window.Q_VORLESER_STOPP();
         liste.innerHTML = "";
         const treffer = W.filter((w) => {
           if (filter.land && w.land !== filter.land) return false;
@@ -251,6 +248,7 @@
           return true;
         });
         treffer.forEach((w) => liste.appendChild(karte(w)));
+        if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(liste);
         document.getElementById("anzahl").textContent =
           treffer.length === W.length ? `${W.length} Werke` : `${treffer.length} von ${W.length} Werken`;
         const k = W.filter(kenne).length;
