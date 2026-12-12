@@ -1884,7 +1884,8 @@ function wireLevelToolbar(levels, container) {
   window.wireLevelToolbarNeu = () => {
     const z = zuletztFuer(getUserName());
     Array.from(select.options).forEach(o => { const it = byId.get(o.value); if (it) o.textContent = `${it.title}  ${sternText(sterneFuer(it.id))}`; });
-    const st = startLevelFuer(getUserName());
+    // 2026-12-12: ein über die Adresse gewähltes Level (?level=7) bleibt nach „Wer spielt?“ erhalten
+    const st = (initialFromUrl && byId.has(initialFromUrl)) ? initialFromUrl : startLevelFuer(getUserName());
     renderSelected(byId.has(st) ? st : levelData[0].id);
   };
 
