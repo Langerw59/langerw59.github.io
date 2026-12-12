@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>das Kulturerbe – Quantura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-12: das Kulturerbe – mit Claude
+         DE: Das Erbe der Menschheit kurz gefasst: die Literatur (eigene Seite), die Malerei, die Architektur,
+             die Musik, die großen Menschen. Jede Karte 2–3 Sätze + der Ort auf der Karte + Entfernung von Willich
+             + Links (Wikipedia, Bilder, Musik). Nur Links, keine fremden Bilder (Grundsatz „der Wegweiser“).
+             Die Daten: erbe.js (neue Karte = ein neuer Eintrag).
+         RU: Культурное наследие: литература, живопись, архитектура, музыка, великие люди – с местом на карте. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="/core/js/core_init.js" defer></script>
+    <script src="erbe.js" defer></script>
+    <script src="literatur/werke.js" defer></script>
+    <style>
+      .ke-bereiche { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:14px 0 8px; }
+      .ke-bereich { border:2px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:14px;
+                    padding:12px 10px; font:inherit; cursor:pointer; text-align:center; text-decoration:none; display:block; }
+      .ke-bereich .gross { font-size:1.9em; display:block; }
+      .ke-bereich b { display:block; margin-top:2px; }
+      .ke-bereich small { color:var(--text-muted); }
+      .ke-bereich.an { border-color:var(--accent); background:var(--accent-soft); }
+      .ke-filter { margin:6px 0; }
+      .ke-filter > b { display:inline-block; min-width:92px; font-size:.9em; color:var(--text-muted); }
+      .ke-chip { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:999px;
+                 padding:5px 11px; margin:3px 2px; font:inherit; font-size:.92em; cursor:pointer; }
+      .ke-chip.an { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .ke-chip small { opacity:.7; }
+      .ke-chip select { font:inherit; border:0; background:transparent; color:inherit; }
+      #karte { height:380px; border-radius:14px; border:1px solid var(--border-subtle); margin:12px 0; z-index:0; }
+      .ke-anzahl { color:var(--text-muted); margin:8px 0 4px; }
+      .ke-liste { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:14px; }
+      .ke-karte { border:1px solid var(--border-subtle); border-radius:14px; padding:14px 16px 12px; background:var(--bg-surface);
+                  box-shadow:var(--shadow-soft); display:flex; flex-direction:column; }
+      .ke-karte.war { border-left:6px solid #2f8a5b; }
+      .ke-karte.will { border-left:6px solid #d4a017; }
+      .ke-karte.blink { outline:3px solid var(--accent); }
+      .ke-meta { display:flex; justify-content:space-between; gap:8px; font-size:.85em; color:var(--text-muted); flex-wrap:wrap; }
+      .ke-unesco { background:#1d4ed8; color:#fff; border-radius:6px; padding:1px 7px; font-size:.8em; font-weight:700; }
+      .ke-titel { font-size:1.2em; font-weight:700; margin:6px 0 0; line-height:1.25; }
+      .ke-wer { margin:2px 0 8px; color:var(--text-muted); }
+      .ke-text { margin:0; line-height:1.5; }
+      .ke-merk { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:.95em; }
+      .ke-ort { margin-top:10px; font-size:.95em; }
+      .ke-ort .km { color:var(--text-muted); }
+      .ke-zeile { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+      .ke-klein { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:8px;
+                  padding:4px 9px; font:inherit; font-size:.85em; cursor:pointer; text-decoration:none; }
+      .ke-stati { display:flex; gap:6px; margin-top:auto; padding-top:10px; }
+      .ke-status { flex:1; border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main);
+                   border-radius:10px; padding:7px 6px; font:inherit; font-size:.88em; cursor:pointer; }
+      .ke-status.an { background:#dafbe1; border-color:#1a7f37; color:#0f3d1d; font-weight:700; }
+      .ke-status.will.an { background:#fff4cc; border-color:#b8860b; color:#5c4300; }
+      .ke-ru { display:none; margin:8px 0 0; padding:8px 10px; border-radius:8px; background:var(--accent-soft); line-height:1.5; }
+      body.ru-an .ke-ru, .ke-karte.ru-an .ke-ru { display:block; }
+      .ke-box { border:1px solid var(--border-subtle); border-left:5px solid var(--accent); border-radius:10px; padding:10px 14px; margin:12px 0; background:var(--accent-soft); }
+      @media (max-width:420px){ .ke-liste { grid-template-columns:1fr; } #karte { height:300px; } }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/index.html">die Fächer</a> › das Kulturerbe</p>
+        <h1>🏛️ das Kulturerbe</h1>
+        <p class="hint-text">Was die Menschheit geschaffen hat – kurz gefasst, in 2–3 Sätzen. Und vor allem: <b>wo</b> man es sehen
+          oder hören kann und wie weit es von Willich ist.</p>
+
+        <div class="ke-bereiche" id="bereiche"></div>
+
+        <div class="ke-filter" id="fLand"><b>das Land</b></div>
+        <div class="ke-filter" id="fMehr"><b>nur …</b></div>
+
+        <div id="karte" aria-label="die Karte"></div>
+
+        <p class="ke-anzahl"><span id="anzahl"></span> · sortiert nach der Entfernung von
+          <select id="von" class="ke-klein" aria-label="von wo">
+            <option value="willich">Willich</option>
+            <option value="hier">meinem Standort 📍</option>
+          </select>
+          <button type="button" class="ke-klein" id="ruAlle">Russisch: alle zeigen</button></p>
+        <div class="ke-liste" id="liste"></div>
+
+        <div class="ke-box" style="margin-top:20px">
+          <b>der Wegweiser:</b> Hier stehen keine fremden Bilder – nur Links. Die Gemälde in hoher Auflösung zeigt
+          <a href="https://artsandculture.google.com/" target="_blank" rel="noopener">Google Arts &amp; Culture</a>,
+          alle Welterbestätten in Deutschland die <a href="https://www.unesco.de/kultur-und-natur/welterbe/welterbe-deutschland" target="_blank" rel="noopener">Deutsche UNESCO-Kommission</a>.<br><br>
+          <b>➕ Etwas Neues?</b> Im Chat sagen: „в культурное наследие: …“ – Claude schreibt die Karte und trägt sie hier ein.
+        </div>
+      </div>
+    </main>
+
+    <script>
+    // 2026-12-12: das Kulturerbe – die Logik / логика страницы
+    document.addEventListener("DOMContentLoaded", () => {
+      const E = window.Q_ERBE || [];
+      const W = window.Q_WERKE || [];
+      const WILLICH = [51.2633, 6.5486];
+      const BEREICHE = {
+        alle:["🌍","alles"], lit:["📚","die Literatur"], mal:["🎨","die Malerei"], arch:["🏛️","die Architektur"],
+        mus:["🎵","die Musik"], mensch:["👤","die großen Menschen"]
+      };
+      const LAENDER = {
+        de:["🇩🇪","Deutschland"], at:["🇦🇹","Österreich"], nl:["🇳🇱","die Niederlande"], fr:["🇫🇷","Frankreich"], it:["🇮🇹","Italien"],
+        es:["🇪🇸","Spanien"], ru:["🇷🇺","Russland"], pl:["🇵🇱","Polen"], gb:["🇬🇧","England"]
+      };
+      const SPEICHER = "q_kulturerbe_v1";
+      let stand = {};
+      try { stand = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch (e) { stand = {}; }
+      const st = (id) => stand[id] || (stand[id] = {});
+      const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) {} };
+
+      const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      const enc = encodeURIComponent;
+      let basis = WILLICH, basisName = "Willich";
+      function km(a, b) {
+        const R = 6371, r = Math.PI / 180;
+        const d1 = (b[0] - a[0]) * r, d2 = (b[1] - a[1]) * r;
+        const h = Math.sin(d1/2)**2 + Math.cos(a[0]*r) * Math.cos(b[0]*r) * Math.sin(d2/2)**2;
+        return 2 * R * Math.asin(Math.sqrt(h));
+      }
+      const filter = { b:"alle", land:"", unesco:false, will:false };
+
+      // ---- die Bereiche (große Knöpfe) ----
+      const bHost = document.getElementById("bereiche");
+      Object.keys(BEREICHE).forEach((k) => {
+        const n = k === "alle" ? E.length : k === "lit" ? W.length : E.filter((x) => x.b === k).length;
+        const el = document.createElement(k === "lit" ? "a" : "button");
+        el.className = "ke-bereich" + (k === "alle" ? " an" : "");
+        el.innerHTML = `<span class="gross">${BEREICHE[k][0]}</span><b>${BEREICHE[k][1]}</b><small>${n} ${k === "lit" ? "Werke →" : "Karten"}</small>`;
+        if (k === "lit") { el.href = "literatur/index.html"; }
+        else {
+          el.type = "button";
+          el.addEventListener("click", () => {
+            filter.b = k;
+            bHost.querySelectorAll("button.ke-bereich").forEach((x) => x.classList.toggle("an", x === el));
+            zeigen();
+          });
+        }
+        bHost.appendChild(el);
+      });
+
+      // ---- Filter ----
+      const lHost = document.getElementById("fLand");
+      [["", "alle"]].concat(Object.keys(LAENDER).filter((k) => E.some((x) => x.land === k))
+        .map((k) => [k, `${LAENDER[k][0]} ${LAENDER[k][1]} <small>${E.filter((x) => x.land === k).length}</small>`]))
+        .forEach(([w, t]) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "ke-chip" + (w === "" ? " an" : ""); b.innerHTML = t;
+          b.addEventListener("click", () => {
+            filter.land = w;
+            lHost.querySelectorAll(".ke-chip").forEach((x) => x.classList.toggle("an", x === b));
+            zeigen();
+          });
+          lHost.appendChild(b);
+        });
+      const mHost = document.getElementById("fMehr");
+      [["unesco", "🏛️ UNESCO-Welterbe"], ["will", "☆ will ich hin"]].forEach(([k, t]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ke-chip"; b.innerHTML = t;
+        b.addEventListener("click", () => { filter[k] = !filter[k]; b.classList.toggle("an", filter[k]); zeigen(); });
+        mHost.appendChild(b);
+      });
+
+      // ---- Russisch ----
+      const ruKnopf = document.getElementById("ruAlle");
+      ruKnopf.addEventListener("click", () => {
+        const an = document.body.classList.toggle("ru-an");
+        ruKnopf.textContent = an ? "Russisch: alle ausblenden" : "Russisch: alle zeigen";
+      });
+
+      // ---- die Karte (Leaflet) ----
+      let karte = null, schicht = null;
+      const marker = {};
+      if (window.L) {
+        karte = L.map("karte", { scrollWheelZoom: false }).setView([50.5, 9], 5);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+          { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(karte);
+        schicht = L.layerGroup().addTo(karte);
+      } else {
+        document.getElementById("karte").style.display = "none";
+      }
+
+      // ---- von wo? (Willich oder mein Standort) ----
+      document.getElementById("von").addEventListener("change", (e) => {
+        if (e.target.value === "willich") { basis = WILLICH; basisName = "Willich"; zeigen(); return; }
+        if (!navigator.geolocation) { e.target.value = "willich"; return; }
+        navigator.geolocation.getCurrentPosition(
+          (p) => { basis = [p.coords.latitude, p.coords.longitude]; basisName = "hier"; zeigen(); },
+          () => { e.target.value = "willich"; alleinHinweis(); }, { timeout: 10000 });
+      });
+      function alleinHinweis() { document.getElementById("anzahl").textContent += " (der Standort ist nicht freigegeben)"; }
+
+      function karteZeigen(x) {
+        if (!karte) return;
+        document.getElementById("karte").scrollIntoView({ behavior: "smooth", block: "center" });
+        karte.setView([x.ort.lat, x.ort.lon], 12);
+        if (marker[x.id]) marker[x.id].openPopup();
+      }
+
+      function karteBauen(x) {
+        const s = st(x.id);
+        const d = Math.round(km(basis, [x.ort.lat, x.ort.lon]));
+        const L0 = LAENDER[x.land] || ["🌍", ""];
+        const el = document.createElement("article");
+        el.id = "k-" + x.id;
+        el.className = "ke-karte" + (s.war ? " war" : s.will ? " will" : "");
+        const route = `https://www.google.com/maps/dir/?api=1&origin=${basis.join(",")}&destination=${x.ort.lat},${x.ort.lon}`;
+        el.innerHTML = `
+          <div class="ke-meta"><span>${BEREICHE[x.b][0]} ${L0[0]} ${esc(x.zeit)}</span>${x.unesco ? '<span class="ke-unesco">UNESCO-Welterbe</span>' : ""}</div>
+          <h2 class="ke-titel">${esc(x.titel)}</h2>
+          <p class="ke-wer">${esc(x.wer)}</p>
+          <p class="ke-text">${esc(x.de)}</p>
+          <p class="ke-ru">${esc(x.ru)}</p>
+          ${x.merk ? `<div class="ke-merk">💡 ${esc(x.merk.de)}<span class="ke-ru">${esc(x.merk.ru)}</span></div>` : ""}
+          <div class="ke-ort">📍 <b>${esc(x.ort.name)}</b> <span class="km">· ≈ ${d} km von ${esc(basisName)}</span></div>
+          <div class="ke-zeile">
+            <button type="button" class="ke-klein" data-ru>Russisch</button>
+            <button type="button" class="ke-klein" data-karte>🗺️ auf der Karte</button>
+            <a class="ke-klein" href="${route}" target="_blank" rel="noopener">🧭 der Weg</a>
+            <a class="ke-klein" href="https://de.wikipedia.org/w/index.php?search=${enc(x.such || x.titel)}" target="_blank" rel="noopener">📖 Wikipedia</a>
+            ${x.kunst ? `<a class="ke-klein" href="https://artsandculture.google.com/search?q=${enc(x.titel + " " + x.wer.split(" (")[0])}" target="_blank" rel="noopener">🖼️ das Bild</a>` : ""}
+            ${x.hoer ? `<a class="ke-klein" href="https://www.youtube.com/results?search_query=${enc(x.hoer)}" target="_blank" rel="noopener">🎧 anhören</a>` : ""}
+          </div>
+          <div class="ke-stati">
+            <button type="button" class="ke-status ${s.war ? "an" : ""}" data-s="war">✓ ${x.b === "mus" ? "gehört / dort gewesen" : "gesehen / dort gewesen"}</button>
+            <button type="button" class="ke-status will ${s.will ? "an" : ""}" data-s="will">☆ will ich hin</button>
+          </div>`;
+        el.querySelector("[data-ru]").addEventListener("click", () => el.classList.toggle("ru-an"));
+        el.querySelector("[data-karte]").addEventListener("click", () => karteZeigen(x));
+        el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
+          const k = b.dataset.s; s[k] = s[k] ? 0 : 1; speichern(); zeigen();
+        }));
+        return el;
+      }
+
+      function zeigen() {
+        const treffer = E.filter((x) => {
+          if (filter.b !== "alle" && x.b !== filter.b) return false;
+          if (filter.land && x.land !== filter.land) return false;
+          if (filter.unesco && !x.unesco) return false;
+          if (filter.will && !st(x.id).will) return false;
+          return true;
+        }).sort((a, b) => km(basis, [a.ort.lat, a.ort.lon]) - km(basis, [b.ort.lat, b.ort.lon]));
+        const liste = document.getElementById("liste");
+        liste.innerHTML = "";
+        treffer.forEach((x) => liste.appendChild(karteBauen(x)));
+        document.getElementById("anzahl").textContent = `${treffer.length} Karten`;
+        if (karte) {
+          schicht.clearLayers();
+          const punkte = [];
+          treffer.forEach((x) => {
+            const m = L.marker([x.ort.lat, x.ort.lon]).addTo(schicht);
+            m.bindPopup(`<b>${BEREICHE[x.b][0]} ${esc(x.titel)}</b><br>${esc(x.ort.name)}<br><a href="#k-${x.id}">→ zur Karte unten</a>`);
+            marker[x.id] = m; punkte.push([x.ort.lat, x.ort.lon]);
+          });
+          L.circleMarker(basis, { radius: 7, color: "#b91c1c", fillOpacity: .9 }).bindPopup(basisName === "Willich" ? "🏠 Willich" : "📍 mein Standort").addTo(schicht);
+          if (punkte.length) karte.fitBounds(punkte.concat([basis]), { padding: [30, 30], maxZoom: 9 });
+        }
+      }
+      zeigen();
+    });
+    </script>
+  </body>
+</html>
