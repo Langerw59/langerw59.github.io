@@ -31,7 +31,9 @@ window.Q_ETAGEN = [
       ["📖 der Lese-Trainer","/pages/language_lab/lesetrainer/index.html","Der Hahn und der Fuchs …"],
       ["🐭 die Mausefalle – eine Geschichte","/stories/maus/maus_index.html","in 5 Sprachen, mit Bildern und Sprachausgabe"],
       ["📜 die Weisheiten","/pages/language_lab/weisheiten/index.html","Sprüche in 4 Sprachen"],
-      ["🎵 der Lied-Trainer","/pages/language_lab/lieder/index.html","Liedtexte eingeben – lernen im Sprachführer"]]},
+      ["🎵 der Lied-Trainer","/pages/language_lab/lieder/index.html","Liedtexte eingeben – lernen im Sprachführer"],
+      /* 2026-12-12: die Weltliteratur – Klassiker in 3–4 Sätzen */
+      ["📚 die Weltliteratur kurz gefasst","/pages/language_lab/weltliteratur/index.html","Klassiker in 3–4 Sätzen, mit Film und Hörbuch"]]},
     { t:"die Wörter", info:"Nachschlagen: Bedeutung, Herkunft, Geschichte", r:[
       ["📖 das Glossar Englisch","/pages/language_lab/glossar/index.html","Wörter mit Herkunft"],
       ["📖 das Glossar Deutsch","/pages/language_lab/glossar/de.html","Fachwörter der Grammatik"],

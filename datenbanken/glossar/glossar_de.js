@@ -807,6 +807,68 @@ window.GLOSSAR_DE = [
     tip: "Gleiche Bedeutung: der Akkusativ = der Wenfall = der 4. Fall = винительный. Nur maskulin ändert sich der Artikel: ein → einen, der → den. Englisch hat keinen Akkusativ beim Artikel: an appointment bleibt immer gleich.",
     bsp: [["Ich habe einen Termin.", "Wen/Was habe ich? – einen Termin (Akkusativ, maskulin)"]],
     en: "accusative (case) [əˈkjuːzətɪv]", gr: "de-kasus-bestimmen"
+    },
+  // ===== 2026-12-12: Wörter aus der Weltliteratur (die Gattungen) =====
+  {
+    w: "die Parabel", wa: "n", k: ["Parabel", "Parabeln", "das Gleichnis", "Gleichnis", "die Ringparabel"],
+    sag: "die Parabel. das Gleichnis", aus: "pa-RA-bel [paˈʁaːbl̩]",
+    de: "eine kurze Geschichte mit einer Lehre, die man auf das eigene Leben übertragen soll (das Gleichnis) – z. B. die Ringparabel in „Nathan der Weise“, „Der Alchimist“. In der Mathematik: die Kurve der quadratischen Funktion.",
+    ru: "притча; в математике – парабола",
+    h: "griech",
+    her: "Греч. parabolḗ «сравнение», дословно «бросание рядом» (para «рядом» + bállein «бросать»): историю «кладут рядом» с жизнью и сравнивают. То же слово – парабола в математике: кривая «рядом» с другой линией (сечение конуса параллельно образующей). Русское «притча» – своё слово, а «парабола» – из того же греческого.",
+    ver: "DE die Parabel (Mathe), die Parabolantenne · EN parable, parabola · RU притча, парабола, параболическая антенна",
+    tip: "Gleiche Bedeutung: die Parabel = das Gleichnis (in der Bibel: das Gleichnis vom verlorenen Sohn).",
+    bsp: [["Die Ringparabel erzählt von drei gleichen Ringen.", "„Nathan der Weise“ von Lessing"]],
+    en: "parable [ˈpærəbl] · parabola [pəˈræbələ]"
+  },
+  {
+    w: "die Dystopie", wa: "n", k: ["Dystopie", "Dystopien", "dystopisch", "die Anti-Utopie", "Antiutopie", "die Utopie", "Utopie"],
+    sag: "die Dystopie. die Utopie", aus: "dys-to-PIE [dʏstoˈpiː]",
+    de: "eine Geschichte über eine schreckliche Zukunft, meist einen Staat, der alles kontrolliert – z. B. „1984“, „Fahrenheit 451“. Das Gegenteil: die Utopie, der Traum vom idealen Staat.",
+    ru: "антиутопия",
+    h: "griech",
+    her: "Греч. dys- «плохо, трудно» + tópos «место» – дословно «плохое место». Слово образовано по образцу «утопии»: Томас Мор (1516) назвал так идеальный остров – греч. ou «не» + tópos, дословно «место, которого нет». В русском прижилось «антиутопия».",
+    ver: "DE die Utopie, utopisch, die Topographie, die Toponymie · EN dystopia, utopia · RU утопия, антиутопия, топоним",
+    tip: "dys- = schlecht wie in die Dysfunktion; tópos = der Ort wie in die Toponymie (die Ortsnamen).",
+    bsp: [["„1984“ von Orwell ist die bekannteste Dystopie.", ""]],
+    en: "dystopia [dɪsˈtəʊpiə]"
+  },
+  {
+    w: "die Satire", wa: "n", k: ["Satire", "Satiren", "satirisch", "der Satiriker", "Satiriker"],
+    sag: "die Satire", aus: "za-TI-re [zaˈtiːʁə]",
+    de: "ein lustiger Text mit Stachel: Man lacht über Dummheit, Gier, Bürokratie und die Mächtigen – z. B. „Das goldene Kalb“, „Don Quijote“.",
+    ru: "сатира",
+    h: "lat",
+    her: "Лат. satura (lanx satura) – дословно «полная (наполненная) миска», блюдо с разными плодами для богов, отсюда «смесь, всякая всячина». Сначала так называли пёструю смесь стихов и прозы с насмешкой. С греческими сатирами (лесными духами) слово не связано – это частая ошибка.",
+    ver: "DE satt (тот же корень: «наполненный») · EN satire, satiated · RU сатира, сатирик",
+    tip: "satura ≈ satt: eine „volle Schüssel“ Spott.",
+    bsp: [["Bulgakows „Hundeherz“ ist eine Satire auf die neue Sowjetordnung.", ""]],
+    en: "satire [ˈsætaɪə]"
+  },
+  {
+    w: "die Tragödie", wa: "n", k: ["Tragödie", "Tragödien", "tragisch", "das Trauerspiel", "Trauerspiel", "die Komödie", "Komödie", "das Lustspiel", "Lustspiel"],
+    sag: "die Tragödie. die Komödie", aus: "tra-GÖ-di-e [tʁaˈɡøːdi̯ə]",
+    de: "ein Theaterstück, in dem der Held untergeht (das Trauerspiel) – z. B. „Hamlet“, „Faust“. Das Gegenstück: die Komödie (das Lustspiel), die gut ausgeht und zum Lachen bringt.",
+    ru: "трагедия (и комедия)",
+    h: "griech",
+    her: "Греч. tragōidía – дословно «козлиная песнь» (trágos «козёл» + ōidḗ «песня»): возможно, по певцам в козьих шкурах на празднике Диониса. Комедия – греч. kōmōidía ← kōmos «весёлое шествие» + ōidḗ «песня», дословно «песня весёлой процессии».",
+    ver: "DE tragisch, die Ode, die Melodie (тот же ōidḗ) · EN tragedy, comedy, ode · RU трагедия, комедия, ода, мелодия",
+    tip: "Gleiche Bedeutung: die Tragödie = das Trauerspiel; die Komödie = das Lustspiel.",
+    bsp: [["„König Lear“ ist eine Tragödie, „Verstand schafft Leiden“ eine Komödie.", ""]],
+    en: "tragedy [ˈtrædʒədi] · comedy [ˈkɒmədi]"
+  },
+  {
+    w: "das geflügelte Wort", wa: "n", k: ["geflügelte Worte", "geflügeltes Wort", "geflügelten Worte", "das Zitat", "Zitat"],
+    sag: "das geflügelte Wort. geflügelte Worte", aus: "ge-FLÜ-gel-te WOR-te [ɡəˈflyːɡl̩tə ˈvɔʁtə]",
+    de: "ein Zitat aus einem Buch, das jeder kennt und im Alltag benutzt – z. B. „Sein oder Nichtsein“, „Des Pudels Kern“. Mehrzahl: die geflügelten Worte.",
+    ru: "крылатое выражение, крылатые слова",
+    h: "griech",
+    her: "У Гомера часто стоит épea pteróenta – дословно «крылатые слова»: слова, которые «летят» из уст к слушателю. Немецкое выражение прославил Георг Бюхман сборником «Geflügelte Worte» (1864). Русское «крылатые слова» – калька (дословный перевод) того же гомеровского выражения.",
+    ver: "DE der Flügel, fliegen · EN winged words · RU крыло, крылатый",
+    tip: "Achtung Mehrzahl: das Wort → die Worte (Aussprüche) / die Wörter (einzelne Wörter im Wörterbuch).",
+    bsp: [["„Mein Königreich für ein Pferd“ ist ein geflügeltes Wort aus Shakespeares „Richard III.“", ""]],
+    en: "winged words; catchphrase [ˈkætʃfreɪz]"
   }
+
 
 ];

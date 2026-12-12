@@ -28,6 +28,7 @@
     "/pages/language_lab/lesetrainer": "lesen Text Fabel Hahn Fuchs",
     "/stories/maus": "Geschichte Maus Mausefalle lesen Bilder",
     "/pages/language_lab/weisheiten": "Sprüche Aphorismen Bibel Sprichwort Lebensweisheit",
+    "/pages/language_lab/weltliteratur": "Literatur Weltliteratur Klassiker Klassik Bücher Buch Roman Hörbuch Hörbücher Film Filme lesen Inhalt Zusammenfassung Kurzfassung Zitat Zitate geflügelte Worte Shakespeare Goethe Strugazki",
     "/pages/language_lab/lieder": "Lied Lieder Song singen Yesterday",
     "/pages/language_lab/glossar": "Wörterbuch Wort Bedeutung nachschlagen Vokabel",
     "/pages/language_lab/wortdetektiv": "Herkunft Wortgeschichte Wortdetektiv Toponymie Ortsnamen Wortwurzeln Latein Griechisch",

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weltliteratur kurz gefasst – Quantura</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-12: Weltliteratur kurz gefasst – mit Claude
+         DE: Die Klassiker der Welt in 3–4 Sätzen (Deutsch, Knopf „Russisch“), das geflügelte Wort,
+             der Film, das Hörbuch (YouTube-Suche), Filter nach Land, Gattung und eigenem Stand.
+             Die Werke stehen in werke.js – neues Werk = ein neuer Eintrag dort.
+         RU: Мировая классика в 3–4 предложениях. Данные – в werke.js. -->
+    <link rel="stylesheet" href="../../../core/assets/style.css" />
+    <script src="../../../core/js/core_init.js" defer></script>
+    <script src="werke.js" defer></script>
+    <style>
+      .wl-kopf h1 { margin-bottom: 2px; }
+      .wl-stand { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0 4px; font-weight:600; }
+      .wl-balken { flex:1; min-width:160px; height:10px; border-radius:5px; background:var(--border-subtle); overflow:hidden; }
+      .wl-balken div { height:100%; background:#2f8a5b; width:0; transition:width .3s; }
+      .wl-suche { width:100%; font-size:1.05em; padding:10px 12px; border-radius:10px; border:1px solid var(--border-subtle);
+                  background:var(--bg-surface); color:var(--text-main); margin:10px 0 6px; }
+      .wl-filter { margin:6px 0; }
+      .wl-filter > b { display:inline-block; min-width:92px; font-size:.9em; color:var(--text-muted); }
+      .wl-chip { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:999px;
+                 padding:5px 11px; margin:3px 2px; font:inherit; font-size:.92em; cursor:pointer; }
+      .wl-chip.an { background:var(--accent); border-color:var(--accent); color:#fff; }
+      .wl-chip small { opacity:.7; }
+      .wl-anzahl { color:var(--text-muted); margin:10px 0 4px; }
+      .wl-liste { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px; margin-top:8px; }
+      .wl-karte { border:1px solid var(--border-subtle); border-radius:14px; padding:14px 16px 12px; background:var(--bg-surface);
+                  box-shadow:var(--shadow-soft); display:flex; flex-direction:column; }
+      .wl-karte.kenne { border-left:6px solid #2f8a5b; }
+      .wl-karte.will { border-left:6px solid #d4a017; }
+      .wl-meta { display:flex; justify-content:space-between; gap:8px; font-size:.85em; color:var(--text-muted); }
+      .wl-gattung { background:var(--accent-soft); color:var(--text-main); border-radius:6px; padding:1px 7px; }
+      .wl-titel { font-size:1.25em; font-weight:700; margin:6px 0 0; line-height:1.25; }
+      .wl-autor { margin:2px 0 0; }
+      .wl-orig { font-size:.88em; color:var(--text-muted); font-style:italic; margin:1px 0 8px; }
+      .wl-text { margin:0; line-height:1.5; }
+      .wl-ru { margin:8px 0 0; padding:8px 10px; border-radius:8px; background:var(--accent-soft); line-height:1.5; }
+      .wl-klein { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:8px;
+                  padding:4px 9px; font:inherit; font-size:.85em; cursor:pointer; }
+      .wl-zeile { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+      .wl-zitat { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; }
+      .wl-zitat q { font-weight:700; font-style:italic; }
+      .wl-zitat .wo { display:block; font-size:.88em; color:var(--text-muted); margin-top:3px; }
+      .wl-medien { margin-top:10px; font-size:.92em; }
+      .wl-medien a { text-decoration:none; }
+      .wl-stati { display:flex; gap:6px; margin-top:auto; padding-top:10px; flex-wrap:wrap; }
+      .wl-status { flex:1; min-width:90px; border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main);
+                   border-radius:10px; padding:7px 6px; font:inherit; font-size:.88em; cursor:pointer; }
+      .wl-status.an { background:#dafbe1; border-color:#1a7f37; color:#0f3d1d; font-weight:700; }
+      .wl-status.will.an { background:#fff4cc; border-color:#b8860b; color:#5c4300; }
+      .wl-gattungen dl { margin:8px 0 0; }
+      .wl-gattungen dt { font-weight:700; margin-top:8px; }
+      .wl-gattungen dd { margin:2px 0 0 0; }
+      .wl-gattungen .her { color:var(--text-muted); font-size:.92em; }
+      .wl-box { border:1px solid var(--border-subtle); border-left:5px solid var(--accent); border-radius:10px; padding:10px 14px; margin:12px 0; background:var(--accent-soft); }
+      .wl-box summary { cursor:pointer; font-weight:700; }
+      .ru-text { display:none; }
+      body.ru-an .ru-text, .wl-karte.ru-an .ru-text { display:block; }
+      @media (max-width:420px){ .wl-liste { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/language_lab/index.html">das Language Lab</a> › Lesen &amp; Texte › die Weltliteratur</p>
+        <div class="wl-kopf">
+          <h1>📚 Weltliteratur kurz gefasst</h1>
+          <p class="hint-text">Die Klassiker der Welt – jedes Werk in 3–4 Sätzen, mit dem geflügelten Wort, dem Film und dem Hörbuch.
+            So weiß man, worum es geht, und kann entscheiden: Lohnt sich das ganze Hörbuch?</p>
+        </div>
+
+        <div class="wl-stand"><span id="stand">…</span><div class="wl-balken"><div id="balken"></div></div>
+          <button type="button" class="wl-klein" id="ruAlle">Russisch: alle zeigen</button></div>
+
+        <input type="search" class="wl-suche" id="suche" placeholder="🔍 die Suche: Titel oder Autor (z. B. Faust, Strugazki, Holmes)" aria-label="die Suche" />
+        <div class="wl-filter" id="fLand"><b>das Land</b></div>
+        <div class="wl-filter" id="fGattung"><b>die Gattung</b></div>
+        <div class="wl-filter" id="fStand"><b>mein Stand</b></div>
+
+        <details class="wl-box wl-gattungen">
+          <summary>📘 Was bedeuten die Gattungen? – und woher kommen die Wörter</summary>
+          <dl id="gattungListe"></dl>
+          <p style="margin-top:12px"><b>das geflügelte Wort</b> – ein Zitat, das jeder kennt und das „von Mund zu Mund fliegt“.
+            <span class="her">Der Ausdruck stammt von Homer (griech. <i>épea pteróenta</i> „geflügelte Worte“); berühmt wurde er durch Georg Büchmanns Sammlung „Geflügelte Worte“ (1864).
+            Das russische „крылатые слова“ ist eine Lehnübersetzung (калька) davon.</span></p>
+        </details>
+
+        <p class="wl-anzahl" id="anzahl"></p>
+        <div class="wl-liste" id="liste"></div>
+
+        <div class="wl-box" style="margin-top:20px">
+          <b>➕ Ein neues Werk?</b> Im Chat einfach sagen: „в мировую классику: …“ – Claude schreibt die Karte und trägt sie hier ein.
+        </div>
+      </div>
+    </main>
+
+    <script>
+    // 2026-12-12: Weltliteratur kurz gefasst – die Logik / логика страницы
+    document.addEventListener("DOMContentLoaded", () => {
+      const W = window.Q_WERKE || [];
+      const LAENDER = {
+        ru:["🇷🇺","Russland"], de:["🇩🇪","Deutschland"], at:["🇦🇹","Österreich"], cz:["🇨🇿","Tschechien"], gb:["🇬🇧","England"],
+        us:["🇺🇸","die USA"], fr:["🇫🇷","Frankreich"], es:["🇪🇸","Spanien"], it:["🇮🇹","Italien"], gr:["🇬🇷","Griechenland"],
+        pl:["🇵🇱","Polen"], se:["🇸🇪","Schweden"], br:["🇧🇷","Brasilien"]
+      };
+      // die Gattungen: Name (mit Artikel), Erklärung, Herkunft
+      const GATTUNGEN = {
+        krimi:["der Krimi","Ein Verbrechen wird aufgeklärt; man rätselt mit.","kurz für der Kriminalroman ← lat. crimen „das Verbrechen“."],
+        scifi:["die Science-Fiction","Zukunft, fremde Planeten, Technik, die es noch nicht gibt.","engl. science „die Wissenschaft“ + fiction „die Erfindung“ – wörtlich „die wissenschaftliche Erfindung“; russ. научная фантастика."],
+        fantastik:["die Fantastik","Wunder und übernatürliche Wesen mitten im normalen Leben.","griech. phantasía „die Erscheinung, die Vorstellung“."],
+        satire:["die Satire","Lustig, aber mit Stachel: Man lacht über Dummheit, Gier und Bürokratie.","lat. satura „die gefüllte Schüssel, das Allerlei“ – ursprünglich ein buntes Gemisch aus Versen und Spott."],
+        komoedie:["die Komödie","Ein Theaterstück, das gut ausgeht und zum Lachen bringt.","griech. kōmōidía ← kōmos „der fröhliche Festzug“ + ōidḗ „der Gesang“."],
+        tragoedie:["die Tragödie","Ein Theaterstück, in dem der Held untergeht – das Trauerspiel.","griech. tragōidía, wörtlich „der Bocksgesang“ (trágos „der Ziegenbock“ + ōidḗ „der Gesang“) – vielleicht nach Sängern in Bocksfellen beim Fest des Dionysos."],
+        liebe:["der Liebesroman","Im Mittelpunkt steht eine Liebe – oft eine unglückliche.","der Roman ← altfranz. romanz „eine Erzählung in der Volkssprache“ (nicht in Latein)."],
+        historisch:["der historische Roman / das Drama","Spielt in einer wirklichen Zeit der Geschichte, oft mit echten Personen.","griech. historía „die Erkundung, das Wissen“ – daraus auch die Geschichte (die Historie)."],
+        abenteuer:["der Abenteuerroman","Reisen, Gefahren, Kämpfe und Schätze.","das Abenteuer ← altfranz. aventure ← lat. advenire „herankommen, geschehen“ – wörtlich „das, was einem zustößt“."],
+        parabel:["die Parabel","Eine Geschichte mit einer Lehre – man soll sie auf das eigene Leben übertragen (die Gleichnis-Geschichte).","griech. parabolḗ „das Nebeneinanderwerfen, der Vergleich“. Dasselbe Wort wie die Parabel in der Mathematik (≈ die Kurve der quadratischen Funktion)!"],
+        dystopie:["die Dystopie","Eine schreckliche Zukunft, meist ein Staat, der alles kontrolliert.","griech. dys- „schlecht“ + tópos „der Ort“ – wörtlich „der schlechte Ort“. Das Gegenteil ist die Utopie (ou-tópos „kein Ort“, ≈ der Traum vom idealen Staat)."],
+        maerchen:["das Märchen","Eine Wundergeschichte; das Gute siegt.","Verkleinerung von mittelhochdeutsch das mære „die Nachricht, die Kunde“ – wörtlich „die kleine Erzählung“."],
+        gesellschaft:["der Gesellschaftsroman","Das Leben ganz normaler Menschen, ihre Familien, Sorgen und Schicksale.","die Gesellschaft ← der Geselle „der, der mit im selben Saal wohnt“."],
+        krieg:["der Antikriegsroman","Zeigt den Krieg so grausam, wie er ist – gegen jede Begeisterung.","griech. anti- „gegen“ + der Krieg."]
+      };
+      const SPEICHER = "q_weltlit_v1";
+      let stand = {};
+      try { stand = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch (e) { stand = {}; }
+      // Startwerte aus werke.js (nur, wenn noch nichts gespeichert ist)
+      W.forEach((w) => {
+        if (stand[w.id]) return;
+        const s = {};
+        if (w.mein === "gelesen" || w.mein === "beides") s.g = 1;
+        if (w.mein === "gesehen" || w.mein === "beides") s.f = 1;
+        stand[w.id] = s;
+      });
+      const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(stand)); } catch (e) {} };
+      const kenne = (w) => !!(stand[w.id].g || stand[w.id].f);
+
+      const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      const jahrText = (j) => j < 0 ? `um ${-j} v. Chr.` : String(j);
+      const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+      const wiki = (q) => "https://de.wikipedia.org/w/index.php?search=" + encodeURIComponent(q);
+      const norm = (t) => t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+
+      const filter = { land:"", g:"", st:"", q:"" };
+
+      // Filter-Knöpfe bauen
+      function chips(host, liste, schluessel) {
+        liste.forEach(([wert, text]) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "wl-chip" + (wert === "" ? " an" : "");
+          b.innerHTML = text; b.dataset.w = wert;
+          b.addEventListener("click", () => {
+            filter[schluessel] = wert;
+            host.querySelectorAll(".wl-chip").forEach((x) => x.classList.toggle("an", x === b));
+            zeigen();
+          });
+          host.appendChild(b);
+        });
+      }
+      const zaehl = (f) => W.filter(f).length;
+      chips(document.getElementById("fLand"),
+        [["", "alle"]].concat(Object.keys(LAENDER).filter((k) => zaehl((w) => w.land === k))
+          .map((k) => [k, `${LAENDER[k][0]} ${LAENDER[k][1]} <small>${zaehl((w) => w.land === k)}</small>`])), "land");
+      chips(document.getElementById("fGattung"),
+        [["", "alle"]].concat(Object.keys(GATTUNGEN).filter((k) => zaehl((w) => w.g === k))
+          .map((k) => [k, `${GATTUNGEN[k][0]} <small>${zaehl((w) => w.g === k)}</small>`])), "g");
+      chips(document.getElementById("fStand"),
+        [["", "alle"], ["kenne", "✓ kenne ich"], ["will", "☆ will ich"], ["neu", "noch nicht"]], "st");
+
+      // Erklärung der Gattungen
+      document.getElementById("gattungListe").innerHTML = Object.keys(GATTUNGEN).map((k) =>
+        `<dt>${esc(GATTUNGEN[k][0])}</dt><dd>${esc(GATTUNGEN[k][1])} <span class="her">Herkunft: ${esc(GATTUNGEN[k][2])}</span></dd>`).join("");
+
+      document.getElementById("suche").addEventListener("input", (e) => { filter.q = norm(e.target.value.trim()); zeigen(); });
+
+      // Russisch für alle Karten ein/aus
+      const ruKnopf = document.getElementById("ruAlle");
+      ruKnopf.addEventListener("click", () => {
+        const an = document.body.classList.toggle("ru-an");
+        ruKnopf.textContent = an ? "Russisch: alle ausblenden" : "Russisch: alle zeigen";
+      });
+
+      function karte(w) {
+        const s = stand[w.id];
+        const L = LAENDER[w.land] || ["🌍", ""];
+        const G = GATTUNGEN[w.g] || [w.g];
+        const z = w.z ? `<div class="wl-zitat">💬 <q>${esc(w.z.de)}</q>
+            <span class="ru-text">«${esc(w.z.ru)}»</span>
+            <span class="wo">${esc(w.z.wo)}</span>
+            <span class="wo ru-text">${esc(w.z.woru)}</span></div>` : "";
+        const el = document.createElement("article");
+        el.className = "wl-karte" + (kenne(w) ? " kenne" : s.w ? " will" : "");
+        el.innerHTML = `
+          <div class="wl-meta"><span>${L[0]} ${esc(L[1])} · ${jahrText(w.jahr)}</span><span class="wl-gattung">${esc(G[0])}</span></div>
+          <h2 class="wl-titel">${esc(w.titel)}</h2>
+          <p class="wl-autor">${esc(w.autor)}</p>
+          <p class="wl-orig">${esc(w.orig)}</p>
+          <p class="wl-text">${esc(w.de)}</p>
+          <p class="wl-ru ru-text">${esc(w.ru)}</p>
+          <div class="wl-zeile">
+            <button type="button" class="wl-klein" data-ru>Russisch</button>
+            <button type="button" class="wl-klein" data-vorlesen title="vorlesen">🔊 vorlesen</button>
+          </div>
+          ${z}
+          <div class="wl-medien">
+            🎬 <b>der Film:</b> ${esc(w.film || "—")}<br>
+            <div class="wl-zeile">
+              <a class="wl-klein" href="${yt(w.hde)}" target="_blank" rel="noopener">🎧 das Hörbuch (deutsch)</a>
+              <a class="wl-klein" href="${yt(w.hru)}" target="_blank" rel="noopener">🎧 das Hörbuch (russisch)</a>
+              <a class="wl-klein" href="${wiki(w.titel + " " + w.autor.split(" (")[0])}" target="_blank" rel="noopener">📖 Wikipedia</a>
+            </div>
+          </div>
+          <div class="wl-stati">
+            <button type="button" class="wl-status ${s.g ? "an" : ""}" data-s="g">✓ gelesen / gehört</button>
+            <button type="button" class="wl-status ${s.f ? "an" : ""}" data-s="f">🎬 gesehen</button>
+            <button type="button" class="wl-status will ${s.w ? "an" : ""}" data-s="w">☆ will ich</button>
+          </div>`;
+        el.querySelector("[data-ru]").addEventListener("click", () => {
+          el.classList.toggle("ru-an");
+        });
+        el.querySelector("[data-vorlesen]").addEventListener("click", () => {
+          if (!("speechSynthesis" in window)) return;
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(w.titel + ". " + w.de);
+          u.lang = "de-DE"; u.rate = 0.9;
+          const st = speechSynthesis.getVoices().find((v) => v.lang && v.lang.startsWith("de"));
+          if (st) u.voice = st;
+          speechSynthesis.speak(u);
+        });
+        el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
+          const k = b.dataset.s;
+          s[k] = s[k] ? 0 : 1;
+          speichern(); zeigen();
+        }));
+        return el;
+      }
+
+      function zeigen() {
+        const liste = document.getElementById("liste");
+        liste.innerHTML = "";
+        const treffer = W.filter((w) => {
+          if (filter.land && w.land !== filter.land) return false;
+          if (filter.g && w.g !== filter.g) return false;
+          if (filter.st === "kenne" && !kenne(w)) return false;
+          if (filter.st === "will" && !stand[w.id].w) return false;
+          if (filter.st === "neu" && kenne(w)) return false;
+          if (filter.q && !norm(w.titel + " " + w.autor + " " + w.orig).includes(filter.q)) return false;
+          return true;
+        });
+        treffer.forEach((w) => liste.appendChild(karte(w)));
+        document.getElementById("anzahl").textContent =
+          treffer.length === W.length ? `${W.length} Werke` : `${treffer.length} von ${W.length} Werken`;
+        const k = W.filter(kenne).length;
+        document.getElementById("stand").textContent = `✓ Ich kenne ${k} von ${W.length} Werken`;
+        document.getElementById("balken").style.width = (W.length ? Math.round(k / W.length * 100) : 0) + "%";
+      }
+      zeigen();
+    });
+    </script>
+  </body>
+</html>
