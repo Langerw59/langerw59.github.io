@@ -38,6 +38,8 @@
       .wl-autor { margin:2px 0 0; }
       .wl-orig { font-size:.88em; color:var(--text-muted); font-style:italic; margin:1px 0 8px; }
       .wl-text { margin:0; line-height:1.5; }
+      .wl-ru .vl-leiste { margin:0 0 6px; }
+      .wl-ru p { margin:4px 0; }
       .wl-ru { margin:8px 0 0; padding:8px 10px; border-radius:8px; background:var(--accent-soft); line-height:1.5; }
       .wl-klein { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:8px;
                   padding:4px 9px; font:inherit; font-size:.85em; cursor:pointer; }
@@ -92,9 +94,6 @@
           <span>die Ansicht:</span>
           <button type="button" class="wl-chip" data-ansicht="karten">▦ die Rasteransicht</button>
           <button type="button" class="wl-chip" data-ansicht="liste">☰ die Listenansicht</button>
-          <span style="margin-left:14px">die Sprache (Text und Vorlesen):</span>
-          <button type="button" class="wl-chip" data-sprache="de">🇩🇪 Deutsch</button>
-          <button type="button" class="wl-chip" data-sprache="ru">🇷🇺 Russisch</button>
         </div>
 
         <input type="search" class="wl-suche" id="suche" placeholder="🔍 die Suche: Titel oder Autor (z. B. Faust, Strugazki, Holmes)" aria-label="die Suche" />
@@ -201,8 +200,9 @@
       // 2026-12-12: die Ansicht (Karten / Liste) und die Sprache (Deutsch / Russisch) – gemerkt für beide Kulturerbe-Seiten
       // RU: вид (карточки / список) и язык текста и чтения вслух – запоминаются.
       const RU = window.Q_WERKE_RU || {};
-      let ANSICHT = "karten", SPRACHE = "de";
-      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; SPRACHE = localStorage.getItem("q_kulturerbe_sprache") || "de"; } catch (e) {}
+      // 2026-12-12 (Wunsch): Hauptsprache bleibt Deutsch; die russische Übersetzung kann man aufklappen und auf Russisch anhören
+      let ANSICHT = "karten"; const SPRACHE = "de";
+      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; } catch (e) {}
       const schalter = document.getElementById("schalter");
       function schalterZeigen() {
         schalter.querySelectorAll("[data-ansicht]").forEach((b) => b.classList.toggle("an", b.dataset.ansicht === ANSICHT));
@@ -211,8 +211,7 @@
       schalter.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.ansicht) ANSICHT = b.dataset.ansicht;
-        if (b.dataset.sprache) SPRACHE = b.dataset.sprache;
-        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); localStorage.setItem("q_kulturerbe_sprache", SPRACHE); } catch (e2) {}
+        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); } catch (e2) {}
         schalterZeigen(); zeigen();
       });
       schalterZeigen();
@@ -227,9 +226,7 @@
         const z = !w.z ? "" : ru ? `<div class="wl-zitat"><p>💬 Крылатая фраза: <q>${esc(w.z.ru)}</q></p>
             <p class="wo">${esc(w.z.woru)}</p>
             <p class="wo" data-nicht-vorlesen>🇩🇪 „${esc(w.z.de)}“</p></div>` : `<div class="wl-zitat"><p>💬 Das geflügelte Wort: <q>${esc(w.z.de)}</q></p>
-            <p class="ru-text" data-nicht-vorlesen>«${esc(w.z.ru)}»</p>
-            <p class="wo">${esc(w.z.wo)}</p>
-            <p class="wo ru-text" data-nicht-vorlesen>${esc(w.z.woru)}</p></div>`;
+            <p class="wo">${esc(w.z.wo)}</p></div>`;
         const el = document.createElement("article");
         el.className = "wl-karte" + (kenne(w) ? " kenne" : s.w ? " will" : "");
         el.innerHTML = `
@@ -250,8 +247,15 @@
             <p class="wl-autor">von ${esc(w.autor)}</p>
             <p class="wl-orig" data-nicht-vorlesen>${esc(w.orig)}</p>
             <p class="wl-text">${esc(w.de)}</p>
-            <p class="wl-ru ru-text" data-nicht-vorlesen>${esc(w.ru)}</p>
             ${z}
+          </div>
+          <div class="wl-ru ru-text">
+            <div data-vorlesen-leiste data-kompakt data-sprache="ru" data-knopf="🔊 Russisch anhören" data-ziel="#lese-ru-${w.id}"></div>
+            <div id="lese-ru-${w.id}">
+              <p><b>${esc((RU[w.id] || {}).t || w.orig)}</b> – ${esc((RU[w.id] || {}).a || "")}</p>
+              <p>${esc(w.ru)}</p>
+              ${w.z ? `<p>💬 «${esc(w.z.ru)}»</p><p>${esc(w.z.woru)}</p>` : ""}
+            </div>
           </div>`}
           <div class="wl-medien">
             🎬 <b>der Film:</b> ${esc(w.film || "—")}<br>

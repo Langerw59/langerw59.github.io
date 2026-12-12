@@ -46,6 +46,8 @@
       .ke-wer { margin:2px 0 8px; color:var(--text-muted); }
       .ke-text { margin:0; line-height:1.5; }
       .ke-merk p { margin:0; }
+      .ke-ru .vl-leiste { margin:0 0 6px; }
+      .ke-ru p { margin:4px 0; }
       .ke-de-auch { margin:10px 0 0; padding:8px 10px; border-radius:8px; border:1px dashed var(--border-subtle); color:var(--text-muted); line-height:1.5; }
       .ke-karte .vl-leiste { margin:0; }
       .ke-merk { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:.95em; }
@@ -101,9 +103,6 @@
           <span>die Ansicht:</span>
           <button type="button" class="ke-chip" data-ansicht="karten">▦ die Rasteransicht</button>
           <button type="button" class="ke-chip" data-ansicht="liste">☰ die Listenansicht</button>
-          <span style="margin-left:14px">die Sprache (Text und Vorlesen):</span>
-          <button type="button" class="ke-chip" data-sprache="de">🇩🇪 Deutsch</button>
-          <button type="button" class="ke-chip" data-sprache="ru">🇷🇺 Russisch</button>
         </div>
         <div class="ke-liste" id="liste"></div>
 
@@ -200,8 +199,9 @@
       // ---- 2026-12-12: die Ansicht (Karten / Liste) und die Sprache (Deutsch / Russisch) – gemerkt, gilt auch für die Literatur ----
       // RU: вид (карточки / список) и язык текста и чтения вслух.
       const RU = window.Q_ERBE_RU || {};
-      let ANSICHT = "karten", SPRACHE = "de";
-      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; SPRACHE = localStorage.getItem("q_kulturerbe_sprache") || "de"; } catch (e) {}
+      // 2026-12-12 (Wunsch): Hauptsprache bleibt Deutsch; die russische Übersetzung kann man aufklappen und auf Russisch anhören
+      let ANSICHT = "karten"; const SPRACHE = "de";
+      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; } catch (e) {}
       const schalter = document.getElementById("schalter");
       function schalterZeigen() {
         schalter.querySelectorAll("[data-ansicht]").forEach((b) => b.classList.toggle("an", b.dataset.ansicht === ANSICHT));
@@ -210,8 +210,7 @@
       schalter.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
         if (b.dataset.ansicht) ANSICHT = b.dataset.ansicht;
-        if (b.dataset.sprache) SPRACHE = b.dataset.sprache;
-        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); localStorage.setItem("q_kulturerbe_sprache", SPRACHE); } catch (e2) {}
+        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); } catch (e2) {}
         schalterZeigen(); zeigen();
       });
       schalterZeigen();
@@ -286,10 +285,17 @@
             <h2 class="ke-titel">${esc(x.titel)}</h2>
             <p class="ke-wer">${esc(x.wer)}</p>
             <p class="ke-text">${esc(x.de)}</p>
-            <p class="ke-ru" data-nicht-vorlesen>${esc(x.ru)}</p>
-            ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.de)}</p><p class="ke-ru" data-nicht-vorlesen>${esc(x.merk.ru)}</p></div>` : ""}
+            ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.de)}</p></div>` : ""}
             <p class="ke-ort">📍 Wo? ${esc(x.ort.name)}.</p>
             <div class="km">≈ ${d} km von ${esc(basisName)}</div>
+          </div>
+          <div class="ke-ru">
+            <div data-vorlesen-leiste data-kompakt data-sprache="ru" data-knopf="🔊 Russisch anhören" data-ziel="#lese-ru-${x.id}"></div>
+            <div id="lese-ru-${x.id}">
+              <p><b>${esc((RU[x.id] || {}).t || x.titel)}</b></p>
+              <p>${esc(x.ru)}</p>
+              ${x.merk ? `<p>💡 ${esc(x.merk.ru)}</p>` : ""}
+            </div>
           </div>`}
           <div class="ke-zeile">
             <button type="button" class="ke-klein" data-karte>🗺️ auf der Karte</button>

@@ -119,8 +119,10 @@
     // 2026-12-12: kompakte Leiste (nur 🔊 und ⏹) für viele kleine Karten, z. B. im Kulturerbe
     // RU: компактная панель – только кнопки, темп берётся из сохранённой настройки.
     const kompakt = leiste.hasAttribute("data-kompakt");
+    // eigene Beschriftung, z. B. data-knopf="🔊 Russisch anhören" / своя надпись на кнопке
+    const titel = leiste.getAttribute("data-knopf") || "🔊 Anhören";
     if (kompakt) leiste.innerHTML = `
-      <button type="button" class="vl-haupt" data-a="start">🔊 Anhören</button>
+      <button type="button" class="vl-haupt" data-a="start">${titel}</button>
       <button type="button" data-a="stopp" hidden>⏹ Stopp</button>
       <select data-a="tempo" hidden><option value="0.8">langsam</option><option value="0.95">normal</option><option value="1.15" selected>schnell</option></select>`;
     else leiste.innerHTML = `
@@ -169,7 +171,7 @@
       return i;
     }
     function knoepfe() {
-      bStart.textContent = zustand === "spricht" ? "⏸ Pause" : zustand === "pause" ? "▶ Weiter" : "🔊 Anhören";
+      bStart.textContent = zustand === "spricht" ? "⏸ Pause" : zustand === "pause" ? "▶ Weiter" : titel;
       bStopp.hidden = zustand === "aus";
     }
 
