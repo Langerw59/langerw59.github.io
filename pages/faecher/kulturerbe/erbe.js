@@ -5,7 +5,7 @@
 // RU: Одна запись = одна карточка. Новое – добавить в нужный раздел.
 //
 // Felder / поля:
-//   id, b (der Bereich: mal arch mus mensch), land, unesco (true = UNESCO-Welterbe)
+//   id, b (der Bereich: mal arch art mus mensch), land, unesco (true = UNESCO-Welterbe)
 //   titel, wer (Künstler / Lebensdaten), zeit (Text)
 //   de    – 2–3 Sätze auf Deutsch        ru – по-русски (кнопка «Russisch»)
 //   merk  – { de, ru } das Besondere / интересный факт (optional)
@@ -150,6 +150,95 @@ window.Q_ERBE = [
     de:"Eine riesige Kirche, die wie gewachsen aussieht – Säulen wie Bäume, Türme wie Tropfsteine. Gaudí arbeitete über 40 Jahre daran. Sie ist bis heute nicht fertig.",
     ru:"Огромный храм, который будто вырос сам, – колонны как деревья, башни как сталактиты. Гауди работал над ним больше 40 лет. Храм не достроен до сих пор.",
     ort:{ name:"Barcelona", lat:41.4036, lon:2.1744 } },
+
+  /* --- 2026-12-12: die Weltwunder / чудеса света --- */
+  { id:"gizeh", b:"arch", land:"eg", unesco:true, titel:"Die Pyramiden von Gizeh", wer:"die Pharaonen Cheops, Chephren und Mykerinos", zeit:"um 2600–2500 v. Chr.",
+    de:"Die Cheops-Pyramide war fast 4000 Jahre lang das höchste Bauwerk der Welt (heute 139 m). Sie besteht aus über zwei Millionen Steinblöcken. Von den sieben Weltwundern der Antike steht nur sie noch.",
+    ru:"Пирамида Хеопса почти 4000 лет была самым высоким сооружением в мире (сегодня 139 м). В ней более двух миллионов каменных блоков. Из семи чудес света древности сохранилась только она.",
+    merk:{ de:"Davor liegt die Sphinx – ein Löwe mit Menschenkopf, aus dem Felsen gehauen.", ru:"Перед ними – Сфинкс: лев с головой человека, высеченный из скалы." },
+    ort:{ name:"Gizeh bei Kairo", lat:29.9792, lon:31.1342 } },
+
+  { id:"bigben", b:"arch", land:"gb", unesco:true, titel:"Big Ben und der Westminster-Palast", wer:"Charles Barry und Augustus Pugin", zeit:"1840–1870",
+    de:"Im Westminster-Palast tagt das britische Parlament. Big Ben heißt eigentlich nur die große Glocke (über 13 Tonnen) im Uhrturm; der Turm selbst heißt seit 2012 „Elizabeth Tower“. Die Uhr geht seit 1859 sehr genau.",
+    ru:"В Вестминстерском дворце заседает британский парламент. Биг-Бен – это, собственно, только большой колокол (более 13 тонн) в часовой башне; сама башня с 2012 года называется «башня Елизаветы». Часы идут очень точно с 1859 года.",
+    merk:{ de:"Die Uhr wird mit alten Pennys auf dem Pendel genau eingestellt – ein Penny macht etwa 0,4 Sekunden pro Tag.", ru:"Часы подстраивают старыми монетками-пенни на маятнике – одна монета даёт примерно 0,4 секунды в сутки." },
+    ort:{ name:"London", lat:51.5007, lon:-0.1246 } },
+
+  { id:"chichen", b:"arch", land:"mx", unesco:true, titel:"Chichén Itzá – die Pyramide der Maya", wer:"die Maya", zeit:"um 600–1200",
+    de:"Die Stufenpyramide „El Castillo“ ist ein steinerner Kalender: vier Treppen mit je 91 Stufen plus die Plattform ergeben 365 – die Tage des Jahres. Die Maya waren große Astronomen und Mathematiker; sie kannten schon die Null.",
+    ru:"Ступенчатая пирамида «Эль-Кастильо» – каменный календарь: четыре лестницы по 91 ступени плюс площадка дают 365 – дни года. Майя были великими астрономами и математиками; они уже знали ноль.",
+    merk:{ de:"Zur Tagundnachtgleiche im Frühling und Herbst wirft die Sonne einen Schatten, der wie eine Schlange die Treppe hinunterkriecht.", ru:"В дни равноденствия весной и осенью солнце отбрасывает тень, которая ползёт по лестнице, как змея." },
+    ort:{ name:"Yucatán, Mexiko", lat:20.6843, lon:-88.5678 } },
+
+  { id:"machupicchu", b:"arch", land:"pe", unesco:true, titel:"Machu Picchu", wer:"die Inka", zeit:"um 1450",
+    de:"Eine Stadt der Inka hoch in den Anden, auf etwa 2400 m. Die Steine sind ohne Mörtel so genau aufeinandergesetzt, dass kein Messer dazwischen passt. Die spanischen Eroberer haben sie nie gefunden.",
+    ru:"Город инков высоко в Андах, примерно на 2400 м. Камни уложены без раствора так точно, что между ними не пролезет нож. Испанские завоеватели её так и не нашли.",
+    merk:{ de:"Weltbekannt wurde sie erst 1911 durch den Amerikaner Hiram Bingham.", ru:"Всемирно известным город стал только в 1911 году благодаря американцу Хайраму Бингему." },
+    ort:{ name:"die Anden, Peru", lat:-13.1631, lon:-72.5450 } },
+
+  { id:"tajmahal", b:"arch", land:"in", unesco:true, titel:"Das Taj Mahal", wer:"der Großmogul Shah Jahan", zeit:"1632–1653",
+    de:"Ein Grabmal aus weißem Marmor, das der Herrscher für seine geliebte Frau Mumtaz Mahal bauen ließ. Etwa 20 000 Arbeiter bauten über 20 Jahre daran. Es gilt als das schönste Denkmal der Liebe.",
+    ru:"Мавзолей из белого мрамора, который правитель построил для любимой жены Мумтаз-Махал. Около 20 000 рабочих строили его больше 20 лет. Его называют самым красивым памятником любви.",
+    ort:{ name:"Agra, Indien", lat:27.1751, lon:78.0421 } },
+
+  { id:"mauer", b:"arch", land:"cn", unesco:true, titel:"Die Chinesische Mauer", wer:"viele Kaiserdynastien", zeit:"ab dem 7. Jh. v. Chr., die heutige Mauer vor allem 1368–1644",
+    de:"Eigentlich viele Mauern zum Schutz vor den Reitervölkern aus dem Norden. Alle Teile zusammen sind über 20 000 km lang. Der bekannte Teil aus Stein stammt aus der Zeit der Ming-Kaiser.",
+    ru:"На самом деле много стен для защиты от кочевников с севера. Все участки вместе – больше 20 000 км. Известная каменная часть построена при императорах династии Мин.",
+    merk:{ de:"Ein Irrtum: Vom Mond aus kann man die Mauer nicht sehen – sie ist viel zu schmal.", ru:"Заблуждение: с Луны стену не видно – она слишком узкая." },
+    ort:{ name:"Mutianyu bei Peking", lat:40.4319, lon:116.5704 } },
+
+  /* ===================== 🏺 die Artefakte – die Rätsel der Geschichte ===================== */
+  { id:"nebra", b:"art", land:"de", titel:"Die Himmelsscheibe von Nebra", wer:"die Bronzezeit", zeit:"um 1600 v. Chr.",
+    de:"Eine Bronzescheibe mit Sonne, Mond und Sternen aus Gold – das älteste bekannte Bild des Himmels. Man erkennt die Plejaden (das Siebengestirn). Sie half wohl, den Kalender für Aussaat und Ernte zu bestimmen.",
+    ru:"Бронзовый диск с золотыми Солнцем, Луной и звёздами – древнейшее известное изображение неба. Видны Плеяды (Стожары). Вероятно, по нему определяли время сева и урожая.",
+    merk:{ de:"1999 fanden Raubgräber die Scheibe; 2002 wurde sie bei einer Polizeiaktion in Basel sichergestellt. Am Fundort steht heute die „Arche Nebra“.", ru:"В 1999 году диск нашли «чёрные копатели»; в 2002 году его изъяла полиция в Базеле. На месте находки сегодня центр «Арка Небры»." },
+    such:"Himmelsscheibe von Nebra", ort:{ name:"Halle (Saale) – das Landesmuseum für Vorgeschichte", lat:51.4772, lon:11.9671 } },
+
+  { id:"antikythera", b:"art", land:"gr", titel:"Der Mechanismus von Antikythera", wer:"die alten Griechen", zeit:"um 150–100 v. Chr.",
+    de:"Ein Gerät aus Bronze-Zahnrädern, gefunden 1901 in einem Schiffswrack. Mit einer Kurbel zeigte es die Bewegung von Sonne, Mond und Planeten und sagte Finsternisse voraus. Man nennt es den ältesten Analogrechner der Welt.",
+    ru:"Устройство из бронзовых шестерёнок, найденное в 1901 году в затонувшем корабле. Поворотом рукоятки оно показывало движение Солнца, Луны и планет и предсказывало затмения. Его называют древнейшим аналоговым компьютером в мире.",
+    merk:{ de:"Forscher am University College London haben 2021 einen vollständigen Nachbau (das Modell) vorgestellt.", ru:"В 2021 году учёные Университетского колледжа Лондона представили полную реконструкцию." },
+    such:"Mechanismus von Antikythera", hoer:"Antikythera Mechanismus Dokumentation", ort:{ name:"Athen – das Archäologische Nationalmuseum", lat:37.9890, lon:23.7323 } },
+
+  { id:"bagdad", b:"art", land:"iq", titel:"Die Bagdad-Batterie", wer:"die Parther oder Sassaniden", zeit:"um 200 v. Chr. – 600 n. Chr.",
+    de:"Ein Tongefäß mit einem Kupferzylinder und einem Eisenstab, gefunden 1936 bei Bagdad im Irak. Mit Essig gefüllt liefert ein Nachbau etwa ein halbes Volt. Ob es wirklich eine Batterie war, ist umstritten – vielleicht war es nur ein Behälter für Schriftrollen.",
+    ru:"Глиняный сосуд с медным цилиндром и железным стержнем, найден в 1936 году под Багдадом в Ираке. Наполненная уксусом копия даёт примерно полвольта. Была ли это батарейка – спорно; возможно, это просто футляр для свитков.",
+    merk:{ de:"Mit Ägypten verbindet man oft die „Glühbirne von Dendera“ – ein Tempelrelief. Fachleute sehen darin eine Lotusblüte mit Schlange, keine Lampe.", ru:"С Египтом обычно связывают «лампочку из Дендеры» – рельеф в храме. Учёные видят в нём цветок лотоса со змеёй, а не лампу." },
+    such:"Bagdad-Batterie", ort:{ name:"Bagdad – das Irakische Nationalmuseum", lat:33.3280, lon:44.3863 } },
+
+  { id:"rosette", b:"art", land:"eg", titel:"Der Stein von Rosette", wer:"Priester im alten Ägypten", zeit:"196 v. Chr.",
+    de:"Ein Steinblock mit demselben Text in drei Schriften: Hieroglyphen, demotisch und Griechisch. Französische Soldaten fanden ihn 1799. Mit seiner Hilfe entzifferte Jean-François Champollion 1822 die Hieroglyphen.",
+    ru:"Каменная плита с одним и тем же текстом тремя письменами: иероглифами, демотическим письмом и по-гречески. Её нашли французские солдаты в 1799 году. С её помощью Жан-Франсуа Шампольон в 1822 году расшифровал иероглифы.",
+    merk:{ de:"Nach dem Stein heißt die Raumsonde „Rosetta“ (ESA): Sie sollte die Geheimnisse eines Kometen „entziffern“. Ihr Landegerät „Philae“ setzte 2014 als erstes auf einem Kometen auf.", ru:"В его честь названа космическая миссия ЕКА «Розетта»: она должна была «расшифровать» тайны кометы. Её посадочный модуль «Филы» в 2014 году первым сел на комету." },
+    such:"Stein von Rosette", ort:{ name:"London – das British Museum", lat:51.5194, lon:-0.1270 } },
+
+  { id:"terrakotta", b:"art", land:"cn", unesco:true, titel:"Die Terrakotta-Armee", wer:"der erste Kaiser Chinas, Qin Shihuangdi", zeit:"um 210 v. Chr.",
+    de:"Über 8000 lebensgroße Soldaten aus gebranntem Ton bewachen das Grab des ersten Kaisers. Jedes Gesicht ist anders. Bauern fanden sie 1974, als sie einen Brunnen gruben.",
+    ru:"Более 8000 солдат в человеческий рост из обожжённой глины охраняют гробницу первого императора. Все лица разные. Крестьяне нашли их в 1974 году, когда копали колодец.",
+    merk:{ de:"die Terrakotta ← italienisch terra cotta, wörtlich „gebrannte Erde“.", ru:"Терракота – от итальянского terra cotta, дословно «обожжённая земля»." },
+    ort:{ name:"Xi’an, China", lat:34.3853, lon:109.2785 } },
+
+  { id:"voynich", b:"art", land:"us", titel:"Das Voynich-Manuskript", wer:"unbekannt", zeit:"um 1404–1438",
+    de:"Ein Buch mit über 200 Seiten in einer unbekannten Schrift, voller Bilder von seltsamen Pflanzen, Sternen und badenden Frauen. Niemand konnte es bisher lesen – auch nicht die besten Codeknacker des Zweiten Weltkriegs. Benannt ist es nach dem Buchhändler Wilfrid Voynich, der es 1912 kaufte.",
+    ru:"Книга более чем на 200 страниц неизвестным письмом, полная рисунков странных растений, звёзд и купающихся женщин. Её до сих пор никто не смог прочитать – даже лучшие дешифровщики Второй мировой войны. Названа по букинисту Вилфриду Войничу, купившему её в 1912 году.",
+    merk:{ de:"Die ganze Handschrift kann man online in hoher Auflösung durchblättern (Yale-Universität).", ru:"Всю рукопись можно пролистать онлайн в высоком разрешении (Йельский университет)." },
+    such:"Voynich-Manuskript", ort:{ name:"New Haven (USA) – die Beinecke-Bibliothek der Yale-Universität", lat:41.3113, lon:-72.9271 } },
+
+  { id:"nazca", b:"art", land:"pe", unesco:true, titel:"Die Nazca-Linien", wer:"die Nazca-Kultur", zeit:"um 500 v. Chr. – 500 n. Chr.",
+    de:"Riesige Bilder in der Wüste Perus – ein Affe, eine Spinne, ein Kolibri, dazu kilometerlange gerade Linien. Man sieht sie richtig nur aus der Luft. Wozu sie dienten, weiß man nicht sicher – vielleicht für Rituale ums Wasser.",
+    ru:"Огромные рисунки в пустыне Перу – обезьяна, паук, колибри и прямые линии длиной в километры. По-настоящему их видно только с воздуха. Зачем они – точно неизвестно; возможно, для обрядов, связанных с водой.",
+    merk:{ de:"Erforscht und geschützt hat sie ein halbes Leben lang die Deutsche Maria Reiche aus Dresden – in Peru nennt man sie „die Dame der Linien“.", ru:"Полжизни их изучала и защищала немка Мария Райхе из Дрездена – в Перу её называют «дамой линий»." },
+    such:"Nazca-Linien", ort:{ name:"die Wüste bei Nazca, Peru", lat:-14.7390, lon:-75.1300 } },
+
+  { id:"stonehenge", b:"art", land:"gb", unesco:true, titel:"Stonehenge", wer:"die Jungsteinzeit", zeit:"um 3000–1500 v. Chr.",
+    de:"Ein Kreis aus riesigen Steinen, manche über 20 Tonnen schwer. Einige kleinere Steine wurden über 200 km aus Wales herangeschafft – ohne Rad und Metall. Zur Sommersonnenwende geht die Sonne genau über dem „Fersenstein“ auf.",
+    ru:"Круг из огромных камней, некоторые весом больше 20 тонн. Часть меньших камней доставили более чем за 200 км из Уэльса – без колеса и металла. В летнее солнцестояние солнце восходит точно над «Пяточным камнем».",
+    ort:{ name:"bei Salisbury, England", lat:51.1789, lon:-1.8262 } },
+
+  { id:"phaistos", b:"art", land:"gr", titel:"Der Diskos von Phaistos", wer:"die minoische Kultur auf Kreta", zeit:"um 1700 v. Chr.",
+    de:"Eine Tonscheibe, auf beiden Seiten spiralförmig mit 242 Zeichen bedeckt. Die Zeichen wurden mit Stempeln eingedrückt – fast wie ein Buchdruck 3000 Jahre vor Gutenberg. Entziffert hat sie bis heute niemand.",
+    ru:"Глиняный диск, с обеих сторон по спирали покрытый 242 знаками. Знаки выдавлены штампами – почти книгопечатание за 3000 лет до Гутенберга. Расшифровать его до сих пор никто не смог.",
+    such:"Diskos von Phaistos", ort:{ name:"Heraklion (Kreta) – das Archäologische Museum", lat:35.3389, lon:25.1366 } },
 
   /* ===================== 🎵 die Musik ===================== */
   { id:"bach", b:"mus", land:"de", titel:"Johann Sebastian Bach", wer:"1685–1750", zeit:"der Barock",

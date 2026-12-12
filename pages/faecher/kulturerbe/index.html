@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>das Kulturerbe – Quantura</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- 2026-12-12: das Kulturerbe – mit Claude
+    <!-- 2026-12-12: das Kulturerbe – mit Claude (am selben Tag: die Weltwunder und die Artefakte dazu)
          DE: Das Erbe der Menschheit kurz gefasst: die Literatur (eigene Seite), die Malerei, die Architektur,
              die Musik, die großen Menschen. Jede Karte 2–3 Sätze + der Ort auf der Karte + Entfernung von Willich
              + Links (Wikipedia, Bilder, Musik). Nur Links, keine fremden Bilder (Grundsatz „der Wegweiser“).
@@ -104,12 +104,13 @@
       const W = window.Q_WERKE || [];
       const WILLICH = [51.2633, 6.5486];
       const BEREICHE = {
-        alle:["🌍","alles"], lit:["📚","die Literatur"], mal:["🎨","die Malerei"], arch:["🏛️","die Architektur"],
+        alle:["🌍","alles"], lit:["📚","die Literatur"], mal:["🎨","die Malerei"], arch:["🏛️","die Architektur"], art:["🏺","die Artefakte"],
         mus:["🎵","die Musik"], mensch:["👤","die großen Menschen"]
       };
       const LAENDER = {
         de:["🇩🇪","Deutschland"], at:["🇦🇹","Österreich"], nl:["🇳🇱","die Niederlande"], fr:["🇫🇷","Frankreich"], it:["🇮🇹","Italien"],
-        es:["🇪🇸","Spanien"], ru:["🇷🇺","Russland"], pl:["🇵🇱","Polen"], gb:["🇬🇧","England"]
+        es:["🇪🇸","Spanien"], ru:["🇷🇺","Russland"], pl:["🇵🇱","Polen"], gb:["🇬🇧","England"], gr:["🇬🇷","Griechenland"],
+        eg:["🇪🇬","Ägypten"], iq:["🇮🇶","der Irak"], cn:["🇨🇳","China"], in:["🇮🇳","Indien"], mx:["🇲🇽","Mexiko"], pe:["🇵🇪","Peru"], us:["🇺🇸","die USA"]
       };
       const SPEICHER = "q_kulturerbe_v1";
       let stand = {};

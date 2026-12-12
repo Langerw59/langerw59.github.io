@@ -111,7 +111,8 @@ window.Q_ETAGEN = [
       ["🗺️ alles auf der Karte","/pages/faecher/kulturerbe/index.html#alle","die Übersicht, sortiert nach der Entfernung"],
       ["📚 die Literatur","/pages/faecher/kulturerbe/literatur/index.html","Weltliteratur kurz gefasst – mit Film und Hörbuch"],
       ["🎨 die Malerei","/pages/faecher/kulturerbe/index.html#mal","die berühmten Bilder und wo sie hängen"],
-      ["🏛️ die Architektur","/pages/faecher/kulturerbe/index.html#arch","Dome, Schlösser, Burgen – UNESCO-Welterbe"],
+      ["🏛️ die Architektur","/pages/faecher/kulturerbe/index.html#arch","Dome, Schlösser, die Weltwunder – UNESCO-Welterbe"],
+      ["🏺 die Artefakte","/pages/faecher/kulturerbe/index.html#art","die Rätsel der Geschichte: Nebra, Antikythera, Voynich …"],
       ["🎵 die Musik","/pages/faecher/kulturerbe/index.html#mus","Komponisten und Werke zum Anhören"],
       ["👤 die großen Menschen","/pages/faecher/kulturerbe/index.html#mensch","Leibniz, Gauß, Luther … – wo sie lebten"]]}
    ]},

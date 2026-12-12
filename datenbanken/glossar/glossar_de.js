@@ -868,7 +868,20 @@ window.GLOSSAR_DE = [
     tip: "Achtung Mehrzahl: das Wort → die Worte (Aussprüche) / die Wörter (einzelne Wörter im Wörterbuch).",
     bsp: [["„Mein Königreich für ein Pferd“ ist ein geflügeltes Wort aus Shakespeares „Richard III.“", ""]],
     en: "winged words; catchphrase [ˈkætʃfreɪz]"
+    },
+  {
+    w: "das Artefakt", wa: "n", k: ["Artefakt", "Artefakte", "Artefakten", "das Artefact"],
+    sag: "das Artefakt. die Artefakte", aus: "ar-te-FAKT [aʁtəˈfakt]",
+    de: "ein Gegenstand, den Menschen gemacht haben – besonders ein alter Fund aus der Archäologie (z. B. die Himmelsscheibe von Nebra). Mehrzahl: die Artefakte.",
+    ru: "артефакт – рукотворный предмет, особенно древняя находка",
+    h: "lat",
+    her: "Лат. arte factum – дословно «сделанное искусством (умением)»: ars, artis «искусство, ремесло» + facere «делать». То есть «рукотворное», в отличие от созданного природой. В «Пикнике на обочине» Стругацких артефакты – предметы, оставленные пришельцами в Зоне.",
+    ver: "DE die Kunst (ars), die Fabrik, der Fakt (facere) · EN artefact / artifact, art, factory · RU артефакт, арт, факт, фабрика",
+    tip: "Artefakt = ars + factum: „mit Kunst gemacht“ – das Gegenteil von natürlich gewachsen.",
+    bsp: [["Der Mechanismus von Antikythera ist ein rätselhaftes Artefakt.", ""]],
+    en: "artefact (BE) / artifact (AE) [ˈɑːtɪfækt]"
   }
+
 
 
 ];
