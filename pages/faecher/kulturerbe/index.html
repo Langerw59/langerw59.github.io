@@ -46,6 +46,7 @@
       .ke-wer { margin:2px 0 8px; color:var(--text-muted); }
       .ke-text { margin:0; line-height:1.5; }
       .ke-merk p { margin:0; }
+      .ke-de-auch { margin:10px 0 0; padding:8px 10px; border-radius:8px; border:1px dashed var(--border-subtle); color:var(--text-muted); line-height:1.5; }
       .ke-karte .vl-leiste { margin:0; }
       .ke-merk { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; font-size:.95em; }
       .ke-ort { margin-top:10px; font-size:.95em; }
@@ -271,6 +272,7 @@
             <p class="ke-wer" data-nicht-vorlesen>🇩🇪 ${esc(x.titel)}</p>
             <p class="ke-text">${esc(x.ru)}</p>
             ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.ru)}</p></div>` : ""}
+            <p class="ke-de-auch" data-nicht-vorlesen>🇩🇪 ${esc(x.de)}</p>
             <p class="ke-ort">📍 Где? ${esc(x.ort.name)}.</p>
             <div class="km">≈ ${d} km von ${esc(basisName)}</div>
           </div>`;

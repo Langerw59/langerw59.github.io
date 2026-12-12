@@ -45,6 +45,7 @@
       .wl-zitat { margin:10px 0 0; padding:8px 12px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; }
       .wl-zitat q { font-weight:700; font-style:italic; }
       .wl-zitat p { margin:0; }
+      .wl-de-auch { margin:10px 0 0; padding:8px 10px; border-radius:8px; border:1px dashed var(--border-subtle); color:var(--text-muted); line-height:1.5; }
       .wl-karte .vl-leiste { margin:0; }
       .wl-zitat .wo { font-size:.88em; color:var(--text-muted); margin-top:3px; }
       .wl-medien { margin-top:10px; font-size:.92em; }
@@ -243,6 +244,7 @@
             <p class="wl-orig" data-nicht-vorlesen>🇩🇪 ${esc(w.titel)} · ${esc(w.orig)}</p>
             <p class="wl-text">${esc(w.ru)}</p>
             ${z}
+            <p class="wl-de-auch" data-nicht-vorlesen>🇩🇪 ${esc(w.de)}</p>
           </div>` : `<div id="lese-${w.id}">
             <h2 class="wl-titel">${esc(w.titel)}</h2>
             <p class="wl-autor">von ${esc(w.autor)}</p>
