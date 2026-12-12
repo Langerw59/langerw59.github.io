@@ -62,7 +62,17 @@
       .ke-ru { display:none; margin:8px 0 0; padding:8px 10px; border-radius:8px; background:var(--accent-soft); line-height:1.5; }
       body.ru-an .ke-ru, .ke-karte.ru-an .ke-ru { display:block; }
       .ke-box { border:1px solid var(--border-subtle); border-left:5px solid var(--accent); border-radius:10px; padding:10px 14px; margin:12px 0; background:var(--accent-soft); }
-      @media (max-width:420px){ .ke-liste { grid-template-columns:1fr; } #karte { height:300px; } }
+      .ke-schalter { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:4px 0 10px; font-size:.92em; color:var(--text-muted); }
+      .ke-liste.tabelle { display:block; }
+      .ke-tab { width:100%; border-collapse:collapse; }
+      .ke-tab th { text-align:left; font-size:.85em; color:var(--text-muted); border-bottom:2px solid var(--border-subtle); padding:6px 8px; }
+      .ke-tab td { border-bottom:1px solid var(--border-subtle); padding:8px; vertical-align:top; }
+      .ke-tab tr.zeile { cursor:pointer; }
+      .ke-tab tr.zeile:hover td, .ke-tab tr.zeile.offen td { background:var(--accent-soft); }
+      .ke-tab tr.zeile.offen td { font-weight:600; }
+      .ke-tab td.klein { color:var(--text-muted); font-size:.9em; white-space:nowrap; }
+      .ke-tab tr.detail > td { padding:10px 0 16px; }
+      @media (max-width:420px){ .ke-liste { grid-template-columns:1fr; } #karte { height:300px; } .ke-tab .weg { display:none; } }
     </style>
   </head>
   <body>
@@ -85,7 +95,15 @@
             <option value="willich">Willich</option>
             <option value="hier">meinem Standort 📍</option>
           </select>
-          <button type="button" class="ke-klein" id="ruAlle">Russisch: alle zeigen</button></p>
+</p>
+        <div class="ke-schalter" id="schalter">
+          <span>die Ansicht:</span>
+          <button type="button" class="ke-chip" data-ansicht="karten">▦ die Rasteransicht</button>
+          <button type="button" class="ke-chip" data-ansicht="liste">☰ die Listenansicht</button>
+          <span style="margin-left:14px">die Sprache (Text und Vorlesen):</span>
+          <button type="button" class="ke-chip" data-sprache="de">🇩🇪 Deutsch</button>
+          <button type="button" class="ke-chip" data-sprache="ru">🇷🇺 Russisch</button>
+        </div>
         <div class="ke-liste" id="liste"></div>
 
         <div class="ke-box" style="margin-top:20px">
@@ -154,7 +172,7 @@
       }
       let karteFertig = false;
       bereichWaehlen((location.hash || "#alle").slice(1));
-      window.addEventListener("hashchange", () => bereichWaehlen((location.hash || "#alle").slice(1)));
+      window.addEventListener("hashchange", () => { const h = (location.hash || "#alle").slice(1); if (BEREICHE[h]) bereichWaehlen(h); });
 
       // ---- Filter ----
       const lHost = document.getElementById("fLand");
@@ -178,11 +196,35 @@
         mHost.appendChild(b);
       });
 
-      // ---- Russisch ----
-      const ruKnopf = document.getElementById("ruAlle");
-      ruKnopf.addEventListener("click", () => {
-        const an = document.body.classList.toggle("ru-an");
-        ruKnopf.textContent = an ? "Russisch: alle ausblenden" : "Russisch: alle zeigen";
+      // ---- 2026-12-12: die Ansicht (Karten / Liste) und die Sprache (Deutsch / Russisch) – gemerkt, gilt auch für die Literatur ----
+      // RU: вид (карточки / список) и язык текста и чтения вслух.
+      const RU = window.Q_ERBE_RU || {};
+      let ANSICHT = "karten", SPRACHE = "de";
+      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; SPRACHE = localStorage.getItem("q_kulturerbe_sprache") || "de"; } catch (e) {}
+      const schalter = document.getElementById("schalter");
+      function schalterZeigen() {
+        schalter.querySelectorAll("[data-ansicht]").forEach((b) => b.classList.toggle("an", b.dataset.ansicht === ANSICHT));
+        schalter.querySelectorAll("[data-sprache]").forEach((b) => b.classList.toggle("an", b.dataset.sprache === SPRACHE));
+      }
+      schalter.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.ansicht) ANSICHT = b.dataset.ansicht;
+        if (b.dataset.sprache) SPRACHE = b.dataset.sprache;
+        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); localStorage.setItem("q_kulturerbe_sprache", SPRACHE); } catch (e2) {}
+        schalterZeigen(); zeigen();
+      });
+      schalterZeigen();
+      // Ortsnamen bleiben immer deutsch (Wunsch: sonst erkennt man sie nicht) / названия мест всегда по-немецки
+      const tr_ = (x, k, alt) => SPRACHE === "ru" ? ((RU[x.id] || {})[k] || alt) : alt;
+      // aus dem Kartenfenster (Popup) zum Eintrag unten springen / из всплывающего окна – к записи внизу
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest && e.target.closest("[data-zeige]"); if (!a) return;
+        e.preventDefault();
+        const id = a.dataset.zeige;
+        const zeile = document.getElementById("z-" + id);
+        if (zeile) { if (!zeile.classList.contains("offen")) zeile.click(); zeile.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        const k = document.getElementById("k-" + id);
+        if (k) { k.scrollIntoView({ behavior: "smooth", block: "center" }); k.classList.add("blink"); setTimeout(() => k.classList.remove("blink"), 1800); }
       });
 
       // ---- die Karte (Leaflet) ----
@@ -222,13 +264,23 @@
         el.id = "k-" + x.id;
         el.className = "ke-karte" + (s.war ? " war" : s.will ? " will" : "");
         const route = `https://www.google.com/maps/dir/?api=1&origin=${basis.join(",")}&destination=${x.ort.lat},${x.ort.lon}`;
+        const ru = SPRACHE === "ru";
+        const leseRu = `<div id="lese-${x.id}">
+            <h2 class="ke-titel">${esc(tr_(x, "t", x.titel))}</h2>
+            <p class="ke-wer">${esc(tr_(x, "w", x.wer))}</p>
+            <p class="ke-wer" data-nicht-vorlesen>🇩🇪 ${esc(x.titel)}</p>
+            <p class="ke-text">${esc(x.ru)}</p>
+            ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.ru)}</p></div>` : ""}
+            <p class="ke-ort">📍 Где? ${esc(x.ort.name)}.</p>
+            <div class="km">≈ ${d} km von ${esc(basisName)}</div>
+          </div>`;
         el.innerHTML = `
           <div class="ke-meta"><span>${BEREICHE[x.b][0]} ${L0[0]} ${esc(x.zeit)}</span>${x.unesco ? '<span class="ke-unesco">UNESCO-Welterbe</span>' : ""}</div>
           <div class="ke-zeile" style="margin-top:4px">
-            <div data-vorlesen-leiste data-kompakt data-ziel="#lese-${x.id}"></div>
-            <button type="button" class="ke-klein" data-ru>Russisch</button>
+            <div data-vorlesen-leiste data-kompakt data-sprache="${ru ? "ru" : "de"}" data-ziel="#lese-${x.id}"></div>
+            ${ru ? "" : '<button type="button" class="ke-klein" data-ru>Russisch</button>'}
           </div>
-          <div id="lese-${x.id}">
+          ${ru ? leseRu : `<div id="lese-${x.id}">
             <h2 class="ke-titel">${esc(x.titel)}</h2>
             <p class="ke-wer">${esc(x.wer)}</p>
             <p class="ke-text">${esc(x.de)}</p>
@@ -236,7 +288,7 @@
             ${x.merk ? `<div class="ke-merk"><p>💡 ${esc(x.merk.de)}</p><p class="ke-ru" data-nicht-vorlesen>${esc(x.merk.ru)}</p></div>` : ""}
             <p class="ke-ort">📍 Wo? ${esc(x.ort.name)}.</p>
             <div class="km">≈ ${d} km von ${esc(basisName)}</div>
-          </div>
+          </div>`}
           <div class="ke-zeile">
             <button type="button" class="ke-klein" data-karte>🗺️ auf der Karte</button>
             <a class="ke-klein" href="${route}" target="_blank" rel="noopener">🧭 der Weg</a>
@@ -249,7 +301,8 @@
             <button type="button" class="ke-status ${s.war ? "an" : ""}" data-s="war">✓ ${x.b === "mus" ? "gehört / dort gewesen" : "gesehen / dort gewesen"}</button>
             <button type="button" class="ke-status will ${s.will ? "an" : ""}" data-s="will">☆ will ich hin</button>
           </div>`;
-        el.querySelector("[data-ru]").addEventListener("click", () => el.classList.toggle("ru-an"));
+        const ruKnopf = el.querySelector("[data-ru]");
+        if (ruKnopf) ruKnopf.addEventListener("click", () => el.classList.toggle("ru-an"));
         el.querySelector("[data-karte]").addEventListener("click", () => karteZeigen(x));
         el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
           const k = b.dataset.s; s[k] = s[k] ? 0 : 1; speichern(); zeigen();
@@ -268,7 +321,34 @@
         const liste = document.getElementById("liste");
         if (window.Q_VORLESER_STOPP) window.Q_VORLESER_STOPP();
         liste.innerHTML = "";
-        treffer.forEach((x) => liste.appendChild(karteBauen(x)));
+        if (ANSICHT === "liste") {
+          // die Liste: eine Zeile pro Eintrag; Klick öffnet die ganze Karte darunter / список: клик раскрывает карточку
+          liste.className = "ke-liste tabelle";
+          const tab = document.createElement("table");
+          tab.className = "ke-tab";
+          tab.innerHTML = `<tr><th></th><th>der Titel</th><th class="weg">der Ort</th><th>die Entfernung</th><th class="weg"></th><th>mein Stand</th></tr>`;
+          treffer.forEach((x) => {
+            const s = st(x.id);
+            const tr = document.createElement("tr");
+            tr.className = "zeile"; tr.id = "z-" + x.id;
+            tr.innerHTML = `<td>${BEREICHE[x.b][0]} ${(LAENDER[x.land] || ["🌍"])[0]}</td><td>${esc(tr_(x, "t", x.titel))}</td>
+              <td class="klein weg">${esc(x.ort.name)}</td><td class="klein">≈ ${Math.round(km(basis, [x.ort.lat, x.ort.lon]))} km</td>
+              <td class="klein weg">${x.unesco ? "UNESCO" : ""}</td><td class="klein">${s.war ? "✓" : ""}${s.will ? " ☆" : ""}</td>`;
+            tr.addEventListener("click", () => {
+              const n = tr.nextElementSibling;
+              if (n && n.classList.contains("detail")) { if (window.Q_VORLESER_STOPP) window.Q_VORLESER_STOPP(); n.remove(); tr.classList.remove("offen"); return; }
+              const d = document.createElement("tr"); d.className = "detail";
+              const td = document.createElement("td"); td.colSpan = 6; td.appendChild(karteBauen(x)); d.appendChild(td);
+              tr.after(d); tr.classList.add("offen");
+              if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(d);
+            });
+            tab.appendChild(tr);
+          });
+          liste.appendChild(tab);
+        } else {
+          liste.className = "ke-liste";
+          treffer.forEach((x) => liste.appendChild(karteBauen(x)));
+        }
         if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(liste);
         document.getElementById("anzahl").textContent = `${treffer.length} Karten`;
         if (karte) {
@@ -276,7 +356,7 @@
           const punkte = [];
           treffer.forEach((x) => {
             const m = L.marker([x.ort.lat, x.ort.lon]).addTo(schicht);
-            m.bindPopup(`<b>${BEREICHE[x.b][0]} ${esc(x.titel)}</b><br>${esc(x.ort.name)}<br><a href="#k-${x.id}">→ zur Karte unten</a>`);
+            m.bindPopup(`<b>${BEREICHE[x.b][0]} ${esc(tr_(x, "t", x.titel))}</b><br>${esc(x.ort.name)}<br><a href="#" data-zeige="${x.id}">→ unten zeigen</a>`);
             marker[x.id] = m; punkte.push([x.ort.lat, x.ort.lon]);
           });
           L.circleMarker(basis, { radius: 7, color: "#b91c1c", fillOpacity: .9 }).bindPopup(basisName === "Willich" ? "🏠 Willich" : "📍 mein Standort").addTo(schicht);

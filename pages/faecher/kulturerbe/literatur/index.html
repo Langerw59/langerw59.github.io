@@ -62,7 +62,17 @@
       .wl-box summary { cursor:pointer; font-weight:700; }
       .ru-text { display:none; }
       body.ru-an .ru-text, .wl-karte.ru-an .ru-text { display:block; }
-      @media (max-width:420px){ .wl-liste { grid-template-columns:1fr; } }
+      .wl-schalter { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:8px 0 2px; font-size:.92em; color:var(--text-muted); }
+      .wl-liste.tabelle { display:block; }
+      .wl-tab { width:100%; border-collapse:collapse; }
+      .wl-tab th { text-align:left; font-size:.85em; color:var(--text-muted); border-bottom:2px solid var(--border-subtle); padding:6px 8px; }
+      .wl-tab td { border-bottom:1px solid var(--border-subtle); padding:8px; vertical-align:top; }
+      .wl-tab tr.zeile { cursor:pointer; }
+      .wl-tab tr.zeile:hover td { background:var(--accent-soft); }
+      .wl-tab tr.zeile.offen td { background:var(--accent-soft); font-weight:600; }
+      .wl-tab td.klein { color:var(--text-muted); font-size:.9em; white-space:nowrap; }
+      .wl-tab tr.detail > td { padding:10px 0 16px; }
+      @media (max-width:420px){ .wl-liste { grid-template-columns:1fr; } .wl-tab .weg { display:none; } }
     </style>
   </head>
   <body>
@@ -76,7 +86,15 @@
         </div>
 
         <div class="wl-stand"><span id="stand">…</span><div class="wl-balken"><div id="balken"></div></div>
-          <button type="button" class="wl-klein" id="ruAlle">Russisch: alle zeigen</button></div>
+        </div>
+        <div class="wl-schalter" id="schalter">
+          <span>die Ansicht:</span>
+          <button type="button" class="wl-chip" data-ansicht="karten">▦ die Rasteransicht</button>
+          <button type="button" class="wl-chip" data-ansicht="liste">☰ die Listenansicht</button>
+          <span style="margin-left:14px">die Sprache (Text und Vorlesen):</span>
+          <button type="button" class="wl-chip" data-sprache="de">🇩🇪 Deutsch</button>
+          <button type="button" class="wl-chip" data-sprache="ru">🇷🇺 Russisch</button>
+        </div>
 
         <input type="search" class="wl-suche" id="suche" placeholder="🔍 die Suche: Titel oder Autor (z. B. Faust, Strugazki, Holmes)" aria-label="die Suche" />
         <div class="wl-filter" id="fLand"><b>das Land</b></div>
@@ -179,37 +197,60 @@
 
       document.getElementById("suche").addEventListener("input", (e) => { filter.q = norm(e.target.value.trim()); zeigen(); });
 
-      // Russisch für alle Karten ein/aus
-      const ruKnopf = document.getElementById("ruAlle");
-      ruKnopf.addEventListener("click", () => {
-        const an = document.body.classList.toggle("ru-an");
-        ruKnopf.textContent = an ? "Russisch: alle ausblenden" : "Russisch: alle zeigen";
+      // 2026-12-12: die Ansicht (Karten / Liste) und die Sprache (Deutsch / Russisch) – gemerkt für beide Kulturerbe-Seiten
+      // RU: вид (карточки / список) и язык текста и чтения вслух – запоминаются.
+      const RU = window.Q_WERKE_RU || {};
+      let ANSICHT = "karten", SPRACHE = "de";
+      try { ANSICHT = localStorage.getItem("q_kulturerbe_ansicht") || "karten"; SPRACHE = localStorage.getItem("q_kulturerbe_sprache") || "de"; } catch (e) {}
+      const schalter = document.getElementById("schalter");
+      function schalterZeigen() {
+        schalter.querySelectorAll("[data-ansicht]").forEach((b) => b.classList.toggle("an", b.dataset.ansicht === ANSICHT));
+        schalter.querySelectorAll("[data-sprache]").forEach((b) => b.classList.toggle("an", b.dataset.sprache === SPRACHE));
+      }
+      schalter.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.ansicht) ANSICHT = b.dataset.ansicht;
+        if (b.dataset.sprache) SPRACHE = b.dataset.sprache;
+        try { localStorage.setItem("q_kulturerbe_ansicht", ANSICHT); localStorage.setItem("q_kulturerbe_sprache", SPRACHE); } catch (e2) {}
+        schalterZeigen(); zeigen();
       });
+      schalterZeigen();
+      const titelVon = (w) => SPRACHE === "ru" ? (RU[w.id] || {}).t || w.titel : w.titel;
+      const autorVon = (w) => SPRACHE === "ru" ? (RU[w.id] || {}).a || w.autor : w.autor;
 
       function karte(w) {
         const s = stand[w.id];
         const L = LAENDER[w.land] || ["🌍", ""];
         const G = GATTUNGEN[w.g] || [w.g];
-        const z = w.z ? `<div class="wl-zitat"><p>💬 Das geflügelte Wort: <q>${esc(w.z.de)}</q></p>
+        const ru = SPRACHE === "ru";
+        const z = !w.z ? "" : ru ? `<div class="wl-zitat"><p>💬 Крылатая фраза: <q>${esc(w.z.ru)}</q></p>
+            <p class="wo">${esc(w.z.woru)}</p>
+            <p class="wo" data-nicht-vorlesen>🇩🇪 „${esc(w.z.de)}“</p></div>` : `<div class="wl-zitat"><p>💬 Das geflügelte Wort: <q>${esc(w.z.de)}</q></p>
             <p class="ru-text" data-nicht-vorlesen>«${esc(w.z.ru)}»</p>
             <p class="wo">${esc(w.z.wo)}</p>
-            <p class="wo ru-text" data-nicht-vorlesen>${esc(w.z.woru)}</p></div>` : "";
+            <p class="wo ru-text" data-nicht-vorlesen>${esc(w.z.woru)}</p></div>`;
         const el = document.createElement("article");
         el.className = "wl-karte" + (kenne(w) ? " kenne" : s.w ? " will" : "");
         el.innerHTML = `
           <div class="wl-meta"><span>${L[0]} ${esc(L[1])} · ${jahrText(w.jahr)}</span><span class="wl-gattung">${esc(G[0])}</span></div>
           <div class="wl-zeile" style="margin-top:4px">
-            <div data-vorlesen-leiste data-kompakt data-ziel="#lese-${w.id}"></div>
-            <button type="button" class="wl-klein" data-ru>Russisch</button>
+            <div data-vorlesen-leiste data-kompakt data-sprache="${ru ? "ru" : "de"}" data-ziel="#lese-${w.id}"></div>
+            ${ru ? "" : '<button type="button" class="wl-klein" data-ru>Russisch</button>'}
           </div>
-          <div id="lese-${w.id}">
+          ${ru ? `<div id="lese-${w.id}">
+            <h2 class="wl-titel">${esc(titelVon(w))}</h2>
+            <p class="wl-autor">${esc(autorVon(w))}</p>
+            <p class="wl-orig" data-nicht-vorlesen>🇩🇪 ${esc(w.titel)} · ${esc(w.orig)}</p>
+            <p class="wl-text">${esc(w.ru)}</p>
+            ${z}
+          </div>` : `<div id="lese-${w.id}">
             <h2 class="wl-titel">${esc(w.titel)}</h2>
             <p class="wl-autor">von ${esc(w.autor)}</p>
             <p class="wl-orig" data-nicht-vorlesen>${esc(w.orig)}</p>
             <p class="wl-text">${esc(w.de)}</p>
             <p class="wl-ru ru-text" data-nicht-vorlesen>${esc(w.ru)}</p>
             ${z}
-          </div>
+          </div>`}
           <div class="wl-medien">
             🎬 <b>der Film:</b> ${esc(w.film || "—")}<br>
             <div class="wl-zeile">
@@ -223,9 +264,8 @@
             <button type="button" class="wl-status ${s.f ? "an" : ""}" data-s="f">🎬 gesehen</button>
             <button type="button" class="wl-status will ${s.w ? "an" : ""}" data-s="w">☆ will ich</button>
           </div>`;
-        el.querySelector("[data-ru]").addEventListener("click", () => {
-          el.classList.toggle("ru-an");
-        });
+        const ruKnopf = el.querySelector("[data-ru]");
+        if (ruKnopf) ruKnopf.addEventListener("click", () => el.classList.toggle("ru-an"));
         el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
           const k = b.dataset.s;
           s[k] = s[k] ? 0 : 1;
@@ -244,10 +284,39 @@
           if (filter.st === "kenne" && !kenne(w)) return false;
           if (filter.st === "will" && !stand[w.id].w) return false;
           if (filter.st === "neu" && kenne(w)) return false;
-          if (filter.q && !norm(w.titel + " " + w.autor + " " + w.orig).includes(filter.q)) return false;
+          if (filter.q && !norm(w.titel + " " + w.autor + " " + w.orig + " " + ((RU[w.id] || {}).t || "")).includes(filter.q)) return false;
           return true;
         });
-        treffer.forEach((w) => liste.appendChild(karte(w)));
+        if (ANSICHT === "liste") {
+          // die Liste: eine Zeile pro Werk; Klick öffnet die ganze Karte darunter / список: клик раскрывает карточку
+          liste.className = "wl-liste tabelle";
+          const tab = document.createElement("table");
+          tab.className = "wl-tab";
+          tab.innerHTML = `<tr><th></th><th>der Titel</th><th class="weg">der Autor</th><th class="weg">das Jahr</th><th class="weg">die Gattung</th><th>mein Stand</th></tr>`;
+          treffer.forEach((w) => {
+            const s = stand[w.id];
+            const tr = document.createElement("tr");
+            tr.className = "zeile";
+            tr.innerHTML = `<td>${(LAENDER[w.land] || ["🌍"])[0]}</td><td>${esc(titelVon(w))}</td><td class="weg">${esc(autorVon(w))}</td>
+              <td class="klein weg">${jahrText(w.jahr)}</td><td class="klein weg">${esc((GATTUNGEN[w.g] || [w.g])[0])}</td>
+              <td class="klein">${s.g ? "✓" : ""}${s.f ? " 🎬" : ""}${s.w ? " ☆" : ""}</td>`;
+            tr.addEventListener("click", () => {
+              const naechste = tr.nextElementSibling;
+              if (naechste && naechste.classList.contains("detail")) { if (window.Q_VORLESER_STOPP) window.Q_VORLESER_STOPP(); naechste.remove(); tr.classList.remove("offen"); return; }
+              const d = document.createElement("tr");
+              d.className = "detail";
+              const td = document.createElement("td"); td.colSpan = 6;
+              td.appendChild(karte(w)); d.appendChild(td);
+              tr.after(d); tr.classList.add("offen");
+              if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(d);
+            });
+            tab.appendChild(tr);
+          });
+          liste.appendChild(tab);
+        } else {
+          liste.className = "wl-liste";
+          treffer.forEach((w) => liste.appendChild(karte(w)));
+        }
         if (window.Q_VORLESER_EINRICHTEN) window.Q_VORLESER_EINRICHTEN(liste);
         document.getElementById("anzahl").textContent =
           treffer.length === W.length ? `${W.length} Werke` : `${treffer.length} von ${W.length} Werken`;

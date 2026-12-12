@@ -34,13 +34,15 @@
 
   // ---- die Stimme: beste deutsche Stimme, keine Spaß-Stimmen ----
   const SPASS = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|gute neuigkeiten|schlechte neuigkeiten|glocken|seifenblasen|spaßvogel|orgel|pfeifenorgel|monster|flüstern|celli|wackel|hysterisch|verrückt|oma|opa)\b/i;
-  function stimme() {
+  // 2026-12-12: auch andere Sprachen (data-sprache="ru" an der Leiste) / и другие языки, напр. русский
+  function stimme(sp) {
+    sp = sp || "de";
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
     let best = null, bs = -1e9;
     vs.forEach((v) => {
       const l = String(v.lang || "").toLowerCase().replace("_", "-");
-      if (!l.startsWith("de")) return;
-      let s = l === "de-de" ? 20 : 10;
+      if (!l.startsWith(sp)) return;
+      let s = (l === sp + "-" + sp) ? 20 : 10;
       if (SPASS.test(v.name) || /speech\.synthesis\.voice|eloquence/i.test(v.voiceURI || "")) s -= 500;
       if (/natural|neural/i.test(v.name)) s += 60;
       if (/premium/i.test(v.name)) s += 55;
@@ -180,8 +182,10 @@
       const s = saetze[ab];
       const tempo = Number(selTempo.value) || 1.15;
       const u = new SpeechSynthesisUtterance(s.text);
-      u.lang = "de-DE"; u.rate = tempo;
-      const v = stimme(); if (v) u.voice = v;
+      const sp = (leiste.getAttribute("data-sprache") || "de").toLowerCase();
+      u.lang = sp === "de" ? "de-DE" : sp === "ru" ? "ru-RU" : sp === "en" ? "en-GB" : sp;
+      u.rate = tempo;
+      const v = stimme(sp); if (v) u.voice = v;
       let grenzen = false; // meldet der Browser die Wortgrenzen?
       satzMarke(s); markiere(s, 0);
       u.onboundary = (e) => {
