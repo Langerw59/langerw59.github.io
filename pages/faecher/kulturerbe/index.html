@@ -15,6 +15,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="/core/js/core_init.js" defer></script>
     <script src="erbe.js" defer></script>
+    <script src="erbe_bilder.js" defer></script>
     <script src="literatur/werke.js" defer></script>
     <script src="/core/js/vorleser.js" defer></script>
     <style>
@@ -315,6 +316,7 @@
         el.querySelectorAll("[data-s]").forEach((b) => b.addEventListener("click", () => {
           const k = b.dataset.s; s[k] = s[k] ? 0 : 1; speichern(); zeigen();
         }));
+        if (window.ERBE_BILD) window.ERBE_BILD(el, x); // 2026-12-13: das Bild aus der Wikipedia
         return el;
       }
 

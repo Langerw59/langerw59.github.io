@@ -14,6 +14,7 @@
 //   hoer  – Suchwörter für YouTube (Musik zum Anhören, optional)
 //   kunst – true: Link zu Google Arts & Culture (Bilder in hoher Auflösung)
 //   mehr  – { text, url } Link zu einer eigenen Quantura-Seite (optional)
+//   bild  – genauer Wikipedia-Artikel für das Bild (optional, sonst Suche) · galerie:true – mehrere Bilder (2026-12-13)
 // ============================================================
 window.Q_ERBE = [
   /* ===================== 🎨 die Malerei ===================== */
@@ -57,7 +58,7 @@ window.Q_ERBE = [
     ru:"Девушка в синем тюрбане оборачивается к нам, губы чуть приоткрыты, в ухе крупная жемчужина. Кто она – неизвестно. Картину называют «Мона Лизой Севера».",
     ort:{ name:"Den Haag – das Mauritshuis", lat:52.0804, lon:4.3143 } },
 
-  { id:"sonnenblumen", b:"mal", land:"nl", titel:"Die Sonnenblumen", wer:"Vincent van Gogh (1853–1890)", zeit:"1888/89", kunst:true,
+  { id:"sonnenblumen", b:"mal", land:"nl", galerie:true, titel:"Die Sonnenblumen", wer:"Vincent van Gogh (1853–1890)", zeit:"1888/89", kunst:true,
     de:"Gelbe Sonnenblumen in einer Vase – mit dicken, leuchtenden Pinselstrichen. Van Gogh malte mehrere Fassungen, um das Zimmer seines Freundes Gauguin zu schmücken. Zu Lebzeiten verkaufte er fast nichts, heute gehören seine Bilder zu den teuersten der Welt.",
     ru:"Жёлтые подсолнухи в вазе – густыми, светящимися мазками. Ван Гог написал несколько вариантов, чтобы украсить комнату друга Гогена. При жизни он почти ничего не продал, сегодня его картины – одни из самых дорогих в мире.",
     ort:{ name:"Amsterdam – das Van Gogh Museum", lat:52.3584, lon:4.8811 } },
