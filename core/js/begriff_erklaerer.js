@@ -16,7 +16,7 @@
   if (window.__BEGRIFF_ERKLAERER__) return;
   window.__BEGRIFF_ERKLAERER__ = true;
 
-  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261213";
+  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261213b";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
