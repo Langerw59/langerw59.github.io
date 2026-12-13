@@ -16,7 +16,7 @@
   if (window.__BEGRIFF_ERKLAERER__) return;
   window.__BEGRIFF_ERKLAERER__ = true;
 
-  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261210";
+  const DATEN = "/datenbanken/begriffe/begriffe.js?v=20261213";
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -68,6 +68,10 @@
   #q-erkl{position:fixed;z-index:10050;max-width:min(380px,94vw);background:#fffdf5;color:#1d2433;
     border:1px solid #e2c770;border-left:5px solid #e0a030;border-radius:12px;padding:10px 12px 10px;
     box-shadow:0 8px 28px rgba(0,0,0,.22);font:15px/1.4 system-ui,Segoe UI,Arial,sans-serif;text-align:left}
+  #q-erkl .qe-bild{margin:8px 0 4px;text-align:center}
+  #q-erkl .qe-bild img{max-width:100%;max-height:170px;border-radius:8px;display:block;margin:0 auto}
+  #q-erkl .qe-bild-lade{font-size:13px;opacity:.6}
+  #q-erkl .qe-quelle{display:block;font-size:11px;opacity:.7;margin-top:2px}
   html[data-theme="dark"] #q-erkl{background:#232a36;color:#e8ebf1;border-color:#6a5a2a}
   #q-erkl[hidden]{display:none}
   #q-erkl .qe-kopf{display:flex;align-items:flex-start;gap:8px}
@@ -199,9 +203,49 @@
             ${b.auch ? `<div class="qe-auch">≈ ${esc(b.auch)}</div>` : ""}
             ${spGet() === "de" ? `<div class="qe-auch">(noch nicht auf Deutsch)</div>` : ""}`}
        <div class="qe-spw">${SPRACHEN.map(([k, n]) => `<button type="button" data-qe="sp-${k}" class="${k === spGet() ? "an" : ""}">${n}</button>`).join("")}</div>
+       ${b.bild ? `<div class="qe-bild" data-bild="${esc(b.bild)}"><span class="qe-bild-lade">🖼 …</span></div>` : ""}
        <div class="qe-gl"><a href="/pages/faecher/glossar.html#w=${encodeURIComponent(String(b.t).replace(/\s*\(.*\)\s*$/, ""))}" target="_blank" rel="noopener">📘 im Glossar öffnen</a></div>`;
     fenster.hidden = false;
-    // Platz suchen: unter dem Wort, sonst darüber
+    platz(el);
+    if (b.bild) bildLaden(b.bild, el);
+  }
+
+  /* 2026-12-13: das Bild im Fenster (Stilvorlage: sehen statt nur lesen).
+     b.bild = Titel des Artikels in der deutschen Wikipedia (z. B. "Bernstein")
+     oder eine volle Adresse eines eigenen Bildes (https://… oder /assets/…).
+     Geladen wird nur die kleine Vorschau (Datei vom Wikimedia-Server, ohne Anmeldung).
+     RU: картинка в окошке – маленькое превью из Wikipedia, без входа в аккаунт. */
+  const BILD_CACHE = {};
+  function bildHolen(name) {
+    if (BILD_CACHE[name]) return BILD_CACHE[name];
+    if (/^(https?:)?\/\//.test(name) || name.charAt(0) === "/")
+      return (BILD_CACHE[name] = Promise.resolve({ src: name, link: "", quelle: "" }));
+    const url = "https://de.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name.replace(/ /g, "_"));
+    BILD_CACHE[name] = fetch(url).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d || !d.thumbnail || !d.thumbnail.source) return null;
+      return { src: d.thumbnail.source, link: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || "", quelle: "Wikipedia" };
+    }).catch(() => { delete BILD_CACHE[name]; return null; });
+    return BILD_CACHE[name];
+  }
+  function bildLaden(name, el) {
+    bildHolen(name).then((bi) => {
+      const box = fenster && fenster.querySelector(".qe-bild");
+      if (box && box.dataset.bild !== name) return;
+      if (!box) return; // Fenster inzwischen zu oder anderes Wort
+      if (!bi) { box.remove(); platz(el); return; } // kein Netz oder kein Bild → einfach ohne
+      const img = new Image();
+      img.alt = "";
+      img.onload = () => { box.innerHTML = ""; box.appendChild(img);
+        if (bi.quelle) box.insertAdjacentHTML("beforeend", `<a class="qe-quelle" href="${esc(bi.link)}" target="_blank" rel="noopener">Bild: ${esc(bi.quelle)}</a>`);
+        platz(el); };
+      img.onerror = () => { box.remove(); platz(el); };
+      img.src = bi.src;
+    });
+  }
+
+  // Platz suchen: unter dem Wort, sonst darüber
+  function platz(el) {
+    if (!fenster || fenster.hidden) return;
     const r = el.getBoundingClientRect();
     const w = fenster.offsetWidth, h = fenster.offsetHeight;
     let x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
