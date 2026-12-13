@@ -17,6 +17,7 @@
 
   // Pfad (Anfang genügt) → zusätzliche Suchwörter
   const STICHWOERTER = {
+    "/pages/stilvorlage": "Stilvorlage Regeln Lernstruktur Lektion Aufbau Einstieg Selbstkontrolle Test Gestaltung Design Begriffe Lernmethode",
     "/pages/language_lab/apps/SprachBox_DE_EN": "Karteikarten Vokabeln Wörter lernen Englisch Leitner SprachBox Sprachführer Lieder Lied Karten",
     "/pages/language_lab/apps/SprachBox_DE_RU": "Karteikarten Russisch Vokabeln SprachBox Sprachführer Karten",
     "/pages/language_lab/diktat-trainer": "Diktat schreiben hören Rechtschreibung tippen",

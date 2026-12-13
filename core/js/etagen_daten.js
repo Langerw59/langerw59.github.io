@@ -148,7 +148,8 @@ window.Q_ETAGEN = [
       ["🏠 die Startseite – was ist Quantura?","/index.html"],
       ["🎮 das Spielzimmer – alle Spiele an einem Ort","/pages/spielzimmer.html","Spiele, Filme, Baukästen, Quiz"],
       ["🗓️ der Stundenplan","/pages/language_lab/stundenplan/index.html","was heute dran ist","privat"],
-      ["🏢 der Etagenplan – alles auf einer Seite","/etagen.html"]]}
+      ["🏢 der Etagenplan – alles auf einer Seite","/etagen.html"],
+      ["📏 die Stilvorlage – die Regeln für alle Lektionen","/pages/stilvorlage.html","die Lernstruktur, die Tests, die Begriffe"]]}
    ]}
 ];
 
