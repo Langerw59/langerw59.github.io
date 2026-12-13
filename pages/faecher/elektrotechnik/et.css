@@ -70,3 +70,7 @@ svg.et-bild text { fill: var(--text-main); font-family: sans-serif; }
 .tt-richtigwert { margin: 8px 0 0; }
 .tt-zweit { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-left: 8px; }
 .tt-vz { font-size: 1.25em; font-weight: 700; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+/* 2026-12-13: die Prüfung mit Note – aufklappbar unter der Selbstkontrolle */
+.tt-pruefung { margin-top: 14px; border-top: 1px solid var(--border-subtle); padding-top: 8px; }
+.tt-pruefung summary { cursor: pointer; color: var(--text-muted); font-weight: 600; }
+.tt-pruefung .tt-zweit { margin-left: 0; }

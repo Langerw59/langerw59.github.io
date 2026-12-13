@@ -19,6 +19,10 @@
 //   typ: "zahl"      – die Antwort ist eine Zahl; r: Zahl, tol: erlaubte Abweichung
 //                      (absolut, Standard 1 % von r), einh: die Einheit (z. B. "A", "1/min")
 //   f – die Frage · erk – kurze Erklärung/Lösungsweg nach der Antwort · ab – Abschnitt (#id)
+// 2026-12-13 · nach der Stilvorlage: zwei Wege.
+//   1) die Selbstkontrolle (Standard): 5 zufällige Fragen, ohne Zeit, ohne Note – nur „4 von 5“.
+//   2) die Prüfung mit Note: alle Fragen, Zeit wählbar, Note 1–6, Rekorde (wie bisher).
+//   RU: по умолчанию самопроверка – 5 случайных вопросов без оценки; экзамен с оценкой – по кнопке.
 // ============================================================
 (function () {
   const istRu = () => (window.QSprache ? QSprache.get() === "ru" : document.documentElement.getAttribute("data-erkl") === "ru");
@@ -57,14 +61,16 @@
     const speichere = (k, s) => { try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {} };
     const stoppeUhr = () => { if (uhr) { clearInterval(uhr); uhr = null; } };
 
-    function neueRunde() {
+    const KURZ = 5; // die Selbstkontrolle: so viele Fragen
+    function neueRunde(pruefung) {
       z = {
-        fragen: mische(pool).map((f) => ({
+        pruefung: !!pruefung,
+        fragen: mische(pool).slice(0, pruefung ? pool.length : Math.min(KURZ, pool.length)).map((f) => ({
           f,
           opt: f.typ === "wahl" ? mische(f.a.map((x, i) => ({ x, i }))) : null,
           rechts: f.typ === "zuordnung" ? mische(f.paare.map((p, i) => ({ x: p[1], i }))) : null
         })),
-        nr: 0, antwort: null, richtig: [], fertig: false, zeit, start: Date.now()
+        nr: 0, antwort: null, richtig: [], fertig: false, zeit: pruefung ? zeit : 0, start: Date.now()
       };
       zeige();
     }
@@ -73,15 +79,18 @@
       const s = lade(keyFuer(zeit));
       box.innerHTML = `
         <div class="tt-start">
-          <p>${T(`<b>${pool.length} Fragen</b>. Nach jeder Antwort siehst du sofort, ob sie richtig war. Am Ende: das Ergebnis in Prozent und die Note.`,
-                 `<b>${pool.length} вопросов</b>. После каждого ответа сразу видно, верно ли. В конце – результат в процентах и оценка (die Note).`)}</p>
+          <p>${T(`<b>Die Selbstkontrolle:</b> ${Math.min(KURZ, pool.length)} zufällige Fragen, ohne Zeit und ohne Note. Nach jeder Antwort siehst du sofort, ob sie richtig war – und warum.`,
+                 `<b>Самопроверка:</b> ${Math.min(KURZ, pool.length)} случайных вопросов, без времени и без оценки. После каждого ответа сразу видно, верно ли – и почему.`)}</p>
+          <button type="button" class="tt-knopf" data-tt="kurz">▶ ${T("Selbstkontrolle starten", "Начать самопроверку")}</button>
+          <details class="tt-pruefung"><summary>🎓 ${T(`die Prüfung mit Note (alle ${pool.length} Fragen)`, `экзамен с оценкой (все ${pool.length} вопросов)`)}</summary>
           <div class="tt-zeitwahl"><span>⏱ ${T("die Zeit pro Frage", "время на вопрос")}:</span>
             ${ZEITEN.map((w) => `<button type="button" class="tt-zeit ${w[0] === zeit ? "an" : ""}" data-zeit="${w[0]}">${T(w[1], w[2])}</button>`).join("")}
           </div>
           ${zeit ? `<p class="hint-text">${T("Rechenaufgaben und Zuordnungen bekommen doppelt so viel Zeit. Wenn die Zeit abläuft, zählt die Frage als falsch.",
                                           "На задачи с расчётом и сопоставление – вдвое больше времени. Если время вышло, вопрос считается неверным.")}</p>` : ""}
           ${s.beste != null ? `<p class="tt-bisher">🏆 ${T("Dein bestes Ergebnis", "Твой лучший результат")} (${T(ZEITEN.find((w) => w[0] === zeit)[1], ZEITEN.find((w) => w[0] === zeit)[2])}): <b>${s.beste} %</b> · ${T("die Note", "оценка")} ${note(s.beste)[1]} · ${T("Versuche", "попыток")}: ${s.versuche}${s.bestzeit ? ` · ⏱ ${s.bestzeit} s` : ""}</p>` : ""}
-          <button type="button" class="tt-knopf" data-tt="los">▶ ${T("Test starten", "Начать тест")}</button>
+          <button type="button" class="tt-knopf tt-zweit" data-tt="los">🎓 ${T("Prüfung starten", "Начать экзамен")}</button>
+          </details>
         </div>`;
     }
 
@@ -158,6 +167,17 @@
 
     function ergebnisSeite() {
       const n = z.fragen.length, r = z.richtig.filter(Boolean).length;
+      if (!z.pruefung) { // die Selbstkontrolle – ohne Note
+        const falschK = z.fragen.filter((q, i) => !z.richtig[i]);
+        box.innerHTML = `
+        <div class="tt-ergebnis"><div class="tt-prozent">${r} ${T("von", "из")} ${n}</div></div>
+        ${falschK.length ? `<h4>${T("Das solltest du noch einmal nachlesen:", "Это стоит перечитать:")}</h4><ul class="et-list">` +
+          falschK.map((q) => `<li>${esc(L(q.f.f))}<br><small>${q.f.typ === "zahl" ? `→ <b>${esc(zahlText(q.f.r))}${q.f.einh ? " " + esc(q.f.einh) : ""}</b>. ` : ""}${esc(L(q.f.erk))}</small>${q.f.ab ? ` <a href="${q.f.ab}">↑ ${T("in der Lektion nachlesen", "перечитать в уроке")}</a>` : ""}</li>`).join("") + `</ul>`
+          : `<p class="tt-rueck ok">🎉 ${T("Alles richtig – sehr gut!", "Всё верно – отлично!")}</p>`}
+        <button type="button" class="tt-knopf" data-tt="kurz">↻ ${T(`Noch einmal – ${n} neue Fragen`, `Ещё раз – ${n} новых вопросов`)}</button>
+        <button type="button" class="tt-knopf tt-zweit" data-tt="anfang">🎓 ${T("zur Prüfung mit Note", "к экзамену с оценкой")}</button>`;
+        return;
+      }
       const p = Math.round((r / n) * 100), no = note(p);
       const s = lade(keyFuer(z.zeit));
       const falsch = z.fragen.filter((q, i) => !z.richtig[i]);
@@ -199,7 +219,8 @@
     box.addEventListener("click", (ev) => {
       const b = ev.target.closest("button"); if (!b || b.disabled) return;
       if (b.dataset.zeit != null) { zeit = +b.dataset.zeit; try { localStorage.setItem(ZEIT_KEY, String(zeit)); } catch (e) {} zeige(); return; }
-      if (b.dataset.tt === "los") { neueRunde(); return; }
+      if (b.dataset.tt === "los") { neueRunde(true); return; }
+      if (b.dataset.tt === "kurz") { neueRunde(false); return; }
       if (b.dataset.tt === "vz") { const i = box.querySelector("input[data-zahl]"); if (i) { const v = i.value.trim(); i.value = /^[-−]/.test(v) ? v.replace(/^[-−]/, "") : "−" + v; i.focus(); } return; }
       if (b.dataset.tt === "anfang") { z = null; zeige(); return; }
       if (b.dataset.wahl != null) { const w = +b.dataset.wahl; beantworte(w, w === z.fragen[z.nr].f.r); return; }
@@ -216,6 +237,7 @@
         else {
           z.fertig = true;
           z.dauer = Math.round((Date.now() - z.start) / 1000);
+          if (z.pruefung) {
           const p = Math.round((z.richtig.filter(Boolean).length / z.fragen.length) * 100);
           const k = keyFuer(z.zeit), s = lade(k);
           z.rekord = s.beste != null && p > s.beste;
@@ -223,6 +245,7 @@
           if (s.beste == null || p > s.beste || (p === s.beste && (!s.bestzeit || z.dauer < s.bestzeit))) s.bestzeit = z.dauer;
           s.beste = s.beste == null ? p : Math.max(s.beste, p); s.letzte = p;
           speichere(k, s);
+          }
         }
         zeige();
         box.scrollIntoView({ block: "nearest" });
