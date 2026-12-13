@@ -80,6 +80,8 @@
         <div class="sprecher">
           <button type="button" id="vorlesen">▶ <span data-sp="de">Vorlesen</span><span data-sp="ru">Читать вслух</span></button>
           <button type="button" class="zweit" id="stopp">■ <span data-sp="de">Stopp</span><span data-sp="ru">Стоп</span></button>
+          <!-- 2026-12-13: das Tempo – Standard schnell, wie im Vorleser (gleicher Speicher q_vorleser_tempo_v2) -->
+          <label class="hint-text">das Tempo: <select id="tempo"><option value="1.15" selected>schnell</option><option value="0.95">normal</option><option value="0.8">langsam</option></select></label>
           <label class="hint-text" data-sp="de">die Stimme: <select data-stimme="de"></select></label>
           <label class="hint-text" data-sp="ru">голос: <select data-stimme="ru"></select></label>
         </div>
@@ -335,7 +337,7 @@
         for (const p of saetze) {
           if (!vorleseAn) break;
           saetze.forEach(x => x.classList.toggle("jetzt", x === p));
-          await TTSManager.speak(p.textContent, sprache, { rate: 0.95 });
+          await TTSManager.speak(p.textContent, sprache, { rate: Number(document.getElementById("tempo").value) || 1.15 });
           await new Promise(res => {
             const warte = () => (!speechSynthesis.speaking || !vorleseAn) ? res() : setTimeout(warte, 150);
             setTimeout(warte, 300);
@@ -344,6 +346,9 @@
         saetze.forEach(x => x.classList.remove("jetzt"));
         vorleseAn = false;
       }
+      const selTempo = document.getElementById("tempo");
+      try { const t = localStorage.getItem("q_vorleser_tempo_v2"); if (t && selTempo.querySelector('option[value="' + t + '"]')) selTempo.value = t; } catch (e) {}
+      selTempo.addEventListener("change", () => { try { localStorage.setItem("q_vorleser_tempo_v2", selTempo.value); } catch (e) {} });
       document.getElementById("vorlesen").onclick = vorlesen;
       document.getElementById("stopp").onclick = () => {
         vorleseAn = false;
