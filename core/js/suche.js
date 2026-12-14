@@ -63,6 +63,9 @@
     "/pages/faecher/wegweiser": "Links Videos Simulationen Wegweiser",
     "/pages/faecher/glossar": "Fachwörter Wörterbuch Fachbegriffe",
     "/pages/faecher/erfinder-quiz": "Erfinder Erfindung Karte Quiz Geschichte",
+    // 14.12.2026: Stichwörter für die Informatik und die Überlebenskunst / RU: ключевые слова для информатики и выживания
+    "/pages/faecher/informatik": "Informatik Computer Rechner Programmieren Programm Webseite Internetseite Homepage HTML CSS JavaScript Code Web",
+    "/pages/faecher/ueberlebenskunst": "Überlebenskunst Überleben Notfall Wildnis Wald Feuer Survival Draußen Natur Wasser Trinkwasser Kompass Orientierung Unterkunft Zelt Meer Zitronenbatterie Dynamo",
     "/pages/programme/urlaubsplaner": "Urlaub Reise Ferien Camping Campingplatz Wohnwagen Hotel Ausflug Therme Familie",
     "/pages/language_lab/stundenplan": "Stundenplan Lernbilanz Lernzeit Statistik Plan",
     "/pages/spielzimmer": "Spiele spielen Spielzimmer Quiz",
