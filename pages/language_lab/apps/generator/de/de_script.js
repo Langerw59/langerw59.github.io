@@ -680,6 +680,7 @@
     if (r.fehler) {
       out.textContent = r.fehler;
       ana.innerHTML = "";
+      if ($("sgErklaerung")) $("sgErklaerung").innerHTML = "";
       msg.textContent = "";
       return;
     }
@@ -719,10 +720,14 @@
     if (window.DE_RU_ZEITFORM) html += window.DE_RU_ZEITFORM(r.zeitform, !!r.aux);
     html += `</details>`;
     // 4) Ausführliche Erklärungen auf Russisch (de_erklaerung.js)
+    // 2026-12-16: die Erklärung steht jetzt rechts (#sgErklaerung), der Satz links
+    let ek = "";
     if (typeof window.DE_ERKLAERUNG === "function") {
-      try { html += window.DE_ERKLAERUNG(cfg, r); } catch (e) { console.warn("Erklärung:", e); }
+      try { ek = window.DE_ERKLAERUNG(cfg, r); } catch (e) { console.warn("Erklärung:", e); }
     }
-    ana.innerHTML = html;
+    const ekBox = $("sgErklaerung");
+    if (ekBox) { ekBox.innerHTML = ek; ana.innerHTML = html; }
+    else ana.innerHTML = html + ek;
 
     msg.innerHTML = r.hinweise.filter((h) => !h.startsWith("⚠")).map(esc).join("<br>");
   }
@@ -776,6 +781,7 @@
     $("slModeBauen").style.display = m === "bauen" ? "" : "none";
     $("slModeEingabe").style.display = m === "eingabe" ? "" : "none";
     if ($("slModeTest")) $("slModeTest").style.display = m === "test" ? "" : "none";
+    if ($("slErgebnis")) $("slErgebnis").style.display = m === "test" ? "none" : "";
     if (m === "test" && typeof window.DE_VERB_TEST_START === "function") window.DE_VERB_TEST_START();
     try { localStorage.setItem("satzlabor_modus", m); } catch (e) { /* egal */ }
   }
@@ -1023,6 +1029,7 @@
       document.querySelectorAll(".en-box").forEach((b) => (b.hidden = true));
       $("deSentenceOutput").textContent = "Noch kein Satz erzeugt …";
       $("sgAnalyse").innerHTML = "";
+      if ($("sgErklaerung")) $("sgErklaerung").innerHTML = "";
       $("de_generator_message").textContent = "";
       updateValenz();
       updateSubjektArt();

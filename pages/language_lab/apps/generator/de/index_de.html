@@ -62,14 +62,14 @@
     <script src="de_begriffe_ru.js" defer></script>
     <!-- Eigene Nomen + Artikel-Finder (Wiktionary, Grundwort, Regeln) -->
     <script src="de_eigene_nomen.js" defer></script>
-    <script src="de_script.js" defer></script>
+    <script src="de_script.js?v=20261216c" defer></script>
     <!-- 2026-11-18: eigene Wörter für Verb, Adjektiv, Wann?, Wie?, Ort -->
     <script src="../shared/eigene_woerter.js" defer></script>
     <script src="de_eigene_woerter.js" defer></script>
     <!-- 2026-11-18: der Wortart-Erkenner -->
     <script src="de_wortart_erkenner.js" defer></script>
     <!-- DE: Grammatik-Erklärungen / RU: грамматические объяснения на русском -->
-    <script src="de_erklaerung.js" defer></script>
+    <script src="de_erklaerung.js?v=20261216c" defer></script>
     <script src="de_verb_test.js" defer></script>
     <!-- DE: Analyse eingegebener Sätze / RU: разбор введённого предложения -->
     <script src="de_satz_analyse.js" defer></script>
@@ -198,6 +198,11 @@
       .sl-ratewert { min-width: 42px; text-align: right; }
       .sl-auto { font-size: .85rem; margin-top: 8px; }
       .sl-auto small { color: #6e7781; }
+      /* 2026-12-16: rechts die Erklärung – bleibt beim Scrollen sichtbar */
+      .sl-ergebnis { margin-top: 14px; padding-top: 10px; border-top: 2px solid #d0d7de; }
+      @media (min-width: 900px) {
+        .sl-rechts { position: sticky; top: 8px; align-self: start; max-height: calc(100vh - 16px); overflow-y: auto; }
+      }
     </style>
   </head>
   <body data-wm-sprache="de">
@@ -439,14 +444,11 @@
               <button id="slUebernehmen" class="btn" type="button" title="Den erzeugten Satz im Modus „Satz eingeben“ analysieren">→ Satz zur Analyse</button>
             </div>
             </div><!-- /slModeBauen -->
-          </div>
 
-          <!-- ==================== RECHTES PANEL: Ausgabe ==================== -->
-          <div class="language-panel">
-            <div class="language-panel__title">Ausgabe / Output</div>
-            <div class="language-panel__subtitle">
-              Hier erscheint der generierte Satz.
-            </div>
+            <!-- 2026-12-16: der Satz + Vorlesen + Satzklammer jetzt LINKS, gleich unter der Auswahl;
+                 rechts steht nur die Erklärung (die Tabelle) – sie ändert sich sofort mit -->
+            <div id="slErgebnis" class="sl-ergebnis">
+            <div class="language-panel__title">der Satz <small style="font-weight:normal;color:#57606a">· предложение</small></div>
             <div id="deSentenceOutput" class="sentence-output"></div>
             <!-- =====================================================
                  DE: Sprachausgabe – direkt unter dem Satz, immer sichtbar
@@ -491,6 +493,12 @@
             </div>
             <p id="deHintLine" class="hint-text">Fahre mit der Maus über ein farbiges Wort, um das Satzglied zu sehen. / Наведи мышь на цветное слово.</p>
             <div id="de_generator_message" class="hint-text"></div>
+            </div><!-- /slErgebnis -->
+          </div>
+
+          <!-- ==================== RECHTES PANEL: die Erklärung (2026-12-16) ==================== -->
+          <div class="language-panel sl-rechts">
+            <div id="sgErklaerung"><p class="hint-text">Links Wer? und das Verb wählen – hier erscheint sofort die Tabelle mit allen Zeitformen und Satzarten. · Выберите слева – здесь сразу появится таблица.</p></div>
           </div>
         </section>
       </div>

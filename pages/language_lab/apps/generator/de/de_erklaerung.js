@@ -495,7 +495,10 @@
     // 2026-12-16: alles zugeklappt – die Kurzinfo unter dem Satz öffnet den passenden Schritt (data-ek)
     const add = (titel, inhalt, offen, key) => { if (inhalt) bloecke.push(block(nr++, titel, inhalt, offen, key)); };
 
-    if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), false, "tabelle");
+    // 2026-12-16: die Tabelle ist offen – zuklappen nur auf Wunsch (wird gemerkt)
+    let tabOffen = true;
+    try { tabOffen = localStorage.getItem("satzlabor_tabelle_zu") !== "1"; } catch (e) { /* egal */ }
+    if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), tabOffen, "tabelle");
     if (r.modal) add(`Modalverb «${esc(r.modal)}» — модальный глагол`, `<div class="ek-merke"><b>Modalverben</b> (модальные глаголы): können (мочь, уметь), müssen (должен), wollen (хотеть), dürfen (можно), sollen (следует), mögen (нравиться).<br>
       Модальный глагол спрягается и стоит на 2-м месте, а основной глагол — <b>в Infinitiv в самом конце</b>: ${de("Ich will heute nicht arbeiten.")}<br>
       Внимание: у können, müssen, wollen, dürfen для <b>ich</b> и <b>er</b> одинаковая форма <u>без окончания</u>: ${de("ich kann, er kann")}.</div>`, true);
@@ -520,6 +523,13 @@
 
   if (typeof window !== "undefined") window.DE_ERKLAERUNG = erklaerung;
   if (typeof document !== "undefined") {
+    // die Tabelle zu-/aufgeklappt → merken
+    document.addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (d && d.matches && d.matches('.ek-block[data-ek="tabelle"]')) {
+        try { localStorage.setItem("satzlabor_tabelle_zu", d.open ? "0" : "1"); } catch (_) { /* egal */ }
+      }
+    }, true);
     document.addEventListener("click", (e) => {
       const t = e.target.closest && e.target.closest(".ek-alle");
       if (!t) return;
