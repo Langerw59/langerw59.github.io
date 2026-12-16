@@ -2044,6 +2044,7 @@ window.GRAMMATIK = {
         "ПОЭТОМУ ТРЁХ ВРЕМЁН ХВАТАЕТ: das Präsens + das Perfekt + das Futur I, и к ним маленькое добавление – war / hatte (+ модальные). В Satzlabor «ich war» открыт уже со Stufe 2 (вместе с sein + прилагательное: Ich war müde.).",
         "DAS PLUSQUAMPERFEKT (давнопрошедшее): war / hatte + das Partizip II – «ещё раньше другого прошлого события». Нужен только когда в рассказе два прошлых момента и один был раньше: Als wir nach Deutschland kamen, waren meine Eltern schon gefahren (когда мы приехали, родители уже уехали). В простом рассказе «Ich war nach Kasachstan gefahren» – ошибка по смыслу: нет второго, более позднего события. Правильно: Wir sind nach Kasachstan gefahren.",
         "ПОРЯДОК СЛОВ (die Satzklammer – рамка). das Partizip II стоит всегда в самом конце: Wir sind 1985 nach Kasachstan gefahren. Неправильно: «Wir sind gefahren nach Kasachstan».",
+        "СРАВНЕНИЕ С АНГЛИЙСКИМ. I was a teacher = Ich war Lehrer – «быть» в прошлом одинаково коротко (was = war). Но дальше разница: в английском весь рассказ идёт в das Past Simple (простое прошедшее): I worked in Kazakhstan. We moved to Germany. В немецком – das Perfekt: Ich habe in Kasachstan gearbeitet. Wir sind nach Deutschland gezogen. И ещё: перед профессией в немецком артикля нет (Ich war Lehrer), в английском нужен (I was a teacher).",
         "«WIR WAREN IN KASACHSTAN» и «WIR SIND NACH KASACHSTAN GEFAHREN» – разный смысл. waren in … = мы были (находились) там – Wo? (где?). sind nach … gefahren = мы поехали туда – Wohin? (куда?)."
       ],
       tabelle: {
@@ -2061,7 +2062,8 @@ window.GRAMMATIK = {
       beispiele: [
         { de: "Wir sind nach Kasachstan gefahren.", en: "We went to Kazakhstan.", ru: "Мы поехали в Казахстан.", hinweis: "das Perfekt – Wohin? → nach" },
         { de: "Damals waren wir in Kasachstan.", en: "At that time we were in Kazakhstan.", ru: "Тогда мы были в Казахстане.", hinweis: "das Präteritum von sein – Wo? → in" },
-        { de: "Ich habe dort als Lehrer gearbeitet.", en: "I worked there as a teacher.", ru: "Я работал там учителем.", hinweis: "das Perfekt" }
+        { de: "Ich habe dort als Lehrer gearbeitet.", en: "I worked there as a teacher.", ru: "Я работал там учителем.", hinweis: "das Perfekt" },
+        { de: "Ich war Lehrer.", en: "I was a teacher.", ru: "Я был учителем.", hinweis: "das Präteritum von sein · ohne Artikel vor dem Beruf (EN: a teacher)" }
       ],
       merke: "Erzählen = das Perfekt + war / hatte (+ konnte, musste, wollte). Das Plusquamperfekt (war gefahren) nur für „noch früher als ein anderes Ereignis“. · ¹ Gleichbedeutend: das Perfekt ≈ die vollendete Gegenwart · das Präteritum = das Imperfekt (alter Name) ≈ die einfache Vergangenheit · das Plusquamperfekt = die Vorvergangenheit"
     }

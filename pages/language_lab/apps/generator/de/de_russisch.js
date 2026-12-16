@@ -187,6 +187,27 @@
     return zeilen.length ? `<div class="ru-fehler">🚫 ${zeilen.join("")}</div>` : "";
   }
 
+  // ---------- 2026-12-16: Vorlesen in zwei Sprachen (DE / RU) ----------
+  function sprich(text, lang) {
+    if (!text) return;
+    if (window.TTSManager && window.TTSManager.speak) { window.TTSManager.speak(text, lang); return; }
+    if (!("speechSynthesis" in window)) return;
+    try { speechSynthesis.cancel(); } catch (_) { /* egal */ }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === "ru" ? "ru-RU" : "de-DE";
+    speechSynthesis.speak(u);
+  }
+  window.SL_SPRICH = sprich;
+  // jeder Knopf mit data-sprich="de|ru" liest data-text vor
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-sprich]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    sprich(b.dataset.text, b.dataset.sprich);
+  });
+  const knopf = (text, lang) => `<button type="button" class="ru-ton" data-sprich="${lang}" data-text="${esc(text)}" title="${lang === "ru" ? "прослушать по-русски" : "auf Deutsch anhören"}">🔊 ${lang.toUpperCase()}</button>`;
+  window.SL_KNOPF = knopf;
+
   // ---------- die Kurzinfo: Person · Verb · Zeit · Satzart (jedes Wort = Link zum Schritt) ----------
   const PERS_LBL = {
     ich: ["1. Person Singular", "я"], du: ["2. Person Singular", "ты"], er: ["3. Person Singular", "он"],
@@ -244,6 +265,9 @@
   .ru-chip small { color: #57606a; font-size: .78rem; }
   .ru-chip:hover { border-color: #1f6feb; background: #ddf4ff; }
   .ru-chip.schwach { border-color: #1a7f37; } .ru-chip.stark { border-color: #cf222e; } .ru-chip.gemischt { border-color: #d4a72c; }
+  .ru-ton { font: inherit; font-size: .8rem; padding: 2px 7px; margin-right: 2px; border: 1px solid #d0d7de; border-radius: 12px; background: #fff; color: inherit; cursor: pointer; vertical-align: middle; }
+  .ru-ton:hover { border-color: #1f6feb; background: #ddf4ff; }
+  html[data-theme="dark"] .ru-ton { background: transparent; }
   .ru-zurueck { margin-top: 8px; font-size: .85rem; }
   .ru-tipp { font-size: .8rem; color: #57606a; }
   .ru-fehler { line-height: 1.5; }
@@ -272,7 +296,7 @@
     if (!r || !r.text || r.fehler || !cfg) { box.innerHTML = ""; return; }
     const ru = russisch(cfg);
     box.innerHTML =
-      (ru ? `<div class="ru-uebers">🇷🇺 ${esc(ru)} ${["ich", "du"].includes(cfg.subj.pronomen.id) && !["praesens", "futur1"].includes(cfg.tense) ? `<small>(мужской род; женщина: «-ла»)</small>` : ""}</div>` : "") +
+      (ru ? `<div class="ru-uebers">${knopf(r.text, "de")} ${knopf(ru, "ru")} 🇷🇺 ${esc(ru)} ${["ich", "du"].includes(cfg.subj.pronomen.id) && !["praesens", "futur1"].includes(cfg.tense) ? `<small>(мужской род; женщина: «-ла»)</small>` : ""}</div>` : "") +
       kurz(r, cfg) + `<div class="ru-tipp">Нажмите на карточку – откроется подробное объяснение этого пункта.</div>`;
     // „So nicht“ – ganz unten in der Erklärung, zugeklappt
     const f = fehler(cfg), wrap = document.getElementById("ekWrap");

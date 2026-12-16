@@ -551,7 +551,7 @@
       `<b>Stufe ${s.nr}: ${esc(s.titel)}</b><div class="st-ru">${esc(s.ru)}</div>` +
       `<div style="margin-top:4px">✨ <b>Neu:</b> ${esc(s.neu)}</div>` +
       `<div>💬 <b>Beispiel:</b> <i>${esc(s.bsp)}</i></div>` +
-      (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
+      (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${window.SL_KNOPF ? window.SL_KNOPF(s.warum, "de") + " " + window.SL_KNOPF(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
       (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "");
   }
 
