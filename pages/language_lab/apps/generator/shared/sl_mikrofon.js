@@ -27,6 +27,7 @@
   .mic-status { flex-basis: 100%; font-size: .9rem; color: #57606a; min-height: 1.2em; }
   .mic-tipp { font-size: .8rem; color: #57606a; }
   .mic-satz { font-size: 1.35rem; font-weight: bold; color: #1a7f37; margin-top: 4px; }
+  .mic-warn { margin-top: 6px; padding: 6px 10px; border-left: 4px solid #d4a72c; border-radius: 6px; background: color-mix(in srgb, #d4a72c 10%, transparent); color: inherit; }
   .mic-hilfe { flex-basis: 100%; font-size: .82rem; color: #57606a; }
   `;
 
@@ -63,6 +64,15 @@
         const e = C.parse[code](t);
         if (!e.fehler && C.setze(e)) {
           status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
+          // 2026-12-16: was das Programm (noch) nicht einbaut – ehrlich zeigen
+          if (e.zweites || e.einladung) {
+            const v2 = e.zweites ? e.zweites.inf : "";
+            status.innerHTML += `<div class="mic-warn">⚠ ` +
+              (e.zweites ? `Das zweite Verb «${esc(e.zweites.ru)}» (<b>${esc(v2)}</b>) baut das Satzlabor noch nicht ein – второй глагол пока не встраивается, взят только первый. ` : "") +
+              (e.einladung ? `«пойдём …» – это приглашение, по-немецки: <b>Lass uns ${esc(v2 ? v2 + " " : "")}${esc(e.inf)}!</b> или <b>${esc(e.inf === "gehen" ? "Gehen" : e.inf.charAt(0).toUpperCase() + e.inf.slice(1))} wir${v2 ? " " + esc(v2) : ""}!</b>` :
+               e.zweites && e.inf === "gehen" ? `So sagt man: <b>… gehen ${esc(v2)}</b> (gehen + der Infinitiv, z. B. Wir gehen essen.)` : "") +
+              ` <small>– das kommt in einer höheren Stufe · это будет на более высоком уровне.</small></div>`;
+          }
           // 2026-12-16: der fertige Satz gleich hier, groß
           if (C.ergebnis) setTimeout(() => { const s = C.ergebnis(); if (s) status.innerHTML += `<div class="mic-satz">➜ ${esc(s)}</div>`; }, 150);
           return true;

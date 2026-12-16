@@ -316,8 +316,14 @@
   }
   const neuIndex = () => { RU_INDEX = null; };
   // filter(inf) → true, wenn das Verb auf dieser Seite gilt
+  // 2026-12-16: „кушать“ = „есть“ (разговорное) – dieselben deutschen Formen (essen)
+  const KUSHAT = { "кушать": "есть", "покушать": "поесть", "кушаю": "ем", "кушаешь": "ешь", "кушает": "ест", "кушаем": "едим",
+    "кушаете": "едите", "кушают": "едят", "кушал": "ел", "кушала": "ела", "кушали": "ели", "покушаю": "поем", "покушаем": "поедим" };
+  // „пойдём / давай(те)“ ohne „мы“ = приглашение (lass uns …), не просто будущее время
+  const EINLADUNG = ["пойдем", "пойдемте", "давай", "давайте", "поедем", "поедемте"];
   function parseRu(text, filter) {
     const w = text.toLowerCase().replace(/ё/g, "е").replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
+    const orig = {}; w.forEach((x, i) => { if (KUSHAT[x]) { orig[KUSHAT[x]] = x; w[i] = KUSHAT[x]; } });
     const idx = ruIndex();
     let person = null, neg = false, frage = /\?/.test(text), zeit = null, inf = null, budu = null;
     w.forEach((x) => {
@@ -340,7 +346,15 @@
       break;
     }
     if (!inf) return { fehler: "глагол не найден / das Verb ist nicht in der Datenbank", woerter: w };
-    return { person: person || "ich", inf, zeit: zeit || "praesens", neg, frage };
+    // 2026-12-16: ein zweites Verb („пойдём есть“) – das Programm baut noch nur EIN Verb → ehrlich sagen
+    let zweites = null;
+    for (const x of w) {
+      const t = idx[x];
+      const e = t && t.find((y) => (!filter || filter(y.inf)) && y.inf !== inf);
+      if (e) { zweites = { ru: orig[x] || x, inf: e.inf }; break; }
+    }
+    const einladung = !w.some((x) => RU_PRON[x]) && w.some((x) => EINLADUNG.includes(x));
+    return { person: person || "ich", inf, zeit: zeit || "praesens", neg, frage, zweites, einladung };
   }
 
 
