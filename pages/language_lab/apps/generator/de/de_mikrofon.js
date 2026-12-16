@@ -18,60 +18,8 @@
   const PERS6 = ["ich", "du", "er", "wir", "ihr", "sie_pl"];
   const ZEIT_NAME = { praesens: "das Präsens", perfekt: "das Perfekt", futur1: "das Futur I" };
 
-  // ---------- Russisch ----------
-  const RU_PRON = { "я": "ich", "ты": "du", "он": "er", "она": "sie", "оно": "es", "мы": "wir", "вы": "ihr", "они": "sie_pl" };
-  const BUDU = { "буду": "ich", "будешь": "du", "будет": "er", "будем": "wir", "будете": "ihr", "будут": "sie_pl" };
-  let RU_INDEX = null; // Form → [{inf, zeit, person|null}]
-  function ruIndex() {
-    if (RU_INDEX) return RU_INDEX;
-    RU_INDEX = {};
-    const R = window.SL_RU;
-    if (!R) return RU_INDEX;
-    const add = (form, e) => {
-      form = String(form || "").toLowerCase().replace(/ё/g, "е").trim();
-      if (!form) return;
-      (RU_INDEX[form] = RU_INDEX[form] || []).push(e);
-    };
-    Object.entries(R.RU).forEach(([inf, d]) => {
-      const [infRu, ich, du, sie, verg, fut] = d;
-      add(infRu, { inf, zeit: "inf" });
-      if (ich) R.sechs(ich, du, sie).forEach((f, i) => add(f, { inf, zeit: "praesens", person: PERS6[i] }));
-      if (verg) R.vergangen(verg).forEach((f, i) => add(f, { inf, zeit: "perfekt", person: [null, "sie", "es", "pl"][i] }));
-      // auch die unvollendete Vergangenheit aus dem Infinitiv: мыть → мыл, мыла …; работать → работал
-      const m = /^([а-яё]+)(ть)(ся)?$/.exec(infRu);
-      if (m) R.vergangen(m[1] + "л" + (m[3] ? "ся" : "")).forEach((f, i) => add(f, { inf, zeit: "perfekt", person: [null, "sie", "es", "pl"][i] }));
-      if (fut) {
-        const t = fut.split(",");
-        (t.length === 6 ? t : R.sechs(t[0], t[1], t[2])).forEach((f, i) => add(f, { inf, zeit: "futur1", person: PERS6[i] }));
-      }
-    });
-    return RU_INDEX;
-  }
-  function parseRu(text) {
-    const w = text.toLowerCase().replace(/ё/g, "е").replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
-    const idx = ruIndex();
-    let person = null, neg = false, frage = /\?/.test(text), zeit = null, inf = null, budu = null;
-    w.forEach((x) => {
-      if (RU_PRON[x] && !person) person = RU_PRON[x];
-      else if (x === "не") neg = true;
-      else if (x === "ли") frage = true;
-      else if (BUDU[x]) budu = BUDU[x];
-    });
-    for (const x of w) {
-      const t = idx[x];
-      if (!t) continue;
-      const e = t[0];
-      inf = e.inf;
-      if (e.zeit === "inf") { zeit = budu ? "futur1" : null; if (!person && budu) person = budu; }
-      else {
-        zeit = e.zeit;
-        if (!person) person = e.person === "pl" ? "wir" : e.person || "ich";
-      }
-      break;
-    }
-    if (!inf) return { fehler: "глагол не найден / das Verb ist nicht in der Datenbank", woerter: w };
-    return { person: person || "ich", inf, zeit: zeit || "praesens", neg, frage };
-  }
+  // ---------- Russisch: steht in ../shared/sl_sprache.js (SL.parseRu) ----------
+  const parseRu = (t) => window.SL.parseRu(t, (inf) => !inf.startsWith("en:"));
 
   // ---------- Deutsch ----------
   const DE_PRON = { ich: "ich", du: "du", er: "er", es: "es", wir: "wir", ihr: "ihr" };

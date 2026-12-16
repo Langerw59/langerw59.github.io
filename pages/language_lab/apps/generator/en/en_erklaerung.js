@@ -116,8 +116,8 @@
     },
   };
 
-  function block(nr, titel, inhalt, offen) {
-    return `<details class="ek-block"${offen ? " open" : ""}><summary><span class="ek-nr">${nr}</span> ${titel}</summary><div class="ek-inhalt">${inhalt}</div></details>`;
+  function block(nr, titel, inhalt, offen, key) {
+    return `<details class="ek-block"${key ? ` data-ek="${key}"` : ""}${offen ? " open" : ""}><summary><span class="ek-nr">${nr}</span> ${titel}</summary><div class="ek-inhalt">${inhalt}</div></details>`;
   }
 
   // 0) Alle Zeitformen + Satzarten (nur im Generator)
@@ -291,17 +291,18 @@
     if (!r || r.fehler || !cfg || !E()) return "";
     const bl = [];
     let nr = 1;
-    const add = (t, inh, offen) => { if (inh) bl.push(block(nr++, t, inh, offen)); };
-    if (!r.analyse) add("Все времена и типы предложения — это же предложение", teilUebersicht(cfg, r), true);
+    // 2026-12-16: alles zugeklappt – die Kurzinfo unter dem Satz öffnet den passenden Schritt (data-ek)
+    const add = (t, inh, offen, key) => { if (inh) bl.push(block(nr++, t, inh, offen, key)); };
+    if (!r.analyse) add("Все времена и типы предложения — это же предложение", teilUebersicht(cfg, r), false, "tabelle");
     const finite = r.kette && r.kette.length ? r.kette.map((k) => k.text).join(" ") : "";
-    add(`Почему «${esc(finite)}»? — форма глагола`, teilVerbform(cfg, r), true);
-    add(`Глагол «${esc(cfg.verb ? cfg.verb.base : "")}» — три формы (V1 – V2 – V3)`, teilVerb(cfg, r), false);
-    add("Порядок слов (word order) — и чем он отличается от немецкого", teilWortstellung(cfg, r), false);
-    add(`Время ${r.zeitform ? "«" + esc(r.zeitform) + "»" : ""} — как образуется и когда употребляется`, teilZeit(cfg, r), false);
+    add(`Почему «${esc(finite)}»? — форма глагола`, teilVerbform(cfg, r), false, "konj");
+    add(`Глагол «${esc(cfg.verb ? cfg.verb.base : "")}» — три формы (V1 – V2 – V3)`, teilVerb(cfg, r), false, "typ");
+    add("Порядок слов (word order) — и чем он отличается от немецкого", teilWortstellung(cfg, r), false, "wort");
+    add(`Время ${r.zeitform ? "«" + esc(r.zeitform) + "»" : ""} — как образуется и когда употребляется`, teilZeit(cfg, r), false, "zeit");
     add("Артикли a / an / the", teilArtikel(cfg, r), false);
     add("Место, время, always / never, home", teilOrtZeit(cfg, r), false);
     add("Краткие формы (don't, he's, I'm …)", teilKurz(cfg, r), false);
-    return `<div class="ek-wrap"><div class="ek-titel">📘 Explanation / Объяснение по шагам</div>
+    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Explanation / Объяснение по шагам <small style="font-weight:normal;color:#57606a">– for those who want more · для тех, кто хочет подробнее</small></div>
       <div class="ek-knoepfe"><button type="button" class="btn ek-alle" data-auf="1">все открыть</button>
       <button type="button" class="btn ek-alle" data-auf="0">все закрыть</button></div>${bl.join("")}</div>`;
   }

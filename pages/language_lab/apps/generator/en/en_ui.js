@@ -184,6 +184,8 @@
     const r = g("EN_ENGINE").bauen(cfg);
     zeige(r, cfg);
     if (sprechen && r.text && autoVorlesen()) vorlesen(r.text);
+    // 2026-12-16: für die Kurzinfo + по-русски (en_plus.js)
+    document.dispatchEvent(new CustomEvent("sl:satz", { detail: { r, cfg, lang: "en" } }));
     return r;
   }
   function analysieren(sprechen) {
@@ -223,6 +225,10 @@
     $("enVerb").addEventListener("change", updateVerbInfo);
     ["enSatzart", "enArt", "enOrt", "enZeit", "enFreq"].forEach((id) => $(id).addEventListener("change", updateFragNach));
     $("enGenerateBtn").addEventListener("click", () => generieren(true));
+    // 2026-12-16: der Satz erscheint sofort, sobald Subject und Verb gewählt sind
+    ["enSubj", "enVerb", "enSatzart", "enTense", "enNeg"].forEach((id) => $(id).addEventListener("change", () => {
+      if ($("enSubj").value && $("enVerb").value) setTimeout(() => generieren(true), 0);
+    }));
     $("enClearBtn").addEventListener("click", () => {
       ["enSubj", "enVerb", "enIo", "enObj", "enArt", "enOrt", "enZeit", "enFreq"].forEach((id) => ($(id).selectedIndex = 0));
       $("enNeg").checked = false;
