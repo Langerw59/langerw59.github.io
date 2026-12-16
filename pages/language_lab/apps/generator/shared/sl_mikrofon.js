@@ -79,6 +79,9 @@
         const e = C.parse[code](t);
         // 2026-12-16: Sätze, die das Satzlabor (noch) nicht bauen kann (zweites Verb, «давай/пойдём …»):
         //   nichts einstellen, sondern sofort eine Meldung (das Fenster) mit dem Gehörten + Erklärung
+        // TODO (Wunsch von Herrn Langer, 16.12.2026): sobald feststeht, in welcher Stufe «Lass uns …!» (die Aufforderung)
+        //   und das zweite Verb (gehen + Infinitiv) kommen: hier statt „in einer höheren Stufe“ die konkrete Stufe nennen
+        //   und einen Knopf „➜ zur Stufe N“ einbauen, der direkt dorthin springt (setzeStufe in de_stufen.js / en_stufen.js).
         if (!e.fehler && (e.zweites || e.einladung)) {
           const v2 = e.zweites ? e.zweites.inf : "";
           const gross = (w) => w.charAt(0).toUpperCase() + w.slice(1);
