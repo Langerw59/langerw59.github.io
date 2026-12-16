@@ -126,7 +126,7 @@
       sel.dispatchEvent(new Event("change", { bubbles: true }));
       feld.value = e.text;
       zu();
-      feld.blur();
+      weiter(feld);
     };
     const zeigeWahl = () => {
       if (document.activeElement === feld) return;
@@ -161,6 +161,25 @@
     if (reset) reset.addEventListener("click", () => setTimeout(() => { feld.value = ""; sync(); }, 0));
     sync();
   }
+
+  // 2026-12-16: nach Enter zum nächsten sichtbaren Feld springen (ohne Maus)
+  const REIHE = ["sgSubj", "sgVerbSuche", "sgPkvNomen", "sgDatNomen", "sgAkkNomen", "sgPobjNomen", "sgGenNomen", "sgZeit", "sgWie", "sgOrt"];
+  function feldVon(id) {
+    if (id === "sgVerbSuche") return document.getElementById(id);
+    const sel = document.getElementById(id);
+    const w = sel && sel.previousElementSibling;
+    return w && w.classList.contains("as-wrap") ? w.querySelector(".as-feld") : null;
+  }
+  function weiter(vonFeld) {
+    const ids = REIHE.map((id) => [id, feldVon(id)]).filter(([, f]) => f);
+    const i = ids.findIndex(([, f]) => f === vonFeld);
+    for (let k = i + 1; k < ids.length; k++) {
+      const f = ids[k][1];
+      if (f.offsetParent !== null && !f.disabled) { f.focus(); return; }
+    }
+    vonFeld.blur();
+  }
+  window.SL_WEITER = weiter;
 
   function start() {
     const st = document.createElement("style");

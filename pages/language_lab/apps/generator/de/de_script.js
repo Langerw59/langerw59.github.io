@@ -928,7 +928,7 @@
       };
       suche.addEventListener("input", () => setze(finde(suche.value)));
       suche.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") { e.preventDefault(); const x = finde(suche.value); if (x) { setze(x); suche.value = x.inf; suche.blur(); } }
+        if (e.key === "Enter") { e.preventDefault(); const x = finde(suche.value); if (x) { setze(x); suche.value = x.inf; if (window.SL_WEITER) window.SL_WEITER(suche); else suche.blur(); } }
       });
       // umgekehrt: Verb im Menü gewählt → im Suchfeld anzeigen
       sVerb.addEventListener("change", () => { const x = liste.find((y) => String(y.i) === sVerb.value); if (document.activeElement !== suche) suche.value = x ? x.inf : ""; });

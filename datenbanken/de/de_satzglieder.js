@@ -100,6 +100,23 @@ const DE_ARTIKEL_TYPEN = [
 // akk/dat: "pflicht" | "optional" | false ; ort: "wohin" | "wo" | "woher"
 // ------------------------------------------------------------
 const DE_VERB_VALENZ = {
+  // 2026-12-16: neue Verben
+  waschen: { akk: "optional", dat: false }, kochen: { akk: "optional", dat: false }, lesen: { akk: "optional", dat: false },
+  schreiben: { akk: "optional", dat: "optional" }, singen: { akk: "optional", dat: false }, schwimmen: { akk: false, dat: false, ort: "wohin" },
+  sitzen: { akk: false, dat: false, ort: "wo" }, finden: { akk: "pflicht", dat: false }, verstehen: { akk: "optional", dat: false },
+  vergessen: { akk: "optional", dat: false }, treffen: { akk: "pflicht", dat: false }, tragen: { akk: "pflicht", dat: false },
+  rufen: { akk: "optional", dat: false }, schließen: { akk: "pflicht", dat: false }, ziehen: { akk: "optional", dat: false },
+  werfen: { akk: "pflicht", dat: false }, springen: { akk: false, dat: false, ort: "wohin" }, gewinnen: { akk: "optional", dat: false },
+  verlieren: { akk: "optional", dat: false }, kennen: { akk: "pflicht", dat: false }, rennen: { akk: false, dat: false, ort: "wohin" },
+  lieben: { akk: "pflicht", dat: false }, suchen: { akk: "pflicht", dat: false }, zeigen: { akk: "pflicht", dat: "optional" },
+  öffnen: { akk: "pflicht", dat: "optional" }, tanzen: { akk: false, dat: false }, reisen: { akk: false, dat: false, ort: "wohin" },
+  rauchen: { akk: "optional", dat: false }, bauen: { akk: "optional", dat: false }, reparieren: { akk: "pflicht", dat: false },
+  studieren: { akk: "optional", dat: false }, telefonieren: { akk: false, dat: false }, wünschen: { akk: "pflicht", dat: "optional" },
+  malen: { akk: "optional", dat: false }, zählen: { akk: "optional", dat: false }, schicken: { akk: "pflicht", dat: "optional" },
+  legen: { akk: "pflicht", dat: false, ort: "wohin" }, stellen: { akk: "pflicht", dat: false, ort: "wohin" }, hoffen: { akk: "optional", dat: false },
+  leben: { akk: false, dat: false, ort: "wo" }, duschen: { akk: false, dat: false }, frühstücken: { akk: "optional", dat: false },
+  erklären: { akk: "pflicht", dat: "optional" }, bestellen: { akk: "pflicht", dat: "optional" }, versuchen: { akk: "optional", dat: false },
+  verdienen: { akk: "optional", dat: false }, benutzen: { akk: "pflicht", dat: false },
   gehen: { akk: false, dat: false, ort: "wohin" },
   kommen: { akk: false, dat: false, ort: "woher" },
   fahren: { akk: "optional", dat: false, ort: "wohin" },
