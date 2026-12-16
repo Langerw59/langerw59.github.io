@@ -138,9 +138,9 @@
       return `<tr class="${aktiv ? "ek-aktiv" : ""}"><td><b>${n}</b><br><small>${ru}</small></td><td>${zelle(x)}</td></tr>`;
     });
 
-    return `<p>По столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное:</p>
+    return `<p>По столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное.${window.SL_TIPP ? window.SL_TIPP(`die Satzart (Aussage / Frage) и die Verneinung (bejaht / verneint) — два разных переключателя. Подробно: <a href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="_blank" rel="noopener">die Grammatik → die Satzart und die Verneinung</a>`) : ""}</p>
       <div style="overflow-x:auto"><table class="ek-tab"><thead>${kopfP}</thead><tbody>${zf.join("")}</tbody></table></div>
-      <p class="ek-klein">die Satzart (Aussage / Frage) и die Verneinung (bejaht / verneint) — два разных переключателя. Подробно: <a href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="_blank" rel="noopener">die Grammatik → die Satzart und die Verneinung</a></p>
+      <!-- 2026-12-16: steht jetzt im ⓘ -->
       <p>И <b>во всех типах предложения</b> (Satzarten, вместе с W-Frage) — в выбранном времени «${esc(r.zeitform)}»:</p>
       <table class="ek-tab"><tbody>${sa.join("")}</tbody></table>
       <p class="ek-klein">Время и тип предложения выбираются в самом верху левой панели (серый блок «Satzart &amp; Zeitform»); отрицание — пункт «die Verneinung» в том же списке.</p>`;
@@ -518,7 +518,7 @@
     if (cfg.verneinung) add(`Verneinung — отрицание: nicht или kein?`, teilVerneinung(cfg, r), false, "neg");
     add(`Порядок в середине предложения (Mittelfeld)`, teilMittelfeld(cfg, r), false);
 
-    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung / Объяснение по шагам <small style="font-weight:normal;color:#57606a">– für alle, die mehr wissen wollen · для тех, кто хочет подробнее</small></div>
+    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung${window.SL_TIPP ? window.SL_TIPP("Объяснение по шагам – für alle, die mehr wissen wollen · для тех, кто хочет подробнее") : ""}</div>
       <div class="ek-knoepfe"><button type="button" class="btn ek-alle" data-auf="1">все открыть</button>
       <button type="button" class="btn ek-alle" data-auf="0">все закрыть</button></div>
       ${bloecke.join("")}</div>`;

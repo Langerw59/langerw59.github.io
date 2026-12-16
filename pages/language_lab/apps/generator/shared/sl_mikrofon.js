@@ -28,6 +28,15 @@
   .mic-tipp { font-size: .8rem; color: #57606a; }
   .mic-satz { font-size: 1.35rem; font-weight: bold; color: #1a7f37; margin-top: 4px; }
   .mic-warn { margin-top: 6px; padding: 6px 10px; border-left: 4px solid #d4a72c; border-radius: 6px; background: color-mix(in srgb, #d4a72c 10%, transparent); color: inherit; }
+  .mic-m-hg { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .mic-m { background: #fff; color: #24292f; max-width: 480px; width: 100%; border-radius: 14px; border-top: 8px solid #d4a72c; padding: 16px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.3); font-size: 1rem; line-height: 1.45; }
+  .mic-m-kopf { font-weight: bold; color: #9a6700; }
+  .mic-m-gehoert { font-size: 1.4rem; font-weight: bold; margin: 4px 0 10px; }
+  .mic-m-text p { margin: 0 0 8px; }
+  .mic-m-satz { font-size: 1.3rem; font-weight: bold; color: #1a7f37; }
+  .mic-m-klein { font-size: .85rem; color: #57606a; }
+  .mic-m-ok { margin-top: 6px; }
+  html[data-theme="dark"] .mic-m { background: #22272e; color: #e6edf3; }
   .mic-hilfe { flex-basis: 100%; font-size: .82rem; color: #57606a; }
   .mic-hilfe summary { cursor: pointer; display: inline-block; }
   .mic-hilfe[open] summary { margin-bottom: 3px; }
@@ -44,11 +53,16 @@
     const STD = { ru: ["Сказать", "Стоп"], de: ["Sagen", "Stopp"], en: ["Say", "Stop"] };
     const kn = () => { const s = C.sprachen.find((x) => x.code === lang) || {}; return s.knopf || (STD[lang] || [])[0] || C.knopf || "Sagen"; };
     const stoppText = () => { const s = C.sprachen.find((x) => x.code === lang) || {}; return s.stopp || (STD[lang] || [])[1] || C.stopp || "Stopp"; };
+    // 2026-12-16: die Hilfe als ⓘ-Fenster (wenn sl_kurz.js geladen ist), sonst zugeklappt
+    const hilfeText = (C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите<br>② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко<br>③ der Satz erscheint hier und rechts · результат – здесь и справа") +
+      (C.tipp ? `<div class="mic-tipp" style="margin-top:4px">${esc(C.tipp)}</div>` : "");
+    const hilfeHtml = () => window.SL_TIPP ? window.SL_TIPP(hilfeText)
+      : `<details class="mic-hilfe"><summary>ⓘ wie? · как?</summary>${hilfeText}</details>`;
     const d = document.createElement("div");
     d.className = "mic-zeile";
     d.innerHTML = `<button type="button" class="mic-btn">🎤 ${esc(kn())}</button>
       <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
-      <details class="mic-hilfe"><summary>ⓘ wie? · как?</summary>${C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа"}${C.tipp ? `<div class="mic-tipp">${esc(C.tipp)}</div>` : ""}</details>
+      ${hilfeHtml()}
       <div class="mic-status"></div>`;
     C.anker.parentNode.insertBefore(d, C.anker);
     const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
@@ -63,23 +77,29 @@
       let letzter = null;
       for (const t of alternativen) {
         const e = C.parse[code](t);
+        // 2026-12-16: Sätze, die das Satzlabor (noch) nicht bauen kann (zweites Verb, «давай/пойдём …»):
+        //   nichts einstellen, sondern sofort eine Meldung (das Fenster) mit dem Gehörten + Erklärung
+        if (!e.fehler && (e.zweites || e.einladung)) {
+          const v2 = e.zweites ? e.zweites.inf : "";
+          const gross = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+          let erkl = "";
+          if (e.einladung) erkl += `<p>«пойдём / давай …» – это <b>приглашение</b> (die Aufforderung). По-немецки:</p>
+            <p class="mic-m-satz">Lass uns ${esc(v2 ? v2 + " " : "")}${esc(e.inf)}!<br>${esc(gross(e.inf))} wir${v2 ? " " + esc(v2) : ""}!</p>`;
+          if (e.zweites) erkl += `<p>Das zweite Verb «${esc(e.zweites.ru)}» (<b>${esc(v2)}</b>) baut das Satzlabor noch nicht ein · второй глагол пока не встраивается.</p>` +
+            (!e.einladung && e.inf === "gehen" ? `<p>So sagt man: <b>… gehen ${esc(v2)}</b> (gehen + der Infinitiv, z. B. Wir gehen essen.)</p>` : "");
+          meldung(t, erkl + `<p class="mic-m-klein">Das kommt in einer höheren Stufe · это будет на более высоком уровне. Скажите другое предложение.</p>`);
+          status.innerHTML = `⚠ gehört: «${esc(t)}» – noch nicht in dieser Stufe.`;
+          return true;
+        }
         const ok = !e.fehler && C.setze(e);
-        // 2026-12-16: die Seite kann statt der Felder einen eigenen Hinweis zeigen (z. B. „das kommt erst in Stufe 2“)
+        // 2026-12-16: die Seite kann statt der Felder einen eigenen Hinweis zeigen (z. B. „das kommt erst in Stufe 2“) – jetzt als Meldung (Fenster)
         if (ok && typeof ok === "object" && ok.html) {
-          status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}` + ok.html;
+          meldung(t, ok.html);
+          status.innerHTML = `⚠ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
           return true;
         }
         if (ok) {
           status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
-          // 2026-12-16: was das Programm (noch) nicht einbaut – ehrlich zeigen
-          if (e.zweites || e.einladung) {
-            const v2 = e.zweites ? e.zweites.inf : "";
-            status.innerHTML += `<div class="mic-warn">⚠ ` +
-              (e.zweites ? `Das zweite Verb «${esc(e.zweites.ru)}» (<b>${esc(v2)}</b>) baut das Satzlabor noch nicht ein – второй глагол пока не встраивается, взят только первый. ` : "") +
-              (e.einladung ? `«пойдём …» – это приглашение, по-немецки: <b>Lass uns ${esc(v2 ? v2 + " " : "")}${esc(e.inf)}!</b> или <b>${esc(e.inf === "gehen" ? "Gehen" : e.inf.charAt(0).toUpperCase() + e.inf.slice(1))} wir${v2 ? " " + esc(v2) : ""}!</b>` :
-               e.zweites && e.inf === "gehen" ? `So sagt man: <b>… gehen ${esc(v2)}</b> (gehen + der Infinitiv, z. B. Wir gehen essen.)` : "") +
-              ` <small>– das kommt in einer höheren Stufe · это будет на более высоком уровне.</small></div>`;
-          }
           // 2026-12-16: der fertige Satz gleich hier, groß
           if (C.ergebnis) setTimeout(() => { const s = C.ergebnis(); if (s) status.innerHTML += `<div class="mic-satz">➜ ${esc(s)}</div>`; }, 150);
           return true;
@@ -88,6 +108,23 @@
       }
       status.innerHTML = `✗ «${esc(letzter ? letzter.t : "")}» – ${esc(letzter && letzter.e.fehler ? letzter.e.fehler : "nichts verstanden")}. Noch einmal sagen oder unten auswählen.`;
       return false;
+    }
+    // 2026-12-16: die Meldung – ein Fenster in der Mitte, Enter / Esc / OK = schließen
+    function meldung(gehoert, html) {
+      const alt = document.querySelector(".mic-m-hg"); if (alt) alt.remove();
+      const hg = document.createElement("div");
+      hg.className = "mic-m-hg";
+      hg.innerHTML = `<div class="mic-m" role="alertdialog" aria-modal="true">
+        <div class="mic-m-kopf">⚠ Gehört · услышано:</div>
+        <div class="mic-m-gehoert">«${esc(gehoert)}»</div>
+        <div class="mic-m-text">${html}</div>
+        <button type="button" class="mic-btn mic-m-ok">OK</button></div>`;
+      document.body.appendChild(hg);
+      const zu = () => { hg.remove(); document.removeEventListener("keydown", taste, true); };
+      const taste = (ev) => { if (ev.key === "Enter" || ev.key === "Escape") { ev.preventDefault(); zu(); } };
+      document.addEventListener("keydown", taste, true);
+      hg.addEventListener("click", (ev) => { if (ev.target === hg || ev.target.closest(".mic-m-ok")) zu(); });
+      hg.querySelector(".mic-m-ok").focus();
     }
     const api = { verarbeite };
 

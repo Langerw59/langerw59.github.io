@@ -772,7 +772,9 @@
     // 2026-12-16: welche Satzart / ab welcher Stufe (auch für eingegebene Sätze)
     try {
       const st = stufeVon(cfg || {}, r);
-      html += `<div class="sl-stufe-hinweis">${r.imperativ || (cfg && cfg.satzart === "imperativ") ? "❗ <b>der Imperativ</b> (повелительное наклонение – просьба, приказ) · " : ""}🪜 ab <b>Stufe ${st.stufe}</b>${st.gruende.length ? ` <small>(${esc(st.gruende.join(", "))})</small>` : ""}</div>`;
+      // 2026-12-16: nur zeigen, wenn der Satz zu einer HÖHEREN Stufe gehört als der gewählten
+      const jetzt = Number(document.body.dataset.stufe || 9);
+      if (st.stufe > jetzt || r.imperativ || (cfg && cfg.satzart === "imperativ")) html += `<div class="sl-stufe-hinweis">${r.imperativ || (cfg && cfg.satzart === "imperativ") ? "❗ <b>der Imperativ</b> (повелительное наклонение – просьба, приказ) · " : ""}🪜 ab <b>Stufe ${st.stufe}</b>${st.gruende.length ? ` <small>(${esc(st.gruende.join(", "))})</small>` : ""}</div>`;
     } catch (e) { /* egal */ }
     // 1) farbiger Satz
     html += `<div class="sg-farbsatz">${r.segmente.map((s, i) => chip(s, i === 0)).join(" ")}<span class="sg-punkt">${r.text.slice(-1)}</span></div>`;
@@ -782,20 +784,21 @@
     const zelle = (titel, liste, klasse) =>
       `<div class="sg-feld ${klasse}"><div class="sg-feld-t">${titel}</div><div>${liste.length ? liste.map((s) => chip(s, false)).join(" ") : "<span class='sg-leer'>—</span>"}</div></div>`;
     const RUF = (k) => (window.DE_RU_FELD ? `<br><small class="sg-ru-f">${window.DE_RU_FELD[k]}</small>` : "");
-    html += `<div class="sg-klammer">
+    html += `<details class="sg-mehr"><summary>🧱 die Satzklammer ${(window.SL_TIPP || ((x) => ""))("рамка предложения: где стоит глагол")}</summary><div class="sg-klammer">
       ${zelle(`Vorfeld<br><small>Pos. 1</small>${RUF("vorfeld")}`, f.vorfeld, "")}
       ${zelle(`Verb<br><small>Pos. 2 · linke Klammer</small>${RUF("verb")}`, f.links, "sg-k")}
       ${zelle(`Mittelfeld${RUF("mittel")}`, f.mittel, "sg-mf")}
       ${zelle(`Satzende<br><small>rechte Klammer</small>${RUF("ende")}`, f.rechts, "sg-k")}
     </div>`;
     if (typeof window.DE_RU_KLAMMER === "function") html += window.DE_RU_KLAMMER();
+    html += `</details>`;
 
     // 3) Tabelle
     const zeilen = r.segmente.map((s) => {
       const d = SG[s.rolle];
       return `<tr><td><span class="sg-dot" style="background:${d.farbe}"></span>${esc(d.name)}<br><small>${esc(d.ru)}</small></td><td>${esc(d.frage)}</td><td><b>${esc(s.text)}</b></td><td>${esc(s.info)}${window.DE_RU_INFO ? window.DE_RU_INFO(s.info) : ""}</td></tr>`;
     });
-    html += `<details class="sg-mehr"><summary>📋 die Satzglieder – Tabelle mit Erklärungen <small>члены предложения – подробно</small></summary><table class="sg-tab"><thead><tr><th>Satzglied</th><th>Frage</th><th>Wörter</th><th>Info</th></tr></thead><tbody>${zeilen.join("")}</tbody></table>`;
+    html += `<details class="sg-mehr"><summary title="Tabelle mit Erklärungen · члены предложения – подробно">📋 die Satzglieder</summary><table class="sg-tab"><thead><tr><th>Satzglied</th><th>Frage</th><th>Wörter</th><th>Info</th></tr></thead><tbody>${zeilen.join("")}</tbody></table>`;
     html += `<div class="sg-meta">Zeitform: <b>${esc(r.zeitform)}</b>${r.aux ? ` · Hilfsverb: <b>${esc(r.aux.aux)}</b> (${esc(r.aux.grund)})${r.aux.falsch ? ` · <b style="color:#d1242f">richtig wäre: ${esc(r.aux.falsch)}</b>` : ""}` : ""}</div>`;
     if (window.DE_RU_ZEITFORM) html += window.DE_RU_ZEITFORM(r.zeitform, !!r.aux);
     html += `</details>`;
@@ -809,7 +812,9 @@
     if (ekBox) { ekBox.innerHTML = ek; ana.innerHTML = html; }
     else ana.innerHTML = html + ek;
 
-    msg.innerHTML = r.hinweise.filter((h) => !h.startsWith("⚠")).map(esc).join("<br>");
+    // 2026-12-16: Hinweise nur noch als 💡 + ⓘ-Fenster
+    const hw = r.hinweise.filter((h) => !h.startsWith("⚠")).map(esc).join("<br>");
+    msg.innerHTML = hw ? (window.SL_TIPP ? `💡 Tipp ${window.SL_TIPP(hw)}` : hw) : "";
   }
 
   function generieren(sprechen) {

@@ -270,7 +270,7 @@
       `<button type="button" class="ru-chip${k ? " " + k : ""}" data-ziel="${key}" title="подробнее – откроется объяснение"><span>${ic} ${wort ? `<b>${esc(wort)}</b> = ` : ""}${esc(de)}</span><small>${esc(ru)}</small></button>`).join("");
     box.innerHTML =
       `<div class="ru-uebers">${knopf(o.text, o.lang)} ${o.ru ? knopf(o.ru, "ru") + " 🇷🇺 " + esc(o.ru) + " " + (o.ruHinweis || "") : ""}</div>` +
-      `<div class="ru-kurz">${chips}</div><div class="ru-tipp">Нажмите на карточку – откроется подробное объяснение этого пункта.</div>`;
+      `<div class="ru-kurz">${chips}${window.SL_TIPP ? window.SL_TIPP("Нажмите на карточку – откроется подробное объяснение этого пункта.") : '<div class="ru-tipp">Нажмите на карточку – откроется подробное объяснение этого пункта.</div>'}</div>`;
     const wrap = document.getElementById(box.dataset.wrap);
     if (!wrap) return;
     wrap.querySelectorAll(".ek-block[data-ek] > .ek-inhalt").forEach((x) => {

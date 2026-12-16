@@ -59,28 +59,30 @@
          EN: Logic of the German generator
          RU: Логика немецкого генератора
          ========================================================= -->
+    <!-- 2026-12-16: Kommentare → ⓘ-Fenster / комментарии во всплывающих окнах -->
+    <script src="../shared/sl_kurz.js?v=20261216k" defer></script>
     <script src="de_begriffe_ru.js" defer></script>
     <!-- Eigene Nomen + Artikel-Finder (Wiktionary, Grundwort, Regeln) -->
     <script src="de_eigene_nomen.js" defer></script>
-    <script src="de_script.js?v=20261216i" defer></script>
+    <script src="de_script.js?v=20261216k" defer></script>
     <!-- 2026-11-18: eigene Wörter für Verb, Adjektiv, Wann?, Wie?, Ort -->
     <script src="../shared/eigene_woerter.js" defer></script>
     <script src="de_eigene_woerter.js" defer></script>
     <!-- 2026-11-18: der Wortart-Erkenner -->
-    <script src="de_wortart_erkenner.js" defer></script>
+    <script src="de_wortart_erkenner.js?v=20261216k" defer></script>
     <!-- DE: Grammatik-Erklärungen / RU: грамматические объяснения на русском -->
-    <script src="de_erklaerung.js?v=20261216j" defer></script>
+    <script src="de_erklaerung.js?v=20261216k" defer></script>
     <script src="de_verb_test.js" defer></script>
     <!-- DE: Analyse eingegebener Sätze / RU: разбор введённого предложения -->
-    <script src="de_satz_analyse.js?v=20261216i" defer></script>
+    <script src="de_satz_analyse.js?v=20261216k" defer></script>
     <!-- 2026-12-16: die Stufen (1–9) + die Tabelle nach Petrow / уровни и таблица Петрова -->
-    <script src="de_stufen.js?v=20261216i" defer></script>
+    <script src="de_stufen.js?v=20261216k" defer></script>
     <!-- 2026-12-16: Suchfeld mit Vorschlägen über den langen Listen (Wer?, Wen?, Ort …) / поиск с подсказками -->
     <script src="../shared/sl_suche.js" defer></script>
     <!-- 2026-12-16: по-русски + так нельзя (typische Fehler) unter dem Satz -->
     <!-- 2026-12-16: gemeinsame Bausteine aller Satzlabore (Wörterbuch RU, Vorlesen, Kurzinfo, Mikrofon) -->
     <script src="../shared/sl_sprache.js?v=20261216k" defer></script>
-    <script src="../shared/sl_mikrofon.js?v=20261216k" defer></script>
+    <script src="../shared/sl_mikrofon.js?v=20261216m" defer></script>
     <script src="de_russisch.js?v=20261216i" defer></script>
     <!-- 2026-12-16: 🎤 Sagen – Satz per Mikrofon (RU / DE), ersetzt den Satzkonstrukteur -->
     <script src="de_mikrofon.js?v=20261216i" defer></script>
@@ -167,6 +169,8 @@
       .ek-knoepfe { display: flex; gap: 6px; margin-bottom: 6px; }
       .ek-knoepfe .btn { font-size: .8rem; padding: 2px 8px; }
       .sl-weg { font-weight: bold; font-size: 1.05rem; margin: 10px 0 4px; color: #0550ae; }
+      .sl-mehr summary { cursor: pointer; display: inline-block; color: #57606a; margin-top: 4px; }
+      .sl-mehr[open] summary { margin-bottom: 4px; }
       .sl-weg small { font-weight: normal; color: #57606a; font-size: .85rem; }
       .sg-mehr { margin: 8px 0; border: 1px solid #d0d7de; border-radius: 8px; padding: 6px 10px; }
       .sg-mehr > summary { cursor: pointer; font-weight: bold; }
@@ -235,7 +239,7 @@
     <main class="page-wrapper">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <h1 style="margin:0">Satzlabor – Satz bauen &amp; analysieren</h1>
+          <h1 style="margin:0" id="slTitel">Satzlabor – Satz bauen &amp; analysieren</h1>
           <!-- 2026-11-18: Glossar direkt von hier – wie im Sprachführer / глоссарий прямо отсюда -->
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button class="btn btn-primary" type="button" data-glossar-schnell data-glossar-feld="slEingabe" title="Wort eintippen, Glossar wählen (Deutsch / Englisch) – занести слово">📖 Ins Glossar</button>
@@ -244,8 +248,8 @@
           </div>
         </div>
         <!-- 2026-12-16: die lange Erklärung zugeklappt – die Seite soll nicht überladen sein -->
-        <details class="hint-text" style="margin:4px 0">
-        <summary style="cursor:pointer">ℹ Wie funktioniert das Satzlabor? · как это работает?</summary>
+        <div data-tipp="slTitel" hidden><b>Wie funktioniert das Satzlabor? · как это работает?</b>
+        
         <p>
           <!-- DE -->
           <b>Zwei Wege:</b> 🔧 <b>Satz bauen</b> – aus Satzgliedern zusammenstellen, oder 🔍 <b>Satz eingeben</b> – einen Satz aus einem Buch eintippen und zerlegen lassen.
@@ -261,7 +265,7 @@
           <br />
           Oben wählt man <b>die Stufe</b> (1–9): Man sieht nur die Felder, die man schon kennt. · Вверху выбирается уровень: видны только уже пройденные поля.
         </p>
-        </details>
+        </div>
 
         <section class="language-grid">
           <!-- ==================== LINKES PANEL: Satzglieder ==================== -->
@@ -278,8 +282,8 @@
 
             <!-- ==================== MODUS 2: Satz eingeben ==================== -->
             <div id="slModeEingabe" style="display:none">
-              <div class="language-panel__title">Satz eingeben / Ввести предложение</div>
-              <div class="language-panel__subtitle">Tippe oder kopiere einen deutschen Satz (z. B. aus einem Buch) und klicke auf „Analysieren“.</div>
+              <div class="language-panel__title" id="slEingabeTitel">Satz eingeben</div>
+              <div data-tipp="slEingabeTitel" hidden>Tippe oder kopiere einen deutschen Satz (z. B. aus einem Buch) und klicke auf „Analysieren“.</div>
               <textarea id="slEingabe" rows="3" spellcheck="true" lang="de" placeholder="z. B. Gestern ist mein Sohn mit dem Auto nach Hannover gefahren."></textarea>
               <div class="btn-row">
                 <button id="slAnalyseBtn" class="btn btn-primary" type="button">Analysieren</button>
@@ -287,9 +291,9 @@
                 <!-- 2026-11-18: markiertes Wort aus dem Satz direkt ins Glossar (Deutsch oder Englisch wählen) -->
                 <button class="btn" type="button" data-glossar-schnell data-glossar-feld="slEingabe" title="Wort im Satz markieren → ins Glossar / выдели слово → в глоссарий">📖 Ins Glossar</button>
               </div>
-              <div class="sg-info">Ctrl + Enter = analysieren. Beispiele / примеры:</div>
+              <div class="sg-info">Beispiele:</div>
               <div class="sl-beispiele" id="slBeispiele"></div>
-              <div class="sl-hinweis">
+              <div data-tipp="slEingabeTitel" hidden>Ctrl + Enter = analysieren.<br>
                 ⚠ Программа понимает простые главные предложения и слова из своей базы (сейчас ≈ 80 глаголов, ≈ 200 существительных).
                 Незнакомые слова показываются <b>серым</b>. Из сложного предложения разбирается только главная часть.
               </div>
@@ -298,7 +302,6 @@
             <!-- ==================== MODUS 1: Satz bauen ==================== -->
             <div id="slModeBauen">
             <!-- 2026-12-16: einfach – zwei Wege: ① sagen (🎤) oder ② auswählen -->
-            <div class="language-panel__title">Satz bauen <small style="font-weight:normal;color:#57606a">· собрать предложение</small></div>
             <div class="sl-weg" id="slWegSagen">① Sagen <small>· сказать</small></div>
             <div class="sl-weg" id="slWegWahl">② oder Wörter wählen <small>· или выбрать слова</small></div>
 
@@ -451,7 +454,7 @@
             <!-- 2026-12-16: der Satz + Vorlesen + Satzklammer jetzt LINKS, gleich unter der Auswahl;
                  rechts steht nur die Erklärung (die Tabelle) – sie ändert sich sofort mit -->
             <div id="slErgebnis" class="sl-ergebnis">
-            <div class="language-panel__title">der Satz <small style="font-weight:normal;color:#57606a">· предложение</small></div>
+            <div class="language-panel__title" id="slSatzTitel">der Satz</div>
             <div id="deSentenceOutput" class="sentence-output"></div>
             <!-- =====================================================
                  DE: Sprachausgabe – direkt unter dem Satz, immer sichtbar
@@ -466,12 +469,14 @@
                 <button type="button" class="lg-tts-btn" id="ttsNormalBtn" title="нормально">normal</button>
                 <button type="button" class="lg-tts-btn" id="ttsFastBtn" title="быстро">🐇 schnell</button>
               </div>
+              <details class="sl-mehr"><summary title="mehr Einstellungen · настройки">⚙</summary>
               <div class="lg-tts-row">
                 <span class="lg-tts-label">Geschwindigkeit <small>скорость</small></span>
                 <input id="ttsRateSlider" class="lg-tts-slider" type="range" min="0.5" max="1.5" step="0.1" value="1.0" />
                 <b id="ttsRateWert" class="sl-ratewert">1.0×</b>
               </div>
               <label class="sg-check sl-auto"><input type="checkbox" id="ttsAuto" checked /> Satz automatisch vorlesen <small>озвучивать автоматически</small></label>
+              </details>
             </div>
             <!-- DE: Satzanalyse des erzeugten Satzes / RU: разбор предложения -->
             <div id="sgAnalyse"></div>
@@ -480,7 +485,7 @@
                  EN: Translation into German
                  RU: Перевод на немецкий
                  ===================================================== -->
-            <div class="translation-panel">
+            <div class="translation-panel" hidden style="display:none">
               <div class="translation-label">
                 <!-- DE: Deutsch -->Deutsch
                 <!-- EN: German -->
@@ -494,14 +499,14 @@
                 </button>
               </div>
             </div>
-            <p id="deHintLine" class="hint-text">Fahre mit der Maus über ein farbiges Wort, um das Satzglied zu sehen. / Наведи мышь на цветное слово.</p>
+            <p id="deHintLine" data-tipp="slSatzTitel" hidden><b>der Satz · предложение</b><br>Fahre mit der Maus über ein farbiges Wort, um das Satzglied zu sehen. / Наведи мышь на цветное слово.</p>
             <div id="de_generator_message" class="hint-text"></div>
             </div><!-- /slErgebnis -->
           </div>
 
           <!-- ==================== RECHTES PANEL: die Erklärung (2026-12-16) ==================== -->
           <div class="language-panel sl-rechts">
-            <div id="sgErklaerung"><p class="hint-text">Links Wer? und das Verb wählen – hier erscheint sofort die Tabelle mit allen Zeitformen und Satzarten. · Выберите слева – здесь сразу появится таблица.</p></div>
+            <div id="sgErklaerung"><p class="hint-text">Hier erscheint die Tabelle. · Здесь появится таблица.</p></div>
           </div>
         </section>
       </div>

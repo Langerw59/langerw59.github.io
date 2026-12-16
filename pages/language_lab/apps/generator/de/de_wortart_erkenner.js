@@ -137,7 +137,7 @@
     const box = document.createElement("details");
     box.className = "we-box";
     box.innerHTML = `
-      <summary>🔎 der Wortart-Erkenner – welche Wortart ist das? <small>определить часть речи и занести слово в нужный список</small></summary>
+      <summary title="welche Wortart ist das? · определить часть речи и занести слово в нужный список">🔎 der Wortart-Erkenner</summary>
       <div class="we-zeile">
         <input type="text" id="weInput" placeholder="ein Wort, z. B. schnell, gern, morgens, schwimmen, der Garten" autocomplete="off" spellcheck="true" lang="de" />
         <button type="button" id="weBtn">🔎 erkennen</button>

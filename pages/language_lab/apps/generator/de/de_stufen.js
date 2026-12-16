@@ -447,7 +447,7 @@
     const sek = document.createElement("details");
     sek.id = "slPetrow";
     sek.className = "pw-auf";
-    sek.innerHTML = `<summary>📝 die Übung (10 Aufgaben) · 📋 die Tabelle – alle Sätze dieses Verbs auf einmal <small>упражнение и таблица</small></summary>
+    sek.innerHTML = `<summary title="alle Sätze dieses Verbs auf einmal + 10 Aufgaben · все предложения глагола и упражнение">📝 die Übung · 📋 die Tabelle</summary>
       <div class="pw-wahl">
         <label>das Verb <small>глагол</small>: <select id="pwVerbWahl"></select></label>
         <div><div style="font-size:.85rem;margin-bottom:3px">die Person <small>лицо</small>:</div><div class="pw-personen" id="pwPersonen"></div></div>
@@ -528,7 +528,7 @@
   function baueLeiste() {
     const d = document.createElement("div");
     d.className = "st-leiste";
-    d.innerHTML = `<div class="st-titel">die Stufe <small>уровень – Schritt für Schritt, шаг за шагом</small></div>
+    d.innerHTML = `<div class="st-titel">die Stufe <small>уровень – Schritt für Schritt, шаг за шагом. Höhere Stufen zeigen mehr Felder.</small></div>
       <div class="st-knoepfe" id="stKnoepfe"></div><div class="st-info" id="stInfo"></div>`;
     return d;
   }
@@ -549,14 +549,15 @@
     });
     const s = STUFEN[stufe - 1];
     // 2026-12-16: nur die Überschrift sichtbar, alles andere zugeklappt (weniger Text auf einmal)
-    $("stInfo").innerHTML =
-      `<b>Stufe ${s.nr}: ${esc(s.titel)}</b> <span class="st-ru">· ${esc(s.ru)}</span>` +
-      `<details class="st-mehr"><summary>ℹ️ was ist neu, warum? · что нового и почему</summary>` +
+    // 2026-12-16: nur die Überschrift sichtbar, alles andere im ⓘ-Fenster
+    const mehr =
+      `<div class="st-ru">${esc(s.ru)}</div>` +
       `<div style="margin-top:4px">✨ <b>Neu:</b> ${esc(s.neu)}</div>` +
       `<div>💬 <b>Beispiel:</b> <i>${esc(s.bsp)}</i></div>` +
       (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${window.SL_KNOPF ? window.SL_KNOPF(s.warum, "de") + " " + window.SL_KNOPF(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
-      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "") +
-      `</details>`;
+      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "");
+    $("stInfo").innerHTML = `<b>Stufe ${s.nr}: ${esc(s.titel)}</b>` +
+      (window.SL_TIPP ? window.SL_TIPP(mehr) : `<details class="st-mehr"><summary>ℹ️ mehr</summary>${mehr}</details>`);
   }
 
   // Felder ein-/ausblenden
