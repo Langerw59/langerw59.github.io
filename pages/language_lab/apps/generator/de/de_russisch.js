@@ -17,6 +17,7 @@
   function russisch(cfg) {
     if (!cfg || !cfg.verb || !cfg.subj || !cfg.subj.pronomen) return null;
     if (cfg.dat || cfg.akk || cfg.pkv || cfg.pobj || cfg.gen || cfg.ort || cfg.zeit || cfg.wie) return null;
+    if (cfg.satzart === "imperativ") return window.SL.ruImperativ ? window.SL.ruImperativ(infVon(cfg.verb), cfg.subj.pronomen.id, cfg.verneinung) : null; // 2026-12-16
     if (!ZEIT_RU[cfg.tense]) return null;
     return window.SL.ruSatz({ person: cfg.subj.pronomen.id, inf: infVon(cfg.verb), zeit: ZEIT_RU[cfg.tense], neg: cfg.verneinung, frage: cfg.satzart === "frage" });
   }
@@ -97,7 +98,7 @@
       if (cfg.verb.trennbar && cfg.verb.prefix) chips.push(["typ", "✂️", "", "das trennbare Verb", `отделяемая приставка «${cfg.verb.prefix}-» уходит в конец`]);
     }
     if (ZEIT_LBL[cfg.tense]) chips.push(["zeit", "⏱", "", ZEIT_LBL[cfg.tense][0], ZEIT_LBL[cfg.tense][1]]);
-    const sa = cfg.satzart === "frage" ? ["die Frage (Ja/Nein)", "вопрос «да / нет»", "?"] : cfg.satzart === "wfrage" ? ["die W-Frage", "вопрос с W-словом", "?"]
+    const sa = cfg.satzart === "imperativ" ? ["der Imperativ", "повелительное наклонение", "!"] : cfg.satzart === "frage" ? ["die Frage (Ja/Nein)", "вопрос «да / нет»", "?"] : cfg.satzart === "wfrage" ? ["die W-Frage", "вопрос с W-словом", "?"]
       : cfg.verneinung ? ["die Verneinung", "отрицание", "–"] : ["die Behauptung", "утверждение", "+"];
     chips.push(["wort", sa[2], "", (cfg.verneinung && cfg.satzart !== "aussage" ? sa[0] + " + nicht" : sa[0]), sa[1]]);
     return chips;

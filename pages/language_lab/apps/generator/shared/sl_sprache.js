@@ -15,6 +15,9 @@
   // Statt 3 Formen gehen auch alle 6: „я,ты,он,мы,вы,они“
   const RU = {
     gehen: ["идти", "иду", "идёшь", "идут", "пошёл|пошла", "пойду,пойдёшь,пойдут"],
+    // 2026-12-16: für den Imperativ (Beruhig dich! · Lass mich!)
+    beruhigen: ["успокаиваться", "успокаиваюсь", "успокаиваешься", "успокаиваются", "успокоился", "успокоюсь,успокоишься,успокоятся"],
+    lassen: ["оставлять", "оставляю", "оставляешь", "оставляют", "оставил", "оставлю,оставишь,оставят"],
     kommen: ["приходить", "прихожу", "приходишь", "приходят", "пришёл|пришла", "приду,придёшь,придут"],
     fahren: ["ехать", "еду", "едешь", "едут", "поехал", "поеду,поедешь,поедут"],
     laufen: ["бежать", "бегу", "бежишь", "бегут", "побежал", "побегу,побежишь,побегут"],
@@ -321,9 +324,66 @@
     "кушаете": "едите", "кушают": "едят", "кушал": "ел", "кушала": "ела", "кушали": "ели", "покушаю": "поем", "покушаем": "поедим" };
   // „пойдём / давай(те)“ ohne „мы“ = приглашение (lass uns …), не просто будущее время
   const EINLADUNG = ["пойдем", "пойдемте", "давай", "давайте", "поедем", "поедемте"];
+  // 2026-12-16: повелительное наклонение (der Imperativ): форма для «ты» → немецкий глагол
+  //   для «вы» – автоматически: -ся → -тесь (успокойся → успокойтесь), иначе + те (иди → идите)
+  const RU_IMP_DU = {
+    "успокойся": "beruhigen", "успокаивайся": "beruhigen", "оставь": "lassen", "оставляй": "lassen",
+    "иди": "gehen", "пойди": "gehen", "уходи": "gehen", "приходи": "kommen", "приди": "kommen",
+    "езжай": "fahren", "поезжай": "fahren", "беги": "laufen", "останься": "bleiben", "оставайся": "bleiben",
+    "делай": "machen", "сделай": "machen", "работай": "arbeiten", "учись": "lernen", "учи": "lernen", "играй": "spielen",
+    "ешь": "essen", "поешь": "essen", "пей": "trinken", "выпей": "trinken", "попей": "trinken", "спи": "schlafen",
+    "купи": "kaufen", "покупай": "kaufen", "заплати": "bezahlen", "плати": "bezahlen", "продай": "verkaufen",
+    "дай": "geben", "возьми": "nehmen", "бери": "nehmen", "принеси": "bringen", "неси": "bringen",
+    "забери": "holen", "скажи": "sagen", "говори": "sprechen", "слушай": "hören", "послушай": "hören",
+    "смотри": "sehen", "посмотри": "sehen", "спроси": "fragen", "думай": "denken", "подумай": "denken",
+    "помоги": "helfen", "помогай": "helfen", "начни": "beginnen", "начинай": "anfangen", "жди": "warten", "подожди": "warten",
+    "читай": "lesen", "прочитай": "lesen", "пиши": "schreiben", "напиши": "schreiben", "пой": "singen", "плавай": "schwimmen",
+    "сиди": "sitzen", "найди": "finden", "забудь": "vergessen", "позвони": "anrufen", "звони": "anrufen",
+    "открой": "öffnen", "закрой": "schließen", "ищи": "suchen", "найди": "finden", "покажи": "zeigen", "вымой": "waschen", "мой": "waschen",
+    "готовь": "kochen", "приготовь": "kochen", "радуйся": "freuen", "смейся": "lachen", "отвечай": "antworten", "ответь": "antworten",
+    "расскажи": "erzählen", "рассказывай": "erzählen", "будь": "sein", "стой": "stehen", "лежи": "liegen", "лети": "fliegen",
+    "танцуй": "tanzen", "кури": "rauchen", "объясни": "erklären", "попробуй": "versuchen", "пользуйся": "benutzen",
+    "люби": "lieben", "закажи": "bestellen", "надейся": "hoffen", "живи": "leben", "заботься": "kümmern", "вспомни": "erinnern",
+    "не злись": "ärgern", "злись": "ärgern", "благодари": "danken", "прекрати": "aufhören", "перестань": "aufhören", "береги": "aufpassen",
+  };
+  let RU_IMP = null;
+  function ruImp() {
+    if (RU_IMP) return RU_IMP;
+    RU_IMP = {};
+    Object.entries(RU_IMP_DU).forEach(([f, inf]) => {
+      const f0 = f.replace(/^не /, "");
+      RU_IMP[f0] = { inf, person: "du" };
+      const vy = /(ся|сь)$/.test(f0) ? f0.replace(/(ся|сь)$/, "тесь") : f0 + "те";
+      RU_IMP[vy] = { inf, person: "ihr" };
+    });
+    return RU_IMP;
+  }
+
+  // Deutsch → Russisch: der Imperativ (beruhigen, du → «Успокойся!»)
+  function ruImperativ(inf, person, neg) {
+    const f = Object.keys(RU_IMP_DU).find((k) => RU_IMP_DU[k] === inf && !k.startsWith("не "));
+    if (!f) return null;
+    const vy = person === "ihr" || person === "Sie_formal";
+    const form = vy ? (/(ся|сь)$/.test(f) ? f.replace(/(ся|сь)$/, "тесь") : f + "те") : f;
+    const t = (neg ? "не " : "") + form;
+    return t.charAt(0).toUpperCase() + t.slice(1) + "!";
+  }
+
   function parseRu(text, filter) {
     const w = text.toLowerCase().replace(/ё/g, "е").replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
     const orig = {}; w.forEach((x, i) => { if (KUSHAT[x]) { orig[KUSHAT[x]] = x; w[i] = KUSHAT[x]; } });
+    // 2026-12-16: der Imperativ – «успокойся (ты)», «оставь меня», «не уходи», «принесите воды»
+    {
+      const imp = ruImp();
+      const i = w.findIndex((x) => imp[x.replace(/ё/g, "е")] && (!filter || filter(imp[x].inf)));
+      const pronVorher = w.slice(0, Math.max(i, 0)).some((x) => RU_PRON[x]);
+      if (i >= 0 && !pronVorher && !/\?/.test(text)) {
+        const e = imp[w[i]];
+        const vy = w.includes("вы") || e.person === "ihr";
+        return { person: vy ? (w.includes("вы") && e.person === "du" ? "Sie_formal" : "ihr") : "du", inf: e.inf, zeit: "praesens",
+          neg: w[i - 1] === "не", frage: false, imperativ: true, rest: w.filter((x, k) => k !== i && x !== "не" && !RU_PRON[x]).join(" ") };
+      }
+    }
     const idx = ruIndex();
     let person = null, neg = false, frage = /\?/.test(text), zeit = null, inf = null, budu = null;
     w.forEach((x) => {
@@ -358,7 +418,7 @@
   }
 
 
-  window.SL = { esc, RU, sechs, vergangen, ruSatz, weiblichHinweis, sprich, knopf, kurzBox, parseRu, neuIndex };
+  window.SL = { esc, RU, sechs, vergangen, ruSatz, weiblichHinweis, sprich, knopf, kurzBox, parseRu, neuIndex, ruImperativ };
   // alte Namen (de_stufen.js, de_mikrofon.js)
   window.SL_RU = { RU, sechs, vergangen };
   window.SL_SPRICH = sprich;

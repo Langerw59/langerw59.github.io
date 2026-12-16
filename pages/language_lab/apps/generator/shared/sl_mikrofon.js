@@ -63,7 +63,13 @@
       let letzter = null;
       for (const t of alternativen) {
         const e = C.parse[code](t);
-        if (!e.fehler && C.setze(e)) {
+        const ok = !e.fehler && C.setze(e);
+        // 2026-12-16: die Seite kann statt der Felder einen eigenen Hinweis zeigen (z. B. „das kommt erst in Stufe 2“)
+        if (ok && typeof ok === "object" && ok.html) {
+          status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}` + ok.html;
+          return true;
+        }
+        if (ok) {
           status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
           // 2026-12-16: was das Programm (noch) nicht einbaut – ehrlich zeigen
           if (e.zweites || e.einladung) {
