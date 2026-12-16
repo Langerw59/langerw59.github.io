@@ -19,9 +19,9 @@ window.Q_ETAGEN = [
       ["✍️ das Diktat Deutsch","/pages/language_lab/diktat-trainer.html#de","Sätze hören und schreiben"],
       ["✍️ das Diktat English","/pages/language_lab/diktat-trainer.html#en","Sätze hören und schreiben"]]},
       /* weitere Sprachpaare (IT, ES, FR, TR) kommen später – vorerst im Keller/Archiv */
-    { t:"das Satzlabor", info:"den Satz bauen (der Satzgenerator) und sofort zerlegen (die Satzanalyse)", r:[
-      ["🔧 das Satzlabor Deutsch","/pages/language_lab/apps/generator/de/index_de.html","bauen + analysieren · 🎤 sagen (RU / DE)"],
-      ["🔧 das Satzlabor English","/pages/language_lab/apps/generator/en/index_en.html","bauen + analysieren"]]},
+    { t:"das Satzlabor", info:"ein Satzlabor – das Sprachpaar wählen (oben auf der Seite umschalten); den Satz bauen und sofort zerlegen", r:[
+      ["🔧 Russisch → Deutsch","/pages/language_lab/apps/generator/de/index_de.html","Stufen 1–9 · 🎤 sagen"],
+      ["🔧 Russisch → English","/pages/language_lab/apps/generator/en/index_en.html","Stufen 1–5 · 🎤 say"]]},
     { t:"die Grammatik", info:"die Regeln, die Grundlagen (Level 1) und der tägliche Test an einem Ort", r:[
       ["📐 die Regeln – alles zur Grammatik","/pages/language_lab/grammatik/index.html","nach Wortarten, DE und EN"],
       ["🧱 Level 1 – die Grundlagen","/pages/language_lab/grundlagen/index.html","Pronomen, sein/haben, we're/were"],

@@ -214,14 +214,14 @@
          RU: Переключатель языков – кнопки
          ========================================================= -->
     <div class="page-wrapper">
+      <!-- 2026-12-16: ein Satzlabor – das Sprachpaar wählen (statt einzelner Sprachen) -->
       <div class="lang-switch" data-active-lang="de">
-        <button class="lang-switch__btn" data-lang="de">Deutsch</button>
-        <button class="lang-switch__btn" data-lang="en">English</button>
-        <button class="lang-switch__btn" data-lang="fr">Français</button>
-        <button class="lang-switch__btn" data-lang="it">Italiano</button>
-        <button class="lang-switch__btn" data-lang="ru">Русский</button>
-        <button class="lang-switch__btn" data-lang="es">Español</button>
+        <span style="font-weight:bold;align-self:center">das Sprachpaar:</span>
+        <button class="lang-switch__btn" data-lang="de">Russisch → Deutsch</button>
+        <button class="lang-switch__btn" data-lang="en">Russisch → English</button>
+        <button class="lang-switch__btn" disabled title="kommt später" style="opacity:.5;cursor:default">Deutsch → English · später</button>
       </div>
+      <script>try { localStorage.setItem("satzlabor_paar", "de"); } catch (e) {}</script>
     </div>
 
     <main class="page-wrapper">

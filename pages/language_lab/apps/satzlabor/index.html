@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>das Satzlabor</title>
+<!--
+  DE: das Satzlabor – ein Eingang für alle Sprachpaare (2026-12-16).
+      Öffnet das zuletzt benutzte Sprachpaar; umschalten oben im Satzlabor.
+  RU: Один вход в Satzlabor – открывает последнюю выбранную пару языков.
+-->
+<script>
+  (function () {
+    var ZIEL = { de: "../generator/de/index_de.html", en: "../generator/en/index_en.html" };
+    var p = "de";
+    try { p = localStorage.getItem("satzlabor_paar") || "de"; } catch (e) {}
+    location.replace((ZIEL[p] || ZIEL.de) + location.hash);
+  })();
+</script>
+</head>
+<body>
+  <p>das Satzlabor: <a href="../generator/de/index_de.html">Russisch → Deutsch</a> · <a href="../generator/en/index_en.html">Russisch → English</a></p>
+</body>
+</html>
