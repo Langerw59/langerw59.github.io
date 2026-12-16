@@ -103,6 +103,7 @@
   .st-knopf.st-aktiv { border-color: #1f6feb; background: #ddf4ff; color: #0550ae; }
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .st-info .st-ru { color: #57606a; font-size: .85rem; }
+  .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
   .stufe-zu { display: none !important; }
   .pw-auf { margin: 12px 0; border: 2px solid #1a7f37; border-radius: 10px; padding: 8px 12px; }
   .pw-auf > summary { cursor: pointer; font-weight: bold; font-size: 1.05rem; }
@@ -547,12 +548,15 @@
       kn.appendChild(b);
     });
     const s = STUFEN[stufe - 1];
+    // 2026-12-16: nur die Überschrift sichtbar, alles andere zugeklappt (weniger Text auf einmal)
     $("stInfo").innerHTML =
-      `<b>Stufe ${s.nr}: ${esc(s.titel)}</b><div class="st-ru">${esc(s.ru)}</div>` +
+      `<b>Stufe ${s.nr}: ${esc(s.titel)}</b> <span class="st-ru">· ${esc(s.ru)}</span>` +
+      `<details class="st-mehr"><summary>ℹ️ was ist neu, warum? · что нового и почему</summary>` +
       `<div style="margin-top:4px">✨ <b>Neu:</b> ${esc(s.neu)}</div>` +
       `<div>💬 <b>Beispiel:</b> <i>${esc(s.bsp)}</i></div>` +
       (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${window.SL_KNOPF ? window.SL_KNOPF(s.warum, "de") + " " + window.SL_KNOPF(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
-      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "");
+      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "") +
+      `</details>`;
   }
 
   // Felder ein-/ausblenden

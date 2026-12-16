@@ -212,6 +212,7 @@
         setze, beschreibe,
         tipp: "z. B. „я поеду“, „он не работал“ · „she goes“, „did you go“",
         speicher: "satzlabor_en_mic_lang",
+        ergebnis: () => ($("enSentenceOutput") ? $("enSentenceOutput").textContent : ""),
       }) || {}, { parseRu, parseEn });
     }
   }

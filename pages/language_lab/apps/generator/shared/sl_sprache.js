@@ -140,6 +140,16 @@
     benutzen: ["пользоваться", "пользуюсь", "пользуешься", "пользуются", "пользовался", ""],
   };
 
+  // 2026-12-16: weitere Vergangenheitsformen, die man oft sagt (nur zum Erkennen per 🎤)
+  const MEHR_VERG = {
+    gehen: ["ушёл|ушла", "шёл|шла", "ходил"], kommen: ["приехал", "пришёл|пришла"], fahren: ["уехал", "ехал", "ездил", "приехал"],
+    laufen: ["бежал", "убежал", "бегал"], fliegen: ["улетел", "летел", "летал"], essen: ["ел", "съел"], trinken: ["выпил"],
+    schwimmen: ["поплыл", "плыл"], bleiben: ["оставался"], schlafen: ["поспал", "уснул"], arbeiten: ["поработал"],
+    lesen: ["читал"], schreiben: ["писал"], kochen: ["готовил"], machen: ["делал"], kaufen: ["покупал"],
+    sehen: ["увидел"], hören: ["услышал"], sagen: ["говорил"], sprechen: ["сказал", "поговорил"], warten: ["подождал"],
+    waschen: ["мыл"], spielen: ["поиграл"], lernen: ["выучил"], wohnen: ["прожил"], reisen: ["поехал"], helfen: ["помогал"],
+  };
+
   // я, ты, они → alle 6 Formen (он/мы/вы aus ты)
   function sechs(ich, du, sie) {
     if (ich.includes(",")) return ich.split(",");
@@ -293,8 +303,9 @@
       add(infRu, { inf, zeit: "inf" });
       if (ich) R.sechs(ich, du, sie).forEach((f, i) => add(f, { inf, zeit: "praesens", person: PERS6[i] }));
       if (verg) R.vergangen(verg).forEach((f, i) => add(f, { inf, zeit: "perfekt", person: [null, "sie", "es", "pl"][i] }));
+      (MEHR_VERG[inf] || []).forEach((v) => R.vergangen(v).forEach((f, i) => add(f, { inf, zeit: "perfekt", person: [null, "sie", "es", "pl"][i] })));
       // auch die unvollendete Vergangenheit aus dem Infinitiv: мыть → мыл, мыла …; работать → работал
-      const m = /^([а-яё]+)(ть)(ся)?$/.exec(infRu);
+      const m = /^([а-яё]+[аяеиуыо])(ть)(ся)?$/.exec(infRu);
       if (m) R.vergangen(m[1] + "л" + (m[3] ? "ся" : "")).forEach((f, i) => add(f, { inf, zeit: "perfekt", person: [null, "sie", "es", "pl"][i] }));
       if (fut) {
         const t = fut.split(",");

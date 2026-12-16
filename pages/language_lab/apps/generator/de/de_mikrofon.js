@@ -30,7 +30,7 @@
     const w = roh.map((x) => x.toLowerCase());
     const S = window.DE_SATZ_ENGINE;
     const verben = S.alleVerben();
-    let person = null, neg = w.includes("nicht"), zeit = "praesens", inf = null, verbForm = "";
+    let person = null, neg = w.includes("nicht"), zeit = "praesens", inf = null, verbForm = "", verbObj = null;
     const iSie = w.indexOf("sie");
     w.forEach((x, i) => { if (!person && DE_PRON[x]) person = DE_PRON[x]; });
     if (w.some((x) => WERDEN.includes(x))) zeit = "futur1";
@@ -41,7 +41,15 @@
         const fs = [S.verbInf(vb), vb.partizip, vb.partizip2].concat(Object.values(vb.presens || vb.praesens || {}));
         return fs.filter(Boolean).some((f) => String(f).toLowerCase().replace(/^sich\s+/, "") === x);
       });
-      if (v) { inf = S.verbInf(v).replace(/^sich\s+/, ""); verbForm = x; break; }
+      if (v) { inf = S.verbInf(v).replace(/^sich\s+/, ""); verbForm = x; verbObj = v; break; }
+    }
+    // 2026-12-16: ohne Hilfsverb gesagt („sie gefahren“) → trotzdem das Perfekt
+    if (verbObj && zeit === "praesens" && [verbObj.partizip, verbObj.partizip2].includes(verbForm) && verbForm !== S.verbInf(verbObj)) zeit = "perfekt";
+    // 2026-12-16: ohne Pronomen („schläft“) → die Person aus der Verbform
+    if (!person && iSie < 0 && verbObj && zeit === "praesens") {
+      const pr = verbObj.presens || {};
+      const k = ["ich", "du", "er", "ihr", "wir"].find((p) => String(pr[p] || "").toLowerCase() === verbForm);
+      if (k) person = k;
     }
     if (!person && iSie >= 0) {
       const sieKlein = roh[iSie] === "sie" || iSie > 0;
@@ -52,7 +60,9 @@
     if (!inf) return { fehler: "das Verb ist nicht in der Datenbank / глагол не найден", woerter: w };
     // Frage: das erste Wort ist ein Verb (Fährst du? Wirst du …?)
     const erstes = w[0];
-    const frage = /\?/.test(text) || (erstes && !DE_PRON[erstes] && erstes !== "sie" && (erstes === verbForm || WERDEN.includes(erstes) || AUX.includes(erstes)));
+    // eine Frage nur, wenn nach dem Verb noch ein Pronomen kommt (ein einzelnes „schläft“ ist keine Frage)
+    const pronDanach = w.slice(1).some((x) => DE_PRON[x] || x === "sie");
+    const frage = /\?/.test(text) || (pronDanach && erstes && !DE_PRON[erstes] && erstes !== "sie" && (erstes === verbForm || WERDEN.includes(erstes) || AUX.includes(erstes)));
     return { person: person || "ich", inf, zeit, neg, frage };
   }
 
@@ -93,6 +103,7 @@
       setze, beschreibe,
       tipp: "z. B. „я поеду“, „мы не работали“ · „ich werde fahren“",
       speicher: "satzlabor_mic_lang",
+      ergebnis: () => ($("deSentenceOutput") ? $("deSentenceOutput").textContent : ""),
     }) || {}, { parseRu, parseDe });
   }
 

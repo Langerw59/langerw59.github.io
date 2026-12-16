@@ -53,6 +53,7 @@
   .st-knopf.st-aktiv { border-color: #1f6feb; background: #ddf4ff; color: #0550ae; }
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .stufe-zu { display: none !important; }
+  .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
   html[data-theme="dark"] .st-knopf { background: transparent; }
   `;
 
@@ -72,10 +73,11 @@
     const s = STUFEN[stufe - 1];
     const k = window.SL_KNOPF;
     $("stInfo").innerHTML =
-      `<b>Stufe ${s.nr}: ${esc(s.titel)}</b><div class="st-ru">${esc(s.ru)}</div>` +
+      `<b>Stufe ${s.nr}: ${esc(s.titel)}</b> <span class="st-ru">· ${esc(s.ru)}</span>` +
+      `<details class="st-mehr"><summary>ℹ️ what is new, why? · что нового и почему</summary>` +
       `<div style="margin-top:4px">✨ <b>New:</b> ${esc(s.neu)}</div><div>💬 <b>Example:</b> <i>${esc(s.bsp)}</i></div>` +
       (s.warum ? `<div style="margin-top:4px">❓ <b>Why so few?</b> ${k ? k(s.warum, "en") + " " + k(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div></div>` : "") +
-      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Fields of higher levels are hidden · поля следующих уровней пока скрыты.</div>` : "");
+      (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Fields of higher levels are hidden · поля следующих уровней пока скрыты.</div>` : "") + `</details>`;
   }
 
   function wendeAn() {

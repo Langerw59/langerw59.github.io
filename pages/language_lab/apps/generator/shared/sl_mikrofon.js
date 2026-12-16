@@ -22,6 +22,8 @@
   .mic-zeile select { font: inherit; padding: 4px 6px; }
   .mic-status { flex-basis: 100%; font-size: .9rem; color: #57606a; min-height: 1.2em; }
   .mic-tipp { font-size: .8rem; color: #57606a; }
+  .mic-satz { font-size: 1.35rem; font-weight: bold; color: #1a7f37; margin-top: 4px; }
+  .mic-hilfe { flex-basis: 100%; font-size: .82rem; color: #57606a; }
   `;
 
   window.SL_MIKROFON = function (C) {
@@ -34,7 +36,9 @@
     d.className = "mic-zeile";
     d.innerHTML = `<button type="button" class="mic-btn">🎤 Sagen</button>
       <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
-      <span class="mic-tipp">${esc(C.tipp || "")}</span><div class="mic-status"></div>`;
+      <span class="mic-tipp">${esc(C.tipp || "")}</span>
+      <div class="mic-hilfe">① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа</div>
+      <div class="mic-status"></div>`;
     C.anker.parentNode.insertBefore(d, C.anker);
     const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
     sel.value = lang;
@@ -44,7 +48,12 @@
       let letzter = null;
       for (const t of alternativen) {
         const e = C.parse[code](t);
-        if (!e.fehler && C.setze(e)) { status.innerHTML = `✔ «${esc(t)}» → ${C.beschreibe(e)}`; return true; }
+        if (!e.fehler && C.setze(e)) {
+          status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
+          // 2026-12-16: der fertige Satz gleich hier, groß
+          if (C.ergebnis) setTimeout(() => { const s = C.ergebnis(); if (s) status.innerHTML += `<div class="mic-satz">➜ ${esc(s)}</div>`; }, 150);
+          return true;
+        }
         letzter = { t, e };
       }
       status.innerHTML = `✗ «${esc(letzter ? letzter.t : "")}» – ${esc(letzter && letzter.e.fehler ? letzter.e.fehler : "nichts verstanden")}. Noch einmal sagen oder unten auswählen.`;
