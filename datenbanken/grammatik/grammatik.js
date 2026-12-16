@@ -2066,6 +2066,43 @@ window.GRAMMATIK = {
         { de: "Ich war Lehrer.", en: "I was a teacher.", ru: "Я был учителем.", hinweis: "das Präteritum von sein · ohne Artikel vor dem Beruf (EN: a teacher)" }
       ],
       merke: "Erzählen = das Perfekt + war / hatte (+ konnte, musste, wollte). Das Plusquamperfekt (war gefahren) nur für „noch früher als ein anderes Ereignis“. · ¹ Gleichbedeutend: das Perfekt ≈ die vollendete Gegenwart · das Präteritum = das Imperfekt (alter Name) ≈ die einfache Vergangenheit · das Plusquamperfekt = die Vorvergangenheit"
+    },
+    {
+      id: "de-imperativ",
+      thema: "verb",
+      sprache: "de",
+      datum: "2026-12-16",
+      titel: "der Imperativ – die Befehlsform (Beruhig dich! · Lass mich in Ruhe!)",
+      titel_ru: "повелительное наклонение: «Успокойся!», «Оставь меня!»",
+      formel: "du: Verbstamm (+ -e) + … !  ·  ihr: Verb wie „ihr“ + … !  ·  Sie: Infinitiv + Sie + … !  –  das Verb steht auf Platz 1, das Subjekt fällt weg (außer bei Sie)",
+      erklaerung: [
+        "ЧТО ЭТО. der Imperativ (повелительное наклонение; ¹ die Befehlsform – форма приказа, der Modus – наклонение) – форма глагола для просьбы, приказа, совета. Предложение с ним – der Aufforderungssatz (побудительное предложение), в конце обычно «!». Это ТРЕТИЙ тип предложения рядом с die Behauptung (утверждение) и die Frage (вопрос).",
+        "ГЛАВНОЕ ОТЛИЧИЕ ОТ ОБЫЧНОГО ПРЕДЛОЖЕНИЯ. 1) das finite Verb (спрягаемый глагол) стоит на 1-м месте. 2) das Subjekt (подлежащее) du / ihr ВЫПАДАЕТ: не «Du beruhigst dich!», а «Beruhig dich!». Только у вежливой формы Sie подлежащее остаётся: Beruhigen Sie sich!",
+        "КАК СТРОИТСЯ ФОРМА ДЛЯ DU. Берём форму настоящего времени (das Präsens) для du и убираем окончание -st: du beruhigst → beruhig! · du gehst → geh! · du kommst → komm! Можно добавить -e (beruhige!, gehe!) – это книжнее; в разговоре без -e.",
+        "ОСОБЫЙ СЛУЧАЙ – das starke Verb (сильный глагол; ² = unregelmäßig = irregular). Если в du-форме a → ä, то в Imperativ умлаут ПРОПАДАЕТ: du lässt → lass! · du fährst → fahr! · du schläfst → schlaf! Если e → i / ie, то i ОСТАЁТСЯ: du gibst → gib! · du nimmst → nimm! · du siehst → sieh! · du sprichst → sprich! Исключение: sein → sei! (Sei ruhig! – Будь спокоен / Тише!)",
+        "ВОЗВРАТНЫЙ ГЛАГОЛ (das reflexive Verb – возвратный глагол, русское «-ся»). sich beruhigen = успокаиваться. Русское «-ся» по-немецки – отдельное слово, das Reflexivpronomen (возвратное местоимение): du → dich, ihr → euch, Sie → sich. Поэтому: Beruhig dich! · Beruhigt euch! · Beruhigen Sie sich! Без dich – ошибка.",
+        "«ОСТАВЬ МЕНЯ». lassen = оставлять / позволять. Кого? – mich (das Personalpronomen im Akkusativ – личное местоимение в винительном падеже). Lass mich! звучит резко и неполно; по-немецки обычно говорят Lass mich in Ruhe! (оставь меня в покое, дословно «оставь меня в покое»). in Ruhe – устойчивое выражение (die Ruhe – покой).",
+        "А «ТЫ» В «УСПОКОЙСЯ ТЫ»? Русское «ты» здесь – эмоция, не подлежащее. По-немецки эмоцию передают частицами (die Modalpartikel – модальная частица): Beruhig dich doch! (да успокойся же!) · Jetzt beruhig dich mal! (ну успокойся уже!). Можно и с du для сильного ударения: Beruhig DU dich erst mal! (ты сначала сам успокойся!) – du тогда стоит ПОСЛЕ глагола.",
+        "SATZLABOR. В «Satz bauen» (Stufe 1–9) пока есть только die Frage, die Behauptung, die Verneinung, die W-Frage – повелительного нет, и Stufe 1 всегда требует «Wer?». Кроме того: dich / mich – винительный падеж (der Akkusativ) = Stufe 4. Но в «Satz eingeben» (анализ) Satzlabor уже узнаёт der Imperativ: глагол на 1-м месте, подлежащего нет."
+      ],
+      tabelle: {
+        kopf: ["wem sage ich es? · кому", "По-русски", "sich beruhigen", "lassen", "English"],
+        sprechen: 2,
+        zeilen: [
+          ["du (ты)",            "успокойся! / оставь меня!",       "Beruhig dich!",      "Lass mich in Ruhe!",       "Calm down! / Leave me alone!"],
+          ["ihr (вы – несколько)", "успокойтесь! / оставьте меня!", "Beruhigt euch!",     "Lasst mich in Ruhe!",      "Calm down! / Leave me alone!"],
+          ["Sie (Вы – вежливо)", "успокойтесь! / оставьте меня!",   "Beruhigen Sie sich!", "Lassen Sie mich in Ruhe!", "Calm down! / Leave me alone!"]
+        ]
+      },
+      beispiele: [
+        { de: "Beruhig dich!", en: "Calm down!", ru: "Успокойся!", hinweis: "du beruhigst → beruhig + dich (das Reflexivpronomen)" },
+        { de: "Beruhig dich doch!", en: "Just calm down!", ru: "Да успокойся ты!", hinweis: "doch = эмоция, как русское «ты»" },
+        { de: "Lass mich in Ruhe!", en: "Leave me alone!", ru: "Оставь меня (в покое)!", hinweis: "du lässt → lass (ä → a)" },
+        { de: "Gib mir das Buch!", en: "Give me the book!", ru: "Дай мне книгу!", hinweis: "du gibst → gib (i bleibt)" },
+        { de: "Sei ruhig!", en: "Be quiet!", ru: "Тише! / Успокойся!", hinweis: "sein → sei (Ausnahme)" }
+      ],
+      merke: "Imperativ: das Verb zuerst, du fällt weg: du beruhigst dich → Beruhig dich! · ä → a (lass, fahr), i bleibt (gib, nimm) · sich bleibt: dich / euch / sich. · ¹ der Imperativ = die Befehlsform = imperative mood ≈ der Aufforderungssatz (Satzart) · ² das starke Verb = unregelmäßig = irregular"
     }
   ]
 };
+
