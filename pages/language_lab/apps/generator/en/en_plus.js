@@ -203,7 +203,7 @@
     const box = $("enSubj") && $("enSubj").closest(".sg-box");
     if (box && window.SL_MIKROFON) {
       window.SL_MIC = Object.assign(window.SL_MIKROFON({
-        anker: box,
+        anker: $("slWegWahl") || box,
         sprachen: [
           { code: "ru", name: "Russisch", sr: "ru-RU", hoere: "Слушаю … скажите, например: «я поеду»" },
           { code: "en", name: "English", sr: "en-GB", hoere: "I'm listening … e.g. “I will go”" },

@@ -96,7 +96,11 @@
       .en-kurz { font-size: .95rem; color: #57606a; margin: -4px 0 6px; }
       .ek-gruppe { background: #eaeef2 !important; text-align: center !important; }
     </style>
-  </head>
+    <style>
+    .sl-weg { font-weight: bold; font-size: 1.05rem; margin: 10px 0 4px; color: #0550ae; }
+    .sl-weg small { font-weight: normal; color: #57606a; font-size: .85rem; }
+  </style>
+</head>
   <body>
     <div data-partial="header" data-partial-path="../../../../../core/partials/header.html"></div>
 
@@ -143,6 +147,25 @@
 
             <!-- ============ MODUS 1: Satz bauen ============ -->
             <div id="slModeBauen">
+              <!-- 2026-12-16: einfach – zwei Wege: ① sagen (🎤) oder ② auswählen -->
+              <div class="language-panel__title">Satz bauen <small style="font-weight:normal;color:#57606a">· собрать предложение</small></div>
+              <div class="sl-weg" id="slWegSagen">① Sagen <small>· сказать</small></div>
+              <div class="sl-weg" id="slWegWahl">② oder Wörter wählen <small>· или выбрать слова</small></div>
+              <div class="sg-box" style="--c:#1f6feb">
+                <div class="sg-head"><b>Who?</b> – Subject <small>подлежащее (кто?)</small></div>
+                <select id="enSubj"></select>
+                <div class="sg-zeile" id="enSubjExtra">
+                  <select id="enSubjDet" title="article"></select><select id="enSubjAdj" title="adjective"></select>
+                  <label class="sg-mini"><input type="checkbox" id="enSubjPl" /> plural</label>
+                </div>
+              </div>
+
+              <div class="sg-box" style="--c:#d1242f">
+                <div class="sg-head"><b>What does … do?</b> – Verb <small>глагол (V1 – V2 – V3)</small></div>
+                <select id="enVerb"></select>
+                <div class="sg-info" id="enVerbInfo"></div>
+              </div>
+
               <div class="sg-box sg-grau">
                 <div class="sg-head"><b>Sentence type &amp; tense</b> <small>тип предложения и время</small></div>
                 <div class="form-row">
@@ -182,21 +205,6 @@
                     </optgroup>
                   </select>
                 </div>
-              </div>
-
-              <div class="sg-box" style="--c:#1f6feb">
-                <div class="sg-head"><b>Who?</b> – Subject <small>подлежащее (кто?)</small></div>
-                <select id="enSubj"></select>
-                <div class="sg-zeile" id="enSubjExtra">
-                  <select id="enSubjDet" title="article"></select><select id="enSubjAdj" title="adjective"></select>
-                  <label class="sg-mini"><input type="checkbox" id="enSubjPl" /> plural</label>
-                </div>
-              </div>
-
-              <div class="sg-box" style="--c:#d1242f">
-                <div class="sg-head"><b>What does … do?</b> – Verb <small>глагол (V1 – V2 – V3)</small></div>
-                <select id="enVerb"></select>
-                <div class="sg-info" id="enVerbInfo"></div>
               </div>
 
               <div class="sg-box" id="enIoBox" style="--c:#1a7f37">

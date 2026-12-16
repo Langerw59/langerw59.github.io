@@ -94,7 +94,7 @@
     const subjBox = $("sgSubj") && $("sgSubj").closest(".sg-box");
     if (!subjBox || !window.SL_MIKROFON) return;
     window.SL_MIC = Object.assign(window.SL_MIKROFON({
-      anker: subjBox,
+      anker: $("slWegWahl") || subjBox, // 2026-12-16: zwischen „① Sagen“ und „② oder auswählen“
       sprachen: [
         { code: "ru", name: "Russisch", sr: "ru-RU", hoere: "Слушаю … скажите, например: «я поеду»" },
         { code: "de", name: "Deutsch", sr: "de-DE", hoere: "Ich höre … z. B. „ich werde fahren“" },

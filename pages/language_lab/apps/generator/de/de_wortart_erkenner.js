@@ -144,7 +144,7 @@
       </div>
       <div id="weErg" class="we-klein">Ein deutsches Wort eingeben – das Programm sucht die Wortart im Wörterbuch (Wiktionary) und erklärt sie.
         <a href="${REGEL}" target="quantura_grammatik">📘 die Regel: die Wortarten · das Adjektiv oder das Adverb?</a></div>`;
-    ziel.prepend(box);
+    ziel.appendChild(box); // 2026-12-16: nach unten (unter die Knöpfe) – nicht für jeden nötig
     const inp = $("weInput");
     const erg = $("weErg");
 
