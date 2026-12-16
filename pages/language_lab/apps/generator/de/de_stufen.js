@@ -24,7 +24,9 @@
     { nr: 1, kurz: "das Verb", titel: "Wer? + das Verb – der kleinste Satz",
       ru: "кто? + глагол: 3 времени × вопрос / утверждение / отрицание",
       neu: "1) Wer? wählen (ich, du …) · 2) das Verb wählen · 3) die Satzart und die Zeitform – rechts steht sofort der Satz, по-русски, und warum so. die Konjugation (спряжение) · das Präsens, das Perfekt, das Futur I",
-      bsp: "Ich gehe. · Gehst du? · Ich bin nicht gegangen." },
+      bsp: "Ich gehe. · Gehst du? · Ich bin nicht gegangen.",
+      warum: "Nur 3 Zeitformen: das Präsens (ich fahre), das Perfekt (ich bin gefahren), das Futur I (ich werde fahren) – damit spricht man fast alles im Alltag. Ausnahme ab Stufe 2: sein → ich war (Damals waren wir in Kasachstan). Das Präteritum, das Plusquamperfekt und das Futur II – erst in der Stufe 9.",
+      warum_ru: "Только 3 времени – их хватает почти для всей разговорной речи. О прошлом рассказывают в Perfekt; исключение – sein: «ich war» (со Stufe 2). Книжные и редкие времена – на Stufe 9." },
     { nr: 2, kurz: "sein + wie?", titel: "sein + das Adjektiv · hier / dort",
       ru: "«быть» + какой? (прилагательное без окончания) · где? (наречие места)",
       neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu",
@@ -549,6 +551,7 @@
       `<b>Stufe ${s.nr}: ${esc(s.titel)}</b><div class="st-ru">${esc(s.ru)}</div>` +
       `<div style="margin-top:4px">✨ <b>Neu:</b> ${esc(s.neu)}</div>` +
       `<div>💬 <b>Beispiel:</b> <i>${esc(s.bsp)}</i></div>` +
+      (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
       (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "");
   }
 
@@ -564,7 +567,28 @@
       (LEEREN[k] || []).forEach((id) => { const e = $(id); if (e && e.value !== "") e.value = ""; });
     });
     if (stufe < 3) { const o = $("sgOrt"); if (o && o.value.startsWith("p:")) o.value = ""; }
-    if (stufe < 9) { const z = $("sgZeitform"); if (z && ZEITEN_AB_9.includes(z.value)) z.value = "praesens"; }
+    if (stufe < 9) { const z = $("sgZeitform"); if (z && ZEITEN_AB_9.includes(z.value) && !(z.value === "praeteritum" && praetFrei())) z.value = "praesens"; }
+  }
+
+  // 2026-12-16: das Präteritum von „sein“ (ich war) braucht man im Gespräch – deshalb schon ab Stufe 2
+  const PRAET_FRUEH = ["sein", "haben"];
+  function praetFrei() {
+    if (stufe < 2) return false;
+    const v = $("sgVerb");
+    if (!v || v.value === "") return false;
+    const vb = E.alleVerben()[Number(v.value)];
+    return !!vb && PRAET_FRUEH.includes(E.verbInf(vb));
+  }
+  function zeitformenFreigeben() {
+    const zf = $("sgZeitform");
+    if (!zf) return;
+    [...zf.options].forEach((o) => {
+      if (!o.dataset.lbl) o.dataset.lbl = o.textContent;
+      const frei = stufe >= 9 || !ZEITEN_AB_9.includes(o.value) || (o.value === "praeteritum" && praetFrei());
+      o.hidden = !frei; o.disabled = !frei;
+      o.textContent = o.value === "praeteritum" && stufe < 9 ? "Präteritum – nur sein: ich war" : o.dataset.lbl;
+    });
+    if (zf.selectedOptions[0] && zf.selectedOptions[0].disabled) { zf.value = "praesens"; zf.dispatchEvent(new Event("change")); }
   }
 
   function wendeAn() {
@@ -587,7 +611,7 @@
 
     // Zeitformen: Präteritum, Plusquamperfekt, Futur II erst ab Stufe 9
     const zf = $("sgZeitform");
-    if (zf) [...zf.options].forEach((o) => { const zu = stufe < 9 && ZEITEN_AB_9.includes(o.value); o.hidden = zu; o.disabled = zu; });
+    zeitformenFreigeben();
 
     // Ort: in der Stufe 2 nur hier / dort (Adverbien), ab Stufe 3 auch die Präpositionen
     const ort = $("sgOrt");
@@ -638,6 +662,7 @@
     grid.parentNode.insertBefore(sek, grid.nextSibling);
     initPetrow(sek);
 
+    const sv = $("sgVerb"); if (sv) sv.addEventListener("change", zeitformenFreigeben);
     // vor dem „Satz erzeugen“ die versteckten Felder leeren (damit nichts Verstecktes in den Satz kommt)
     document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#deGenerateBtn")) leereVersteckte(); }, true);
 

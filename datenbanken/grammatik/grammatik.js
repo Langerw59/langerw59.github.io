@@ -2028,6 +2028,42 @@ window.GRAMMATIK = {
         { de: "Wir arbeiten morgen wegen der Kälte nicht im Garten.", en: "Tomorrow we won't work in the garden because of the cold.", ru: "Завтра из-за холода мы не работаем в саду.", hinweis: "Te – Ka – (nicht) – Lo" }
       ],
       merke: "TeKaMoLo: wann – warum – wie – wo. · ¹ Gleichbedeutend: die Angabe ≈ das Adverbial ≈ die adverbiale Bestimmung (обстоятельство); temporal = Zeit-, kausal = Grund-, modal = Art-und-Weise-, lokal = Ortsangabe"
+    },
+    {
+      // 2026-12-16: mit Claude – „Ich war gefahren nach Kasachstan?“ – über die Vergangenheit erzählen (der Lebenslauf)
+      id: "de-vergangenheit-erzaehlen",
+      thema: "verb",
+      sprache: "de",
+      datum: "2026-12-16",
+      titel: "über die Vergangenheit erzählen: das Perfekt, „war“ und „hatte“ – das Plusquamperfekt nur selten",
+      titel_ru: "как рассказывать о прошлом: Perfekt + war/hatte; Plusquamperfekt – редко",
+      formel: "erzählen (im Gespräch, im Lebenslauf mündlich) = das Perfekt (ich bin gefahren, ich habe gearbeitet) + bei sein / haben / Modalverben das Präteritum (ich war, ich hatte, ich konnte)",
+      erklaerung: [
+        "ГЛАВНОЕ ПРАВИЛО. Рассказ о прошлом в разговоре (и устный рассказ о себе – der Lebenslauf, die Tätigkeit) строится на das Perfekt (прошедшее разговорное): Wir sind nach Kasachstan gefahren. Ich habe dort als Lehrer gearbeitet. Ich bin 30 Jahre in Deutschland gewesen – так тоже можно, но короче и естественнее: Ich war …",
+        "ИСКЛЮЧЕНИЕ – sein, haben и модальные глаголы. У них в разговоре берут das Präteritum (простое прошедшее), потому что Perfekt звучит длинно: ich war (я был), ich hatte (у меня был), ich konnte (я мог), ich musste (я должен был), ich wollte (я хотел). Damals waren wir in Kasachstan. Ich hatte viel Arbeit. Ich musste früh aufstehen.",
+        "ПОЭТОМУ ТРЁХ ВРЕМЁН ХВАТАЕТ: das Präsens + das Perfekt + das Futur I, и к ним маленькое добавление – war / hatte (+ модальные). В Satzlabor «ich war» открыт уже со Stufe 2 (вместе с sein + прилагательное: Ich war müde.).",
+        "DAS PLUSQUAMPERFEKT (давнопрошедшее): war / hatte + das Partizip II – «ещё раньше другого прошлого события». Нужен только когда в рассказе два прошлых момента и один был раньше: Als wir nach Deutschland kamen, waren meine Eltern schon gefahren (когда мы приехали, родители уже уехали). В простом рассказе «Ich war nach Kasachstan gefahren» – ошибка по смыслу: нет второго, более позднего события. Правильно: Wir sind nach Kasachstan gefahren.",
+        "ПОРЯДОК СЛОВ (die Satzklammer – рамка). das Partizip II стоит всегда в самом конце: Wir sind 1985 nach Kasachstan gefahren. Неправильно: «Wir sind gefahren nach Kasachstan».",
+        "«WIR WAREN IN KASACHSTAN» и «WIR SIND NACH KASACHSTAN GEFAHREN» – разный смысл. waren in … = мы были (находились) там – Wo? (где?). sind nach … gefahren = мы поехали туда – Wohin? (куда?)."
+      ],
+      tabelle: {
+        kopf: ["was will ich sagen? · что хочу сказать", "richtig · правильно", "die Zeitform"],
+        sprechen: [1],
+        zeilen: [
+          ["мы (тогда) поехали в Казахстан", "Wir sind nach Kasachstan gefahren.", "das Perfekt (sein + gefahren)"],
+          ["тогда мы были в Казахстане", "Damals waren wir in Kasachstan.", "das Präteritum von sein"],
+          ["я работал учителем", "Ich habe als Lehrer gearbeitet.", "das Perfekt (haben + gearbeitet)"],
+          ["у меня было много работы", "Ich hatte viel Arbeit.", "das Präteritum von haben"],
+          ["я должен был рано вставать", "Ich musste früh aufstehen.", "das Präteritum – das Modalverb"],
+          ["когда мы приехали, родители уже уехали", "Als wir kamen, waren die Eltern schon gefahren.", "das Plusquamperfekt – selten"]
+        ]
+      },
+      beispiele: [
+        { de: "Wir sind nach Kasachstan gefahren.", en: "We went to Kazakhstan.", ru: "Мы поехали в Казахстан.", hinweis: "das Perfekt – Wohin? → nach" },
+        { de: "Damals waren wir in Kasachstan.", en: "At that time we were in Kazakhstan.", ru: "Тогда мы были в Казахстане.", hinweis: "das Präteritum von sein – Wo? → in" },
+        { de: "Ich habe dort als Lehrer gearbeitet.", en: "I worked there as a teacher.", ru: "Я работал там учителем.", hinweis: "das Perfekt" }
+      ],
+      merke: "Erzählen = das Perfekt + war / hatte (+ konnte, musste, wollte). Das Plusquamperfekt (war gefahren) nur für „noch früher als ein anderes Ereignis“. · ¹ Gleichbedeutend: das Perfekt ≈ die vollendete Gegenwart · das Präteritum = das Imperfekt (alter Name) ≈ die einfache Vergangenheit · das Plusquamperfekt = die Vorvergangenheit"
     }
   ]
 };
