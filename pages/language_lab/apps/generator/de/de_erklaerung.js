@@ -138,7 +138,7 @@
       return `<tr class="${aktiv ? "ek-aktiv" : ""}"><td><b>${n}</b><br><small>${ru}</small></td><td>${zelle(x)}</td></tr>`;
     });
 
-    return `<p>Твоё предложение <b>в таблице Петрова</b>: по строкам — все Zeitformen, по столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное:</p>
+    return `<p>По столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное:</p>
       <div style="overflow-x:auto"><table class="ek-tab"><thead>${kopfP}</thead><tbody>${zf.join("")}</tbody></table></div>
       <p class="ek-klein">die Satzart (Aussage / Frage) и die Verneinung (bejaht / verneint) — два разных переключателя. Подробно: <a href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="_blank" rel="noopener">die Grammatik → die Satzart und die Verneinung</a></p>
       <p>И <b>во всех типах предложения</b> (Satzarten, вместе с W-Frage) — в выбранном времени «${esc(r.zeitform)}»:</p>

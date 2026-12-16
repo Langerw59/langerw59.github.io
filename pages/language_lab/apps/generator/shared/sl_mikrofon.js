@@ -29,6 +29,8 @@
   .mic-satz { font-size: 1.35rem; font-weight: bold; color: #1a7f37; margin-top: 4px; }
   .mic-warn { margin-top: 6px; padding: 6px 10px; border-left: 4px solid #d4a72c; border-radius: 6px; background: color-mix(in srgb, #d4a72c 10%, transparent); color: inherit; }
   .mic-hilfe { flex-basis: 100%; font-size: .82rem; color: #57606a; }
+  .mic-hilfe summary { cursor: pointer; display: inline-block; }
+  .mic-hilfe[open] summary { margin-bottom: 3px; }
   `;
 
   window.SL_MIKROFON = function (C) {
@@ -46,8 +48,7 @@
     d.className = "mic-zeile";
     d.innerHTML = `<button type="button" class="mic-btn">🎤 ${esc(kn())}</button>
       <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
-      <span class="mic-tipp">${esc(C.tipp || "")}</span>
-      <div class="mic-hilfe">${C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа"}</div>
+      <details class="mic-hilfe"><summary>ⓘ wie? · как?</summary>${C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа"}${C.tipp ? `<div class="mic-tipp">${esc(C.tipp)}</div>` : ""}</details>
       <div class="mic-status"></div>`;
     C.anker.parentNode.insertBefore(d, C.anker);
     const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
