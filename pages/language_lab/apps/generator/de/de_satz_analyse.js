@@ -153,6 +153,14 @@
       if (!infinitiv.has(inf)) infinitiv.set(inf, { verb: vObj, inf, art: "aux" });
       ["praesens", "praeteritum"].forEach((tp) => Object.entries(t[tp]).forEach(([k, f]) => add(f, { verb: vObj, inf, keys: [k], tempus: tp, art: "aux" })));
     });
+    // 2026-12-16: der Imperativ (du-Form): gib → geben, lass → lassen, nimm → nehmen
+    const imperativ = new Map();
+    const E = g("DE_SATZ_ENGINE");
+    if (E && E.imperativForm) arr(g("DE_VERBS_MAIN")).forEach((v) => {
+      const f = low(E.imperativForm(v, "du"));
+      if (f && !imperativ.has(f)) imperativ.set(f, { verb: v, inf: v.inf || v.infinitiv, art: "voll" });
+    });
+    imperativ.set("sei", { verb: (infinitiv.get("sein") || {}).verb, inf: "sein", art: "aux" });
     // Duplikate in keys entfernen
     finit.forEach((liste) => liste.forEach((e) => (e.keys = [...new Set(e.keys)])));
 
@@ -166,7 +174,7 @@
     arr(g("DE_ADVERBS")).forEach((a) => adverb.set(low(a.base), a.group));
     const adjektiv = new Set(arr(g("DE_ADJECTIVES")).map((a) => low(a.base)));
     const personLemmas = new Set(arr(g("DE_PERSONEN_LEMMAS")).concat(arr(g("DE_PERSONEN")).map((p) => p.lemma)));
-    LEX = { finit, partizip, infinitiv, nomen, adverb, adjektiv, personLemmas };
+    LEX = { finit, partizip, infinitiv, imperativ, nomen, adverb, adjektiv, personLemmas };
     return LEX;
   }
 
@@ -486,7 +494,7 @@
     let geraten = false;
     if ((!fin || fin.index > 0) && endZeichen === "!" && !PRON[low(ts[0])]) {
       const l0 = low(ts[0]);
-      const ein = L.infinitiv.get(l0 + "en") || L.infinitiv.get(l0 + "n") || L.infinitiv.get(l0.replace(/e$/, "") + "en");
+      const ein = L.imperativ.get(l0) || L.infinitiv.get(l0 + "en") || L.infinitiv.get(l0 + "n") || L.infinitiv.get(l0.replace(/e$/, "") + "en");
       if (ein) fin = { index: 0, token: ts[0], hits: [{ verb: ein.verb, inf: ein.inf, keys: ["du"], tempus: "praesens", art: ein.art }], imperativ: true };
     }
     if (!fin) {
@@ -687,11 +695,20 @@
     const nomenVon = (s) => (s && s.nomen && !s.pron ? { lemma: s.nomen.lemma, gender: s.gender || s.nomen.gender, weak: s.nomen.weak } : null);
     const datS = nps.find((s) => s.rolle === "dat");
     const akkS = nps.find((s) => s.rolle === "akk");
+    // 2026-12-16: beim Imperativ ist das (fehlende) Subjekt du / ihr, sichtbar nur „Sie“
+    let subjCfg = subj && subj.typ !== "w" ? (subj.pron ? { pronomen: { id: low(subj.text), form: subj.text } } : { nomen: nomenVon(subj) }) : null;
+    if (satzart === "imperativ") {
+      if (subj && subj.pron && subj.text === "Sie") subjCfg = { pronomen: { id: "Sie_formal", form: "Sie" } };
+      else if (!subj) {
+        const ihr = !fin.imperativ && bevorzugt && bevorzugt.keys && bevorzugt.keys.includes("ihr") && !bevorzugt.keys.includes("du");
+        subjCfg = { pronomen: ihr ? { id: "ihr", form: "ihr" } : { id: "du", form: "du" } };
+      }
+    }
     const cfg = {
       satzart: satzart === "imperativ" ? "imperativ" : satzart,
       verneinung,
       tense: passiv ? "praesens" : tense,
-      subj: subj && subj.typ !== "w" ? (subj.pron ? { pronomen: { id: low(subj.text), form: subj.text } } : { nomen: nomenVon(subj) }) : null,
+      subj: subjCfg,
       verb: cfgVerb,
       verbUnbekannt,
       auxOverride: "",

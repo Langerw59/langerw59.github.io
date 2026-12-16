@@ -62,19 +62,19 @@
     <script src="de_begriffe_ru.js" defer></script>
     <!-- Eigene Nomen + Artikel-Finder (Wiktionary, Grundwort, Regeln) -->
     <script src="de_eigene_nomen.js" defer></script>
-    <script src="de_script.js?v=20261216c" defer></script>
+    <script src="de_script.js?v=20261216i" defer></script>
     <!-- 2026-11-18: eigene Wörter für Verb, Adjektiv, Wann?, Wie?, Ort -->
     <script src="../shared/eigene_woerter.js" defer></script>
     <script src="de_eigene_woerter.js" defer></script>
     <!-- 2026-11-18: der Wortart-Erkenner -->
     <script src="de_wortart_erkenner.js" defer></script>
     <!-- DE: Grammatik-Erklärungen / RU: грамматические объяснения на русском -->
-    <script src="de_erklaerung.js?v=20261216c" defer></script>
+    <script src="de_erklaerung.js?v=20261216i" defer></script>
     <script src="de_verb_test.js" defer></script>
     <!-- DE: Analyse eingegebener Sätze / RU: разбор введённого предложения -->
-    <script src="de_satz_analyse.js" defer></script>
+    <script src="de_satz_analyse.js?v=20261216i" defer></script>
     <!-- 2026-12-16: die Stufen (1–9) + die Tabelle nach Petrow / уровни и таблица Петрова -->
-    <script src="de_stufen.js" defer></script>
+    <script src="de_stufen.js?v=20261216i" defer></script>
     <!-- 2026-12-16: Suchfeld mit Vorschlägen über den langen Listen (Wer?, Wen?, Ort …) / поиск с подсказками -->
     <script src="../shared/sl_suche.js" defer></script>
     <!-- 2026-12-16: по-русски + так нельзя (typische Fehler) unter dem Satz -->
@@ -158,6 +158,7 @@
       .sl-beispiele button { font-size: .82rem; padding: 3px 8px; border-radius: 12px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; }
       .sl-beispiele button:hover { background: #ddf4ff; }
       .sl-hinweis { font-size: .82rem; color: #57606a; background: #f6f8fa; border-radius: 6px; padding: 6px 8px; margin-top: 8px; }
+      .sl-stufe-hinweis { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 8px; padding: 6px 10px; margin: 6px 0; line-height: 1.45; color: #3b2300; }
       .sl-alarm { background: #ffebe9; border: 2px solid #d1242f; color: #82071e; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-weight: bold; line-height: 1.45; }
       #de_generator_message:not(:empty) { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px; padding: 6px 8px; margin-top: 8px; }
       /* RU: блок объяснений (de_erklaerung.js) */
@@ -341,6 +342,8 @@
                   <option value="aussage" selected>die Behauptung (Ich gehe …)</option>
                   <option value="verneinung">die Verneinung (Ich gehe nicht …)</option>
                   <option value="wfrage">die W-Frage (Wohin gehst du?)</option>
+                  <option value="imperativ">der Imperativ – повелительное (Geh! · Beruhig dich!)</option>
+                  <option value="imperativ-nicht">der Imperativ verneint (Geh nicht!)</option>
                 </select>
               </div>
               <div class="form-row" id="sgFragNachRow" style="display:none">

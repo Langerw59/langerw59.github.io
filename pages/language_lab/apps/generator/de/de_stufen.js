@@ -29,8 +29,8 @@
       warum_ru: "Только 3 времени – их хватает почти для всей разговорной речи. О прошлом рассказывают в Perfekt; исключение – sein: «ich war» (со Stufe 2). Книжные и редкие времена – на Stufe 9." },
     { nr: 2, kurz: "sein + wie?", titel: "sein + das Adjektiv · hier / dort",
       ru: "«быть» + какой? (прилагательное без окончания) · где? (наречие места)",
-      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu",
-      bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner." },
+      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu · der Imperativ (повелительное наклонение: Komm! Sei ruhig!)",
+      bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner. · Sei ruhig! · Beruhig dich!" },
     { nr: 3, kurz: "Wohin? Wo?", titel: "Wohin? / Wo? – die Präposition des Ortes",
       ru: "куда? / где? – предлоги места",
       neu: "die Präposition (предлог): nach, zu, in, auf, bei · die Ortsangabe (обстоятельство места)",
@@ -607,6 +607,9 @@
     if (saW) {
       const w = saW.querySelector('option[value="wfrage"]');
       if (w) { w.hidden = stufe < 2; w.disabled = stufe < 2; if (stufe < 2 && saW.value === "wfrage") saW.value = "aussage"; }
+      // 2026-12-16: der Imperativ ebenfalls ab Stufe 2
+      saW.querySelectorAll('option[value^="imperativ"]').forEach((o) => { o.hidden = stufe < 2; o.disabled = stufe < 2; });
+      if (stufe < 2 && saW.value.startsWith("imperativ")) saW.value = "aussage";
     }
     const aux = $("sgAux");
     if (aux && aux.parentElement) { aux.parentElement.classList.toggle("stufe-zu", stufe < 9); if (stufe < 9) aux.value = ""; }

@@ -91,6 +91,63 @@
   }
 
   // ------------------------------------------------------------
+  // 2026-12-16: der Imperativ (повелительное наклонение)
+  //   du:  Form von „er“ ohne -t (er geht → geh, er gibt → gib, er arbeitet → arbeite)
+  //        aber a → ä fällt weg (er fährt → fahr, er lässt → lass)
+  //   ihr: wie Präsens (geht!) · Sie: Infinitiv-Form (gehen Sie!)
+  // ------------------------------------------------------------
+  const IMP_FEST = {
+    sein: { du: "sei", ihr: "seid", sie: "seien" },
+    haben: { du: "hab", ihr: "habt", sie: "haben" },
+    werden: { du: "werde", ihr: "werdet", sie: "werden" },
+    wissen: { du: "wisse", ihr: "wisst", sie: "wissen" },
+  };
+  function imperativForm(verb, key) {
+    const inf = verbInf(verb);
+    if (IMP_FEST[inf]) return IMP_FEST[inf][key] || "";
+    const pres = verb.praesens || verb.presens;
+    if (key === "ihr") return formen(pres, "ihr");
+    if (key === "sie") return formen(pres, "sie");
+    if (key !== "du") return "";
+    const er = formen(pres, "er");
+    const stamm = inf.slice(verb.trennbar && verb.prefix ? verb.prefix.length : 0).replace(/e?n$/, "");
+    if (/ä|äu/.test(er) && !/ä/.test(stamm)) return stamm; // fahr, lass, lauf, fang
+    return er.replace(/t$/, ""); // geh, gib, nimm, sieh, lies, iss, arbeite, warte
+  }
+
+  // 2026-12-16: ab welcher Stufe gibt es diesen Satz? (für den Hinweis „ab Stufe …“)
+  function stufeVon(cfg, r) {
+    const g2 = [];
+    const nimm = (n, grund) => g2.push([n, grund]);
+    nimm(1, "Wer? + das Verb");
+    if (cfg.satzart === "imperativ") nimm(2, "der Imperativ (повелительное)");
+    if (cfg.satzart === "wfrage") nimm(2, "die W-Frage");
+    // die Satzglieder aus dem fertigen Satz (gilt auch für eingegebene Sätze)
+    const seg = (r && r.segmente) || [];
+    const hat = (rolle) => seg.some((x) => x.rolle === rolle) || (r && r.felder && r.felder.vorfeld.some((x) => x.rolle === rolle));
+    const ortSeg = seg.find((x) => x.rolle === "ort");
+    if (cfg.pkv || hat("pkv")) nimm(2, "sein + Adjektiv / das Prädikativ");
+    if (cfg.ort || ortSeg) {
+      const t = (cfg.ort && cfg.ort.text) || (ortSeg && ortSeg.text) || "";
+      nimm(/\s/.test(t) ? 3 : 2, /\s/.test(t) ? "Wohin? / Wo? mit Präposition" : "Wo? – hier / dort");
+    }
+    // das Reflexivpronomen (dich, euch, sich) ist kein eigenes Akkusativobjekt
+    const reflAkk = cfg.akk && !cfg.akk.nomen && cfg.verb && cfg.verb.reflexiv;
+    if ((cfg.akk && !reflAkk) || (!cfg.akk && hat("akk"))) nimm(4, "Wen? Was? – der Akkusativ");
+    if (r && r.kein) nimm(4, "kein");
+    if (cfg.dat || hat("dat")) nimm(5, "Wem? – der Dativ");
+    if ([cfg.subj, cfg.akk, cfg.dat].some((x) => x && x.adj)) nimm(6, "das Adjektiv vor dem Nomen");
+    if (cfg.zeit || cfg.art || hat("zeit") || hat("art")) nimm(7, "Wann? / Wie?");
+    if (cfg.pobj || hat("pobj")) nimm(8, "das Verb mit fester Präposition");
+    if (cfg.gen || seg.some((x) => /Genitiv/.test(x.info || ""))) nimm(9, "der Genitiv");
+    const inf = verbInf(cfg.verb);
+    if (cfg.tense === "praeteritum") nimm(["sein", "haben"].includes(inf) ? 2 : 9, "das Präteritum");
+    if (cfg.tense === "plusquamperfekt" || cfg.tense === "futur2") nimm(9, ZEITFORMEN[cfg.tense]);
+    const max = Math.max(...g2.map((x) => x[0]));
+    return { stufe: max, gruende: g2.filter((x) => x[0] === max && max > 1).map((x) => x[1]) };
+  }
+
+  // ------------------------------------------------------------
   // Prädikat bilden: finites Verb + Teile am Satzende
   // ------------------------------------------------------------
   function praedikat(verb, tense, key, auxWahl) {
@@ -156,6 +213,17 @@
     if (!verb) return { fehler: "Bitte ein Verb wählen (Was tut …?)." };
     if (!cfg.subj) return { fehler: "Bitte ein Subjekt wählen (Wer?)." };
 
+    // 2026-12-16: der Imperativ – nur du / ihr / Sie, immer „jetzt“ (keine Zeitform)
+    const imp = cfg.satzart === "imperativ";
+    if (imp) {
+      const pid = cfg.subj.pronomen && cfg.subj.pronomen.id;
+      if (!["du", "ihr", "Sie_formal"].includes(pid))
+        return { fehler: "Der Imperativ geht nur mit du, ihr oder Sie – bitte bei „Wer?“ wählen. / Повелительное наклонение — только для du, ihr или Sie." };
+      if (verb.modal) return { fehler: "Modalverben (können, müssen …) haben keinen Imperativ. / У модальных глаголов нет повелительной формы." };
+      if (cfg.tense !== "praesens") hinweise.push("Der Imperativ hat keine Zeitform – er gilt immer „jetzt“. / У повелительного наклонения нет времён.");
+      cfg = Object.assign({}, cfg, { tense: "praesens" });
+    }
+
     const wfrage = cfg.satzart === "wfrage";
     const fragNach = wfrage ? cfg.fragNach : null;
     if (wfrage && !fragNach) return { fehler: "Bitte wählen: Wonach wird gefragt?" };
@@ -198,6 +266,7 @@
         : `⚠ Achtung: „${inf0}“ bildet das Perfekt mit „haben“: „ich habe ${p2}“, nicht „ich bin ${p2}“. / Внимание: «${inf0}» — не глагол движения (или есть Akkusativobjekt), поэтому «haben»: «ich habe ${p2}».`);
     }
     const pr = praedikat(verb, cfg.tense, key, hv.aux);
+    if (imp) pr.finit = imperativForm(verb, key);
     if (!pr.finit) return { fehler: "Für dieses Verb fehlt die Form in der Datenbank." };
 
     // ---- Satzglieder als Segmente ----
@@ -322,7 +391,12 @@
 
     // ---- Felder: Vorfeld | linke Klammer | Mittelfeld | rechte Klammer ----
     let vorfeld = [], mf = [];
-    if (cfg.satzart === "frage") {
+    if (imp) {
+      // 2026-12-16: Beruhig dich! · Beruhigt euch! · Beruhigen Sie sich! – du / ihr fallen weg
+      vorfeld = [];
+      mf = key === "sie" ? [S.subj, ...mittel] : mittel;
+      finit.info = "finites Verb (1. Stelle – der Imperativ, повелительное наклонение" + (key === "sie" ? ")" : "; das Subjekt " + key + " fällt weg)");
+    } else if (cfg.satzart === "frage") {
       vorfeld = [];
       mf = [S.subj, ...mittel];
       finit.info = "finites Verb (1. Stelle – Ja/Nein-Frage)";
@@ -335,7 +409,7 @@
     }
     const alle = [...vorfeld, finit, ...mf, ...rechts];
     let text = alle.map((s) => s.text).join(" ");
-    text = capFirst(text) + (cfg.satzart === "aussage" ? "." : "?");
+    text = capFirst(text) + (imp ? "!" : cfg.satzart === "aussage" ? "." : "?");
 
     // ---- Hinweise ----
     const inf = verbInf(verb);
@@ -359,12 +433,13 @@
       key,          // Person (ich, du, er, wir, ihr, sie) – für Erklärungen
       hv,           // Hilfsverb-Wahl (immer), für Erklärungen
       kein: kein || pkvKein, // Verneinung mit „kein“?
+      imperativ: imp,
     };
   }
 
   // Für Tests / spätere Satzanalyse verfügbar machen
-  if (typeof window !== "undefined") window.DE_SATZ_ENGINE = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, alleVerben, istKopula };
-  if (typeof module !== "undefined") module.exports = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf };
+  if (typeof window !== "undefined") window.DE_SATZ_ENGINE = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, alleVerben, istKopula, imperativForm, stufeVon };
+  if (typeof module !== "undefined") module.exports = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, imperativForm, stufeVon };
   if (typeof document === "undefined") return;
 
   // =============================================================
@@ -641,8 +716,8 @@
     }
 
     return {
-      satzart: $("sgSatzart").value === "verneinung" ? "aussage" : $("sgSatzart").value,
-      verneinung: $("sgSatzart").value === "verneinung" || $("sgNeg").checked,
+      satzart: $("sgSatzart").value === "verneinung" ? "aussage" : $("sgSatzart").value.startsWith("imperativ") ? "imperativ" : $("sgSatzart").value,
+      verneinung: $("sgSatzart").value === "verneinung" || $("sgSatzart").value === "imperativ-nicht" || $("sgNeg").checked,
       tense: $("sgZeitform").value,
       subj,
       verb: $("sgVerb").value === "" ? null : verbs[Number($("sgVerb").value)] || null,
@@ -694,6 +769,11 @@
     // 0) Alarm (falsches Hilfsverb usw.) – gut sichtbar ganz oben
     const alarme = (r.hinweise || []).filter((h) => h.startsWith("⚠"));
     let html = alarme.map((a) => `<div class="sl-alarm">${esc(a)}</div>`).join("");
+    // 2026-12-16: welche Satzart / ab welcher Stufe (auch für eingegebene Sätze)
+    try {
+      const st = stufeVon(cfg || {}, r);
+      html += `<div class="sl-stufe-hinweis">${r.imperativ || (cfg && cfg.satzart === "imperativ") ? "❗ <b>der Imperativ</b> (повелительное наклонение – просьба, приказ) · " : ""}🪜 ab <b>Stufe ${st.stufe}</b>${st.gruende.length ? ` <small>(${esc(st.gruende.join(", "))})</small>` : ""}</div>`;
+    } catch (e) { /* egal */ }
     // 1) farbiger Satz
     html += `<div class="sg-farbsatz">${r.segmente.map((s, i) => chip(s, i === 0)).join(" ")}<span class="sg-punkt">${r.text.slice(-1)}</span></div>`;
 
@@ -789,9 +869,9 @@
   function initEingabe() {
     if (!$("slEingabe")) return;
     document.querySelectorAll(".sl-tab").forEach((b) => b.addEventListener("click", () => setzeModus(b.dataset.mode)));
-    $("slAnalyseBtn").addEventListener("click", () => analysieren(false));
+    $("slAnalyseBtn").addEventListener("click", () => analysieren(true)); // 2026-12-16: auch vorlesen
     $("slEingabeLeeren").addEventListener("click", () => { $("slEingabe").value = ""; $("slEingabe").focus(); });
-    $("slEingabe").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); analysieren(false); } });
+    $("slEingabe").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); analysieren(true); } });
     const bx = $("slBeispiele");
     BEISPIELE.forEach((b) => {
       const k = document.createElement("button");

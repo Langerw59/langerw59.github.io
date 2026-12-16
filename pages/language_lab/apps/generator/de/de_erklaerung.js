@@ -131,6 +131,7 @@
       ["die Verneinung", "отрицание (verneinter Aussagesatz)", { satzart: "aussage", verneinung: true }],
       ["die Frage (Ja/Nein)", "вопрос «да/нет» (die Entscheidungsfrage)", { satzart: "frage", verneinung: false }],
       ["die W-Frage", "вопрос с вопросительным словом на W- (die Ergänzungsfrage)", { satzart: "wfrage", verneinung: false, fragNach: fn }],
+      ["der Imperativ", "повелительное (просьба, приказ) – только du / ihr / Sie", { satzart: "imperativ", verneinung: false }],
     ].map(([n, ru, aend]) => {
       const x = bau(aend);
       const aktiv = aend.satzart === cfg.satzart && aend.verneinung === !!cfg.verneinung;
@@ -316,8 +317,10 @@
       }
     } else if (cfg.satzart === "imperativ") {
       h += `<div class="ek-merke"><b>Imperativ</b> (повелительное предложение — просьба, приказ): глагол ${de(finit)} стоит 
-        <u>на 1-м месте</u>, подлежащего (du) нет. Форма для «du» = основа без окончания: kommen → ${de("Komm!")}, gehen → ${de("Geh!")}. 
-        Для «ihr»: ${de("Kommt!")}, вежливо: ${de("Kommen Sie!")}</div>`;
+        <u>на 1-м месте</u>, подлежащего (du, ihr) нет; только вежливое ${de("Sie")} остаётся после глагола. Времён нет — всегда «сейчас».<br>
+        Форма для «du»: kommen → ${de("Komm!")}, gehen → ${de("Geh!")}; a → ä пропадает: du fährst → ${de("Fahr!")}, du lässt → ${de("Lass!")}; e → i остаётся: du gibst → ${de("Gib!")}; sein → ${de("Sei!")}<br>
+        Для «ihr»: ${de("Kommt!")}, вежливо: ${de("Kommen Sie!")} · возвратный глагол: ${de("Beruhig dich!")} · ${de("Beruhigt euch!")} · ${de("Beruhigen Sie sich!")}<br>
+        <a href="/pages/language_lab/grammatik/index.html#de-imperativ" target="quantura_regel">📐 die Regel: der Imperativ ↗</a></div>`;
     } else if (cfg.satzart === "frage") {
       h += `<div class="ek-merke"><b>Ja/Nein-Frage</b> (вопрос без вопросительного слова, ответ «да / нет»):
         глагол ${de(finit)} ставится <u>на 1-е место</u>, подлежащее — сразу за ним.
