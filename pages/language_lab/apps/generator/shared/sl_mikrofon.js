@@ -10,6 +10,9 @@
        tipp: "z. B. …", speicher: "satzlabor_mic_lang",
        knopf: "Sagen", stopp: "Stopp"   // Beschriftung in der Lernsprache (EN: "Say", "Stop")
      })
+   2026-12-16: der Knopf spricht die Sprache, die im Mikrofon gewählt ist
+     (Russisch → «Сказать / Стоп», Deutsch → „Sagen / Stopp“, English → "Say / Stop").
+     Eigene Beschriftung je Sprache: { code, …, knopf: "…", stopp: "…" }.
    Eine neue Sprache = ein neuer Eintrag in sprachen + parse.
    ===================================================================== */
 (function () {
@@ -30,13 +33,17 @@
   window.SL_MIKROFON = function (C) {
     if (!C || !C.anker) return;
     const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    let rec = null, hoert = false;
     const K = C.speicher || "satzlabor_mic_lang";
     let lang = C.sprachen[0].code;
     try { const g = localStorage.getItem(K); if (C.sprachen.some((s) => s.code === g)) lang = g; } catch (_) { /* egal */ }
-    const KN = C.knopf || "Sagen", ST = C.stopp || "Stopp";
+    // die Beschriftung des Knopfes je nach gewählter Sprache
+    const STD = { ru: ["Сказать", "Стоп"], de: ["Sagen", "Stopp"], en: ["Say", "Stop"] };
+    const kn = () => { const s = C.sprachen.find((x) => x.code === lang) || {}; return s.knopf || (STD[lang] || [])[0] || C.knopf || "Sagen"; };
+    const stoppText = () => { const s = C.sprachen.find((x) => x.code === lang) || {}; return s.stopp || (STD[lang] || [])[1] || C.stopp || "Stopp"; };
     const d = document.createElement("div");
     d.className = "mic-zeile";
-    d.innerHTML = `<button type="button" class="mic-btn">🎤 ${esc(KN)}</button>
+    d.innerHTML = `<button type="button" class="mic-btn">🎤 ${esc(kn())}</button>
       <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
       <span class="mic-tipp">${esc(C.tipp || "")}</span>
       <div class="mic-hilfe">${C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа"}</div>
@@ -44,7 +51,11 @@
     C.anker.parentNode.insertBefore(d, C.anker);
     const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
     sel.value = lang;
-    sel.addEventListener("change", () => { lang = sel.value; try { localStorage.setItem(K, lang); } catch (_) { /* egal */ } });
+    sel.addEventListener("change", () => {
+      lang = sel.value;
+      try { localStorage.setItem(K, lang); } catch (_) { /* egal */ }
+      if (!hoert) btn.textContent = "🎤 " + kn();
+    });
 
     function verarbeite(alternativen, code) {
       let letzter = null;
@@ -69,7 +80,6 @@
       status.textContent = "Das Mikrofon geht nur in Chrome, Edge oder Safari. / Микрофон работает только в Chrome, Edge или Safari.";
       return api;
     }
-    let rec = null, hoert = false;
     btn.addEventListener("click", () => {
       if (hoert && rec) { rec.stop(); return; }
       const sp = C.sprachen.find((s) => s.code === lang);
@@ -87,11 +97,11 @@
           ? "Das Mikrofon ist nicht erlaubt – bitte im Browser erlauben. / Разрешите микрофон в браузере."
           : ev.error === "no-speech" ? "Nichts gehört – noch einmal. / Ничего не слышно – ещё раз." : "Fehler: " + ev.error;
       };
-      rec.onend = () => { hoert = false; btn.classList.remove("an"); btn.textContent = "🎤 " + KN; };
+      rec.onend = () => { hoert = false; btn.classList.remove("an"); btn.textContent = "🎤 " + kn(); };
       rec.start();
       hoert = true;
       btn.classList.add("an");
-      btn.textContent = "⏹ " + ST;
+      btn.textContent = "⏹ " + stoppText();
       status.textContent = sp.hoere || "Ich höre …";
     });
     return api;
