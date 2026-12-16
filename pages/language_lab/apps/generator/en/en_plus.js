@@ -205,13 +205,15 @@
       window.SL_MIC = Object.assign(window.SL_MIKROFON({
         anker: $("slWegWahl") || box,
         sprachen: [
-          { code: "ru", name: "Russisch", sr: "ru-RU", hoere: "Слушаю … скажите, например: «я поеду»" },
+          { code: "ru", name: "Russian · русский", sr: "ru-RU", hoere: "Слушаю … скажите, например: «я поеду»" },
           { code: "en", name: "English", sr: "en-GB", hoere: "I'm listening … e.g. “I will go”" },
         ],
         parse: { ru: parseRu, en: parseEn },
         setze, beschreibe,
-        tipp: "z. B. „я поеду“, „он не работал“ · „she goes“, „did you go“",
+        tipp: "e.g. „я поеду“, „он не работал“ · „she goes“, „did you go“",
         speicher: "satzlabor_en_mic_lang",
+        knopf: "Say", stopp: "Stop",
+        hilfe: "① choose the language you speak · выберите язык, на котором говорите ② press 🎤, speak short and clearly · нажмите и скажите коротко ③ the sentence appears here and on the right · результат – здесь и справа",
         ergebnis: () => ($("enSentenceOutput") ? $("enSentenceOutput").textContent : ""),
       }) || {}, { parseRu, parseEn });
     }

@@ -7,7 +7,8 @@
        parse: { ru: (text) => e | {fehler}, de: … },
        setze: (e) => true/false,          // Felder einstellen
        beschreibe: (e) => "ich · fahren …",
-       tipp: "z. B. …", speicher: "satzlabor_mic_lang"
+       tipp: "z. B. …", speicher: "satzlabor_mic_lang",
+       knopf: "Sagen", stopp: "Stopp"   // Beschriftung in der Lernsprache (EN: "Say", "Stop")
      })
    Eine neue Sprache = ein neuer Eintrag in sprachen + parse.
    ===================================================================== */
@@ -32,12 +33,13 @@
     const K = C.speicher || "satzlabor_mic_lang";
     let lang = C.sprachen[0].code;
     try { const g = localStorage.getItem(K); if (C.sprachen.some((s) => s.code === g)) lang = g; } catch (_) { /* egal */ }
+    const KN = C.knopf || "Sagen", ST = C.stopp || "Stopp";
     const d = document.createElement("div");
     d.className = "mic-zeile";
-    d.innerHTML = `<button type="button" class="mic-btn">🎤 Sagen</button>
+    d.innerHTML = `<button type="button" class="mic-btn">🎤 ${esc(KN)}</button>
       <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
       <span class="mic-tipp">${esc(C.tipp || "")}</span>
-      <div class="mic-hilfe">① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа</div>
+      <div class="mic-hilfe">${C.hilfe || "① Sprache wählen, in der Sie sprechen · выберите язык, на котором говорите ② 🎤 drücken, kurz und deutlich sprechen · нажмите и скажите коротко ③ der Satz erscheint hier und rechts · результат – здесь и справа"}</div>
       <div class="mic-status"></div>`;
     C.anker.parentNode.insertBefore(d, C.anker);
     const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
@@ -85,11 +87,11 @@
           ? "Das Mikrofon ist nicht erlaubt – bitte im Browser erlauben. / Разрешите микрофон в браузере."
           : ev.error === "no-speech" ? "Nichts gehört – noch einmal. / Ничего не слышно – ещё раз." : "Fehler: " + ev.error;
       };
-      rec.onend = () => { hoert = false; btn.classList.remove("an"); btn.textContent = "🎤 Sagen"; };
+      rec.onend = () => { hoert = false; btn.classList.remove("an"); btn.textContent = "🎤 " + KN; };
       rec.start();
       hoert = true;
       btn.classList.add("an");
-      btn.textContent = "⏹ Stopp";
+      btn.textContent = "⏹ " + ST;
       status.textContent = sp.hoere || "Ich höre …";
     });
     return api;
