@@ -1,0 +1,282 @@
+/* =====================================================================
+   Satzlabor (alle Sprachen) – gemeinsame Bausteine (2026-12-16)
+   - das russische Verb-Wörterbuch (Schlüssel: der deutsche Infinitiv)
+     + ruSatz(): ein russischer Satz aus Person + Verb + Zeit
+   - sprich() / knopf(): Vorlesen DE / EN / RU (🔊-Knöpfe)
+   - kurzBox(): unter dem Satz: 🇷🇺 Übersetzung + Kurzinfo-Karten,
+     jede Karte öffnet den Schritt der Erklärung (data-ek)
+   Wird von de_russisch.js (Deutsch) und en_plus.js (English) benutzt.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // inf_ru, я, ты, они, Vergangenheit (m oder „m|f“), Zukunft perfektiv „я,ты,они“ ("" = буду + inf)
+  // Statt 3 Formen gehen auch alle 6: „я,ты,он,мы,вы,они“
+  const RU = {
+    gehen: ["идти", "иду", "идёшь", "идут", "пошёл|пошла", "пойду,пойдёшь,пойдут"],
+    kommen: ["приходить", "прихожу", "приходишь", "приходят", "пришёл|пришла", "приду,придёшь,придут"],
+    fahren: ["ехать", "еду", "едешь", "едут", "поехал", "поеду,поедешь,поедут"],
+    laufen: ["бежать", "бегу", "бежишь", "бегут", "побежал", "побегу,побежишь,побегут"],
+    bleiben: ["оставаться", "остаюсь", "остаёшься", "остаются", "остался", "останусь,останешься,останутся"],
+    steigen: ["подниматься", "поднимаюсь", "поднимаешься", "поднимаются", "поднялся", "поднимусь,поднимешься,поднимутся"],
+    machen: ["делать", "делаю", "делаешь", "делают", "сделал", "сделаю,сделаешь,сделают"],
+    arbeiten: ["работать", "работаю", "работаешь", "работают", "работал", ""],
+    lernen: ["учиться", "учусь", "учишься", "учатся", "учился", ""],
+    spielen: ["играть", "играю", "играешь", "играют", "играл", ""],
+    essen: ["есть", "ем,ешь,ест,едим,едите,едят", "", "", "поел", ""],
+    trinken: ["пить", "пью", "пьёшь", "пьют", "пил", ""],
+    schlafen: ["спать", "сплю", "спишь", "спят", "спал", ""],
+    kaufen: ["покупать", "покупаю", "покупаешь", "покупают", "купил", "куплю,купишь,купят"],
+    bezahlen: ["платить", "плачу", "платишь", "платят", "заплатил", "заплачу,заплатишь,заплатят"],
+    verkaufen: ["продавать", "продаю", "продаёшь", "продают", "продал", "продам,продашь,продаст,продадим,продадите,продадут"],
+    geben: ["давать", "даю", "даёшь", "дают", "дал", "дам,дашь,даст,дадим,дадите,дадут"],
+    nehmen: ["брать", "беру", "берёшь", "берут", "взял", "возьму,возьмёшь,возьмут"],
+    bringen: ["приносить", "приношу", "приносишь", "приносят", "принёс|принесла", "принесу,принесёшь,принесут"],
+    holen: ["забирать", "забираю", "забираешь", "забирают", "забрал", "заберу,заберёшь,заберут"],
+    sagen: ["говорить", "говорю", "говоришь", "говорят", "сказал", "скажу,скажешь,скажут"],
+    sprechen: ["говорить", "говорю", "говоришь", "говорят", "говорил", ""],
+    hören: ["слышать", "слышу", "слышишь", "слышат", "слышал", "услышу,услышишь,услышат"],
+    sehen: ["видеть", "вижу", "видишь", "видят", "видел", "увижу,увидишь,увидят"],
+    fragen: ["спрашивать", "спрашиваю", "спрашиваешь", "спрашивают", "спросил", "спрошу,спросишь,спросят"],
+    denken: ["думать", "думаю", "думаешь", "думают", "думал", ""],
+    glauben: ["верить", "верю", "веришь", "верят", "верил", ""],
+    fühlen: ["чувствовать", "чувствую", "чувствуешь", "чувствуют", "чувствовал", ""],
+    wissen: ["знать", "знаю", "знаешь", "знают", "знал", ""],
+    helfen: ["помогать", "помогаю", "помогаешь", "помогают", "помог|помогла", "помогу,поможешь,помогут"],
+    brauchen: ["нуждаться", "нуждаюсь", "нуждаешься", "нуждаются", "нуждался", ""],
+    beginnen: ["начинать", "начинаю", "начинаешь", "начинают", "начал", "начну,начнёшь,начнут"],
+    anfangen: ["начинать", "начинаю", "начинаешь", "начинают", "начал", "начну,начнёшь,начнут"],
+    enden: ["заканчиваться", "заканчиваюсь", "заканчиваешься", "заканчиваются", "закончился", "закончусь,закончишься,закончатся"],
+    warten: ["ждать", "жду", "ждёшь", "ждут", "ждал", ""],
+    wohnen: ["жить", "живу", "живёшь", "живут", "жил", ""],
+    putzen: ["убирать", "убираю", "убираешь", "убирают", "убрал", "уберу,уберёшь,уберут"],
+    scheinen: ["светить", "свечу", "светишь", "светят", "светил", ""],
+    blühen: ["цвести", "цвету", "цветёшь", "цветут", "цвёл|цвела", ""],
+    wachsen: ["расти", "расту", "растёшь", "растут", "рос|росла", ""],
+    fliegen: ["лететь", "лечу", "летишь", "летят", "полетел", "полечу,полетишь,полетят"],
+    fallen: ["падать", "падаю", "падаешь", "падают", "упал", "упаду,упадёшь,упадут"],
+    liegen: ["лежать", "лежу", "лежишь", "лежат", "лежал", ""],
+    stehen: ["стоять", "стою", "стоишь", "стоят", "стоял", ""],
+    leuchten: ["светиться", "свечусь", "светишься", "светятся", "светился", ""],
+    freuen: ["радоваться", "радуюсь", "радуешься", "радуются", "радовался", ""],
+    interessieren: ["интересоваться", "интересуюсь", "интересуешься", "интересуются", "интересовался", ""],
+    kümmern: ["заботиться", "забочусь", "заботишься", "заботятся", "заботился", ""],
+    erinnern: ["вспоминать", "вспоминаю", "вспоминаешь", "вспоминают", "вспомнил", "вспомню,вспомнишь,вспомнят"],
+    ärgern: ["злиться", "злюсь", "злишься", "злятся", "злился", ""],
+    gewöhnen: ["привыкать", "привыкаю", "привыкаешь", "привыкают", "привык|привыкла", "привыкну,привыкнешь,привыкнут"],
+    vorbereiten: ["готовиться", "готовлюсь", "готовишься", "готовятся", "подготовился", "подготовлюсь,подготовишься,подготовятся"],
+    beschweren: ["жаловаться", "жалуюсь", "жалуешься", "жалуются", "пожаловался", "пожалуюсь,пожалуешься,пожалуются"],
+    bedanken: ["благодарить", "благодарю", "благодаришь", "благодарят", "поблагодарил", "поблагодарю,поблагодаришь,поблагодарят"],
+    danken: ["благодарить", "благодарю", "благодаришь", "благодарят", "поблагодарил", "поблагодарю,поблагодаришь,поблагодарят"],
+    verabschieden: ["прощаться", "прощаюсь", "прощаешься", "прощаются", "попрощался", "попрощаюсь,попрощаешься,попрощаются"],
+    beschäftigen: ["заниматься", "занимаюсь", "занимаешься", "занимаются", "занимался", ""],
+    verlassen: ["полагаться", "полагаюсь", "полагаешься", "полагаются", "положился", "положусь,положишься,положатся"],
+    entscheiden: ["решать", "решаю", "решаешь", "решают", "решил", "решу,решишь,решат"],
+    achten: ["следить", "слежу", "следишь", "следят", "следил", ""],
+    lachen: ["смеяться", "смеюсь", "смеёшься", "смеются", "смеялся", ""],
+    antworten: ["отвечать", "отвечаю", "отвечаешь", "отвечают", "ответил", "отвечу,ответишь,ответят"],
+    träumen: ["мечтать", "мечтаю", "мечтаешь", "мечтают", "мечтал", ""],
+    erzählen: ["рассказывать", "рассказываю", "рассказываешь", "рассказывают", "рассказал", "расскажу,расскажешь,расскажут"],
+    gratulieren: ["поздравлять", "поздравляю", "поздравляешь", "поздравляют", "поздравил", "поздравлю,поздравишь,поздравят"],
+    gehören: ["принадлежать", "принадлежу", "принадлежишь", "принадлежат", "принадлежал", ""],
+    folgen: ["следовать", "следую", "следуешь", "следуют", "последовал", "последую,последуешь,последуют"],
+    besuchen: ["посещать", "посещаю", "посещаешь", "посещают", "посетил", "посещу,посетишь,посетят"],
+    heiraten: ["жениться", "женюсь", "женишься", "женятся", "женился", ""],
+    aufpassen: ["присматривать", "присматриваю", "присматриваешь", "присматривают", "присмотрел", "присмотрю,присмотришь,присмотрят"],
+    aufhören: ["прекращать", "прекращаю", "прекращаешь", "прекращают", "прекратил", "прекращу,прекратишь,прекратят"],
+    bitten: ["просить", "прошу", "просишь", "просят", "попросил", "попрошу,попросишь,попросят"],
+    teilnehmen: ["участвовать", "участвую", "участвуешь", "участвуют", "участвовал", ""],
+    einladen: ["приглашать", "приглашаю", "приглашаешь", "приглашают", "пригласил", "приглашу,пригласишь,пригласят"],
+    abhängen: ["зависеть", "завишу", "зависишь", "зависят", "зависел", ""],
+    anrufen: ["звонить", "звоню", "звонишь", "звонят", "позвонил", "позвоню,позвонишь,позвонят"],
+    gefallen: ["нравиться", "нравлюсь", "нравишься", "нравятся", "понравился", "понравлюсь,понравишься,понравятся"],
+    kochen: ["готовить", "готовлю", "готовишь", "готовят", "приготовил", "приготовлю,приготовишь,приготовят"],
+    lesen: ["читать", "читаю", "читаешь", "читают", "прочитал", "прочитаю,прочитаешь,прочитают"],
+    schreiben: ["писать", "пишу", "пишешь", "пишут", "написал", "напишу,напишешь,напишут"],
+    singen: ["петь", "пою", "поёшь", "поют", "пел", ""],
+    schwimmen: ["плавать", "плаваю", "плаваешь", "плавают", "плавал", ""],
+    // 2026-12-16: neue Verben
+    waschen: ["мыть", "мою", "моешь", "моют", "помыл", "помою,помоешь,помоют"],
+    sitzen: ["сидеть", "сижу", "сидишь", "сидят", "сидел", ""],
+    finden: ["находить", "нахожу", "находишь", "находят", "нашёл|нашла", "найду,найдёшь,найдут"],
+    verstehen: ["понимать", "понимаю", "понимаешь", "понимают", "понял|поняла", "пойму,поймёшь,поймут"],
+    vergessen: ["забывать", "забываю", "забываешь", "забывают", "забыл", "забуду,забудешь,забудут"],
+    treffen: ["встречать", "встречаю", "встречаешь", "встречают", "встретил", "встречу,встретишь,встретят"],
+    tragen: ["носить", "ношу", "носишь", "носят", "носил", ""],
+    rufen: ["звать", "зову", "зовёшь", "зовут", "позвал", "позову,позовёшь,позовут"],
+    schließen: ["закрывать", "закрываю", "закрываешь", "закрывают", "закрыл", "закрою,закроешь,закроют"],
+    ziehen: ["тянуть", "тяну", "тянешь", "тянут", "потянул", "потяну,потянешь,потянут"],
+    werfen: ["бросать", "бросаю", "бросаешь", "бросают", "бросил", "брошу,бросишь,бросят"],
+    springen: ["прыгать", "прыгаю", "прыгаешь", "прыгают", "прыгнул", "прыгну,прыгнешь,прыгнут"],
+    gewinnen: ["выигрывать", "выигрываю", "выигрываешь", "выигрывают", "выиграл", "выиграю,выиграешь,выиграют"],
+    verlieren: ["терять", "теряю", "теряешь", "теряют", "потерял", "потеряю,потеряешь,потеряют"],
+    kennen: ["знать", "знаю", "знаешь", "знают", "знал", ""],
+    rennen: ["бежать", "бегу", "бежишь", "бегут", "побежал", "побегу,побежишь,побегут"],
+    lieben: ["любить", "люблю", "любишь", "любят", "любил", ""],
+    suchen: ["искать", "ищу", "ищешь", "ищут", "искал", ""],
+    zeigen: ["показывать", "показываю", "показываешь", "показывают", "показал", "покажу,покажешь,покажут"],
+    öffnen: ["открывать", "открываю", "открываешь", "открывают", "открыл", "открою,откроешь,откроют"],
+    tanzen: ["танцевать", "танцую", "танцуешь", "танцуют", "танцевал", ""],
+    reisen: ["путешествовать", "путешествую", "путешествуешь", "путешествуют", "путешествовал", ""],
+    rauchen: ["курить", "курю", "куришь", "курят", "курил", ""],
+    bauen: ["строить", "строю", "строишь", "строят", "построил", "построю,построишь,построят"],
+    reparieren: ["ремонтировать", "ремонтирую", "ремонтируешь", "ремонтируют", "отремонтировал", "отремонтирую,отремонтируешь,отремонтируют"],
+    studieren: ["учиться (в вузе)", "учусь", "учишься", "учатся", "учился", ""],
+    telefonieren: ["звонить (по телефону)", "звоню", "звонишь", "звонят", "звонил", ""],
+    wünschen: ["желать", "желаю", "желаешь", "желают", "пожелал", "пожелаю,пожелаешь,пожелают"],
+    malen: ["рисовать", "рисую", "рисуешь", "рисуют", "нарисовал", "нарисую,нарисуешь,нарисуют"],
+    zählen: ["считать", "считаю", "считаешь", "считают", "посчитал", "посчитаю,посчитаешь,посчитают"],
+    schicken: ["посылать", "посылаю", "посылаешь", "посылают", "послал", "пошлю,пошлёшь,пошлют"],
+    legen: ["класть", "кладу", "кладёшь", "кладут", "положил", "положу,положишь,положат"],
+    stellen: ["ставить", "ставлю", "ставишь", "ставят", "поставил", "поставлю,поставишь,поставят"],
+    hoffen: ["надеяться", "надеюсь", "надеешься", "надеются", "надеялся", ""],
+    leben: ["жить", "живу", "живёшь", "живут", "жил", ""],
+    frühstücken: ["завтракать", "завтракаю", "завтракаешь", "завтракают", "позавтракал", "позавтракаю,позавтракаешь,позавтракают"],
+    erklären: ["объяснять", "объясняю", "объясняешь", "объясняют", "объяснил", "объясню,объяснишь,объяснят"],
+    bestellen: ["заказывать", "заказываю", "заказываешь", "заказывают", "заказал", "закажу,закажешь,закажут"],
+    versuchen: ["пробовать", "пробую", "пробуешь", "пробуют", "попробовал", "попробую,попробуешь,попробуют"],
+    verdienen: ["зарабатывать", "зарабатываю", "зарабатываешь", "зарабатывают", "заработал", "заработаю,заработаешь,заработают"],
+    benutzen: ["пользоваться", "пользуюсь", "пользуешься", "пользуются", "пользовался", ""],
+  };
+
+  // я, ты, они → alle 6 Formen (он/мы/вы aus ты)
+  function sechs(ich, du, sie) {
+    if (ich.includes(",")) return ich.split(",");
+    const refl = /ся$/.test(du);
+    const d = refl ? du.slice(0, -2) : du;          // едешь / остаёшь(ся)
+    const er = d.replace(/шь$/, "т");                 // едет
+    const wir = er.replace(/т$/, "м");                // едем
+    const ihr = er + "е";                              // едете
+    return refl ? [ich, du, er + "ся", wir + "ся", ihr + "сь", sie] : [ich, du, er, wir, ihr, sie];
+  }
+  // Vergangenheit: m, f, n, pl
+  function vergangen(feld) {
+    let [m, f] = feld.split("|");
+    const refl = /ся$/.test(m);
+    if (!f) f = refl ? m.slice(0, -2) + "ась" : m + "а";
+    const reflF = /сь$/.test(f);
+    const b = reflF ? f.slice(0, -2) : f;              // осталa / пошла
+    const stamm = b.slice(0, -1);
+    const end = reflF ? "сь" : "";
+    return [m, f, stamm + "о" + end, stamm + "и" + end];
+  }
+
+  // Person → [Pronomen, Index der Form 0..5, Index der Vergangenheit 0..3]
+  const PERS = {
+    ich: ["я", 0, 0], du: ["ты", 1, 0], er: ["он", 2, 0], sie: ["она", 2, 1], es: ["оно", 2, 2],
+    wir: ["мы", 3, 3], ihr: ["вы", 4, 3], sie_pl: ["они", 5, 3], Sie_formal: ["Вы", 4, 3],
+  };
+  const BUDU = ["буду", "будешь", "будет", "будем", "будете", "будут"];
+
+  // ---------- ein russischer Satz ----------
+  // e = { person: ich|du|er|sie|es|wir|ihr|sie_pl|Sie_formal, inf: deutscher Infinitiv, zeit: "jetzt"|"vorher"|"spaeter", neg, frage }
+  function ruSatz(e) {
+    const d = RU[e.inf], p = PERS[e.person];
+    if (!d || !p) return null;
+    const [inf, ich, du, sie, verg, fut] = d;
+    let verb;
+    if (e.zeit === "jetzt") verb = ich ? sechs(ich, du, sie)[p[1]] : null;
+    else if (e.zeit === "spaeter") verb = fut ? sechs(...(fut.split(",").length === 6 ? [fut, "", ""] : fut.split(",")))[p[1]] : BUDU[p[1]] + " " + inf;
+    else if (e.zeit === "vorher") verb = verg ? vergangen(verg)[p[2]] : null;
+    if (!verb) return null;
+    let s = p[0] + " " + (e.neg ? "не " : "") + verb;
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    return s + (e.frage ? "?" : ".");
+  }
+  const weiblichHinweis = (e) => ["ich", "du"].includes(e.person) && e.zeit === "vorher" ? `<small>(мужской род; женщина: «-ла»)</small>` : "";
+
+  // ---------- Vorlesen in mehreren Sprachen ----------
+  const LANG = { de: "de-DE", en: "en-GB", ru: "ru-RU" };
+  function sprich(text, lang) {
+    if (!text) return;
+    if (window.TTSManager && window.TTSManager.speak) { window.TTSManager.speak(text, lang); return; }
+    if (!("speechSynthesis" in window)) return;
+    try { speechSynthesis.cancel(); } catch (_) { /* egal */ }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANG[lang] || lang;
+    speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-sprich]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    sprich(b.dataset.text, b.dataset.sprich);
+  });
+  const TITEL = { ru: "прослушать по-русски", de: "auf Deutsch anhören", en: "listen in English" };
+  const knopf = (text, lang) => `<button type="button" class="ru-ton" data-sprich="${lang}" data-text="${esc(text)}" title="${TITEL[lang] || ""}">🔊 ${lang.toUpperCase()}</button>`;
+
+  // ---------- die Box unter dem Satz ----------
+  const css = `
+  .ru-box { margin: 8px 0; display: grid; gap: 6px; }
+  .ru-uebers { padding: 6px 12px; border-left: 5px solid #1a7f37; border-radius: 8px; background: color-mix(in srgb, #1a7f37 7%, transparent); font-size: 1.15rem; }
+  .ru-uebers small { color: #57606a; font-size: .8rem; }
+  .ru-kurz { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ru-chip { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; font-size: .95rem; line-height: 1.25; padding: 5px 10px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; color: inherit; cursor: pointer; }
+  .ru-chip small { color: #57606a; font-size: .78rem; }
+  .ru-chip:hover { border-color: #1f6feb; background: #ddf4ff; }
+  .ru-chip.schwach { border-color: #1a7f37; } .ru-chip.stark { border-color: #cf222e; } .ru-chip.gemischt { border-color: #d4a72c; }
+  .ru-ton { font: inherit; font-size: .8rem; padding: 2px 7px; margin-right: 2px; border: 1px solid #d0d7de; border-radius: 12px; background: #fff; color: inherit; cursor: pointer; vertical-align: middle; }
+  .ru-ton:hover { border-color: #1f6feb; background: #ddf4ff; }
+  html[data-theme="dark"] .ru-ton { background: transparent; }
+  .ru-zurueck { margin-top: 8px; font-size: .85rem; }
+  .ru-tipp { font-size: .8rem; color: #57606a; }
+  .ru-fehler { line-height: 1.5; }
+  .ru-fehler s { color: #cf222e; }
+  .ru-fehler small { color: #57606a; }
+  @keyframes ruBlink { 0% { box-shadow: 0 0 0 4px #d4a72c; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .ru-blink { animation: ruBlink 1.6s ease-out; }
+  html[data-theme="dark"] .ru-chip { background: transparent; }
+  `;
+  let cssDa = false;
+  function oeffne(wrap, key) {
+    const d = wrap && wrap.querySelector(`.ek-block[data-ek="${key}"]`);
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "start" });
+    d.classList.remove("ru-blink"); void d.offsetWidth; d.classList.add("ru-blink");
+  }
+  // o = { outId, wrapId, text, lang ("de"|"en"), ru, ruHinweis, chips: [[key, icon, wort, label, ru, cls]], fehlerHtml, fehlerTitel, zurueck }
+  function kurzBox(o) {
+    if (!cssDa) { const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); cssDa = true; }
+    const out = document.getElementById(o.outId);
+    if (!out) return;
+    let box = document.getElementById("ruBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "ruBox"; box.className = "ru-box";
+      out.parentNode.insertBefore(box, out.nextSibling);
+      // ein anderer Satz (z. B. „Satz eingeben“) → die Kurzinfo gilt nicht mehr
+      new MutationObserver(() => { if (out.textContent.trim() !== box.dataset.text) box.innerHTML = ""; }).observe(out, { childList: true, characterData: true, subtree: true });
+      box.addEventListener("click", (ev) => { const b = ev.target.closest(".ru-chip"); if (b) oeffne(document.getElementById(box.dataset.wrap), b.dataset.ziel); });
+    }
+    box.dataset.text = (o.text || "").trim();
+    box.dataset.wrap = o.wrapId || "ekWrap";
+    if (!o.text) { box.innerHTML = ""; return; }
+    const chips = (o.chips || []).map(([key, ic, wort, de, ru, k]) =>
+      `<button type="button" class="ru-chip${k ? " " + k : ""}" data-ziel="${key}" title="подробнее – откроется объяснение"><span>${ic} ${wort ? `<b>${esc(wort)}</b> = ` : ""}${esc(de)}</span><small>${esc(ru)}</small></button>`).join("");
+    box.innerHTML =
+      `<div class="ru-uebers">${knopf(o.text, o.lang)} ${o.ru ? knopf(o.ru, "ru") + " 🇷🇺 " + esc(o.ru) + " " + (o.ruHinweis || "") : ""}</div>` +
+      `<div class="ru-kurz">${chips}</div><div class="ru-tipp">Нажмите на карточку – откроется подробное объяснение этого пункта.</div>`;
+    const wrap = document.getElementById(box.dataset.wrap);
+    if (!wrap) return;
+    wrap.querySelectorAll(".ek-block[data-ek] > .ek-inhalt").forEach((x) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ru-zurueck"; b.textContent = o.zurueck || "⬆ zurück zur Kurzinfo · назад к сводке";
+      b.addEventListener("click", () => { box.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      x.appendChild(b);
+    });
+    if (o.fehlerHtml) {
+      const d = document.createElement("details");
+      d.className = "ek-block"; d.dataset.ek = "fehler";
+      d.innerHTML = `<summary><span class="ek-nr">!</span> ${o.fehlerTitel || "So nicht · так нельзя – типичные ошибки"}</summary><div class="ek-inhalt">${o.fehlerHtml}</div>`;
+      wrap.appendChild(d);
+    }
+  }
+
+  window.SL = { esc, RU, sechs, vergangen, ruSatz, weiblichHinweis, sprich, knopf, kurzBox };
+  // alte Namen (de_stufen.js, de_mikrofon.js)
+  window.SL_RU = { RU, sechs, vergangen };
+  window.SL_SPRICH = sprich;
+  window.SL_KNOPF = knopf;
+})();

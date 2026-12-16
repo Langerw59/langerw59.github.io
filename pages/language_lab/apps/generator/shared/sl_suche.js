@@ -1,5 +1,8 @@
 /* =====================================================================
-   Satzlabor DE – die Suche in langen Listen (2026-12-16)
+   Satzlabor (alle Sprachen) – die Suche in langen Listen (2026-12-16)
+   Die Seite legt fest, welche Listen ein Suchfeld bekommen:
+     window.SL_SUCHE = { listen: [{id, ph}], reset: "Knopf-ID", reihe: [IDs für Enter → weiter] }
+   (ohne Angabe: die Listen des deutschen Satzlabors)
    DE: Über jeder langen Auswahlliste (Wer?, Wem?, Wen?/Was?, Ort, Wann?,
        Wie? …) steht ein Suchfeld. Buchstaben tippen → sofort Vorschläge;
        „hund“ findet „der Hund“, „drau“ findet „draußen“.
@@ -10,7 +13,8 @@
   "use strict";
 
   // welche Listen ein Suchfeld bekommen (das Verb hat schon eins)
-  const LISTEN = [
+  const CFG = window.SL_SUCHE || {};
+  const LISTEN = CFG.listen || [
     { id: "sgSubj", ph: "🔎 Subjekt suchen … (z. B. hund)" },
     { id: "sgDatNomen", ph: "🔎 Wem? suchen …" },
     { id: "sgAkkNomen", ph: "🔎 Wen? / Was? suchen …" },
@@ -157,16 +161,16 @@
     const sync = () => { feld.disabled = sel.disabled; zeigeWahl(); };
     new MutationObserver(sync).observe(sel, { attributes: true, attributeFilter: ["disabled"], childList: true, subtree: true });
     // „Zurücksetzen“ setzt selectedIndex ohne change-Ereignis
-    const reset = document.getElementById("deClearBtn");
+    const reset = document.getElementById(CFG.reset || "deClearBtn");
     if (reset) reset.addEventListener("click", () => setTimeout(() => { feld.value = ""; sync(); }, 0));
     sync();
   }
 
   // 2026-12-16: nach Enter zum nächsten sichtbaren Feld springen (ohne Maus)
-  const REIHE = ["sgSubj", "sgVerbSuche", "sgPkvNomen", "sgDatNomen", "sgAkkNomen", "sgPobjNomen", "sgGenNomen", "sgZeit", "sgWie", "sgOrt"];
+  const REIHE = CFG.reihe || ["sgSubj", "sgVerbSuche", "sgPkvNomen", "sgDatNomen", "sgAkkNomen", "sgPobjNomen", "sgGenNomen", "sgZeit", "sgWie", "sgOrt"];
   function feldVon(id) {
-    if (id === "sgVerbSuche") return document.getElementById(id);
     const sel = document.getElementById(id);
+    if (sel && sel.tagName === "INPUT") return sel;
     const w = sel && sel.previousElementSibling;
     return w && w.classList.contains("as-wrap") ? w.querySelector(".as-feld") : null;
   }

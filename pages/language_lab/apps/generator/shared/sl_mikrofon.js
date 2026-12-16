@@ -1,0 +1,88 @@
+/* =====================================================================
+   Satzlabor (alle Sprachen) – 🎤 Sagen: die Oberfläche (2026-12-16)
+   Die Seite meldet sich an mit:
+     window.SL_MIKROFON({
+       anker: Element (davor kommt die Mikrofon-Zeile),
+       sprachen: [{ code: "ru", name: "Russisch", sr: "ru-RU" }, …],
+       parse: { ru: (text) => e | {fehler}, de: … },
+       setze: (e) => true/false,          // Felder einstellen
+       beschreibe: (e) => "ich · fahren …",
+       tipp: "z. B. …", speicher: "satzlabor_mic_lang"
+     })
+   Eine neue Sprache = ein neuer Eintrag in sprachen + parse.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const css = `
+  .mic-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 2px dashed #d0d7de; border-radius: 10px; }
+  .mic-btn { font: inherit; font-weight: bold; padding: 6px 14px; border-radius: 18px; border: 2px solid #1f6feb; background: #1f6feb; color: #fff; cursor: pointer; }
+  .mic-btn.an { background: #d1242f; border-color: #d1242f; animation: micPuls 1.2s infinite; }
+  @keyframes micPuls { 50% { opacity: .6; } }
+  .mic-zeile select { font: inherit; padding: 4px 6px; }
+  .mic-status { flex-basis: 100%; font-size: .9rem; color: #57606a; min-height: 1.2em; }
+  .mic-tipp { font-size: .8rem; color: #57606a; }
+  `;
+
+  window.SL_MIKROFON = function (C) {
+    if (!C || !C.anker) return;
+    const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    const K = C.speicher || "satzlabor_mic_lang";
+    let lang = C.sprachen[0].code;
+    try { const g = localStorage.getItem(K); if (C.sprachen.some((s) => s.code === g)) lang = g; } catch (_) { /* egal */ }
+    const d = document.createElement("div");
+    d.className = "mic-zeile";
+    d.innerHTML = `<button type="button" class="mic-btn">🎤 Sagen</button>
+      <select title="Sprache des Mikrofons">${C.sprachen.map((s) => `<option value="${s.code}">${esc(s.name)}</option>`).join("")}</select>
+      <span class="mic-tipp">${esc(C.tipp || "")}</span><div class="mic-status"></div>`;
+    C.anker.parentNode.insertBefore(d, C.anker);
+    const btn = d.querySelector(".mic-btn"), sel = d.querySelector("select"), status = d.querySelector(".mic-status");
+    sel.value = lang;
+    sel.addEventListener("change", () => { lang = sel.value; try { localStorage.setItem(K, lang); } catch (_) { /* egal */ } });
+
+    function verarbeite(alternativen, code) {
+      let letzter = null;
+      for (const t of alternativen) {
+        const e = C.parse[code](t);
+        if (!e.fehler && C.setze(e)) { status.innerHTML = `✔ «${esc(t)}» → ${C.beschreibe(e)}`; return true; }
+        letzter = { t, e };
+      }
+      status.innerHTML = `✗ «${esc(letzter ? letzter.t : "")}» – ${esc(letzter && letzter.e.fehler ? letzter.e.fehler : "nichts verstanden")}. Noch einmal sagen oder unten auswählen.`;
+      return false;
+    }
+    const api = { verarbeite };
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      btn.disabled = true;
+      status.textContent = "Das Mikrofon geht nur in Chrome, Edge oder Safari. / Микрофон работает только в Chrome, Edge или Safari.";
+      return api;
+    }
+    let rec = null, hoert = false;
+    btn.addEventListener("click", () => {
+      if (hoert && rec) { rec.stop(); return; }
+      const sp = C.sprachen.find((s) => s.code === lang);
+      rec = new SR();
+      rec.lang = sp.sr;
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+      rec.onresult = (ev) => {
+        const res = ev.results[0], alt = [];
+        for (let i = 0; i < res.length; i++) alt.push(res[i].transcript);
+        verarbeite(alt, lang);
+      };
+      rec.onerror = (ev) => {
+        status.textContent = ev.error === "not-allowed"
+          ? "Das Mikrofon ist nicht erlaubt – bitte im Browser erlauben. / Разрешите микрофон в браузере."
+          : ev.error === "no-speech" ? "Nichts gehört – noch einmal. / Ничего не слышно – ещё раз." : "Fehler: " + ev.error;
+      };
+      rec.onend = () => { hoert = false; btn.classList.remove("an"); btn.textContent = "🎤 Sagen"; };
+      rec.start();
+      hoert = true;
+      btn.classList.add("an");
+      btn.textContent = "⏹ Stopp";
+      status.textContent = sp.hoere || "Ich höre …";
+    });
+    return api;
+  };
+})();

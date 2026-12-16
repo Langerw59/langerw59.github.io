@@ -5,6 +5,7 @@
        erkennt Wer? + das Verb + die Zeitform + nicht / Frage und stellt
        die Felder ein – der Satz und die Erklärung erscheinen sofort.
        Ersetzt die frühere Seite „der Satzkonstrukteur RU → DE“.
+       Die Oberfläche (Knopf, Sprache, Erkennung) steht in ../shared/sl_mikrofon.js.
        Weitere Sprachen später: je Sprache ein Wörterbuch der Verbformen.
    RU: Сказать короткое предложение в микрофон (по-русски или по-немецки) –
        программа сама выставит поля «Wer?», глагол, время, отрицание.
@@ -126,87 +127,27 @@
     return true;
   }
 
-  function verarbeite(alternativen, lang) {
-    const st = $("micStatus");
-    let letzter = null;
-    for (const t of alternativen) {
-      const e = lang === "ru" ? parseRu(t) : parseDe(t);
-      if (!e.fehler && setze(e)) {
-        const p = (window.DE_PRONOUNS || []).find((x) => x.id === e.person);
-        st.innerHTML = `✔ «${esc(t)}» → <b>${esc(p ? p.form : e.person)}</b> · <b>${esc(e.inf)}</b> · ${ZEIT_NAME[e.zeit] || e.zeit}` +
-          (e.neg ? " · nicht" : "") + (e.frage ? " · die Frage" : "");
-        return;
-      }
-      letzter = { t, e };
-    }
-    st.innerHTML = `✗ «${esc(letzter ? letzter.t : "")}» – ${esc(letzter ? letzter.e.fehler : "nichts verstanden")}. ` +
-      `Noch einmal sagen oder das Verb unten auswählen.`;
+  function beschreibe(e) {
+    const p = (window.DE_PRONOUNS || []).find((x) => x.id === e.person);
+    return `<b>${esc(p ? p.form : e.person)}</b> · <b>${esc(e.inf)}</b> · ${ZEIT_NAME[e.zeit] || e.zeit}` + (e.neg ? " · nicht" : "") + (e.frage ? " · die Frage" : "");
   }
-
-  // ---------- Oberfläche ----------
-  const css = `
-  .mic-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; padding: 8px 10px; border: 2px dashed #d0d7de; border-radius: 10px; }
-  .mic-btn { font: inherit; font-weight: bold; padding: 6px 14px; border-radius: 18px; border: 2px solid #1f6feb; background: #1f6feb; color: #fff; cursor: pointer; }
-  .mic-btn.an { background: #d1242f; border-color: #d1242f; animation: micPuls 1.2s infinite; }
-  @keyframes micPuls { 50% { opacity: .6; } }
-  .mic-zeile select { font: inherit; padding: 4px 6px; }
-  .mic-status { flex-basis: 100%; font-size: .9rem; color: #57606a; min-height: 1.2em; }
-  .mic-status b { color: inherit; }
-  .mic-tipp { font-size: .8rem; color: #57606a; }
-  `;
-  const K_LANG = "satzlabor_mic_lang";
 
   function start() {
     const subjBox = $("sgSubj") && $("sgSubj").closest(".sg-box");
-    if (!subjBox) return;
-    const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    let lang = "ru";
-    try { lang = localStorage.getItem(K_LANG) || "ru"; } catch (_) { /* egal */ }
-    const d = document.createElement("div");
-    d.className = "mic-zeile";
-    d.innerHTML = `<button type="button" class="mic-btn" id="micBtn">🎤 Sagen</button>
-      <select id="micLang" title="Sprache des Mikrofons"><option value="ru">Russisch</option><option value="de">Deutsch</option></select>
-      <span class="mic-tipp">z. B. „я поеду“, „мы не работали“ · „ich werde fahren“</span>
-      <div class="mic-status" id="micStatus"></div>`;
-    subjBox.parentNode.insertBefore(d, subjBox);
-    $("micLang").value = lang;
-    $("micLang").addEventListener("change", () => { lang = $("micLang").value; try { localStorage.setItem(K_LANG, lang); } catch (_) { /* egal */ } });
-
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      $("micBtn").disabled = true;
-      $("micStatus").textContent = "Das Mikrofon geht nur in Chrome, Edge oder Safari. / Микрофон работает только в Chrome, Edge или Safari.";
-      return;
-    }
-    let rec = null, hoert = false;
-    $("micBtn").addEventListener("click", () => {
-      if (hoert && rec) { rec.stop(); return; }
-      rec = new SR();
-      rec.lang = lang === "ru" ? "ru-RU" : "de-DE";
-      rec.interimResults = false;
-      rec.maxAlternatives = 3;
-      rec.onresult = (ev) => {
-        const res = ev.results[0];
-        const alt = [];
-        for (let i = 0; i < res.length; i++) alt.push(res[i].transcript);
-        verarbeite(alt, lang);
-      };
-      rec.onerror = (ev) => {
-        $("micStatus").textContent = ev.error === "not-allowed"
-          ? "Das Mikrofon ist nicht erlaubt – bitte im Browser erlauben. / Разрешите микрофон в браузере."
-          : ev.error === "no-speech" ? "Nichts gehört – noch einmal. / Ничего не слышно – ещё раз." : "Fehler: " + ev.error;
-      };
-      rec.onend = () => { hoert = false; $("micBtn").classList.remove("an"); $("micBtn").textContent = "🎤 Sagen"; };
-      rec.start();
-      hoert = true;
-      $("micBtn").classList.add("an");
-      $("micBtn").textContent = "⏹ Stopp";
-      $("micStatus").textContent = lang === "ru" ? "Слушаю … скажите, например: «я поеду»" : "Ich höre … z. B. „ich werde fahren“";
-    });
+    if (!subjBox || !window.SL_MIKROFON) return;
+    window.SL_MIC = Object.assign(window.SL_MIKROFON({
+      anker: subjBox,
+      sprachen: [
+        { code: "ru", name: "Russisch", sr: "ru-RU", hoere: "Слушаю … скажите, например: «я поеду»" },
+        { code: "de", name: "Deutsch", sr: "de-DE", hoere: "Ich höre … z. B. „ich werde fahren“" },
+      ],
+      parse: { ru: parseRu, de: parseDe },
+      setze, beschreibe,
+      tipp: "z. B. „я поеду“, „мы не работали“ · „ich werde fahren“",
+      speicher: "satzlabor_mic_lang",
+    }) || {}, { parseRu, parseDe });
   }
 
-  // für Tests: window.SL_MIC.verarbeite(["я поеду"], "ru")
-  window.SL_MIC = { verarbeite, parseRu, parseDe };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));
   else setTimeout(start, 0);
 })();
