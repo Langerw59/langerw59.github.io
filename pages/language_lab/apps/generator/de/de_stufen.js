@@ -112,8 +112,8 @@
   .pw-tab th.pw-zeile { text-align: left; width: 21%; }
   .pw-zelle { border: 2px solid #d0d7de; border-radius: 10px; padding: 10px 8px; text-align: center; font-size: 1.15rem; cursor: pointer; background: #fff; }
   .pw-zelle:hover { border-color: #1f6feb; background: #ddf4ff; }
-  .pw-zelle .pw-verb { color: #d1242f; font-weight: bold; }
-  .pw-zelle .pw-nicht { color: #8250df; font-weight: bold; }
+  .pw-zelle .pw-verb, .pw-warum .pw-verb { color: #d1242f; font-weight: bold; }
+  .pw-zelle .pw-nicht, .pw-warum .pw-nicht { color: #8250df; font-weight: bold; }
   .pw-frage { background: color-mix(in srgb, #1f6feb 5%, #fff); }
   .pw-minus { background: color-mix(in srgb, #8250df 5%, #fff); }
   .pw-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -130,6 +130,24 @@
   .pw-rueck .ok { color: #1a7f37; font-weight: bold; }
   .pw-rueck .nein { color: #cf222e; font-weight: bold; }
   .pw-stand { color: #57606a; font-size: .88rem; }
+  /* 2026-12-16: der Steckbrief des Verbs + „Warum so?“ für einen Satz */
+  .pw-steck { margin: 0 0 10px; padding: 8px 12px; border-left: 5px solid #d1242f; border-radius: 8px; background: color-mix(in srgb, #d1242f 6%, transparent); line-height: 1.5; }
+  .pw-steck .pw-name { font-size: 1.15rem; font-weight: bold; color: #d1242f; }
+  .pw-steck .pw-hinweis { margin-top: 4px; }
+  .pw-steck small, .pw-warum small { color: #57606a; }
+  .pw-art { display: inline-block; padding: 0 8px; border-radius: 10px; font-weight: bold; font-size: .9rem; }
+  .pw-art.schwach { background: #dafbe1; color: #1a7f37; }
+  .pw-art.stark { background: #ffebe9; color: #cf222e; }
+  .pw-art.gemischt { background: #fff8c5; color: #9a6700; }
+  .pw-warum { margin: 10px 0; padding: 10px 14px; border: 2px solid #1f6feb; border-radius: 10px; background: color-mix(in srgb, #1f6feb 4%, transparent); min-height: 3em; line-height: 1.5; }
+  .pw-warum .pw-leer { color: #57606a; }
+  .pw-warum .pw-gross { font-size: 1.3rem; margin-bottom: 6px; }
+  .pw-warum ol { margin: 4px 0 0; padding-left: 1.4em; }
+  .pw-warum li { margin: 5px 0; }
+  .pw-mini { display: inline-flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 3px; padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, #8c959f 10%, transparent); font-size: .92rem; }
+  .pw-mini .an { background: #fff8c5; color: #000; font-weight: bold; border-radius: 4px; padding: 0 4px; outline: 2px solid #d4a72c; }
+  .pw-zelle.pw-fest { border-color: #1f6feb; box-shadow: 0 0 0 2px #1f6feb inset; }
+  .pw-pos { display: inline-block; min-width: 1.4em; text-align: center; border-radius: 50%; background: #1f6feb; color: #fff; font-size: .8rem; font-weight: bold; margin-right: 3px; }
   html[data-theme="dark"] .pw-zelle, html[data-theme="dark"] .pw-frage, html[data-theme="dark"] .pw-minus { background: transparent; }
   html[data-theme="dark"] .st-knopf, html[data-theme="dark"] .pw-personen button { background: transparent; }
   `;
@@ -206,14 +224,135 @@
       SPALTEN.forEach((s) => {
         const r = satz(v, pwPerson, s.k, z.t);
         html += r
-          ? `<td class="pw-zelle ${s.cls}" data-text="${esc(r.text)}" title="anhören / прослушать">${satzHtml(r)}</td>`
+          ? `<td class="pw-zelle ${s.cls}" data-text="${esc(r.text)}" data-z="${z.t}" data-s="${s.k}" title="zeigen: warum so? · klicken: anhören">${satzHtml(r)}</td>`
           : `<td class="pw-zelle">–</td>`;
       });
       html += `</tr>`;
     });
     html += `</tbody></table>`;
     box.innerHTML = html;
-    box.querySelectorAll(".pw-zelle[data-text]").forEach((td) => td.addEventListener("click", () => sprich(td.dataset.text)));
+    box.querySelectorAll(".pw-zelle[data-text]").forEach((td) => {
+      td.addEventListener("mouseenter", () => zeigeWarum(td.dataset.z, td.dataset.s));
+      td.addEventListener("mouseleave", () => zeigeWarum(pwFest ? pwFest.z : null, pwFest ? pwFest.s : null));
+      td.addEventListener("click", () => {
+        sprich(td.dataset.text);
+        pwFest = { z: td.dataset.z, s: td.dataset.s };
+        box.querySelectorAll(".pw-zelle").forEach((x) => x.classList.toggle("pw-fest", x === td));
+        zeigeWarum(pwFest.z, pwFest.s);
+      });
+      if (pwFest && td.dataset.z === pwFest.z && td.dataset.s === pwFest.s) td.classList.add("pw-fest");
+    });
+    zeigeSteckbrief();
+    zeigeWarum(pwFest ? pwFest.z : null, pwFest ? pwFest.s : null);
+  }
+
+  // ------------------------------------------------------------
+  // 2026-12-16: der Steckbrief des Verbs (паспорт глагола) und
+  //             „Warum so?“ – die Erklärung für EINEN Satz
+  // ------------------------------------------------------------
+  let pwFest = null; // der angeklickte Satz {z, s}
+
+  const P_KEY = { ich: "ich", du: "du", er: "er", sie: "er", es: "er", wir: "wir", ihr: "ihr", sie_pl: "sie", Sie_formal: "sie" };
+  const P_NAME = {
+    ich: "ich – я (1. Person Singular)", du: "du – ты (2. Person Singular)", er: "er – он (3. Person Singular)",
+    sie: "sie – она (3. Person Singular)", es: "es – оно (3. Person Singular)", wir: "wir – мы (1. Person Plural)",
+    ihr: "ihr – вы, когда на «ты» с каждым (2. Person Plural)", sie_pl: "sie – они (3. Person Plural)",
+    Sie_formal: "Sie – Вы, вежливо (Höflichkeitsform – формы как у «sie – они»)",
+  };
+  const REIHE = [["ich", "ich"], ["du", "du"], ["er", "er/sie/es"], ["wir", "wir"], ["ihr", "ihr"], ["sie", "sie/Sie"]];
+  const WERDEN = { ich: "werde", du: "wirst", er: "wird", wir: "werden", ihr: "werdet", sie: "werden" };
+  const HABEN = { ich: "habe", du: "hast", er: "hat", wir: "haben", ihr: "habt", sie: "haben" };
+  const SEIN = { ich: "bin", du: "bist", er: "ist", wir: "sind", ihr: "seid", sie: "sind" };
+  const BEWEGUNG = ["gehen", "kommen", "fahren", "laufen", "fliegen", "schwimmen", "reisen", "fallen", "steigen", "springen"];
+
+  function mini(formen, key, vorne) {
+    return `<span class="pw-mini">${REIHE.map(([k, p]) =>
+      `<span class="${k === key ? "an" : ""}">${p} ${esc(vorne ? vorne(formen[k]) : formen[k])}</span>`).join("")}</span>`;
+  }
+  const stammVon = (inf) => inf.replace(/(e?n)$/, "");
+  function verbArt(v) {
+    const inf = E.verbInf(v), st = stammVon(inf), pz = v.partizip || "";
+    const regel = "ge" + st + (/[td]$/.test(st) ? "et" : "t");
+    if (/en$/.test(pz)) return "stark";
+    if (pz === regel) return "schwach";
+    return "gemischt";
+  }
+  function praesForm(v, key) { return (v.presens && v.presens[key]) || ""; }
+
+  function zeigeSteckbrief() {
+    const box = $("pwSteckbrief");
+    if (!box || !pwVerben.length) return;
+    const { v, inf, ru } = pwVerben[pwVerb];
+    const art = verbArt(v), st = stammVon(inf), pz = v.partizip || "?", aux = v.perfektAux || "haben";
+    const ARTTEXT = {
+      schwach: `<span class="pw-art schwach">schwach</span> <small>слабый = regelmäßig, правильный: das Partizip II = ge- + Stamm + -t</small>`,
+      stark: `<span class="pw-art stark">stark</span> <small>сильный = unregelmäßig, неправильный: das Partizip II auf -en, oft mit anderem Vokal – выучить наизусть</small>`,
+      gemischt: `<span class="pw-art gemischt">gemischt</span> <small>смешанный: Endung -t wie schwach, aber der Vokal ändert sich – выучить наизусть</small>`,
+    };
+    const hinweise = [];
+    const du = praesForm(v, "du"), er = praesForm(v, "er");
+    if (inf === "wissen") hinweise.push(`⚠ <b>wissen</b> ist ein Sonderfall: ich <b>weiß</b>, du <b>weißt</b>, er <b>weiß</b> – bei ich und er <b>keine Endung</b> (как у модальных глаголов).`);
+    else if (/[td]$/.test(st)) hinweise.push(`⚠ Der Stamm endet auf <b>-${st.slice(-1)}</b> → vor der Endung kommt ein <b>e</b> (иначе не выговорить): du ${esc(st)}<b>e</b>st, er ${esc(st)}<b>e</b>t, ihr ${esc(st)}<b>e</b>t.`);
+    else if (du && du !== st + "st" && du !== st + "t") hinweise.push(`⚠ Der Vokal ändert sich bei <b>du</b> und <b>er/sie/es</b> (меняется гласная): du <b>${esc(du)}</b>, er <b>${esc(er)}</b> – aber ich ${esc(praesForm(v, "ich"))}, ihr ${esc(praesForm(v, "ihr"))}.`);
+    const auxGrund = aux === "sein"
+      ? (BEWEGUNG.includes(inf) ? "Bewegung (движение с места на место)" : inf === "bleiben" ? "Ausnahme – запомнить: bleiben → sein" : "Zustandsänderung (изменение состояния)")
+      : "keine Bewegung von A nach B (нет перемещения)";
+    box.innerHTML =
+      `<span class="pw-name">${esc(inf)}</span> – ${esc(ru)} · ${ARTTEXT[art]}<br>` +
+      `das Perfekt mit <b>${aux}</b> <small>(${auxGrund})</small> · das Partizip II: <b>${esc(pz)}</b>` +
+      (hinweise.length ? `<div class="pw-hinweis">${hinweise.join("<br>")}</div>` : "");
+  }
+
+  function zeigeWarum(zeit, spalte) {
+    const box = $("pwWarum");
+    if (!box) return;
+    if (!zeit || !pwVerben.length) {
+      box.innerHTML = `<div class="pw-leer">💡 <b>Warum so?</b> Mit der Maus auf einen Satz zeigen – hier steht dann, warum er genau so gebaut ist. Klicken = anhören und die Erklärung bleibt stehen.<br><small>Наведите мышь на предложение – здесь появится разбор именно этого предложения. Щелчок – прослушать и закрепить разбор.</small></div>`;
+      return;
+    }
+    const { v, inf } = pwVerben[pwVerb];
+    const key = P_KEY[pwPerson] || "ich";
+    const pron = pronomen(pwPerson) ? pronomen(pwPerson).form : pwPerson;
+    const r = satz(v, pwPerson, spalte, zeit);
+    const st = stammVon(inf), pz = v.partizip || "", aux = v.perfektAux || "haben";
+    const schritte = [];
+    schritte.push(`<b>die Person</b> (лицо): ${P_NAME[pwPerson] || pron}`);
+
+    let finit = "", rest = "";
+    if (zeit === "praesens") {
+      finit = praesForm(v, key);
+      const ENDUNG = { ich: "-e", du: "-st", er: "-t", wir: "-en", ihr: "-t", sie: "-en" };
+      schritte.push(`<b>die Gegenwart = das Präsens</b> (настоящее): nur <b>ein</b> Verb. Der Stamm <b>${esc(st)}-</b> + die Endung für <b>${esc(pron)}</b>: <b>${ENDUNG[key]}</b> → <b>${esc(finit)}</b><br>` +
+        mini(v.presens, key) + (inf === "wissen" ? `<br><small>wissen – Sonderfall: ich weiß, er weiß ohne Endung.</small>` : ""));
+    } else if (zeit === "futur1") {
+      finit = WERDEN[key]; rest = inf;
+      schritte.push(`<b>die Zukunft = das Futur I</b> (будущее): das Hilfsverb <b>werden</b> (вспомогательный глагол «буду») + <b>der Infinitiv</b> (неопределённая форма). Für <b>${esc(pron)}</b>: <b>${finit}</b><br>` + mini(WERDEN, key));
+      schritte.push(`<b>${esc(inf)}</b> ändert sich nicht (не изменяется) und steht <b>am Ende</b> des Satzes.`);
+    } else {
+      const tab = aux === "sein" ? SEIN : HABEN;
+      finit = tab[key]; rest = pz;
+      schritte.push(`<b>die Vergangenheit = das Perfekt</b> (прошедшее): das Hilfsverb <b>${aux}</b> + <b>das Partizip II</b> (причастие прошедшего времени).`);
+      schritte.push(`Warum <b>${aux}</b> und nicht ${aux === "sein" ? "haben" : "sein"}? ` + (aux === "sein"
+        ? (BEWEGUNG.includes(inf) ? `${esc(inf)} = Bewegung (движение) → <b>sein</b>.` : inf === "bleiben" ? `bleiben – Ausnahme (исключение), запомнить → <b>sein</b>.` : `Zustandsänderung (изменение состояния) → <b>sein</b>.`)
+        : `${esc(inf)} – keine Bewegung von A nach B → <b>haben</b> (так у большинства глаголов).`) +
+        `<br>${aux} für <b>${esc(pron)}</b>: <b>${finit}</b> ` + mini(tab, key));
+      const art = verbArt(v);
+      schritte.push(`das Partizip II: <b>${esc(pz)}</b> – ` + (art === "schwach"
+        ? `schwach: <b>ge</b> + ${esc(st)} + <b>${/[td]$/.test(st) ? "et" : "t"}</b>`
+        : art === "stark" ? `stark: endet auf <b>-en</b>, выучить наизусть` : `gemischt: Endung -t, aber anderer Vokal – выучить наизусть`) +
+        `. Es ändert sich nicht und steht <b>am Ende</b>.`);
+    }
+
+    const F = (t) => `<b style="color:#d1242f">${esc(t)}</b>`;
+    if (spalte === "aussage") {
+      schritte.push(`<b>die Behauptung</b> (утверждение): ${F(finit)} – das Verb mit der Personalendung (личная форма, das finite Verb) – steht an der <b>2. Stelle</b>, nach ${esc(pron)}.`);
+    } else if (spalte === "frage") {
+      schritte.push(`<b>die Frage</b> (вопрос): ${F(finit)} geht an die <b>1. Stelle</b>, ${esc(pron)} kommt danach. Kein Hilfswort nötig (в английском было бы <i>do</i>).`);
+    } else {
+      schritte.push(`<b>die Verneinung</b> (отрицание): ${F(finit)} bleibt an der <b>2. Stelle</b>, <b style="color:#8250df">nicht</b> kommt ` +
+        (rest ? `<b>vor ${esc(rest)}</b> (перед последним словом).` : `<b>ans Ende</b> (в конец).`));
+    }
+    box.innerHTML = `<div class="pw-gross">${r ? satzHtml(r) : ""}</div><ol>${schritte.map((x) => `<li>${x}</li>`).join("")}</ol>`;
   }
 
   function allesVorlesen() {
@@ -304,15 +443,17 @@
         <label>das Verb <small>глагол</small>: <select id="pwVerbWahl"></select></label>
         <div><div style="font-size:.85rem;margin-bottom:3px">die Person <small>лицо</small>:</div><div class="pw-personen" id="pwPersonen"></div></div>
       </div>
+      <div class="pw-steck" id="pwSteckbrief"></div>
       <div id="pwTabelle"></div>
+      <div class="pw-warum" id="pwWarum"></div>
       <div class="pw-knoepfe">
         <button type="button" class="btn" id="pwAlle">🔊 alle 9 Sätze vorlesen</button>
         <button type="button" class="btn btn-primary" id="pwStart">📝 Übung: 10 Aufgaben</button>
         <a class="btn" href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="quantura_regel">📐 die Regel ↗</a>
       </div>
-      <div class="sg-info">Auf einen Satz klicken = anhören · нажмите на предложение, чтобы прослушать. <span class="pw-verb" style="color:#d1242f;font-weight:bold">Rot</span> = das Verb (сказуемое), <span style="color:#8250df;font-weight:bold">lila</span> = nicht.</div>
+      <div class="sg-info">Mit der Maus auf einen Satz = warum so? · Klicken = anhören · наведите мышь – разбор, щелчок – прослушать. <span class="pw-verb" style="color:#d1242f;font-weight:bold">Rot</span> = das Verb (сказуемое), <span style="color:#8250df;font-weight:bold">lila</span> = nicht.</div>
       <details class="pw-erkl">
-        <summary>💡 Warum so? · почему так?</summary>
+        <summary>📐 alle Regeln auf einmal · все правила сразу</summary>
         <ul>
           <li><b>die Frage</b> (вопрос): das finite Verb (личная форма глагола) kommt an die <b>1. Stelle</b>: Du gehst. → <b>Gehst</b> du? В немецком не нужен вспомогательный глагол, как английский <i>do</i> (Do you go?).</li>
           <li><b>die Verneinung</b> (отрицание): man fügt <b>nicht</b> hinzu: Ich gehe nicht. · Ich bin nicht gegangen. · Ich werde nicht gehen. (Перед существительным с неопределённым артиклем – <b>kein</b>: das kommt in der Stufe 4.)</li>
