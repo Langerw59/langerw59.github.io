@@ -184,18 +184,77 @@
         .map(([k, n]) => `<s>${esc(pron)} ${esc(pres[k])}</s> ✗ <small>(это для ${n})</small>`);
       if (andere.length) zeilen.push(andere.join(" · ") + `<br>Правильно: <b>${esc(pron)} ${esc(pres[key] || "")}</b> – окончание выбирается по лицу (die Konjugation – спряжение).`);
     }
-    return zeilen.length ? `<div class="ru-fehler">🚫 <b>So nicht · так нельзя:</b> ${zeilen.join("")}</div>` : "";
+    return zeilen.length ? `<div class="ru-fehler">🚫 ${zeilen.join("")}</div>` : "";
+  }
+
+  // ---------- die Kurzinfo: Person · Verb · Zeit · Satzart (jedes Wort = Link zum Schritt) ----------
+  const PERS_LBL = {
+    ich: ["1. Person Singular", "я"], du: ["2. Person Singular", "ты"], er: ["3. Person Singular", "он"],
+    sie: ["3. Person Singular", "она"], es: ["3. Person Singular", "оно"], wir: ["1. Person Plural", "мы"],
+    ihr: ["2. Person Plural", "вы (вы все)"], sie_pl: ["3. Person Plural", "они"], Sie_formal: ["3. Person Plural · die Höflichkeitsform", "Вы (вежливо)"],
+  };
+  const ZEIT_LBL = {
+    praesens: ["das Präsens", "настоящее"], perfekt: ["das Perfekt", "прошедшее (разговорное)"], futur1: ["das Futur I", "будущее"],
+    praeteritum: ["das Präteritum", "простое прошедшее"], plusquamperfekt: ["das Plusquamperfekt", "давнопрошедшее"], futur2: ["das Futur II", "будущее совершённое"],
+  };
+  function verbTyp(v) {
+    const S = window.DE_SATZ_ENGINE;
+    const inf = infVon(v), st = inf.replace(/e?n$/, "");
+    const pz = v.partizip2 || v.partizip || "";
+    let pr = "";
+    try { pr = (S && S.formen && S.formen(v.praeteritum, "er")) || ""; } catch (_) { /* egal */ }
+    if (/en$/.test(pz)) return ["das starke Verb", "сильный = unregelmäßig, неправильный", "stark"];
+    if (/t$/.test(pz) && pr && !pr.includes(st)) return ["das gemischte Verb", "смешанный – форму выучить", "gemischt"];
+    return ["das schwache Verb", "слабый = regelmäßig, правильный", "schwach"];
+  }
+  function kurz(r, cfg) {
+    const chips = [];
+    const subj = (r.segmente || []).find((x) => x.rolle === "subj");
+    const sText = subj ? subj.text : "";
+    if (cfg.subj && cfg.subj.pronomen && PERS_LBL[cfg.subj.pronomen.id]) {
+      const [de, ru] = PERS_LBL[cfg.subj.pronomen.id];
+      chips.push(["konj", "👤", sText, de, ru]);
+    } else if (cfg.subj && cfg.subj.nomen) {
+      const pl = cfg.subj.nomen.gender === "pl";
+      chips.push(["konj", "👤", sText, pl ? "3. Person Plural" : "3. Person Singular", pl ? "как «они»" : "как «он / она / оно»"]);
+    }
+    if (cfg.verb) { const [de, ru, k] = verbTyp(cfg.verb); chips.push(["typ", "🔤", infVon(cfg.verb), de, ru, k]); }
+    if (ZEIT_LBL[cfg.tense]) chips.push(["zeit", "⏱", "", ZEIT_LBL[cfg.tense][0], ZEIT_LBL[cfg.tense][1]]);
+    const sa = cfg.satzart === "frage" ? ["die Frage (Ja/Nein)", "вопрос «да / нет»", "?"] : cfg.satzart === "wfrage" ? ["die W-Frage", "вопрос с W-словом", "?"]
+      : cfg.verneinung ? ["die Verneinung", "отрицание", "–"] : ["die Behauptung", "утверждение", "+"];
+    chips.push(["wort", sa[2], "", (cfg.verneinung && cfg.satzart !== "aussage" ? sa[0] + " + nicht" : sa[0]), sa[1]]);
+    return `<div class="ru-kurz">` + chips.map(([key, ic, wort, de, ru, k]) =>
+      `<button type="button" class="ru-chip${k ? " " + k : ""}" data-ziel="${key}" title="подробнее – откроется объяснение"><span>${ic} ${wort ? `<b>${esc(wort)}</b> = ` : ""}${esc(de)}</span><small>${esc(ru)}</small></button>`).join("") + `</div>`;
+  }
+
+  function oeffne(key) {
+    const d = document.querySelector(`#ekWrap .ek-block[data-ek="${key}"]`);
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "start" });
+    d.classList.remove("ru-blink"); void d.offsetWidth; d.classList.add("ru-blink");
   }
 
   const css = `
   .ru-box { margin: 8px 0; display: grid; gap: 6px; }
-  .ru-uebers { padding: 8px 12px; border-left: 5px solid #1a7f37; border-radius: 8px; background: color-mix(in srgb, #1a7f37 7%, transparent); font-size: 1.15rem; }
+  .ru-uebers { padding: 6px 12px; border-left: 5px solid #1a7f37; border-radius: 8px; background: color-mix(in srgb, #1a7f37 7%, transparent); font-size: 1.15rem; }
   .ru-uebers small { color: #57606a; font-size: .8rem; }
-  .ru-fehler { padding: 8px 12px; border-left: 5px solid #cf222e; border-radius: 8px; background: color-mix(in srgb, #cf222e 6%, transparent); line-height: 1.5; }
+  .ru-kurz { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ru-chip { display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit; font-size: .95rem; line-height: 1.25; padding: 5px 10px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; color: inherit; cursor: pointer; }
+  .ru-chip small { color: #57606a; font-size: .78rem; }
+  .ru-chip:hover { border-color: #1f6feb; background: #ddf4ff; }
+  .ru-chip.schwach { border-color: #1a7f37; } .ru-chip.stark { border-color: #cf222e; } .ru-chip.gemischt { border-color: #d4a72c; }
+  .ru-zurueck { margin-top: 8px; font-size: .85rem; }
+  .ru-tipp { font-size: .8rem; color: #57606a; }
+  .ru-fehler { line-height: 1.5; }
   .ru-fehler s { color: #cf222e; }
   .ru-fehler small { color: #57606a; }
+  @keyframes ruBlink { 0% { box-shadow: 0 0 0 4px #d4a72c; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .ru-blink { animation: ruBlink 1.6s ease-out; }
+  html[data-theme="dark"] .ru-chip { background: transparent; }
   `;
 
+  let letzterText = "";
   function zeige(e) {
     const { r, cfg } = e.detail || {};
     let box = document.getElementById("ruBox");
@@ -205,12 +264,31 @@
       box = document.createElement("div");
       box.id = "ruBox"; box.className = "ru-box";
       out.parentNode.insertBefore(box, out.nextSibling);
+      // ein anderer Satz (z. B. „Satz eingeben“) → die Kurzinfo gilt nicht mehr
+      new MutationObserver(() => { if (out.textContent.trim() !== letzterText) box.innerHTML = ""; }).observe(out, { childList: true, characterData: true, subtree: true });
+      box.addEventListener("click", (ev) => { const b = ev.target.closest(".ru-chip"); if (b) oeffne(b.dataset.ziel); });
     }
-    if (!r || !r.text || r.fehler) { box.innerHTML = ""; return; }
+    letzterText = r && r.text ? r.text.trim() : "";
+    if (!r || !r.text || r.fehler || !cfg) { box.innerHTML = ""; return; }
     const ru = russisch(cfg);
     box.innerHTML =
-      (ru ? `<div class="ru-uebers">🇷🇺 <b>по-русски:</b> ${esc(ru)} ${["ich", "du"].includes(cfg.subj.pronomen.id) && cfg.tense !== "praesens" && cfg.tense !== "futur1" ? `<small>(мужской род; женщина скажет с «-ла»)</small>` : ""}</div>` : "") +
-      fehler(cfg);
+      (ru ? `<div class="ru-uebers">🇷🇺 ${esc(ru)} ${["ich", "du"].includes(cfg.subj.pronomen.id) && !["praesens", "futur1"].includes(cfg.tense) ? `<small>(мужской род; женщина: «-ла»)</small>` : ""}</div>` : "") +
+      kurz(r, cfg) + `<div class="ru-tipp">Нажмите на карточку – откроется подробное объяснение этого пункта.</div>`;
+    // „So nicht“ – ganz unten in der Erklärung, zugeklappt
+    const f = fehler(cfg), wrap = document.getElementById("ekWrap");
+    // in jedem Schritt: zurück zur Kurzinfo
+    if (wrap) wrap.querySelectorAll(".ek-block[data-ek] > .ek-inhalt").forEach((x) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn ru-zurueck"; b.textContent = "⬆ zurück zur Kurzinfo · назад к сводке";
+      b.addEventListener("click", () => { box.scrollIntoView({ behavior: "smooth", block: "center" }); });
+      x.appendChild(b);
+    });
+    if (f && wrap) {
+      const d = document.createElement("details");
+      d.className = "ek-block"; d.dataset.ek = "fehler";
+      d.innerHTML = `<summary><span class="ek-nr">!</span> So nicht · так нельзя – типичные ошибки</summary><div class="ek-inhalt">${f}</div>`;
+      wrap.appendChild(d);
+    }
   }
 
   function start() {

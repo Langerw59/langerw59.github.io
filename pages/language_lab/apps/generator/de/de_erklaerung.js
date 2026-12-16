@@ -73,8 +73,8 @@
   // ------------------------------------------------------------
   // Bausteine
   // ------------------------------------------------------------
-  function block(nr, titel, inhalt, offen) {
-    return `<details class="ek-block"${offen ? " open" : ""}><summary><span class="ek-nr">${nr}</span> ${titel}</summary><div class="ek-inhalt">${inhalt}</div></details>`;
+  function block(nr, titel, inhalt, offen, key) {
+    return `<details class="ek-block"${key ? ` data-ek="${key}"` : ""}${offen ? " open" : ""}><summary><span class="ek-nr">${nr}</span> ${titel}</summary><div class="ek-inhalt">${inhalt}</div></details>`;
   }
 
   function konjTabelle(cfg, r, verb) {
@@ -492,26 +492,27 @@
     const finit = r.felder.links[0].text;
     const bloecke = [];
     let nr = 1;
-    const add = (titel, inhalt, offen) => { if (inhalt) bloecke.push(block(nr++, titel, inhalt, offen)); };
+    // 2026-12-16: alles zugeklappt – die Kurzinfo unter dem Satz öffnet den passenden Schritt (data-ek)
+    const add = (titel, inhalt, offen, key) => { if (inhalt) bloecke.push(block(nr++, titel, inhalt, offen, key)); };
 
-    if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), true);
+    if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), false, "tabelle");
     if (r.modal) add(`Modalverb «${esc(r.modal)}» — модальный глагол`, `<div class="ek-merke"><b>Modalverben</b> (модальные глаголы): können (мочь, уметь), müssen (должен), wollen (хотеть), dürfen (можно), sollen (следует), mögen (нравиться).<br>
       Модальный глагол спрягается и стоит на 2-м месте, а основной глагол — <b>в Infinitiv в самом конце</b>: ${de("Ich will heute nicht arbeiten.")}<br>
       Внимание: у können, müssen, wollen, dürfen для <b>ich</b> и <b>er</b> одинаковая форма <u>без окончания</u>: ${de("ich kann, er kann")}.</div>`, true);
     if (r.passiv) add(`Passiv — страдательный залог`, `<div class="ek-merke"><b>Passiv</b> = <b>werden</b> (2-е место) + <b>Partizip II</b> (в конце). Важно не «кто делает», а «что с предметом происходит»:
       ${de("Das Buch wird gelesen.")} — книгу читают. ${de("Das Buch wurde gelesen.")} — книгу прочитали.<br>
       Не путать с Futur I: ${de("werden + Infinitiv")} (${de("Er wird lesen")} — он будет читать).</div>`, true);
-    add(`Почему «${esc(finit)}»? — Konjugation (спряжение)`, teilKonjugation(cfg, r), true);
-    add(`Что за глагол «${esc(inf)}»? — Verbtyp (тип глагола)`, teilVerbtyp(cfg, r), false);
-    add(`Почему глагол на этом месте? — Wortstellung (порядок слов)`, teilWortstellung(cfg, r), false);
+    add(`Почему «${esc(finit)}»? — Konjugation (спряжение)`, teilKonjugation(cfg, r), false, "konj");
+    add(`Что за глагол «${esc(inf)}»? — Verbtyp (тип глагола)`, teilVerbtyp(cfg, r), false, "typ");
+    add(`Почему глагол на этом месте? — Wortstellung (порядок слов)`, teilWortstellung(cfg, r), false, "wort");
     add(`Satzklammer — рамка предложения`, teilKlammer(cfg, r), false);
-    add(`Zeitform «${esc(r.zeitform)}» — как образуется время`, teilZeitform(cfg, r), false);
+    add(`Zeitform «${esc(r.zeitform)}» — как образуется время`, teilZeitform(cfg, r), false, "zeit");
     add(r.aux ? `Почему «${esc(r.hv.aux)}»? — Hilfsverb haben oder sein` : `Perfekt: «${esc(r.hv.aux)}» — haben oder sein? (и почему говорят «habe gelaufen»)`, teilHilfsverb(cfg, r), !!r.aux);
     add(`Kasus — падежи: почему «den», «dem», «einen»…`, teilKasus(cfg, r), false);
-    if (cfg.verneinung) add(`Verneinung — отрицание: nicht или kein?`, teilVerneinung(cfg, r), false);
+    if (cfg.verneinung) add(`Verneinung — отрицание: nicht или kein?`, teilVerneinung(cfg, r), false, "neg");
     add(`Порядок в середине предложения (Mittelfeld)`, teilMittelfeld(cfg, r), false);
 
-    return `<div class="ek-wrap"><div class="ek-titel">📘 Erklärung / Объяснение по шагам</div>
+    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung / Объяснение по шагам <small style="font-weight:normal;color:#57606a">– für alle, die mehr wissen wollen · для тех, кто хочет подробнее</small></div>
       <div class="ek-knoepfe"><button type="button" class="btn ek-alle" data-auf="1">все открыть</button>
       <button type="button" class="btn ek-alle" data-auf="0">все закрыть</button></div>
       ${bloecke.join("")}</div>`;
