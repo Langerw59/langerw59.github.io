@@ -73,6 +73,8 @@
     <script src="de_verb_test.js" defer></script>
     <!-- DE: Analyse eingegebener Sätze / RU: разбор введённого предложения -->
     <script src="de_satz_analyse.js" defer></script>
+    <!-- 2026-12-16: die Stufen (1–9) + die Tabelle nach Petrow / уровни и таблица Петрова -->
+    <script src="de_stufen.js" defer></script>
 
     <style>
       /* DE: Satzglieder-Generator / RU: стили генератора */
@@ -221,7 +223,10 @@
             <a class="btn" href="../../../glossar/index.html" target="quantura_glossar" title="Glossar Englisch im eigenen Tab">🇬🇧 Glossar</a>
           </div>
         </div>
-        <p class="hint-text">
+        <!-- 2026-12-16: die lange Erklärung zugeklappt – die Seite soll nicht überladen sein -->
+        <details class="hint-text" style="margin:4px 0">
+        <summary style="cursor:pointer">ℹ Wie funktioniert das Satzlabor? · как это работает?</summary>
+        <p>
           <!-- DE -->
           <b>Zwei Wege:</b> 🔧 <b>Satz bauen</b> – aus Satzgliedern zusammenstellen, oder 🔍 <b>Satz eingeben</b> – einen Satz aus einem Buch eintippen und zerlegen lassen.
           <br />
@@ -233,7 +238,10 @@
           <br />
           <!-- RU -->
           Два пути: 🔧 собрать предложение из частей или 🔍 ввести готовое предложение (например, из книги) – справа появится разбор и объяснения на русском.
+          <br />
+          Oben wählt man <b>die Stufe</b> (1–9): Man sieht nur die Felder, die man schon kennt. · Вверху выбирается уровень: видны только уже пройденные поля.
         </p>
+        </details>
 
         <section class="language-grid">
           <!-- ==================== LINKES PANEL: Satzglieder ==================== -->

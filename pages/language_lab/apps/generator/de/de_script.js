@@ -240,7 +240,11 @@
 
     // 2026-11-18: das Prädikativ (nach sein / werden / bleiben) – Nominativ
     let pkvKein = false;
-    if (cfg.pkv && istKopula(verb)) {
+    if (cfg.pkv && cfg.pkv.adjAllein && istKopula(verb)) {
+      // 2026-12-16: das Adjektiv allein nach sein (prädikativ, ohne Endung): Ich bin müde. Ich bin nicht müde.
+      S.pkv = seg(cfg.pkv.adjAllein, "pkv",
+        "Prädikativ · das Adjektiv ohne Endung (prädikativ gebraucht, именная часть сказуемого) nach „" + verbInf(verb) + "“ · Verneinung mit „nicht“ davor");
+    } else if (cfg.pkv && istKopula(verb)) {
       let pa = cfg.pkv.art;
       if (cfg.verneinung && fragNach !== "pkv" && (!pa || pa.typ === "none" || pa.stamm === "ein")) { pa = { typ: "ein", stamm: "kein" }; pkvKein = true; }
       const ohne = !pa || pa.typ === "none";
@@ -281,7 +285,7 @@
         case "zeit": w = cfg.zeit.gruppe === "frequency" ? "wie oft" : "wann"; break;
         case "art": w = "wie"; break;
         case "ort": w = (cfg.ort.frage || "Wo?").replace("?", "").toLowerCase(); break;
-        case "pkv": w = "was"; break; // Was war er? – Pilot.
+        case "pkv": w = cfg.pkv.adjAllein ? "wie" : "was"; break; // Was war er? – Pilot. · Wie bist du? – müde.
         case "pobj": { // 2026-11-25: Worauf wartest du? / Auf wen wartest du?
           const po = cfg.pobj;
           if (po.nomen && po.nomen.istPerson) w = po.p + " " + (po.k === "akk" ? "wen" : "wem");
@@ -598,7 +602,7 @@
       zeit: !!$("sgZeit").value,
       art: !!$("sgWie").value,
       ort: !!$("sgOrt").value,
-      pkv: !$("sgPkvBox").hidden && !!$("sgPkvNomen").value,
+      pkv: !$("sgPkvBox").hidden && (!!$("sgPkvNomen").value || !!$("sgPkvAdj").value),
       pobj: !!$("sgPobjBox") && !$("sgPobjBox").hidden && !!$("sgPobjNomen").value,
     };
     Object.keys(da).forEach((k) => {
@@ -645,7 +649,8 @@
       auxOverride: $("sgAux").value,
       dat: readNomenGruppe("sgDat", AKK_LISTE),
       akk: readNomenGruppe("sgAkk", AKK_LISTE),
-      pkv: $("sgPkvBox").hidden ? null : readNomenGruppe("sgPkv", AKK_LISTE),
+      pkv: $("sgPkvBox").hidden ? null : (readNomenGruppe("sgPkv", AKK_LISTE) ||
+        ($("sgPkvAdj").value ? { adjAllein: $("sgPkvAdj").value } : null)), // 2026-12-16: Ich bin müde.
       pobj: (() => { // 2026-11-25
         if (!$("sgPobjBox") || $("sgPobjBox").hidden) return null;
         const n = readNomenGruppe("sgPobj", AKK_LISTE); const x = aktPobj();
@@ -1000,7 +1005,7 @@
     // Events
     $("sgVerb").addEventListener("change", updateValenz);
     $("sgSubj").addEventListener("change", () => { updateSubjektArt(); updateFragNach(); updateGenZu(); });
-    ["sgSatzart", "sgDatNomen", "sgAkkNomen", "sgPkvNomen", "sgPobjNomen", "sgZeit", "sgWie", "sgOrt"].forEach((id) => $(id).addEventListener("change", updateFragNach));
+    ["sgSatzart", "sgDatNomen", "sgAkkNomen", "sgPkvNomen", "sgPkvAdj", "sgPobjNomen", "sgZeit", "sgWie", "sgOrt"].forEach((id) => $(id).addEventListener("change", updateFragNach));
     $("sgPobjWahl").addEventListener("change", updatePobjInfo);
     $("deGenerateBtn").addEventListener("click", () => generieren(true));
     $("deClearBtn").addEventListener("click", () => {

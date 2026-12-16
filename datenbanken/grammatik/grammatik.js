@@ -35,6 +35,8 @@ window.GRAMMATIK = {
   links: [
     { thema: "verb", titel: "📝 Satzlabor: Test „das Verb + die Präposition“", titel_ru: "тест в Satzlabor: какой глагол с каким предлогом и падежом; куда? / где?",
       href: "/pages/language_lab/apps/generator/de/index_de.html#test" },
+    { thema: "verb", titel: "🪜 Satzlabor Stufe 1: die Tabelle nach Petrow (mit Übung)", titel_ru: "глагол: 3 времени × 3 формы, с упражнением",
+      href: "/pages/language_lab/apps/generator/de/index_de.html#stufe1" },
     { thema: "lesen", titel: "📏 die Leseregeln (Englisch)", titel_ru: "правила чтения: почему time – «тайм», night – «найт»",
       href: "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/leseregeln.html" },
     { thema: "lesen", titel: "🔤 der Spickzettel (die Lautschrift)", titel_ru: "все значки транскрипции [ ] в одной таблице – для отдельного слова см. «Wie liest man das?» в глоссарии",
@@ -1965,6 +1967,67 @@ window.GRAMMATIK = {
         { de: "Ich gehe schlafen, weil ich müde bin.", en: "I'm going to bed because I'm tired.", ru: "Я иду спать, потому что устал.", hinweis: "weil → Verbletztstellung" }
       ],
       merke: "weil, obwohl, dass, wenn, ob, was, der/die/das (который) → das Verb ans ENDE (der Nebensatz; der Relativsatz ist eine Art Nebensatz) · deshalb / deswegen / darum (поэтому) → das Verb an 2. STELLE · ¹ Gleichbedeutend: der Nebensatz = der Gliedsatz ≈ придаточное; die Verbletztstellung = die Endstellung des Verbs; der Relativsatz ≈ определительное придаточное"
+    },
+    {
+      // 2026-12-16: mit Claude – das Adjektiv nach sein (ohne Endung) und vor dem Nomen (mit Endung)
+      id: "de-adjektiv-praedikativ-attributiv",
+      thema: "grundbegriffe",
+      sprache: "de",
+      datum: "2026-12-16",
+      titel: "das Adjektiv: prädikativ (Das Haus ist groß) oder attributiv (das große Haus)",
+      titel_ru: "прилагательное: после sein без окончания – или перед существительным с окончанием",
+      formel: "sein + Adjektiv → KEINE Endung (Das Haus ist groß.) · Artikel + Adjektiv + Nomen → MIT Endung (das große Haus, im großen Haus)",
+      erklaerung: [
+        "ДВА СПОСОБА УПОТРЕБИТЬ ПРИЛАГАТЕЛЬНОЕ (das Adjektiv). Одно и то же слово groß может стоять в двух местах – и от этого зависит, будет ли у него окончание.",
+        "1) PRÄDIKATIV (prädikativ gebraucht – «как часть сказуемого»). После глаголов-связок sein, werden, bleiben (das Kopulaverb, глагол-связка) прилагательное стоит БЕЗ окончания: Das Haus ist groß. Ich bin müde. Er wird alt. Эта часть предложения называется das Prädikativ (именная часть сказуемого; лат. praedicare – «высказывать»). Это легко – поэтому в Satzlabor это уровень 2. Отрицание – nicht: Ich bin nicht müde.",
+        "2) ATTRIBUTIV (attributiv gebraucht – «как определение»). Перед существительным прилагательное получает окончание – оно зависит от артикля, рода и падежа: das große Haus, ein großes Haus, im großen Haus, den großen Hund. Это называется die Adjektivdeklination (склонение прилагательных) – одна из самых трудных тем немецкого. Поэтому в Satzlabor она идёт только на уровне 6, когда падежи (Akkusativ, Dativ) уже знакомы. das Attribut (лат. attribuere – «придавать, приписывать») – определение.",
+        "СРАВНЕНИЕ С РУССКИМ. По-русски прилагательное меняется в обоих случаях: «дом большой» / «большой дом». По-немецки после sein – никогда: Das Haus ist groß (не „großes“).",
+        "СРАВНЕНИЕ С АНГЛИЙСКИМ. В английском окончаний нет вообще: The house is big. · the big house · in the big house. Здесь немецкий труднее."
+      ],
+      tabelle: {
+        kopf: ["Gebrauch · употребление", "wo? · где стоит", "Endung? · окончание", "Beispiel"],
+        sprechen: false,
+        zeilen: [
+          ["prädikativ (das Prädikativ)", "nach sein / werden / bleiben", "nein – нет", "Das Haus ist groß. · Ich bin müde."],
+          ["attributiv (das Attribut)", "zwischen Artikel und Nomen", "ja – да (die Adjektivdeklination)", "das große Haus · im großen Haus · einen großen Hund"],
+          ["adverbial", "beim Verb (Wie?)", "nein – нет", "Er fährt schnell."]
+        ]
+      },
+      beispiele: [
+        { de: "Ich bin heute nicht müde.", en: "I am not tired today.", ru: "Я сегодня не устал.", hinweis: "müde – prädikativ, ohne Endung" },
+        { de: "Der alte Mann wohnt in einem kleinen Haus.", en: "The old man lives in a small house.", ru: "Старый человек живёт в маленьком доме.", hinweis: "alte, kleinen – attributiv, mit Endung" }
+      ],
+      merke: "Nach sein: groß. Vor dem Nomen: das große Haus. · ¹ Gleichbedeutend: prädikativ ≈ als Satzaussage (именная часть сказуемого); attributiv ≈ als Beifügung (определение); die Adjektivdeklination = die Beugung des Adjektivs (склонение прилагательных)"
+    },
+    {
+      // 2026-12-16: mit Claude – die Reihenfolge der Angaben im Mittelfeld
+      id: "de-tekamolo",
+      thema: "satz",
+      sprache: "de",
+      datum: "2026-12-16",
+      titel: "TeKaMoLo – die Reihenfolge der Angaben: wann – warum – wie – wo",
+      titel_ru: "TeKaMoLo – порядок обстоятельств: когда – почему – как – где/куда",
+      formel: "temporal (Wann?) → kausal (Warum?) → modal (Wie?) → lokal (Wo? Wohin?): Ich fahre heute wegen des Wetters langsam nach Hause.",
+      erklaerung: [
+        "ЧТО ЭТО. die Angabe (мн. die Angaben; das Adverbial) – обстоятельство: когда, почему, как, где. Если в предложении их несколько, в середине предложения (das Mittelfeld) они обычно стоят в порядке TeKaMoLo.",
+        "РАСШИФРОВКА. Te = temporal (лат. tempus – «время»): Wann? Wie oft? – heute, morgen, oft. Ka = kausal (лат. causa – «причина»): Warum? – wegen des Wetters, deshalb. Mo = modal (лат. modus – «способ»): Wie? – gern, langsam, mit dem Auto. Lo = lokal (лат. locus – «место»): Wo? Wohin? Woher? – nach Hause, im Garten.",
+        "ПРИМЕР ПО ШАГАМ. Ich fahre | heute (Te) | wegen des Wetters (Ka) | langsam (Mo) | nach Hause (Lo). Часто бывает только два-три обстоятельства: Ich fahre heute gern nach Hause (Te – Mo – Lo).",
+        "ЭТО ПРАВИЛО-ПОДСКАЗКА, А НЕ ЗАКОН. Одно обстоятельство можно вынести на 1-е место (das Vorfeld) – тогда глагол всё равно остаётся на 2-м месте: Heute fahre ich gern nach Hause. Обстоятельство места (Wohin?) при глаголах движения почти всегда стоит в самом конце среднего поля.",
+        "В АНГЛИЙСКОМ ПОРЯДОК ОБРАТНЫЙ: место – способ – время (Lo – Mo – Te): I drive home slowly today. Немецкий: Ich fahre heute langsam nach Hause."
+      ],
+      tabelle: {
+        kopf: ["Te · temporal", "Ka · kausal", "Mo · modal", "Lo · lokal"],
+        sprechen: false,
+        zeilen: [
+          ["Wann? Wie oft? · когда?", "Warum? · почему?", "Wie? · как?", "Wo? Wohin? · где? куда?"],
+          ["heute", "wegen des Wetters", "langsam", "nach Hause"]
+        ]
+      },
+      beispiele: [
+        { de: "Ich fahre heute gern nach Hause.", en: "I'm happy to drive home today.", ru: "Я сегодня с удовольствием еду домой.", hinweis: "Te – Mo – Lo" },
+        { de: "Wir arbeiten morgen wegen der Kälte nicht im Garten.", en: "Tomorrow we won't work in the garden because of the cold.", ru: "Завтра из-за холода мы не работаем в саду.", hinweis: "Te – Ka – (nicht) – Lo" }
+      ],
+      merke: "TeKaMoLo: wann – warum – wie – wo. · ¹ Gleichbedeutend: die Angabe ≈ das Adverbial ≈ die adverbiale Bestimmung (обстоятельство); temporal = Zeit-, kausal = Grund-, modal = Art-und-Weise-, lokal = Ortsangabe"
     }
   ]
 };

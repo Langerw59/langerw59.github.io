@@ -880,8 +880,118 @@ window.GLOSSAR_DE = [
     tip: "Artefakt = ars + factum: „mit Kunst gemacht“ – das Gegenteil von natürlich gewachsen.",
     bsp: [["Der Mechanismus von Antikythera ist ein rätselhaftes Artefakt.", ""]],
     en: "artefact (BE) / artifact (AE) [ˈɑːtɪfækt]"
+  },
+  // ---- 2026-12-16: Begriffe aus dem Gespräch über die Stufen im Satzlabor ----
+  {
+    w: "die Deklination", wa: "n", k: ["Deklination", "deklinieren", "dekliniert", "Deklinationen"],
+    sag: "die Deklination. deklinieren", aus: "de-kli-na-TSI-on [deklinaˈtsi̯oːn]",
+    de: "die Veränderung von Nomen, Artikel, Pronomen und Adjektiv nach dem Kasus (Fall), der Zahl und dem Geschlecht: der Mann – des Mannes – dem Mann – den Mann",
+    ru: "склонение – изменение существительного, артикля, местоимения, прилагательного по падежам",
+    h: "lat",
+    her: "Лат. declinatio «отклонение» ← declinare «отклонять, сворачивать в сторону». Древние грамматики представляли: именительный падеж стоит «прямо», а остальные падежи «отклоняются» от него.",
+    ver: "DE die Konjugation (у глагола) · EN declension [dɪˈklenʃn], decline · RU склонение, деклинация",
+    tip: "Konjugation – у ГЛАГОЛА (ich gehe, du gehst). Deklination – у СУЩЕСТВИТЕЛЬНОГО и его «свиты» (der, des, dem, den). Ошибиться легко: «Satzdeklinierung» не бывает, правильно – die Konjugation des Verbs.",
+    bsp: [["der Hund – des Hundes – dem Hund – den Hund", "die Deklination des Nomens (4 Fälle)"],
+          ["der große Hund – den großen Hund", "die Adjektivdeklination – склонение прилагательного"]],
+    en: "declension [dɪˈklenʃn]", gr: "de-konjugieren-deklinieren"
+  },
+  {
+    w: "das Prädikativ", wa: "n", k: ["Prädikativ", "prädikativ", "prädikative", "prädikativen", "das Prädikativum", "Prädikatsnomen"],
+    sag: "das Prädikativ. prädikativ", aus: "prä-di-ka-TIEF [pʁɛdikaˈtiːf]",
+    de: "der Teil des Satzes nach sein, werden, bleiben: ein Nomen im Nominativ oder ein Adjektiv ohne Endung – Er ist Lehrer. Ich bin müde.",
+    ru: "именная часть составного сказуемого (после «быть, становиться, оставаться»)",
+    h: "lat",
+    her: "Лат. praedicativus «высказывающий» ← praedicare «высказывать, объявлять» (prae «перед» + dicare «объявлять»). Отсюда же das Prädikat (сказуемое).",
+    ver: "DE das Prädikat, die Predigt (проповедь!) · EN predicative [prɪˈdɪkətɪv], predicate · RU предикат",
+    tip: "После sein прилагательное БЕЗ окончания: Das Haus ist groß (не „großes“). Satzlabor – уровень 2.",
+    bsp: [["Ich bin nicht müde.", "müde = das Prädikativ (das Adjektiv ohne Endung)"],
+          ["Er war Pilot.", "Pilot = das Prädikativ (Nominativ, ohne Artikel)"]],
+    en: "predicative / subject complement", gr: "de-adjektiv-praedikativ-attributiv"
+  },
+  {
+    w: "das Attribut", wa: "n", k: ["Attribut", "Attribute", "attributiv", "attributive", "attributiven"],
+    sag: "das Attribut. attributiv", aus: "at-tri-BUT [atʁiˈbuːt]",
+    de: "die Beifügung: ein Wort, das ein Nomen näher beschreibt – meist ein Adjektiv vor dem Nomen (das große Haus) oder ein Genitiv danach (das Auto meines Sohnes). Ein Attribut ist kein eigenes Satzglied.",
+    ru: "определение (какой? чей?) – часть члена предложения, не самостоятельный член",
+    h: "lat",
+    her: "Лат. attributum «приданное, приписанное» ← attribuere «придавать, приписывать» (ad «к» + tribuere «давать, распределять»).",
+    ver: "DE der Tribut, die Distribution · EN attribute [ˈætrɪbjuːt], attributive · RU атрибут, дистрибуция",
+    tip: "attributiv = прилагательное ПЕРЕД существительным → С окончанием (die Adjektivdeklination). Satzlabor – уровень 6.",
+    bsp: [["Ich sehe den großen Hund.", "großen = das attributive Adjektiv (Akkusativ, maskulin)"]],
+    en: "attribute [ˈætrɪbjuːt] · attributive adjective", gr: "de-adjektiv-praedikativ-attributiv"
+  },
+  {
+    w: "das Perfekt", wa: "n", k: ["Perfekt", "Perfekts", "Perfektform"],
+    sag: "das Perfekt", aus: "PER-fekt [ˈpɛʁfɛkt]",
+    de: "die Vergangenheit im Gespräch: haben oder sein (konjugiert) + das Partizip II am Satzende – Ich habe gelernt. Ich bin gegangen.",
+    ru: "сложное (разговорное) прошедшее время",
+    h: "lat",
+    her: "Лат. perfectum «завершённое, совершённое» ← perficere «доделать до конца» (per «насквозь, до конца» + facere «делать»).",
+    ver: "DE perfekt (безупречный), die Perfektion · EN present perfect, perfect · RU перфект, перфекционист",
+    tip: "В разговоре немцы почти всегда говорят Perfekt, а не Präteritum (ich ging – это книжное). sein – при движении (gehen, fahren, kommen), иначе haben.",
+    bsp: [["Ich bin nach Hause gegangen.", "bin = das finite Verb (sein), gegangen = das Partizip II"],
+          ["Hast du gelernt?", "die Frage im Perfekt"]],
+    en: "present perfect – ⚠ по смыслу ≠ английскому! (Ich bin gestern gegangen = I went yesterday)", gr: "satzart-verneinung"
+  },
+  {
+    w: "das Adverb", wa: "n", k: ["Adverb", "Adverbien", "adverbial", "das Umstandswort"],
+    sag: "das Adverb. die Adverbien", aus: "at-VERP [atˈvɛʁp]",
+    de: "ein unveränderliches Wort, das sagt, wann, wo, wie oder wie oft etwas geschieht: heute, hier, gern, oft. Es bekommt nie eine Endung.",
+    ru: "наречие (неизменяемое слово: когда? где? как? как часто?)",
+    h: "lat",
+    her: "Лат. adverbium «при глаголе» ← ad «при, к» + verbum «слово, глагол». Русское «наречие» – калька: на-речие = «при речи (глаголе)».",
+    ver: "DE das Verb · EN adverb [ˈædvɜːb] · RU наречие (калька)",
+    tip: "Читается «ат-ВЕРП»: d перед v звучит как [t], b в конце – как [p]. Мн. ч.: die Adverbien.",
+    bsp: [["Er ist hier.", "hier = das Adverb des Ortes (Wo?) – Satzlabor, Stufe 2"],
+          ["Ich fahre heute gern nach Hause.", "heute (Wann?), gern (Wie?) – Stufe 7"]],
+    en: "adverb [ˈædvɜːb]", gr: "de-wortarten"
+  },
+  {
+    w: "die Präposition", wa: "n", k: ["Präposition", "Präpositionen", "das Verhältniswort"],
+    sag: "die Präposition. die Präpositionen", aus: "prä-po-si-TSI-on [pʁɛpoziˈtsi̯oːn]",
+    de: "ein kleines unveränderliches Wort vor einem Nomen, das ein Verhältnis zeigt (Ort, Richtung, Zeit) und den Kasus bestimmt: nach Hause, mit dem Auto, für den Sohn",
+    ru: "предлог (определяет падеж следующего слова)",
+    h: "lat",
+    her: "Лат. praepositio «поставленное впереди» ← prae «перед» + ponere «ставить, класть». Русское «пред-лог» – тоже «положенное перед»: калька.",
+    ver: "DE die Position, die Komposition · EN preposition [ˌprepəˈzɪʃn] · RU позиция, предлог (калька)",
+    tip: "Стишок: aus, bei, mit, nach, seit, von, zu → всегда Dativ. Wechselpräpositionen (in, an, auf …): Wohin? → Akkusativ, Wo? → Dativ. Satzlabor – уровень 3.",
+    bsp: [["Ich gehe nach Hause.", "nach – die Präposition, Wohin?"]],
+    en: "preposition [ˌprepəˈzɪʃn]", gr: "de-praeposition-kasus"
+  },
+  {
+    w: "der Dativ", wa: "n", k: ["Dativ", "Dativs", "Dativobjekt", "das Dativobjekt", "der Wem-Fall", "Wemfall"],
+    sag: "der Dativ. das Dativobjekt", aus: "DA-tief [ˈdaːtiːf]",
+    de: "der 3. Fall (Wem?): dem Mann, der Frau, dem Kind, den Kindern. Das Dativobjekt antwortet auf die Frage Wem?",
+    ru: "дательный падеж (кому?)",
+    h: "lat",
+    her: "Лат. (casus) dativus «падеж давания» ← dare «давать». Русское «дательный» – калька того же слова: кому дают?",
+    ver: "DE das Datum («данное»), die Daten · EN dative [ˈdeɪtɪv], data · RU дата, данные, дательный",
+    tip: "„Wohin gehst du?“ – это НЕ Dativobjekt, а обстоятельство направления (die Richtungsangabe). Dativobjekt – только на вопрос Wem? Ich helfe dem Mann. Satzlabor – уровень 5.",
+    bsp: [["Ich gebe dem Kind das Buch.", "dem Kind = das Dativobjekt (Wem?)"]],
+    en: "dative [ˈdeɪtɪv] – in English: indirect object", gr: "de-kasus-bestimmen"
+  },
+  {
+    w: "die Verneinung", wa: "n", k: ["Verneinung", "die Negation", "Negation", "verneinen", "verneint"],
+    sag: "die Verneinung. die Negation", aus: "fer-NAI-nung [fɛɐ̯ˈnaɪ̯nʊŋ]",
+    de: "der Satz sagt Nein: mit nicht (Ich gehe nicht.) oder mit kein vor einem Nomen ohne bestimmten Artikel (Ich habe kein Auto.)",
+    ru: "отрицание",
+    h: "germ",
+    her: "Немецкое слово: ver- + nein «нет» – дословно «сделать „нет“». Синоним латинского происхождения – die Negation ← лат. negare «отрицать» (ne «не» + aio «говорю»).",
+    ver: "DE nein, die Negation, negativ · EN negation, negative · RU негатив, негация",
+    tip: "Противоположность – die Bejahung (утверждение). У Петрова: die Frage · die Behauptung · die Verneinung.",
+    bsp: [["Ich bin nicht gegangen.", "nicht vor dem Partizip II"], ["Ich kaufe kein Auto.", "kein statt „nicht ein“"]],
+    en: "negation [nɪˈɡeɪʃn]", gr: "satzart-verneinung"
+  },
+  {
+    w: "die Angabe", wa: "n", k: ["Angabe", "Angaben", "TeKaMoLo", "Tekamolo", "das Adverbial", "Adverbial", "die adverbiale Bestimmung"],
+    sag: "die Angabe. Te Ka Mo Lo", aus: "AN-ga-be [ˈanɡaːbə] · te-ka-mo-LO",
+    de: "ein Satzglied, das sagt, wann, warum, wie oder wo etwas geschieht. Mehrere Angaben stehen meist in der Reihenfolge TeKaMoLo: temporal – kausal – modal – lokal.",
+    ru: "обстоятельство (когда? почему? как? где?)",
+    h: "germ",
+    her: "an + geben – «указывать, сообщать». TeKaMoLo – учебная запоминалка из латинских слов: tempus (время), causa (причина), modus (способ), locus (место).",
+    ver: "DE angeben, die Ortsangabe, die Zeitangabe · EN adverbial · RU обстоятельство",
+    tip: "В английском порядок наоборот: место – способ – время (I drive home slowly today).",
+    bsp: [["Ich fahre heute wegen des Wetters langsam nach Hause.", "Te – Ka – Mo – Lo"]],
+    en: "adverbial [ədˈvɜːbiəl]", gr: "de-tekamolo"
   }
-
-
-
 ];
