@@ -240,6 +240,7 @@
     speechSynthesis.speak(u);
   }
   window.SL_SPRICH = sprich;
+  window.SL_RU = { RU, sechs, vergangen }; // für 🎤 (de_mikrofon.js)
   // jeder Knopf mit data-sprich="de|ru" liest data-text vor
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-sprich]");
