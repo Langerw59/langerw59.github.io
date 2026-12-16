@@ -733,6 +733,8 @@
     const box = $("translationDeBox");
     if (box) box.textContent = r.text || "–";
     if (sprechen && r.text && typeof LG_TTS !== "undefined") LG_TTS.speak(r.text);
+    // 2026-12-16: für „по-русски“ + „так нельзя“ (de_russisch.js)
+    document.dispatchEvent(new CustomEvent("sl:satz", { detail: { r, cfg } }));
     return r;
   }
 
@@ -1008,6 +1010,10 @@
     ["sgSatzart", "sgDatNomen", "sgAkkNomen", "sgPkvNomen", "sgPkvAdj", "sgPobjNomen", "sgZeit", "sgWie", "sgOrt"].forEach((id) => $(id).addEventListener("change", updateFragNach));
     $("sgPobjWahl").addEventListener("change", updatePobjInfo);
     $("deGenerateBtn").addEventListener("click", () => generieren(true));
+    // 2026-12-16: der Satz erscheint sofort, sobald Wer? und Verb gewählt sind (ohne „Satz erzeugen“)
+    ["sgSubj", "sgVerb", "sgSatzart", "sgZeitform"].forEach((id) => $(id).addEventListener("change", () => {
+      if ($("sgSubj").value && $("sgVerb").value) setTimeout(() => $("deGenerateBtn").click(), 0);
+    }));
     $("deClearBtn").addEventListener("click", () => {
       ["sgSubj", "sgVerb", "sgDatNomen", "sgAkkNomen", "sgPkvNomen", "sgPobjNomen", "sgGenNomen", "sgZeit", "sgWie", "sgOrt", "sgAux", "sgSubjAdj", "sgDatAdj", "sgAkkAdj", "sgPkvAdj", "sgGenAdj", "sgPobjAdj"].forEach((id) => ($(id).selectedIndex = 0));
       if ($("sgOrtWarum")) $("sgOrtWarum").style.display = "none";

@@ -21,13 +21,13 @@
   // Die Stufen – was ist neu?
   // ------------------------------------------------------------
   const STUFEN = [
-    { nr: 1, kurz: "das Verb", titel: "das Verb – die Tabelle nach Petrow",
-      ru: "глагол: 3 времени × 3 формы (таблица Петрова)",
-      neu: "die Konjugation (спряжение: ich gehe, du gehst …) · die Zeit: das Perfekt, das Präsens, das Futur I · die Frage, die Behauptung, die Verneinung",
+    { nr: 1, kurz: "das Verb", titel: "Wer? + das Verb – der kleinste Satz",
+      ru: "кто? + глагол: 3 времени × вопрос / утверждение / отрицание",
+      neu: "1) Wer? wählen (ich, du …) · 2) das Verb wählen · 3) die Satzart und die Zeitform – rechts steht sofort der Satz, по-русски, und warum so. die Konjugation (спряжение) · das Präsens, das Perfekt, das Futur I",
       bsp: "Ich gehe. · Gehst du? · Ich bin nicht gegangen." },
     { nr: 2, kurz: "sein + wie?", titel: "sein + das Adjektiv · hier / dort",
       ru: "«быть» + какой? (прилагательное без окончания) · где? (наречие места)",
-      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) · der Satz bauen beginnt",
+      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu",
       bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner." },
     { nr: 3, kurz: "Wohin? Wo?", titel: "Wohin? / Wo? – die Präposition des Ortes",
       ru: "куда? / где? – предлоги места",
@@ -61,12 +61,14 @@
 
   // ab welcher Stufe ist ein Feld sichtbar?
   const AB = {
+    "@sgOrt": 2, sgPkvBox: 2,
     sgAkkBox: 4, sgDatBox: 5, sgPobjBox: 8, sgGenBox: 9,
     "@sgZeit": 7, "@sgWie": 7,
     sgSubjAdj: 6, sgDatAdj: 6, sgAkkAdj: 6, sgPobjAdj: 6, sgGenAdj: 9,
   };
   // Werte, die beim Verstecken geleert werden
   const LEEREN = {
+    "@sgOrt": ["sgOrt"], sgPkvBox: ["sgPkvNomen", "sgPkvAdj"],
     sgAkkBox: ["sgAkkNomen"], sgDatBox: ["sgDatNomen"], sgPobjBox: ["sgPobjNomen"], sgGenBox: ["sgGenNomen"],
     "@sgZeit": ["sgZeit"], "@sgWie": ["sgWie"],
     sgSubjAdj: ["sgSubjAdj"], sgDatAdj: ["sgDatAdj"], sgAkkAdj: ["sgAkkAdj"], sgPobjAdj: ["sgPobjAdj"], sgGenAdj: ["sgGenAdj"],
@@ -100,6 +102,9 @@
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .st-info .st-ru { color: #57606a; font-size: .85rem; }
   .stufe-zu { display: none !important; }
+  .pw-auf { margin: 12px 0; border: 2px solid #1a7f37; border-radius: 10px; padding: 8px 12px; }
+  .pw-auf > summary { cursor: pointer; font-weight: bold; font-size: 1.05rem; }
+  .pw-auf > summary small { font-weight: normal; color: #57606a; }
   /* die Tabelle nach Petrow */
   .pw-wahl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 6px 0 10px; }
   .pw-wahl select { font: inherit; font-size: 1.05rem; padding: 4px 8px; }
@@ -436,9 +441,10 @@
   }
 
   function bauePetrow() {
-    const sek = document.createElement("section");
+    const sek = document.createElement("details");
     sek.id = "slPetrow";
-    sek.innerHTML = `
+    sek.className = "pw-auf";
+    sek.innerHTML = `<summary>📝 die Übung (10 Aufgaben) · 📋 die Tabelle – alle Sätze dieses Verbs auf einmal <small>упражнение и таблица</small></summary>
       <div class="pw-wahl">
         <label>das Verb <small>глагол</small>: <select id="pwVerbWahl"></select></label>
         <div><div style="font-size:.85rem;margin-bottom:3px">die Person <small>лицо</small>:</div><div class="pw-personen" id="pwPersonen"></div></div>
@@ -565,8 +571,17 @@
     document.body.dataset.stufe = String(stufe);
     const grid = document.querySelector(".language-grid");
     const pw = $("slPetrow");
-    if (grid) grid.classList.toggle("stufe-zu", stufe === 1);
+    // 2026-12-16: auch die Stufe 1 baut Sätze im „Satz bauen“ (nur Wer? + Verb); Tabelle + Übung darunter, zugeklappt
+    if (grid) grid.classList.remove("stufe-zu");
     if (pw) pw.classList.toggle("stufe-zu", stufe !== 1);
+    // die W-Frage erst ab Stufe 2, das Hilfsverb von Hand erst ab Stufe 9
+    const saW = $("sgSatzart");
+    if (saW) {
+      const w = saW.querySelector('option[value="wfrage"]');
+      if (w) { w.hidden = stufe < 2; w.disabled = stufe < 2; if (stufe < 2 && saW.value === "wfrage") saW.value = "aussage"; }
+    }
+    const aux = $("sgAux");
+    if (aux && aux.parentElement) { aux.parentElement.classList.toggle("stufe-zu", stufe < 9); if (stufe < 9) aux.value = ""; }
 
     Object.keys(AB).forEach((k) => { const e = element(k); if (e) e.classList.toggle("stufe-zu", stufe < AB[k]); });
 
@@ -620,7 +635,7 @@
     const leiste = baueLeiste();
     grid.parentNode.insertBefore(leiste, grid);
     const sek = bauePetrow();
-    grid.parentNode.insertBefore(sek, grid);
+    grid.parentNode.insertBefore(sek, grid.nextSibling);
     initPetrow(sek);
 
     // vor dem „Satz erzeugen“ die versteckten Felder leeren (damit nichts Verstecktes in den Satz kommt)
