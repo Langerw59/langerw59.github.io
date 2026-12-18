@@ -885,7 +885,17 @@ const DE_VERBS_MAIN = [
   {"inf": "bestellen", "voll": true, "presens": {"ich": "bestelle", "du": "bestellst", "er": "bestellt", "wir": "bestellen", "ihr": "bestellt", "sie": "bestellen"}, "praeteritum": {"ich": "bestellte", "du": "bestelltest", "er": "bestellte", "wir": "bestellten", "ihr": "bestelltet", "sie": "bestellten"}, "perfektAux": "haben", "partizip": "bestellt", "trennbar": false, "prefix": "", "modal": false, "reflexiv": false, "konjugation": "schwach", "untrennbar": "be", "neu": "2026-12-16"},
   {"inf": "versuchen", "voll": true, "presens": {"ich": "versuche", "du": "versuchst", "er": "versucht", "wir": "versuchen", "ihr": "versucht", "sie": "versuchen"}, "praeteritum": {"ich": "versuchte", "du": "versuchtest", "er": "versuchte", "wir": "versuchten", "ihr": "versuchtet", "sie": "versuchten"}, "perfektAux": "haben", "partizip": "versucht", "trennbar": false, "prefix": "", "modal": false, "reflexiv": false, "konjugation": "schwach", "untrennbar": "ver", "neu": "2026-12-16"},
   {"inf": "verdienen", "voll": true, "presens": {"ich": "verdiene", "du": "verdienst", "er": "verdient", "wir": "verdienen", "ihr": "verdient", "sie": "verdienen"}, "praeteritum": {"ich": "verdiente", "du": "verdientest", "er": "verdiente", "wir": "verdienten", "ihr": "verdientet", "sie": "verdienten"}, "perfektAux": "haben", "partizip": "verdient", "trennbar": false, "prefix": "", "modal": false, "reflexiv": false, "konjugation": "schwach", "untrennbar": "ver", "neu": "2026-12-16"},
-  {"inf": "benutzen", "voll": true, "presens": {"ich": "benutze", "du": "benutzt", "er": "benutzt", "wir": "benutzen", "ihr": "benutzt", "sie": "benutzen"}, "praeteritum": {"ich": "benutzte", "du": "benutztest", "er": "benutzte", "wir": "benutzten", "ihr": "benutztet", "sie": "benutzten"}, "perfektAux": "haben", "partizip": "benutzt", "trennbar": false, "prefix": "", "modal": false, "reflexiv": false, "konjugation": "schwach", "untrennbar": "be", "neu": "2026-12-16"}
+  {"inf": "benutzen", "voll": true, "presens": {"ich": "benutze", "du": "benutzt", "er": "benutzt", "wir": "benutzen", "ihr": "benutzt", "sie": "benutzen"}, "praeteritum": {"ich": "benutzte", "du": "benutztest", "er": "benutzte", "wir": "benutzten", "ihr": "benutztet", "sie": "benutzten"}, "perfektAux": "haben", "partizip": "benutzt", "trennbar": false, "prefix": "", "modal": false, "reflexiv": false, "konjugation": "schwach", "untrennbar": "be", "neu": "2026-12-16"},
+  // 2026-12-18: aus dem Satzlabor-Mikrofon gewünscht (Der Hund bellt. Die Katze kratzt.)
+  { inf: "bellen", voll: true, presens: { ich: "belle", du: "bellst", er: "bellt", wir: "bellen", ihr: "bellt", sie: "bellen" },
+    praeteritum: { ich: "bellte", du: "belltest", er: "bellte", wir: "bellten", ihr: "belltet", sie: "bellten" },
+    perfektAux: "haben", partizip: "gebellt", trennbar: false, prefix: "", modal: false, reflexiv: false },
+  { inf: "kratzen", voll: true, presens: { ich: "kratze", du: "kratzt", er: "kratzt", wir: "kratzen", ihr: "kratzt", sie: "kratzen" },
+    praeteritum: { ich: "kratzte", du: "kratztest", er: "kratzte", wir: "kratzten", ihr: "kratztet", sie: "kratzten" },
+    perfektAux: "haben", partizip: "gekratzt", trennbar: false, prefix: "", modal: false, reflexiv: false },
+  { inf: "reden", voll: true, presens: { ich: "rede", du: "redest", er: "redet", wir: "reden", ihr: "redet", sie: "reden" },
+    praeteritum: { ich: "redete", du: "redetest", er: "redete", wir: "redeten", ihr: "redetet", sie: "redeten" },
+    perfektAux: "haben", partizip: "geredet", trennbar: false, prefix: "", modal: false, reflexiv: false },
 ];
 
 // ------------------------------------------------------------

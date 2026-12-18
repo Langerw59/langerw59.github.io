@@ -98,6 +98,9 @@
     lesen: ["читать", "читаю", "читаешь", "читают", "прочитал", "прочитаю,прочитаешь,прочитают"],
     schreiben: ["писать", "пишу", "пишешь", "пишут", "написал", "напишу,напишешь,напишут"],
     singen: ["петь", "пою", "поёшь", "поют", "пел", ""],
+    bellen: ["лаять", "лаю", "лаешь", "лают", "лаял", ""], // 2026-12-18
+    kratzen: ["царапать", "царапаю", "царапаешь", "царапают", "царапал", ""],
+    reden: ["разговаривать", "разговариваю", "разговариваешь", "разговаривают", "разговаривал", ""],
     schwimmen: ["плавать", "плаваю", "плаваешь", "плавают", "плавал", ""],
     // 2026-12-16: neue Verben
     waschen: ["мыть", "мою", "моешь", "моют", "помыл", "помою,помоешь,помоют"],
@@ -304,7 +307,9 @@
       if (!form) return;
       (RU_INDEX[form] = RU_INDEX[form] || []).push(e);
     };
-    Object.entries(R.RU).forEach(([inf, d]) => {
+    // 2026-12-18: weitere russische Wörter für dasselbe deutsche Verb (слушать → hören)
+    const EXTRA = [["hören", ["слушать", "слушаю", "слушаешь", "слушают", "слушал", ""]]];
+    Object.entries(R.RU).concat(EXTRA).forEach(([inf, d]) => {
       const [infRu, ich, du, sie, verg, fut] = d;
       add(infRu, { inf, zeit: "inf" });
       if (ich) R.sechs(ich, du, sie).forEach((f, i) => add(f, { inf, zeit: "praesens", person: PERS6[i] }));

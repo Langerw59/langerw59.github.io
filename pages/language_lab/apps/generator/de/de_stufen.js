@@ -110,6 +110,8 @@
   .st-info .st-ru { color: #57606a; font-size: .85rem; }
   .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
   .stufe-zu { display: none !important; }
+  .st-intro { margin: 4px 0 10px; padding: 8px 12px; border-left: 5px solid #d4a72c; border-radius: 8px; background: color-mix(in srgb, #d4a72c 9%, transparent); font-size: .95rem; line-height: 1.45; }
+  .st-intro-ru { color: #57606a; font-size: .88rem; margin-top: 2px; }
   .pw-auf { margin: 12px 0; border: 2px solid #1a7f37; border-radius: 10px; padding: 8px 12px; }
   .pw-auf > summary { cursor: pointer; font-weight: bold; font-size: 1.05rem; }
   .pw-auf > summary small { font-weight: normal; color: #57606a; }
@@ -535,7 +537,12 @@
   function baueLeiste() {
     const d = document.createElement("div");
     d.className = "st-leiste";
-    d.innerHTML = `<div class="st-titel">die Stufe <small>уровень – Schritt für Schritt, шаг за шагом. Höhere Stufen zeigen mehr Felder.</small></div>
+    // 2026-12-18: oben eine kleine Erklärung für die ganze Seite – mit 🔊
+    const WAS = "Hier baust du deutsche Sätze. ① Sag einen Satz ins Mikrofon oder ② wähle die Wörter. Rechts siehst du sofort den Satz und die Erklärung. Fang mit Stufe 1 an – jede Stufe bringt etwas Neues dazu.";
+    const WAS_RU = "Здесь вы строите немецкие предложения. ① Скажите фразу в микрофон или ② выберите слова. Справа сразу появится предложение и объяснение. Начните со Stufe 1 – каждая ступень добавляет что-то новое.";
+    const k0 = window.SL_KNOPF;
+    const intro = `<div class="st-intro">💡 <b>Was kann man hier?</b> ${k0 ? k0(WAS, "de") + " " + k0(WAS_RU, "ru") : ""}<div>${WAS}</div><div class="st-intro-ru">${WAS_RU}</div></div>`;
+    d.innerHTML = intro + `<div class="st-titel">die Stufe <small>уровень – Schritt für Schritt, шаг за шагом. Höhere Stufen zeigen mehr Felder.</small></div>
       <div class="st-knoepfe" id="stKnoepfe"></div><div class="st-info" id="stInfo"></div>`;
     return d;
   }

@@ -39,8 +39,38 @@
   const P_IDX = { ich: 0, du: 1, er: 2, sie: 2, es: 2, wir: 3, ihr: 4, sie_pl: 5, Sie_formal: 5 };
   const P_WORT = { ich: "ich", du: "du", er: "er", sie: "sie", es: "es", wir: "wir", ihr: "ihr", sie_pl: "sie", Sie_formal: "Sie" };
   const P_AUS_IDX = ["ich", "du", "er", "wir", "ihr", "sie_pl"];
+  // 2026-12-18: das Nomen als Subjekt (Die Frau hört. · Мама слушает.) statt immer „er“
+  const RU_NOMEN = {
+    "мама": "Mutter", "мать": "Mutter", "папа": "Vater", "отец": "Vater", "сын": "Sohn", "дочь": "Tochter", "дочка": "Tochter",
+    "жена": "Frau", "женщина": "Frau", "муж": "Mann", "мужчина": "Mann", "брат": "Bruder", "сестра": "Schwester",
+    "бабушка": "Oma", "дедушка": "Opa", "внук": "Enkel", "внучка": "Enkelin", "ребенок": "Kind", "ребёнок": "Kind",
+    "собака": "Hund", "пес": "Hund", "пёс": "Hund", "кошка": "Katze", "кот": "Kater", "друг": "Freund", "подруга": "Freundin",
+    "учитель": "Lehrer", "учительница": "Lehrerin", "врач": "Arzt", "сосед": "Nachbar", "соседка": "Nachbarin",
+    "мальчик": "Junge", "девочка": "Mädchen", "птица": "Vogel", "солнце": "Sonne", "ребята": "Kinder", "дети": "Kinder",
+  };
+  function nomenIndex(lemma) {
+    const sel = $("sgSubj"); if (!sel || !lemma) return null;
+    const o = [...sel.options].find((x) => x.value.startsWith("n:") && x.textContent.split(" (")[0].trim().toLowerCase() === lemma.toLowerCase());
+    if (!o) return null;
+    const pl = /\(Pl\.?\)|\(die\) *$/.test(o.textContent) && /Pl/.test(o.textContent);
+    return { wert: o.value, lemma: o.textContent.split(" (")[0].trim(), plural: pl };
+  }
+  function mitNomen(e, woerter, ru) {
+    if (!e || e.fehler || e.imperativ || e.einladung) return e;
+    const hatPron = ru
+      ? woerter.some((x) => ["я", "ты", "он", "она", "оно", "мы", "вы", "они", "мне", "тебе", "нам"].includes(x))
+      : woerter.some((x) => ["ich", "du", "er", "es", "wir", "ihr", "sie"].includes(x));
+    if (hatPron) return e;
+    for (const x of woerter) {
+      const lemma = ru ? RU_NOMEN[x] : (x === "man" ? "Mann" : x); // „Man schläft“ – das Mikrofon hört oft „man“ statt „Mann“
+      const n = nomenIndex(lemma);
+      if (n) { e.nomen = n; e.person = n.plural ? "sie_pl" : "er"; break; }
+    }
+    return e;
+  }
+
   function parseRu(t) {
-    const e = parseRu0(t);
+    const e = mitNomen(parseRu0(t), t.toLowerCase().replace(/ё/g, "е").replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean).map((x) => x.replace(/е/g, "е")), true);
     if (!e || e.fehler) return e;
     const w = t.toLowerCase().replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
     const hit = RU_MODAL.find(([x]) => w.includes(x));
@@ -74,6 +104,10 @@
   const WERDEN = ["werde", "wirst", "wird", "werden", "werdet"];
   const AUX = ["habe", "hast", "hat", "haben", "habt", "bin", "bist", "ist", "sind", "seid"];
   function parseDe(text) {
+    const e = parseDe0(text);
+    return mitNomen(e, text.replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean).map((x) => x.toLowerCase()).filter((x) => !["der", "die", "das", "ein", "eine", "mein", "meine"].includes(x)), false);
+  }
+  function parseDe0(text) {
     const roh = text.replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
     const w = roh.map((x) => x.toLowerCase());
     const S = window.DE_SATZ_ENGINE;
@@ -203,9 +237,11 @@
     const pron = window.DE_PRONOUNS || [];
     const pi = pron.findIndex((p) => p.id === e.person);
     const vi = S.alleVerben().findIndex((v) => S.verbInf(v).replace(/^sich\s+/, "") === e.inf);
-    if (pi < 0 || vi < 0) return false;
+    if ((pi < 0 && !e.nomen) || vi < 0) return false;
     const subj = $("sgSubj"), verb = $("sgVerb"), sa = $("sgSatzart"), zf = $("sgZeitform"), neg = $("sgNeg");
-    subj.value = "p:" + pi;
+    subj.value = e.nomen ? e.nomen.wert : "p:" + pi;
+    // 2026-12-18: das Nomen mit dem bestimmten Artikel (die Frau, der Hund)
+    if (e.nomen) { subj.dispatchEvent(new Event("change", { bubbles: true })); const a = $("sgSubjArt"); if (a && [...a.options].some((o) => o.value === "def")) a.value = "def"; }
     verb.value = String(vi);
     zf.value = e.zeit;
     sa.value = e.einladung ? "imperativ-wir" : e.imperativ ? (e.neg ? "imperativ-nicht" : "imperativ") : e.frage ? "frage" : e.neg ? "verneinung" : "aussage";
@@ -221,7 +257,7 @@
 
   function beschreibe(e) {
     const p = (window.DE_PRONOUNS || []).find((x) => x.id === e.person);
-    return `<b>${esc(p ? p.form : e.person)}</b> · <b>${esc(e.inf)}</b> · ${ZEIT_NAME[e.zeit] || e.zeit}` + (e.neg ? " · nicht" : "") + (e.frage ? " · die Frage" : "") + (e.imperativ ? " · <b>der Imperativ</b> (повелительное)" : "");
+    return `<b>${esc(e.nomen ? e.nomen.lemma : p ? p.form : e.person)}</b> · <b>${esc(e.inf)}</b> · ${ZEIT_NAME[e.zeit] || e.zeit}` + (e.neg ? " · nicht" : "") + (e.frage ? " · die Frage" : "") + (e.imperativ ? " · <b>der Imperativ</b> (повелительное)" : "");
   }
 
   function start() {

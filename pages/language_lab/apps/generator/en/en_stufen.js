@@ -59,6 +59,8 @@
   html[data-theme="dark"] .st-pop { background: #22272e; color: #e6edf3; }
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .stufe-zu { display: none !important; }
+  .st-intro { margin: 4px 0 10px; padding: 8px 12px; border-left: 5px solid #d4a72c; border-radius: 8px; background: color-mix(in srgb, #d4a72c 9%, transparent); font-size: .95rem; line-height: 1.45; }
+  .st-intro-ru { color: #57606a; font-size: .88rem; margin-top: 2px; }
   .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
   html[data-theme="dark"] .st-knopf { background: transparent; }
   `;
@@ -125,7 +127,12 @@
     const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     const d = document.createElement("div");
     d.className = "st-leiste";
-    d.innerHTML = `<div class="st-titel">die Stufe · level <small>уровень – Schritt für Schritt, шаг за шагом</small></div><div class="st-knoepfe" id="stKnoepfe"></div><div class="st-info" id="stInfo"></div>`;
+    // 2026-12-18: oben eine kleine Erklärung für die ganze Seite – mit 🔊
+    const WAS = "Here you build English sentences. Choose the words – on the right you see the sentence and the explanation at once. Start with level 1 – every level adds something new.";
+    const WAS_RU = "Здесь вы строите английские предложения. Выберите слова – справа сразу появится предложение и объяснение. Начните со Stufe 1 – каждая ступень добавляет что-то новое.";
+    const k0 = window.SL_KNOPF;
+    const intro = `<div class="st-intro">💡 <b>Was kann man hier?</b> ${k0 ? k0(WAS, "en") + " " + k0(WAS_RU, "ru") : ""}<div>${WAS}</div><div class="st-intro-ru">${WAS_RU}</div></div>`;
+    d.innerHTML = intro + `<div class="st-titel">die Stufe · level <small>уровень – Schritt für Schritt, шаг за шагом</small></div><div class="st-knoepfe" id="stKnoepfe"></div><div class="st-info" id="stInfo"></div>`;
     grid.parentNode.insertBefore(d, grid);
     // vor „Build sentence“ die versteckten Felder leeren
     document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("#enGenerateBtn")) wendeAnStill(); }, true);
