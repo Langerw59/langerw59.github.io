@@ -23,7 +23,7 @@
   const STUFEN = [
     { nr: 1, kurz: "das Verb", titel: "Wer? + das Verb – der kleinste Satz",
       ru: "кто? + глагол: 3 времени × вопрос / утверждение / отрицание",
-      neu: "1) Wer? wählen (ich, du …) · 2) das Verb wählen · 3) die Satzart und die Zeitform – rechts steht sofort der Satz, по-русски, und warum so. die Konjugation (спряжение) · das Präsens, das Perfekt, das Futur I",
+      neu: "1) Wer? wählen (ich, du …) · 2) das Verb wählen · 3) die Satzart und die Zeitform – rechts steht sofort der Satz, по-русски, und warum so. die Konjugation (спряжение = изменение глагола · die Beugung) · das Präsens, das Perfekt, das Futur I",
       bsp: "Ich gehe. · Gehst du? · Ich bin nicht gegangen.",
       warum: "Nur 3 Zeitformen: das Präsens (ich fahre), das Perfekt (ich bin gefahren), das Futur I (ich werde fahren) – damit spricht man fast alles im Alltag. Ausnahme ab Stufe 2: sein → ich war (Damals waren wir in Kasachstan). Das Präteritum, das Plusquamperfekt und das Futur II – erst in der Stufe 9.",
       warum_ru: "Только 3 времени – их хватает почти для всей разговорной речи. О прошлом рассказывают в Perfekt; исключение – sein: «ich war» (со Stufe 2). Книжные и редкие времена – на Stufe 9." },
@@ -45,7 +45,7 @@
       bsp: "Ich gebe dem Kind das Buch." },
     { nr: 6, kurz: "großer Hund", titel: "das Adjektiv vor dem Nomen",
       ru: "прилагательное перед существительным – с окончанием",
-      neu: "die Adjektivdeklination (склонение прилагательных): der große Hund → den großen Hund → dem großen Hund",
+      neu: "die Adjektivdeklination (склонение прилагательных = изменение окончаний по падежам): der große Hund → den großen Hund → dem großen Hund",
       bsp: "Ich sehe den großen Hund." },
     { nr: 7, kurz: "Wann? Wie?", titel: "Wann? Wie oft? Wie? – TeKaMoLo",
       ru: "когда? как часто? как? – порядок обстоятельств",

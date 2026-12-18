@@ -554,7 +554,7 @@
     if (r.passiv) add(`Passiv — страдательный залог`, `<div class="ek-merke"><b>Passiv</b> = <b>werden</b> (2-е место) + <b>Partizip II</b> (в конце). Важно не «кто делает», а «что с предметом происходит»:
       ${de("Das Buch wird gelesen.")} — книгу читают. ${de("Das Buch wurde gelesen.")} — книгу прочитали.<br>
       Не путать с Futur I: ${de("werden + Infinitiv")} (${de("Er wird lesen")} — он будет читать).</div>`, true);
-    add(`Почему «${esc(finit)}»? — Konjugation (спряжение)`, teilKonjugation(cfg, r), false, "konj");
+    add(`Почему «${esc(finit)}»? — Konjugation (спряжение = изменение глагола · die Beugung)`, teilKonjugation(cfg, r), false, "konj");
     add(`Что за глагол «${esc(inf)}»? — Verbtyp (тип глагола)`, teilVerbtyp(cfg, r), false, "typ");
     add(`Почему глагол на этом месте? — Wortstellung (порядок слов)`, teilWortstellung(cfg, r), false, "wort");
     add(`Satzklammer — рамка предложения`, teilKlammer(cfg, r), false);

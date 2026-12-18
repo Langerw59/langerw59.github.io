@@ -310,7 +310,7 @@ window.GRAMMATIK = {
       erklaerung: [
         "Konjugieren (спрягать) – это только про глагол (das Verb). Глагол меняется по лицу, числу, времени и наклонению: ich gehe, du gehst, er geht, wir gehen; ich ging; ich würde gehen.",
         "Deklinieren (склонять) – это про всё, что меняется по падежам: das Nomen (существительное), der Artikel, das Adjektiv, das Pronomen. Они меняются по падежу (der Kasus), числу (der Numerus) и роду (das Genus): der Mann, des Mannes, dem Mann, den Mann.",
-        "Значит, «ich gehe, du gehst, er geht» – это die Konjugation (спряжение), а не die Deklination. В русском точно так же: «я иду, ты идёшь» – спряжение; «стол, стола, столу» – склонение.",
+        "Значит, «ich gehe, du gehst, er geht» – это die Konjugation (спряжение = изменение глагола по лицам и временам = die Beugung), а не die Deklination. В русском точно так же: «я иду, ты идёшь» – спряжение; «стол, стола, столу» – склонение.",
         "Die Etymologie: konjugieren ← лат. coniugare «запрягать вместе» (con- «вместе» + iugum «ярмо», нем. das Joch). Русское «спрягать» – та же картинка: «впрягать, упряжь». deklinieren ← лат. declinare «отклонять, наклонять» (de- «от» + clinare «наклонять»). Русское «склонять» – тот же образ. Оба русских слова – кальки (Lehnübersetzungen) с латыни.",
         "По-английски: to conjugate (спрягать), to decline (склонять)."
       ],
@@ -1310,7 +1310,7 @@ window.GRAMMATIK = {
       titel_ru: "простое прошедшее: sleep → slept, правильные и неправильные глаголы",
       formel: "regelmäßig: V + -ed (work → worked)  ·  unregelmäßig: V1 – V2 – V3 (sleep – slept – slept)  ·  im Past Simple für ALLE Personen gleich",
       erklaerung: [
-        "КОНЪЮГАЦИЯ ИЛИ ДЕКЛИНАЦИЯ? die Konjugation (спряжение) – изменение ГЛАГОЛА: по лицу (ich, du, er …), числу и времени (die Zeitform). die Deklination (склонение) – изменение существительного, прилагательного, местоимения по падежам (der Kasus). sleep → slept – это конъюгация: глагол изменился по ВРЕМЕНИ (das Präsens → das Präteritum).",
+        "КОНЪЮГАЦИЯ ИЛИ ДЕКЛИНАЦИЯ? die Konjugation (спряжение = изменение глагола по лицам и временам = die Beugung) – изменение ГЛАГОЛА: по лицу (ich, du, er …), числу и времени (die Zeitform). die Deklination (склонение = изменение по падежам = die Beugung) – изменение существительного, прилагательного, местоимения по падежам (der Kasus). sleep → slept – это конъюгация: глагол изменился по ВРЕМЕНИ (das Präsens → das Präteritum).",
         "ПО ЛИЦАМ АНГЛИЙСКИЙ ПОЧТИ НЕ МЕНЯЕТСЯ. В настоящем времени (Present Simple) окончание есть только у he / she / it: I sleep, you sleep, he sleeps. В прошедшем (Past Simple) – вообще одинаково для всех: I slept, you slept, he slept, we slept, they slept. Сравните немецкий: ich schlief, du schliefst, er schlief, wir schliefen. Единственное исключение – be: I was, you were, he was, we were.",
         "ПРАВИЛЬНЫЕ ГЛАГОЛЫ (die regelmäßigen Verben, regular verbs): прошедшее = глагол + -ed: work → worked, play → played, visit → visited. Как немецкие слабые глаголы: arbeiten – arbeitete.",
         "НЕПРАВИЛЬНЫЕ ГЛАГОЛЫ (die unregelmäßigen Verben, irregular verbs): у них три формы, их учат наизусть: V1 (der Infinitiv) – V2 (Past Simple, das Präteritum) – V3 (das Partizip II). sleep – slept – slept. Как немецкие сильные глаголы (die starken Verben): schlafen – schlief – geschlafen. Самых нужных – около 50.",
@@ -1980,7 +1980,7 @@ window.GRAMMATIK = {
       erklaerung: [
         "ДВА СПОСОБА УПОТРЕБИТЬ ПРИЛАГАТЕЛЬНОЕ (das Adjektiv). Одно и то же слово groß может стоять в двух местах – и от этого зависит, будет ли у него окончание.",
         "1) PRÄDIKATIV (prädikativ gebraucht – «как часть сказуемого»). После глаголов-связок sein, werden, bleiben (das Kopulaverb, глагол-связка) прилагательное стоит БЕЗ окончания: Das Haus ist groß. Ich bin müde. Er wird alt. Эта часть предложения называется das Prädikativ (именная часть сказуемого; лат. praedicare – «высказывать»). Это легко – поэтому в Satzlabor это уровень 2. Отрицание – nicht: Ich bin nicht müde.",
-        "2) ATTRIBUTIV (attributiv gebraucht – «как определение»). Перед существительным прилагательное получает окончание – оно зависит от артикля, рода и падежа: das große Haus, ein großes Haus, im großen Haus, den großen Hund. Это называется die Adjektivdeklination (склонение прилагательных) – одна из самых трудных тем немецкого. Поэтому в Satzlabor она идёт только на уровне 6, когда падежи (Akkusativ, Dativ) уже знакомы. das Attribut (лат. attribuere – «придавать, приписывать») – определение.",
+        "2) ATTRIBUTIV (attributiv gebraucht – «как определение»). Перед существительным прилагательное получает окончание – оно зависит от артикля, рода и падежа: das große Haus, ein großes Haus, im großen Haus, den großen Hund. Это называется die Adjektivdeklination (склонение прилагательных = изменение окончаний по падежам) – одна из самых трудных тем немецкого. Поэтому в Satzlabor она идёт только на уровне 6, когда падежи (Akkusativ, Dativ) уже знакомы. das Attribut (лат. attribuere – «придавать, приписывать») – определение.",
         "СРАВНЕНИЕ С РУССКИМ. По-русски прилагательное меняется в обоих случаях: «дом большой» / «большой дом». По-немецки после sein – никогда: Das Haus ist groß (не „großes“).",
         "СРАВНЕНИЕ С АНГЛИЙСКИМ. В английском окончаний нет вообще: The house is big. · the big house · in the big house. Здесь немецкий труднее."
       ],
@@ -1997,7 +1997,7 @@ window.GRAMMATIK = {
         { de: "Ich bin heute nicht müde.", en: "I am not tired today.", ru: "Я сегодня не устал.", hinweis: "müde – prädikativ, ohne Endung" },
         { de: "Der alte Mann wohnt in einem kleinen Haus.", en: "The old man lives in a small house.", ru: "Старый человек живёт в маленьком доме.", hinweis: "alte, kleinen – attributiv, mit Endung" }
       ],
-      merke: "Nach sein: groß. Vor dem Nomen: das große Haus. · ¹ Gleichbedeutend: prädikativ ≈ als Satzaussage (именная часть сказуемого); attributiv ≈ als Beifügung (определение); die Adjektivdeklination = die Beugung des Adjektivs (склонение прилагательных)"
+      merke: "Nach sein: groß. Vor dem Nomen: das große Haus. · ¹ Gleichbedeutend: prädikativ ≈ als Satzaussage (именная часть сказуемого); attributiv ≈ als Beifügung (определение); die Adjektivdeklination = die Beugung des Adjektivs (склонение прилагательных = изменение окончаний по падежам)"
     },
     {
       // 2026-12-16: mit Claude – die Reihenfolge der Angaben im Mittelfeld
@@ -2115,7 +2115,7 @@ window.GRAMMATIK = {
       erklaerung: [
         "DER SATZ (предложение). Самое маленькое немецкое предложение – это два слова: КТО? + ЧТО ДЕЛАЕТ? Ich gehe. (Я иду.) · Er arbeitet. (Он работает.) Без глагола немецкого предложения не бывает: по-русски можно сказать «Я дома», по-немецки обязательно с глаголом: Ich bin zu Hause.",
         "DAS VERB (глагол) – слово-действие: gehen (идти), arbeiten (работать), essen (есть). В словаре оно стоит в начальной форме – der Infinitiv (неопределённая форма, инфинитив); у немецкого инфинитива почти всегда окончание -en: geh-en, arbeit-en.",
-        "DIE PERSON (лицо). Кто делает: ich (я), du (ты), er / sie / es (он / она / оно), wir (мы), ihr (вы – несколько), sie (они), Sie (Вы – вежливо). Под каждое лицо глагол меняет окончание: ich geh-e, du geh-st, er geh-t, wir geh-en. Это изменение называется die Konjugation (спряжение), а сам процесс – konjugieren (спрягать).",
+        "DIE PERSON (лицо). Кто делает: ich (я), du (ты), er / sie / es (он / она / оно), wir (мы), ihr (вы – несколько), sie (они), Sie (Вы – вежливо). Под каждое лицо глагол меняет окончание: ich geh-e, du geh-st, er geh-t, wir geh-en. Это изменение называется die Konjugation (спряжение = изменение глагола по лицам и временам = die Beugung), а сам процесс – konjugieren (спрягать).",
         "DIE ZEITFORM (грамматическое время). Время показывает, КОГДА: сейчас, раньше или потом. Для начала нужны только три: das Präsens (настоящее): ich gehe · das Perfekt (прошедшее, разговорное): ich bin gegangen · das Futur I (будущее): ich werde gehen. Этого хватает почти для всего разговора. Остальные три времени (das Präteritum, das Plusquamperfekt, das Futur II) – на Stufe 9.",
         "DREI SATZARTEN (три вида предложения) – и всё это видно в таблице Петрова в Satzlabor: die Behauptung (утверждение): Ich gehe. · die Frage (вопрос): Gehst du? – глагол на первом месте · die Verneinung (отрицание): Ich gehe nicht. – nicht в конце.",
         "КАК УЧИТЬ. Не заучивать правила, а строить: в Satzlabor на Stufe 1 выберите Wer? и das Verb, потом время и вид предложения – справа сразу появится готовое предложение, его можно послушать."
