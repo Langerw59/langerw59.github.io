@@ -27,7 +27,8 @@ window.GRAMMATIK_SYNONYME = [
   { namen: "das Präteritum = das Imperfekt = die 1. Vergangenheit ≈ Past Simple", ru: "простое прошедшее", such: ["Präteritum", "Imperfekt", "Past Simple"] },
   { namen: "das Perfekt = die vollendete Gegenwart = die 2. Vergangenheit ≈ Present Perfect", ru: "перфект (прошедшее разговорное)", such: ["Perfekt", "Present Perfect"] },
   { namen: "das Plusquamperfekt = die Vorvergangenheit = die 3. Vergangenheit ≈ Past Perfect", ru: "предпрошедшее время", such: ["Plusquamperfekt", "Vorvergangenheit", "Past Perfect"] },
-  { namen: "das Futur I = die Zukunft ≈ will + Infinitiv", ru: "будущее время", such: ["Futur", "Zukunft"] },
+  { namen: "das Futur II = die vollendete Zukunft ≈ Future Perfect", ru: "будущее совершённое (к моменту в будущем уже сделано)", such: ["Futur II", "vollendete Zukunft", "Future Perfect"] },
+  { namen: "das Futur I = die Zukunft ≈ will + Infinitiv", ru: "будущее время", such: ["Futur", "Zukunft"], nicht: ["Futur II", "Zukunft ≈ Future"] },
   { namen: "der Infinitiv = die Grundform = die Nennform = V1", ru: "начальная (неопределённая) форма", such: ["Infinitiv", "Grundform", "Nennform", "V1"] },
   { namen: "das Partizip I = das Mittelwort der Gegenwart = present participle (-ing)", ru: "причастие настоящего времени", such: ["Partizip I"] },
   { namen: "das Partizip II = das Mittelwort der Vergangenheit = V3 = past participle", ru: "причастие прошедшего времени", such: ["Partizip II", "V3", "past participle"] },
@@ -79,3 +80,52 @@ window.GRAMMATIK_SYNONYME = [
   ,{ namen: "das untrennbare Verb = das Präfixverb (im engeren Sinn) ≈ fest zusammengesetztes Verb (be-, ver-, er- …)", ru: "глагол с неотделяемой приставкой", such: ["untrennbare Verb", "untrennbaren Verb", "Präfixverb"] }
   ,{ namen: "die Satzklammer = die Verbklammer (das finite Verb … der Rest am Ende)", ru: "рамочная конструкция", such: ["Satzklammer", "Verbklammer"] }
 ];
+
+// ============================================================
+// 2026-12-18: Zu jedem Begriff ein KONKRETES Beispiel – „возьми отвёртку в правую руку“
+// DE: Schlüssel = das erste Wort aus „such“. Das Fenster (Antippen des gepunkteten Wortes) zeigt:
+//     wann (когда так говорят) · 1–2 Beispiele mit 🔊 und Übersetzung · Link auf die Regel.
+// RU: Ключ = первое слово из «such». Окно показывает: когда так говорят, пример, ссылку на правило.
+// ============================================================
+window.GRAMMATIK_SYNONYME_MEHR = {
+  "Präsens": { wann: "Сейчас, всегда, регулярно – и очень часто о будущем (со словом morgen).",
+    bsp: [["Ich gehe nach Hause.", "Я иду домой."], ["Morgen gehe ich nach Hause.", "Завтра я пойду домой."]], regel: "zeitform-zeitbezug" },
+  "Präteritum": { wann: "Прошедшее время ОДНИМ словом (ging, machte). Так пишут в книгах, газетах, сказках («Es war einmal …»). В разговоре – почти только war, hatte и модальные (wollte, konnte).",
+    bsp: [["Ich ging nach Hause.", "Я пошёл домой. (в рассказе, в книге)"], ["Gestern war ich zu Hause.", "Вчера я был дома. (так говорят и в разговоре)"]], regel: "de-vergangenheit-erzaehlen" },
+  "Perfekt": { wann: "ГЛАВНОЕ прошедшее время в разговоре: haben / sein на 2-м месте + das Partizip II в самом конце.",
+    bsp: [["Ich bin nach Hause gegangen.", "Я пошёл домой."], ["Ich habe Kaffee getrunken.", "Я выпил кофе."]], regel: "de-vergangenheit-erzaehlen" },
+  "Plusquamperfekt": { wann: "Прошлое ДО другого прошлого: сначала случилось одно, потом другое. hatte / war + das Partizip II. Встречается редко.",
+    bsp: [["Als du kamst, war ich schon nach Hause gegangen.", "Когда ты пришёл, я уже ушёл домой. (сначала ушёл я, потом пришёл ты)"], ["Ich hatte schon gegessen, als er anrief.", "Я уже поел, когда он позвонил."]], regel: "de-vergangenheit-erzaehlen" },
+  "Futur II": { wann: "К какому-то моменту в будущем дело будет УЖЕ сделано. werde + das Partizip II + haben / sein. Очень редко.",
+    bsp: [["Bis Montag werde ich das Buch gelesen haben.", "К понедельнику я (уже) прочитаю книгу."], ["Um acht werde ich nach Hause gegangen sein.", "К восьми я уже уйду домой."]], regel: "de-vergangenheit-erzaehlen" },
+  "Futur": { wann: "Будущее: обещание, план, предположение. werden на 2-м месте + der Infinitiv в конце. В разговоре часто проще: Präsens + morgen.",
+    bsp: [["Ich werde nach Hause gehen.", "Я пойду домой."], ["Er wird wohl krank sein.", "Он, наверное, болен. (предположение)"]], regel: "zeitform-zeitbezug" },
+  "Infinitiv": { wann: "Форма из словаря, почти всегда на -en. Стоит в конце после werden, модального глагола и lass uns.",
+    bsp: [["gehen, machen, essen", "идти, делать, есть"], ["Ich will nach Hause gehen.", "Я хочу пойти домой."]], regel: "de-finit-infinit" },
+  "Partizip II": { wann: "«Третья форма» глагола (ge-…-t / ge-…-en). Нужна для Perfekt и Plusquamperfekt – стоит в самом конце.",
+    bsp: [["gehen → gegangen, machen → gemacht", "идти → (пошёл), делать → (сделал)"], ["Ich habe das Auto gewaschen.", "Я помыл машину."]], regel: "de-vergangenheit-erzaehlen" },
+  "Konjugation": { wann: "Изменение глагола: окончание меняется по лицу (ich, du, er …) и по времени.",
+    bsp: [["ich gehe · du gehst · er geht · wir gehen", "я иду · ты идёшь · он идёт · мы идём"]], regel: "de-satz-erste-schritte" },
+  "Deklination": { wann: "Изменение существительного, артикля и прилагательного по падежам.",
+    bsp: [["Der Hund schläft. · Ich sehe den Hund. · Ich gebe dem Hund Wasser.", "Собака спит. · Я вижу собаку. · Я даю собаке воду."]], regel: "de-kasus-bestimmen" },
+  "unregelmäßig": { wann: "Глагол меняет корень в прошедшем: gehen – ging – gegangen. Формы надо запоминать.",
+    bsp: [["gehen – ging – gegangen", "идти"], ["trinken – trank – getrunken", "пить"]], regel: "de-verbarten" },
+  "regelmäßig": { wann: "Корень не меняется, всё по правилу: -te и ge-…-t.",
+    bsp: [["machen – machte – gemacht", "делать"], ["kaufen – kaufte – gekauft", "покупать"]], regel: "de-verbarten" },
+  "Hilfsverb": { wann: "haben, sein, werden – «помощники»: строят время, сам смысл несёт другой глагол.",
+    bsp: [["Ich bin nach Hause gegangen.", "Я пошёл домой. (bin – помощник)"], ["Ich werde kommen.", "Я приду. (werde – помощник)"]], regel: "de-sein-kopula" },
+  "Modalverb": { wann: "хочу, могу, должен … + второй глагол в самом конце.",
+    bsp: [["Ich will nach Hause gehen.", "Я хочу пойти домой."], ["Ich kann schwimmen.", "Я умею плавать."]], regel: "de-modalverb" },
+  "Imperativ": { wann: "Просьба или приказ: глагол на 1-м месте, du пропадает.",
+    bsp: [["Geh nach Hause!", "Иди домой!"], ["Lass uns nach Hause gehen!", "Пойдём домой!"]], regel: "de-imperativ" },
+  "Konjunktiv II": { wann: "Русское «бы»: мечта, вежливая просьба, нереальное. würde + Infinitiv, hätte, wäre.",
+    bsp: [["Ich würde gern nach Hause gehen.", "Я бы с удовольствием пошёл домой."], ["Wenn ich Zeit hätte, käme ich.", "Если бы у меня было время, я бы пришёл."]], regel: "en-will-would" },
+  "Nominativ": { wann: "Кто? Что? – тот, кто делает (подлежащее).", bsp: [["Der Mann geht nach Hause.", "Мужчина идёт домой."]], regel: "de-kasus-bestimmen" },
+  "Akkusativ": { wann: "Кого? Что? – на кого направлено действие.", bsp: [["Ich sehe den Mann.", "Я вижу мужчину."]], regel: "de-kasus-bestimmen" },
+  "Dativ": { wann: "Кому? Где? – кому что-то дают; после mit, bei, nach, zu …", bsp: [["Ich gebe dem Mann das Buch.", "Я даю мужчине книгу."], ["Ich bin zu Hause.", "Я дома."]], regel: "de-kasus-bestimmen" },
+  "Genitiv": { wann: "Чей? – принадлежность (в разговоре часто von + Dativ).", bsp: [["das Auto meines Sohnes", "машина моего сына"]], regel: "de-genitiv" },
+  "Satzklammer": { wann: "Глагол из двух частей: первая на 2-м месте, вторая – в самом конце, всё остальное между ними.",
+    bsp: [["Ich will heute nach Hause gehen.", "Я хочу сегодня пойти домой."], ["Ich bin gestern nach Hause gegangen.", "Я вчера пошёл домой."]], regel: "de-modalverb" },
+  "trennbare Verb": { wann: "Приставка отрывается и уходит в конец.", bsp: [["anrufen → Ich rufe dich morgen an.", "звонить → Я позвоню тебе завтра."]], regel: "de-verbarten" },
+  "finite Verb": { wann: "Та часть глагола, которая изменяется по лицу (стоит на 2-м месте).", bsp: [["Ich will nach Hause gehen. – finit: will", "Я хочу пойти домой."]], regel: "de-finit-infinit" }
+};

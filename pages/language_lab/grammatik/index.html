@@ -60,6 +60,10 @@
       .gr-synbox .ru { color: var(--text-muted, #59636e); }
       #grSynPop { position: absolute; z-index: 3000; display: none; max-width: 320px; padding: 8px 12px; border-radius: 10px; border: 1px solid #8250df; background: var(--bg-surface, #fff); color: inherit; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: .95rem; }
       #grSynPop small { display: block; color: var(--text-muted, #59636e); }
+      #grSynPop { max-width: 380px; }
+      #grSynPop .pop-wann { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #8250df; }
+      #grSynPop .pop-bsp { margin-top: 6px; padding: 4px 8px; border-radius: 8px; background: rgba(130,80,223,.07); }
+      #grSynPop .pop-regel { display: inline-block; margin-top: 8px; font-weight: 700; }
       .gr-merke { margin: 12px 0 4px; padding: 8px 12px; border-left: 4px solid #d29922; background: rgba(210,153,34,.1); border-radius: 6px; font-weight: 600; }
       .gr-tab-wrap { overflow-x: auto; margin: 10px 0; }
       table.gr-tab { border-collapse: collapse; width: 100%; font-size: .95rem; }
@@ -207,11 +211,29 @@
       }
       const pop = document.createElement("div"); pop.id = "grSynPop"; document.body.appendChild(pop);
       document.addEventListener("click", (ev) => {
+        if (ev.target.closest("#grSynPop")) return;
         const s = ev.target.closest(".gr-syn");
         if (!s) { pop.style.display = "none"; return; }
         ev.stopPropagation();
         pop.innerHTML = "";
         pop.append(document.createTextNode("🔁 " + s.dataset.namen), el("small", null, s.dataset.ru));
+        // 2026-12-18: wann + ein konkretes Beispiel (🔊) + die Regel
+        const mehr = (window.GRAMMATIK_SYNONYME_MEHR || {})[s.dataset.key];
+        if (mehr) {
+          if (mehr.wann) pop.appendChild(el("div", "pop-wann", mehr.wann));
+          (mehr.bsp || []).forEach(([d, r]) => {
+            const z = el("div", "pop-bsp");
+            const b = el("b", null, "🔊 " + d); b.style.cursor = "pointer";
+            b.addEventListener("click", (e2) => { e2.stopPropagation(); sprich(d.replace(/ – finit:.*$/, ""), "de", z); });
+            z.append(b, el("small", null, r));
+            pop.appendChild(z);
+          });
+          if (mehr.regel && document.getElementById(mehr.regel) == null) {
+            const a = el("a", "pop-regel", "📐 die Regel dazu →"); a.href = "#" + mehr.regel;
+            a.addEventListener("click", (e2) => { e2.preventDefault(); pop.style.display = "none"; geheZu(mehr.regel); });
+            pop.appendChild(a);
+          }
+        }
         const r = s.getBoundingClientRect();
         pop.style.display = "block";
         pop.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 8)) + "px";
@@ -234,7 +256,7 @@
               const wort = n.nodeValue.slice(i).match(new RegExp("^" + m[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\p{Ll}*", "u"))[0];
               const nach = n.splitText(i); nach.splitText(wort.length);
               const span = el("span", "gr-syn", wort);
-              span.dataset.namen = e.namen; span.dataset.ru = e.ru; span.title = e.namen + " – " + e.ru;
+              span.dataset.namen = e.namen; span.dataset.ru = e.ru; span.dataset.key = e.such[0]; span.title = e.namen + " – " + e.ru;
               nach.parentNode.replaceChild(span, nach);
               markiert = true; break;
             }
@@ -246,7 +268,12 @@
         if (!gefunden.length) return;
         const box = el("div", "gr-synbox");
         box.appendChild(el("b", null, "🔁 Gleichbedeutende Wörter / одно и то же – разные названия"));
-        gefunden.forEach((e) => { const d = el("div"); d.append(document.createTextNode(e.namen + " "), el("span", "ru", "· " + e.ru)); box.appendChild(d); });
+        gefunden.forEach((e) => {
+          const d = el("div"); d.append(document.createTextNode(e.namen + " "), el("span", "ru", "· " + e.ru));
+          const m = (window.GRAMMATIK_SYNONYME_MEHR || {})[e.such[0]];
+          if (m && m.bsp && m.bsp[0]) d.appendChild(el("span", "ru", " → z. B. " + m.bsp[0][0]));
+          box.appendChild(d);
+        });
         body.appendChild(box);
       }
 
