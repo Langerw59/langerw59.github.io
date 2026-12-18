@@ -245,6 +245,7 @@
   function oeffne(wrap, key) {
     const d = wrap && wrap.querySelector(`.ek-block[data-ek="${key}"]`);
     if (!d) return;
+    d.classList.remove("ek-verdeckt"); // 2026-12-18: im Schritt-Modus versteckt → zeigen
     d.open = true;
     d.scrollIntoView({ behavior: "smooth", block: "start" });
     d.classList.remove("ru-blink"); void d.offsetWidth; d.classList.add("ru-blink");
@@ -282,6 +283,8 @@
     if (o.fehlerHtml) {
       const d = document.createElement("details");
       d.className = "ek-block"; d.dataset.ek = "fehler";
+      // 2026-12-18: im Schritt-Modus (Weiter ➜) ist das der letzte Schritt
+      if (wrap.querySelector(".ek-weiter")) { d.classList.add("ek-verdeckt"); d.dataset.i = String(wrap.querySelectorAll(".ek-block[data-i]").length); d.dataset.titel = "So nicht · типичные ошибки"; }
       d.innerHTML = `<summary><span class="ek-nr">!</span> ${o.fehlerTitel || "So nicht · так нельзя – типичные ошибки"}</summary><div class="ek-inhalt">${o.fehlerHtml}</div>`;
       wrap.appendChild(d);
     }

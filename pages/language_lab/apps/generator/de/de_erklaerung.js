@@ -160,6 +160,19 @@
         <div class="ek-merke"><b>Общее правило Präsens:</b> основа + окончание: ich <b>-e</b>, du <b>-st</b>, er/sie/es <b>-t</b>, wir <b>-en</b>, ihr <b>-t</b>, sie/Sie <b>-en</b>.
         У сильных глаголов в du и er меняется гласная (fahren → er fährt, waschen → er wäscht).</div>`;
     }
+    // 2026-12-18: mit dem Modalverb wird das Modalverb konjugiert, nicht das zweite Verb
+    if (r.modal) {
+      const M = {
+        "wollen": ["will", "willst", "will", "wollen", "wollt", "wollen"], "möchten": ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"],
+        "können": ["kann", "kannst", "kann", "können", "könnt", "können"], "müssen": ["muss", "musst", "muss", "müssen", "müsst", "müssen"],
+        "dürfen": ["darf", "darfst", "darf", "dürfen", "dürft", "dürfen"], "sollen": ["soll", "sollst", "soll", "sollen", "sollt", "sollen"],
+      }[r.modal] || [];
+      const ks = ["ich", "du", "er", "wir", "ihr", "sie"];
+      const zeilen = PERSONEN.map((p) => `<tr class="${p.k === r.key ? "ek-aktiv" : ""}"><td>${esc(p.lbl)}<br><small>${esc(p.ru)}</small></td><td><b>${esc(M[ks.indexOf(p.k)] || "")}</b> … ${esc(r.felder.rechts.map((x) => x.text).join(" "))}</td></tr>`);
+      return `<p>Спрягается <b>модальный глагол</b> ${de(r.modal)}, а второй глагол остаётся в начальной форме (der Infinitiv) – ${de(r.felder.rechts.map((x) => x.text).join(" "))}.</p>
+        <div class="ek-merke">У модальных глаголов в <b>ich</b> и <b>er/sie/es</b> одинаковая форма <u>без окончания</u>: ${de(M[0] + " – " + M[2])}. И в ед. числе часто меняется корень: ${de(r.modal + " → " + M[0])}.</div>
+        <table class="ek-tab"><thead><tr><th>Person<br><small>лицо</small></th><th>Form<br><small>форма</small></th></tr></thead><tbody>${zeilen.join("")}</tbody></table>`;
+    }
     const verb = cfg.verb;
     const inf = S.verbInf(verb);
     const stamm = stammVon(inf);
@@ -493,20 +506,44 @@
   // ------------------------------------------------------------
   // Hauptfunktion
   // ------------------------------------------------------------
+  // 2026-12-18: eine Zeile – das Wichtigste (das Neue der höchsten Stufe) in diesem Satz
+  function wasIstNeu(cfg, r) {
+    const f = r.felder || {};
+    const fin = f.links && f.links[0] ? f.links[0].text : "";
+    const ende = (f.rechts || []).map((x) => x.text).join(" ");
+    const seg = (rolle) => (r.segmente || []).find((x) => x.rolle === rolle);
+    const b = (x) => `<b>${esc(x)}</b>`;
+    if (r.impWir) return `${b("Lass")} (1. Stelle) + ${b("uns")} + … + ${b(ende)} (ganz am Ende) – так говорят «давай …!»`;
+    if (r.modal) return `${b(fin)} – das Modalverb (модальный глагол) auf Platz 2 · ${b(ende)} – das zweite Verb ganz am Ende (рамка, die Satzklammer)`;
+    if (r.imperativ) return `${b(fin)} – das Verb zuerst (повелительное наклонение); «${esc(r.key)}» fällt weg`;
+    if (cfg.gen && seg("pkv")) return `der Genitiv (родительный падеж): Wessen? – чей?`;
+    if (seg("pobj")) return `${b(seg("pobj").text)} – das Verb braucht genau diese Präposition (глагол с постоянным предлогом)`;
+    if (seg("zeit") || seg("art")) return `${b((seg("zeit") || seg("art")).text)} – Wann? / Wie? · порядок: TeKaMoLo (когда – почему – как – где)`;
+    if ([cfg.subj, cfg.akk, cfg.dat].some((x) => x && x.adj)) return `das Adjektiv vor dem Nomen bekommt eine Endung (прилагательное с окончанием)`;
+    if (seg("dat")) return `${b(seg("dat").text)} – Wem? → der Dativ (дательный падеж)`;
+    if (seg("akk")) return `${b(seg("akk").text)} – Wen? Was? → der Akkusativ (винительный падеж)`;
+    if (seg("ort") && /\s/.test(seg("ort").text)) return `${b(seg("ort").text)} – Wohin? / Wo? → die Präposition bestimmt den Kasus`;
+    if (seg("pkv")) return `${b(fin)} + ${b(seg("pkv").text)} – sein + wie? (именная часть сказуемого)`;
+    const ENDE = { ich: "-e", du: "-st", er: "-t", wir: "-en", ihr: "-t", sie: "-en" };
+    const subj = seg("subj");
+    const zf = r.zeitform || "";
+    if (cfg.tense === "praesens" && subj) return `${b(subj.text)} + ${b(fin)} – das Verb passt sich der Person an (${esc(r.key)} → Endung ${ENDE[r.key] || ""}) · das Präsens (настоящее)`;
+    return `${b(fin)}${ende ? " … " + b(ende) : ""} – ${esc(zf)}: das finite Verb auf Platz ${cfg.satzart === "frage" ? "1 (вопрос)" : "2"}${ende ? ", der Rest des Verbs am Ende" : ""}`;
+  }
+
   function erklaerung(cfg, r) {
     if (!r || r.fehler || !cfg || !cfg.verb || !window.DE_SATZ_ENGINE) return "";
     const S = window.DE_SATZ_ENGINE;
     const inf = S.verbInf(cfg.verb);
     const finit = r.felder.links[0].text;
-    const bloecke = [];
-    let nr = 1;
-    // 2026-12-16: alles zugeklappt – die Kurzinfo unter dem Satz öffnet den passenden Schritt (data-ek)
-    const add = (titel, inhalt, offen, key) => { if (inhalt) bloecke.push(block(nr++, titel, inhalt, offen, key)); };
-
-    // 2026-12-16: die Tabelle ist offen – zuklappen nur auf Wunsch (wird gemerkt)
-    let tabOffen = true;
-    try { tabOffen = localStorage.getItem("satzlabor_tabelle_zu") !== "1"; } catch (e) { /* egal */ }
-    if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), tabOffen, "tabelle");
+    // 2026-12-18: Schritt für Schritt – zuerst nur „Was ist neu?“, dann mit „Weiter ➜“ ein Fenster nach dem anderen
+    const stNr = Number((typeof document !== "undefined" && document.body.dataset.stufe) || 9);
+    const liste = [];
+    const add = (titel, inhalt, offen, key) => { if (inhalt) liste.push({ titel, inhalt, key }); };
+    let tabelle = null;
+    if (!r.analyse) tabelle = { titel: `Все Zeitformen и Satzarten — это же предложение`, inhalt: teilUebersicht(cfg, r), key: "tabelle" };
+    // in Stufe 1 ist die Tabelle das Wichtigste (vorne), danach kommt sie ans Ende
+    if (tabelle && stNr <= 1) liste.push(tabelle);
     if (r.impWir) add(`Lass uns …! — давай …! (die Aufforderung an „wir“)`, `<div class="ek-merke"><b>Lass uns</b> + … + <b>der Infinitiv</b> (в самом конце)! — это der Imperativ для «мы»: lass = повелительное от lassen (позволять), uns = «нам/нас».<br>
       ${de(r.text)} · тоже можно: глагол (форма для wir) + wir — ${de((r.hinweise.find((h) => h.startsWith("Auch möglich")) || "").replace(/^Auch möglich \(тоже можно\): /, "").replace(/ – das Verb.*$/, ""))}<br>
       Два глагола: <b>lass</b> на 1-м месте, второй глагол — в конце (die Satzklammer, рамка).
@@ -526,6 +563,8 @@
     add(`Kasus — падежи: почему «den», «dem», «einen»…`, teilKasus(cfg, r), false);
     if (cfg.verneinung) add(`Verneinung — отрицание: nicht или kein?`, teilVerneinung(cfg, r), false, "neg");
     add(`Порядок в середине предложения (Mittelfeld)`, teilMittelfeld(cfg, r), false);
+    if (tabelle && stNr > 1) liste.push(tabelle);
+    const bloecke = liste.map((x, i) => block(i + 1, x.titel, x.inhalt, false, x.key).replace('<details class="ek-block"', `<details class="ek-block ek-verdeckt" data-i="${i}" data-titel="${esc(x.titel.replace(/<[^>]+>/g, ""))}"`));
 
     // 2026-12-18: nur die Regeln, die man für GENAU diesen Satz braucht (Links in die Grammatik)
     const regeln = [];
@@ -545,9 +584,12 @@
     const regelZeile = `<div class="ek-regeln" style="margin:4px 0 8px">📐 <b>Die Regeln zu diesem Satz</b> <small>правила для этого предложения</small>: ` +
       regeln.map(([id, n]) => `<a href="/pages/language_lab/grammatik/index.html#${id}" target="quantura_regel" style="display:inline-block;margin:2px 4px;padding:1px 9px;border:1px solid #1f6feb;border-radius:999px;text-decoration:none">${esc(n)} ↗</a>`).join("") + `</div>`;
 
-    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung${window.SL_TIPP ? window.SL_TIPP("Объяснение по шагам – für alle, die mehr wissen wollen · для тех, кто хочет подробнее") : ""}</div>${regelZeile}
-      <div class="ek-knoepfe"><button type="button" class="btn ek-alle" data-auf="1">все открыть</button>
-      <button type="button" class="btn ek-alle" data-auf="0">все закрыть</button></div>
+    const neu = wasIstNeu(cfg, r);
+    return `<div class="ek-wrap" id="ekWrap" data-schritt="0"><div class="ek-titel">📘 Erklärung${window.SL_TIPP ? window.SL_TIPP("Объяснение по шагам: «Weiter ➜» открывает следующее окно · für alle, die mehr wissen wollen") : ""}</div>
+      <div class="ek-neu">✨ <b>Was ist neu?</b> <small>что здесь главное</small><div class="ek-neu-text">${neu}</div></div>
+      ${regelZeile}
+      <div class="ek-knoepfe"><button type="button" class="btn ek-weiter">Weiter ➜ <small>${esc((liste[0] ? liste[0].titel : "").replace(/<[^>]+>/g, ""))}</small></button>
+      <button type="button" class="btn ek-alle" data-auf="2">alles zeigen · всё сразу</button></div>
       ${bloecke.join("")}</div>`;
   }
 
@@ -561,10 +603,33 @@
       }
     }, true);
     document.addEventListener("click", (e) => {
+      // 2026-12-18: „Weiter ➜“ – das nächste Fenster zeigen und öffnen, das vorige zuklappen
+      const w = e.target.closest && e.target.closest(".ek-weiter");
+      if (w) {
+        const wrap = w.closest(".ek-wrap");
+        const n = Number(wrap.dataset.schritt || 0);
+        const bl = [...wrap.querySelectorAll(".ek-block[data-i]")];
+        bl.forEach((d) => { d.open = false; });
+        const d = bl[n];
+        if (d) { d.classList.remove("ek-verdeckt"); d.open = true; setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "nearest" }), 30); }
+        wrap.dataset.schritt = String(n + 1);
+        const naechst = bl[n + 1];
+        if (naechst) w.innerHTML = `Weiter ➜ <small>${naechst.dataset.titel}</small>`;
+        else w.remove();
+        return;
+      }
       const t = e.target.closest && e.target.closest(".ek-alle");
       if (!t) return;
+      const wrap = t.closest(".ek-wrap") || document;
+      if (t.dataset.auf === "2") {
+        wrap.querySelectorAll(".ek-block").forEach((d) => d.classList.remove("ek-verdeckt"));
+        const wb = wrap.querySelector(".ek-weiter"); if (wb) wb.remove();
+        t.textContent = "alle öffnen"; t.dataset.auf = "1";
+        return;
+      }
       const auf = t.dataset.auf === "1";
-      document.querySelectorAll(".ek-block").forEach((d) => (d.open = auf));
+      wrap.querySelectorAll(".ek-block").forEach((d) => (d.open = auf));
+      t.textContent = auf ? "alle schließen" : "alle öffnen"; t.dataset.auf = auf ? "0" : "1";
     });
   }
 })();

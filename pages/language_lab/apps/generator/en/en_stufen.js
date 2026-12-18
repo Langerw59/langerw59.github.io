@@ -48,9 +48,15 @@
   .st-titel { font-weight: bold; margin-bottom: 6px; }
   .st-titel small, .st-info .st-ru { font-weight: normal; color: #57606a; }
   .st-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
-  .st-knopf { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 5px 6px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; cursor: pointer; font: inherit; color: inherit; line-height: 1.15; }
+  .st-knopf { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 5px 6px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; cursor: pointer; font: inherit; color: inherit; line-height: 1.15; }
   .st-knopf b { font-size: 1.15rem; } .st-knopf small { font-size: .72rem; color: #57606a; }
   .st-knopf.st-aktiv { border-color: #1f6feb; background: #ddf4ff; color: #0550ae; }
+  /* 2026-12-18: ⓘ auf jedem Knopf */
+  .st-knopf { position: relative; padding-right: 14px; }
+  .st-i { position: absolute; top: 2px; right: 3px; width: 1.1em; height: 1.1em; line-height: 1.1em; border: 1px solid #0969da; color: #0969da; border-radius: 50%; font-size: .7rem; font-style: normal; text-align: center; opacity: .75; cursor: pointer; }
+  .st-pop { position: absolute; z-index: 9999; top: calc(100% + 6px); left: 0; width: max-content; max-width: min(340px, 86vw); padding: 8px 11px; border-radius: 8px; border: 1px solid #d0d7de; background: #fff; color: #24292f; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: .85rem; line-height: 1.45; text-align: left; font-weight: normal; display: none; cursor: auto; }
+  .st-knopf:hover .st-pop, .st-knopf.st-pop-auf .st-pop { display: block; }
+  html[data-theme="dark"] .st-pop { background: #22272e; color: #e6edf3; }
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .stufe-zu { display: none !important; }
   .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
@@ -63,11 +69,21 @@
     const kn = $("stKnoepfe");
     kn.innerHTML = "";
     STUFEN.forEach((s) => {
-      const b = document.createElement("button");
-      b.type = "button";
+      // 2026-12-18: kein <button> mehr – darin darf kein Link (die Grammatik ↗) stehen
+      const b = document.createElement("div");
+      b.setAttribute("role", "button"); b.tabIndex = 0;
+      b.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.click(); } });
       b.className = "st-knopf" + (s.nr === stufe ? " st-aktiv" : "");
-      b.innerHTML = `<b>${s.nr}</b><small>${esc(s.kurz)}</small>`;
-      b.addEventListener("click", () => setze(s.nr));
+      const bsp1 = String(s.bsp || "").split(" · ")[0];
+      b.title = `Stufe ${s.nr}: ${s.kurz} — ${bsp1}`;
+      b.innerHTML = `<b>${s.nr}</b><small>${esc(s.kurz)}</small><i class="st-i">i</i><span class="st-pop"><b>Stufe ${s.nr}: ${esc(s.titel)}</b><br><span style="color:#57606a">${esc(s.ru)}</span>` +
+        `<div style="margin-top:5px">✨ <b>New:</b> ${esc(s.neu)}</div><div>💬 <i>${esc(bsp1)}</i></div>` +
+        `<div style="margin-top:6px"><a href="/pages/language_lab/grammatik/index.html?paar=en&stufe=${s.nr}" target="quantura_regel">📘 die Grammatik dieser Stufe ↗</a></div></span>`;
+      b.addEventListener("click", (ev) => {
+        if (ev.target.closest(".st-i")) { ev.stopPropagation(); const auf = b.classList.contains("st-pop-auf"); document.querySelectorAll(".st-pop-auf").forEach((x) => x.classList.remove("st-pop-auf")); if (!auf) b.classList.add("st-pop-auf"); return; }
+        if (ev.target.closest(".st-pop")) return;
+        setze(s.nr);
+      });
       kn.appendChild(b);
     });
     const s = STUFEN[stufe - 1];

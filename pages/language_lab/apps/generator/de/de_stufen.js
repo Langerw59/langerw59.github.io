@@ -95,12 +95,17 @@
   .st-titel { font-weight: bold; margin-bottom: 6px; }
   .st-titel small { font-weight: normal; color: #57606a; }
   .st-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
-  .st-knopf { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 5px 6px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; cursor: pointer; font: inherit; color: inherit; line-height: 1.15; }
+  .st-knopf { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 5px 6px; border: 2px solid #d0d7de; border-radius: 10px; background: #f6f8fa; cursor: pointer; font: inherit; color: inherit; line-height: 1.15; }
   .st-knopf b { font-size: 1.15rem; }
   .st-knopf small { font-size: .72rem; color: #57606a; }
   .st-knopf.st-ok { border-color: #1a7f37; }
   .st-knopf.st-ok b::after { content: " ✓"; color: #1a7f37; font-size: .9rem; }
   .st-knopf.st-aktiv { border-color: #1f6feb; background: #ddf4ff; color: #0550ae; }
+  /* 2026-12-18: ⓘ auf jedem Knopf – was gibt es in dieser Stufe? */
+  .st-knopf { position: relative; padding-right: 14px; }
+  .st-knopf > .sl-tip { position: absolute; top: 2px; right: 3px; margin: 0; font-size: .8rem; }
+  .st-knopf .sl-tip-box { font-size: .85rem; min-width: 260px; }
+  .st-knopf .sl-tip-box b.st-tt { display: block; font-size: .95rem; margin-bottom: 3px; }
   .st-info { margin-top: 8px; padding: 8px 10px; border-left: 5px solid #1f6feb; border-radius: 8px; background: color-mix(in srgb, #1f6feb 7%, transparent); font-size: .92rem; line-height: 1.45; }
   .st-info .st-ru { color: #57606a; font-size: .85rem; }
   .st-mehr summary { cursor: pointer; color: #0969da; font-size: .85rem; margin-top: 2px; }
@@ -499,8 +504,10 @@
 
     const pb = $("pwPersonen");
     PERSONEN.forEach(([id, ru]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.dataset.p = id; b.title = ru;
+      // 2026-12-18: kein <button> mehr – darin darf kein Link (die Grammatik ↗) stehen
+      const b = document.createElement("div");
+      b.setAttribute("role", "button"); b.tabIndex = 0;
+      b.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.click(); } }); b.dataset.p = id; b.title = ru;
       b.textContent = pronomen(id) ? pronomen(id).form + (id === "sie_pl" ? " (Pl.)" : id === "Sie_formal" ? " (höflich)" : "") : id;
       b.addEventListener("click", () => {
         pwPerson = id;
@@ -542,9 +549,15 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "st-knopf" + (s.nr === stufe ? " st-aktiv" : "") + (ok.includes(s.nr) ? " st-ok" : "");
-      b.innerHTML = `<b>${s.nr}</b><small>${esc(s.kurz)}</small>`;
-      b.title = `${s.titel} – ${s.ru}`;
-      b.addEventListener("click", () => setzeStufe(s.nr));
+      // 2026-12-18: kurz beim Darüberfahren, ⓘ = das kleine Fenster (auch auf iPhone/iPad antippen)
+      const bsp1 = String(s.bsp || "").split(" · ").slice(0, 2).join(" · ");
+      const tipp = `<b class="st-tt">Stufe ${s.nr}: ${esc(s.titel)}</b><div style="color:#57606a">${esc(s.ru)}</div>` +
+        `<div style="margin-top:5px">✨ <b>Was kann man hier?</b> ${esc(s.neu)}</div>` +
+        `<div style="margin-top:4px">💬 <i>${esc(bsp1)}</i></div>` +
+        `<div style="margin-top:6px"><a href="/pages/language_lab/grammatik/index.html?paar=de&stufe=${s.nr}" target="quantura_regel">📘 die Grammatik dieser Stufe ↗</a></div>`;
+      b.innerHTML = `<b>${s.nr}</b><small>${esc(s.kurz)}</small>` + (window.SL_TIPP ? window.SL_TIPP(tipp) : "");
+      b.title = `Stufe ${s.nr}: ${s.kurz} — ${bsp1}`;
+      b.addEventListener("click", (ev) => { if (ev.target.closest && ev.target.closest(".sl-tip")) return; setzeStufe(s.nr); });
       kn.appendChild(b);
     });
     const s = STUFEN[stufe - 1];

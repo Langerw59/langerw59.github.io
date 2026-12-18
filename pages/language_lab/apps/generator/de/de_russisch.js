@@ -17,6 +17,28 @@
   function russisch(cfg) {
     if (!cfg || !cfg.verb || !cfg.subj || !cfg.subj.pronomen) return null;
     if (cfg.dat || cfg.akk || cfg.pkv || cfg.pobj || cfg.gen || cfg.ort || cfg.zeit || cfg.wie) return null;
+    // 2026-12-18: Lass uns …! → Давай …! · das Modalverb → я хочу / мне надо … + инфинитив
+    const ruInf = (window.SL.RU[infVon(cfg.verb)] || [])[0];
+    if (cfg.satzart === "imperativ" && cfg.impWir) return ruInf ? "Давай " + ruInf + "!" : null;
+    if (cfg.modal && cfg.satzart !== "imperativ") {
+      if (!ruInf) return null;
+      const P = { ich: 0, du: 1, er: 2, sie: 2, es: 2, wir: 3, ihr: 4, sie_pl: 5, Sie_formal: 4 };
+      const NOM = ["я", "ты", "он", "мы", "вы", "они"], DAT = ["мне", "тебе", "ему", "нам", "вам", "им"];
+      const pid = cfg.subj.pronomen.id, i = P[pid];
+      if (i == null) return null;
+      const nom = pid === "sie" ? "она" : pid === "es" ? "оно" : pid === "Sie_formal" ? "Вы" : NOM[i];
+      const dat = pid === "sie" ? "ей" : pid === "Sie_formal" ? "Вам" : DAT[i];
+      const F = {
+        "wollen": [nom, ["хочу", "хочешь", "хочет", "хотим", "хотите", "хотят"][i]],
+        "können": [nom, ["могу", "можешь", "может", "можем", "можете", "могут"][i]],
+        "möchten": [nom, i >= 3 ? "хотели бы" : pid === "sie" ? "хотела бы" : "хотел бы"],
+        "müssen": [dat, "надо"], "dürfen": [dat, "можно"], "sollen": [dat, "следует"],
+      }[cfg.modal];
+      if (!F) return null;
+      let t = F[0] + " " + (cfg.verneinung ? "не " : "") + F[1] + " " + ruInf;
+      t = t.charAt(0).toUpperCase() + t.slice(1);
+      return t + (cfg.satzart === "frage" ? "?" : ".");
+    }
     if (cfg.satzart === "imperativ") return window.SL.ruImperativ ? window.SL.ruImperativ(infVon(cfg.verb), cfg.subj.pronomen.id, cfg.verneinung) : null; // 2026-12-16
     if (!ZEIT_RU[cfg.tense]) return null;
     return window.SL.ruSatz({ person: cfg.subj.pronomen.id, inf: infVon(cfg.verb), zeit: ZEIT_RU[cfg.tense], neg: cfg.verneinung, frage: cfg.satzart === "frage" });
