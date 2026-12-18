@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="../../../core/assets/style.css" />
     <script src="../../../core/js/core_init.js" defer></script>
     <script src="../../../datenbanken/grammatik/grammatik.js" defer></script>
-    <script src="../../../datenbanken/grammatik/synonyme.js" defer></script>  <!-- 2026-11-19: gleichbedeutende Wörter -->
+    <script src="../../../datenbanken/grammatik/synonyme.js" defer></script>
+    <script src="../../../datenbanken/grammatik/tests.js" defer></script>  <!-- 2026-12-18: 📝 Teste dich -->  <!-- 2026-11-19: gleichbedeutende Wörter -->
     <!-- 2026-11-12: die Grammatik – erstellt mit Claude
          DE: Alle Grammatik-Regeln an EINEM Ort (DE · EN · RU), mit Sprachausgabe.
              Andere Programme verlinken hierher: grammatik/index.html#<id>
@@ -119,6 +120,26 @@
       .gr-punkte button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent, #1f6feb); background: transparent; padding: 0; cursor: pointer; }
       .gr-punkte button.an { background: var(--accent, #1f6feb); }
       .gr-teil-zu { display: none !important; }
+      .gr-punkte button.gut { border-color: #1a7f37; box-shadow: 0 0 0 2px rgba(26,127,55,.35); }
+      .gr-punkte button.gut.an { background: #1a7f37; }
+      .gr-test { margin-top: 14px; padding: 12px 14px; border: 2px solid #1a7f37; border-radius: 12px; background: rgba(26,127,55,.05); }
+      .gr-test-kopf { font-size: 1.1rem; }
+      .gr-test-kopf small { color: var(--text-muted, #59636e); }
+      .gr-test-best { font-size: .85rem; margin-left: 8px; color: #1a7f37; font-weight: 700; }
+      .gr-test-nr { margin-top: 8px; font-size: .85rem; color: var(--text-muted, #59636e); }
+      .gr-test-f { font-size: 1.3rem; font-weight: 700; margin: 4px 0 2px; }
+      .gr-test-ru { color: var(--text-muted, #59636e); margin-bottom: 8px; }
+      .gr-test-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+      .gr-test-opt { font: inherit; font-size: 1.1rem; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--border-subtle, #afb8c1); background: var(--bg-surface, #fff); color: inherit; cursor: pointer; }
+      .gr-test-opt:hover { border-color: var(--accent, #1f6feb); }
+      .gr-test-opt.ok { border-color: #1a7f37; background: rgba(26,127,55,.15); }
+      .gr-test-opt.falsch { border-color: #cf222e; background: rgba(207,34,46,.12); text-decoration: line-through; }
+      .gr-test-rueck { margin-top: 10px; line-height: 1.5; }
+      .gr-test-ja { color: #1a7f37; font-weight: 700; font-size: 1.1rem; }
+      .gr-test-nein { color: #cf222e; font-weight: 700; font-size: 1.1rem; }
+      .gr-test-satz { margin: 4px 0; font-size: 1.15rem; }
+      .gr-test-warum { color: var(--text-muted, #59636e); }
+      .gr-test-ende { margin: 10px 0; font-size: 1.3rem; font-weight: 700; }
       .gr-mehr { font: inherit; cursor: pointer; margin: 10px 0 2px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent, #1f6feb); background: rgba(31,111,235,.08); color: inherit; font-weight: 600; }
       .gr-laut { font-size: .85rem; cursor: pointer; border: none; background: none; padding: 0 4px; opacity: .7; }
       .gr-laut:hover { opacity: 1; }
@@ -358,6 +379,7 @@
         if (r.merke) body.appendChild(el("div", "gr-merke", "📌 " + r.merke));
         synonymeAnwenden(r, body);
         if (r.datum) body.appendChild(el("div", "gr-fuss", "eingetragen: " + r.datum + " · Link: #" + r.id));
+        const tb = testBox(r.id); if (tb) body.appendChild(tb);
 
         const umschalten = () => {
           box.classList.toggle("offen");
@@ -390,6 +412,65 @@
       }
 
       let regelNr = 0;
+      // ---- 2026-12-18: 📝 Teste dich – 5 Fragen, eine nach der anderen ----
+      const testErgebnis = (id) => { try { return Number(localStorage.getItem("grammatik_test_" + id) || 0); } catch (_) { return 0; } };
+      function testBox(id) {
+        const fragen = (window.GRAMMATIK_TESTS || {})[id];
+        if (!fragen || !fragen.length) return null;
+        const box = el("div", "gr-test");
+        const bestes = testErgebnis(id);
+        const kopf = el("div", "gr-test-kopf");
+        kopf.innerHTML = "📝 <b>Teste dich</b> <small>проверь себя – " + fragen.length + " Fragen</small>" + (bestes ? ` <span class="gr-test-best">bisher: ${bestes} von ${fragen.length}</span>` : "");
+        const feld = el("div", "gr-test-feld");
+        const start = el("button", "gr-mehr", "▶ Test starten"); start.type = "button";
+        box.append(kopf, feld, start);
+        let i = 0, richtig = 0;
+        const mischen = (a) => a.map((x, k) => [Math.random(), x, k]).sort((p, q) => p[0] - q[0]).map((x) => [x[1], x[2]]);
+        function zeige() {
+          feld.innerHTML = "";
+          const q = fragen[i];
+          feld.appendChild(el("div", "gr-test-nr", "Frage " + (i + 1) + " von " + fragen.length));
+          feld.appendChild(el("div", "gr-test-f", q.f));
+          if (q.ru) feld.appendChild(el("div", "gr-test-ru", q.ru));
+          const opts = el("div", "gr-test-opts");
+          const rueck = el("div", "gr-test-rueck");
+          mischen(q.a).forEach(([txt, k]) => {
+            const b = el("button", "gr-test-opt", txt); b.type = "button";
+            b.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (opts.dataset.fertig) return;
+              opts.dataset.fertig = "1";
+              const ok = k === (q.r || 0);
+              if (ok) richtig++;
+              b.classList.add(ok ? "ok" : "falsch");
+              [...opts.children].forEach((x) => { if (x.textContent === q.a[q.r || 0]) x.classList.add("ok"); });
+              const satz = q.satz || (q.f.includes("___") ? q.f.replace("___", q.a[q.r || 0]).replace(/\s*\(.*?\)\s*$/, "") : q.a[q.r || 0]);
+              rueck.innerHTML = "";
+              rueck.appendChild(el("div", ok ? "gr-test-ja" : "gr-test-nein", ok ? "✔ Richtig! · верно" : "✗ Leider falsch · неверно"));
+              const z = el("div", "gr-test-satz"); const sb = el("b", null, "🔊 " + satz); sb.style.cursor = "pointer";
+              sb.addEventListener("click", (e2) => { e2.stopPropagation(); sprich(satz, "de", z); });
+              z.appendChild(sb); rueck.appendChild(z);
+              if (q.warum) rueck.appendChild(el("div", "gr-test-warum", "💡 " + q.warum));
+              const w = el("button", "gr-mehr", i < fragen.length - 1 ? "Weiter ➜" : "Ergebnis ➜"); w.type = "button";
+              w.addEventListener("click", (e2) => { e2.stopPropagation(); i++; if (i < fragen.length) zeige(); else ende(); });
+              rueck.appendChild(w);
+              setTimeout(() => sprich(satz, "de", z), 200);
+            });
+            opts.appendChild(b);
+          });
+          feld.append(opts, rueck);
+        }
+        function ende() {
+          feld.innerHTML = "";
+          const gut = richtig >= fragen.length - 1;
+          feld.appendChild(el("div", "gr-test-ende", (gut ? "🎉 " : "💪 ") + richtig + " von " + fragen.length + " richtig" + (gut ? " – sehr gut! · отлично!" : " – noch einmal? · ещё раз?")));
+          try { if (richtig > testErgebnis(id)) localStorage.setItem("grammatik_test_" + id, String(richtig)); } catch (_) { /* egal */ }
+          start.textContent = "↻ noch einmal"; start.hidden = false;
+          const dot = document.querySelector(".gr-punkte button.an"); if (dot && gut) dot.classList.add("gut");
+        }
+        start.addEventListener("click", (ev) => { ev.stopPropagation(); i = 0; richtig = 0; start.hidden = true; zeige(); });
+        return box;
+      }
       // 2026-12-18: eine Regel in Teile schneiden – zuerst nur die Formel + der erste Absatz; „mehr ▾“ zeigt den nächsten Teil
       function inTeile(karte) {
         const body = karte.querySelector(".gr-body");
@@ -409,7 +490,7 @@
             if (absaetze === 2 || (absaetze > 2 && absaetze % 2 === 0)) teile.push([]);
           } else if (k.classList.contains("gr-tab-wrap") || k.tagName === "H4") {
             if (teile[teile.length - 1].some((x) => x.tagName === "P") || absaetze === 0) { if (!teile[teile.length - 1].some((x) => x.classList && (x.classList.contains("gr-tab-wrap") || x.tagName === "H4"))) teile.push([]); }
-          } else if (k.classList.contains("gr-bsp")) {
+          } else if (k.classList.contains("gr-bsp") || k.classList.contains("gr-test")) {
             teile.push([]);
           }
           teile[teile.length - 1].push(k);
@@ -421,13 +502,22 @@
         const mehr = el("button", "gr-mehr"); mehr.type = "button";
         const text = () => { mehr.textContent = "mehr ▾ · Teil " + (offen + 1) + " von " + voll.length; };
         text();
+        // 2026-12-18: „📝 gleich zum Test“ – ohne alle Teile durchzuklicken
+        const test = body.querySelector(".gr-test.gr-teil-zu");
+        const zumTest = test ? el("button", "gr-mehr", "📝 gleich zum Test") : null;
+        if (zumTest) {
+          zumTest.type = "button"; zumTest.style.marginLeft = "8px";
+          zumTest.addEventListener("click", (ev) => { ev.stopPropagation(); test.classList.remove("gr-teil-zu"); zumTest.remove(); test.scrollIntoView({ behavior: "smooth", block: "start" }); });
+        }
         mehr.addEventListener("click", (ev) => {
           ev.stopPropagation();
           voll[offen].forEach((k) => k.classList.remove("gr-teil-zu"));
           offen++;
-          if (offen >= voll.length) mehr.remove(); else { text(); body.appendChild(mehr); }
+          if (offen >= voll.length) { mehr.remove(); if (zumTest) zumTest.remove(); }
+          else { text(); body.appendChild(mehr); if (zumTest && test.classList.contains("gr-teil-zu")) body.appendChild(zumTest); else if (zumTest) zumTest.remove(); }
         });
         body.appendChild(mehr);
+        if (zumTest) body.appendChild(zumTest);
       }
 
       function bauen(nachOben) {
@@ -476,7 +566,7 @@
             const kopf = el("div", "gr-schritt-kopf");
             kopf.appendChild(document.createTextNode("Regel " + (regelNr + 1) + " von " + regeln.length + " "));
             const pk = el("span", "gr-punkte");
-            regeln.forEach((r, i) => { const d = el("button"); d.type = "button"; d.title = r.titel; if (i === regelNr) d.className = "an"; d.addEventListener("click", () => { regelNr = i; bauen(); }); pk.appendChild(d); });
+            regeln.forEach((r, i) => { const d = el("button"); d.type = "button"; const tn = ((window.GRAMMATIK_TESTS || {})[r.id] || []).length; const gut = tn && testErgebnis(r.id) >= tn - 1; d.title = r.titel + (gut ? " · ✔ Test bestanden" : ""); if (i === regelNr) d.className = "an"; if (gut) d.classList.add("gut"); d.addEventListener("click", () => { regelNr = i; bauen(); }); pk.appendChild(d); });
             kopf.appendChild(pk);
             inhalt.appendChild(kopf);
             const karte = regelKarte(regeln[regelNr]);
