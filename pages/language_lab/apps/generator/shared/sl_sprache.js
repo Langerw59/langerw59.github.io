@@ -299,7 +299,7 @@
   const BUDU_P = { "буду": "ich", "будешь": "du", "будет": "er", "будем": "wir", "будете": "ihr", "будут": "sie_pl" };
   let RU_INDEX = null; // Form → [{inf, zeit, person|null}]
   function ruIndex() {
-    if (RU_INDEX) return RU_INDEX;
+    if (RU_INDEX) { gelerntInIndex(); return RU_INDEX; }
     RU_INDEX = {};
     const R = { RU, sechs, vergangen };
     const add = (form, e) => {
@@ -323,9 +323,39 @@
         (t.length === 6 ? t : R.sechs(t[0], t[1], t[2])).forEach((f, i) => add(f, { inf, zeit: "futur1", person: PERS6[i] }));
       }
     });
+    gelerntInIndex();
     return RU_INDEX;
   }
-  const neuIndex = () => { RU_INDEX = null; };
+  const neuIndex = () => { RU_INDEX = null; GELERNT_DA = false; };
+  // 2026-12-18: gelernte russische Wörter (vom Mikrofon: «лает» → bellen), im Browser gespeichert
+  const K_GELERNT = "satzlabor_ru_gelernt";
+  let GELERNT_DA = false;
+  function personAusEndung(f) {
+    if (/(л|ла|ло|ли|лся|лась|лись)$/.test(f)) return { zeit: "perfekt", person: /ли(сь)?$/.test(f) ? "pl" : /ла(сь)?$/.test(f) ? "sie" : null };
+    if (/(ю|у|юсь|усь)$/.test(f)) return { zeit: "praesens", person: "ich" };
+    if (/(ешь|ишь|ешься|ишься)$/.test(f)) return { zeit: "praesens", person: "du" };
+    if (/(ем|им|емся|имся)$/.test(f)) return { zeit: "praesens", person: "wir" };
+    if (/(ете|ите|етесь|итесь)$/.test(f)) return { zeit: "praesens", person: "ihr" };
+    if (/(ют|ут|ят|ат|ются|утся|ятся|атся)$/.test(f)) return { zeit: "praesens", person: "sie_pl" };
+    if (/(ть|ться|ти)$/.test(f)) return { zeit: "inf" };
+    return { zeit: "praesens", person: "er" };
+  }
+  function gelernt() { try { return JSON.parse(localStorage.getItem(K_GELERNT) || "{}") || {}; } catch (_) { return {}; } }
+  function lerneRu(form, inf) {
+    form = String(form || "").toLowerCase().replace(/ё/g, "е").trim();
+    if (!form || !inf) return;
+    const g = gelernt(); g[form] = inf;
+    try { localStorage.setItem(K_GELERNT, JSON.stringify(g)); } catch (_) { /* egal */ }
+    GELERNT_DA = false;
+  }
+  function gelerntInIndex() {
+    if (GELERNT_DA || !RU_INDEX) return;
+    GELERNT_DA = true;
+    Object.entries(gelernt()).forEach(([form, inf]) => {
+      const pz = personAusEndung(form);
+      (RU_INDEX[form] = RU_INDEX[form] || []).unshift(Object.assign({ inf }, pz));
+    });
+  }
   // filter(inf) → true, wenn das Verb auf dieser Seite gilt
   // 2026-12-16: „кушать“ = „есть“ (разговорное) – dieselben deutschen Formen (essen)
   const KUSHAT = { "кушать": "есть", "покушать": "поесть", "кушаю": "ем", "кушаешь": "ешь", "кушает": "ест", "кушаем": "едим",
@@ -426,7 +456,7 @@
   }
 
 
-  window.SL = { esc, RU, sechs, vergangen, ruSatz, weiblichHinweis, sprich, knopf, kurzBox, parseRu, neuIndex, ruImperativ };
+  window.SL = { lerneRu, gelernt, esc, RU, sechs, vergangen, ruSatz, weiblichHinweis, sprich, knopf, kurzBox, parseRu, neuIndex, ruImperativ };
   // alte Namen (de_stufen.js, de_mikrofon.js)
   window.SL_RU = { RU, sechs, vergangen };
   window.SL_SPRICH = sprich;

@@ -60,6 +60,16 @@
     if (!VERBEN_CACHE) VERBEN_CACHE = arr(g("DE_VERBS_MAIN")).concat(KOPULA_VERBEN);
     return VERBEN_CACHE;
   }
+  // 2026-12-18: ein neues Verb während der Sitzung (Mikrofon / eigenes Verb) – stabiler Index
+  function neuesVerb(v) {
+    const L = alleVerben();
+    let i = L.findIndex((x) => verbInf(x) === v.inf);
+    if (i < 0) { L.push(v); i = L.length - 1; }
+    const M = g("DE_VERBS_MAIN");
+    if (Array.isArray(M) && !M.some((x) => x.inf === v.inf)) M.push(v);
+    if (g("DE_VERBS")) g("DE_VERBS")[v.inf] = v;
+    return i;
+  }
   const istKopula = (v) => !!v && KOPULA_INF.includes(v.inf || v.infinitiv);
 
   // ------------------------------------------------------------
@@ -480,7 +490,7 @@
   }
 
   // Für Tests / spätere Satzanalyse verfügbar machen
-  if (typeof window !== "undefined") window.DE_SATZ_ENGINE = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, alleVerben, istKopula, imperativForm, stufeVon };
+  if (typeof window !== "undefined") window.DE_SATZ_ENGINE = { neuesVerb, bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, alleVerben, istKopula, imperativForm, stufeVon };
   if (typeof module !== "undefined") module.exports = { bauen, praedikat, hilfsverbWahl, ZEITFORMEN, formen, verbInf, imperativForm, stufeVon };
   if (typeof document === "undefined") return;
 
@@ -1001,6 +1011,7 @@
         else $(sl.sel).value = m.roh;
       });
     }
+    window.DE_NOMEN_NEU_FUELLEN = neuFuellen; // 2026-12-18: für das Mikrofon (neues Nomen)
     function waehle(sl, key) {
       const i = AKK_LISTE.findIndex((n) => nomenSchluessel(n) === key);
       $(sl.sel).value = i >= 0 ? sl.prefix + i : "";

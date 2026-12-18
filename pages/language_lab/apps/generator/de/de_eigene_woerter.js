@@ -283,6 +283,9 @@
     if (d.zeit.length) teile.push("Wann?/Wie oft?: " + d.zeit.map((a) => `${a.base} (${a.group === "frequency" ? "Wie oft?" : "Wann?"})${q(a)}`).join(", "));
     if (d.wie.length) teile.push("Wie?: " + d.wie.map((a) => a.base + (a.wa ? " [" + a.wa + "]" : "") + q(a)).join(", "));
     if (d.orte.length) teile.push("Ort: " + d.orte.map((o) => `${o.phrase} (${o.question})${q(o)}`).join(", "));
+    // 2026-12-18: vom Mikrofon gelernte russische Wörter (лает → bellen)
+    const ru = window.SL && window.SL.gelernt ? Object.entries(window.SL.gelernt()) : [];
+    if (ru.length) teile.push("Russisch → Verb: " + ru.map(([f, i]) => f + " → " + i).join(", "));
     return "в базу (Satzlabor Deutsch): " + (teile.join("; ") || "–");
   }
   // Chips „Meine Wörter“ (alle Arten zusammen, damit man den Überblick hat)
@@ -326,9 +329,7 @@
         onFertig: (v, ungeprueft, aux) => {
           v.perfektAux = v.aux = aux; v.usesSein = aux === "sein";
           if (ungeprueft) v.ungeprueft = true;
-          const d = daten(); d.verben = d.verben.filter((x) => x.inf !== v.inf).concat([v]); sichern(d);
-          const i = verbInListe(v);
-          EW.inGruppe(sVerb, String(i), v.inf);
+          const i = speichereVerb(v);
           sVerb.value = String(i);
           sVerb.dispatchEvent(new Event("change"));
         },
@@ -433,5 +434,14 @@
   // nach de_script.js (dessen init läuft ebenfalls bei DOMContentLoaded, vorher registriert)
   document.addEventListener("DOMContentLoaded", () => setTimeout(aufbauen, 0));
 
-  window.DE_EIGENE_WOERTER = { umziehen, daten, pruefeVerb, verbEintrag, regelVerb, praeteritumVoll, praesensVoll };
+  // 2026-12-18: ein geprüftes Verb speichern + gleich in die Liste (auch vom Mikrofon)
+  function speichereVerb(v) {
+    const d = daten(); d.verben = d.verben.filter((x) => x.inf !== v.inf).concat([v]); sichern(d);
+    const E = g("DE_SATZ_ENGINE");
+    const i = E && E.neuesVerb ? E.neuesVerb(v) : verbInListe(v);
+    const sVerb = document.getElementById("sgVerb");
+    if (sVerb) EW.inGruppe(sVerb, String(i), v.inf);
+    return i;
+  }
+  window.DE_EIGENE_WOERTER = { speichereVerb, umziehen, daten, pruefeVerb, verbEintrag, regelVerb, praeteritumVoll, praesensVoll };
 })();

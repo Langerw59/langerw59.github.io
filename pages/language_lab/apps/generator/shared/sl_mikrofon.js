@@ -130,6 +130,8 @@
         }
         if (ok) {
           status.innerHTML = `✔ gehört: «${esc(t)}» → ${C.beschreibe(e)}`;
+          // 2026-12-18: ein unbekanntes Nomen (Die Ente schwimmt → „Er schwimmt“) → anbieten
+          if (C.lerne && code === "de" && !e.nomen) Promise.resolve(C.lerne(t, code, e, () => verarbeite([t], code))).catch(() => { /* egal */ });
           // 2026-12-16: der fertige Satz gleich hier, groß
           if (C.ergebnis) setTimeout(() => { const s = C.ergebnis(); if (s) status.innerHTML += `<div class="mic-satz">➜ ${esc(s)}</div>`; }, 150);
           return true;
@@ -137,6 +139,13 @@
         letzter = { t, e };
       }
       status.innerHTML = `✗ «${esc(letzter ? letzter.t : "")}» – ${esc(letzter && letzter.e.fehler ? letzter.e.fehler : "nichts verstanden")}. Noch einmal sagen oder unten auswählen.`;
+      // 2026-12-18: unbekanntes Wort → „➕ Hinzufügen?“ (Schimpfwörter: still ignorieren)
+      if (C.lerne && letzter) {
+        const t0 = letzter.t;
+        Promise.resolve(C.lerne(t0, code, letzter.e, () => verarbeite([t0], code))).then((r) => {
+          if (r === "still") status.innerHTML = "✗ nicht verstanden · не понял. Noch einmal sagen.";
+        }).catch(() => { /* egal */ });
+      }
       return false;
     }
     // 2026-12-16: die Meldung – ein Fenster in der Mitte, Enter / Esc / OK = schließen
