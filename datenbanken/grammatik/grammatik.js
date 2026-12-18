@@ -2040,6 +2040,7 @@ window.GRAMMATIK = {
       formel: "erzählen (im Gespräch, im Lebenslauf mündlich) = das Perfekt (ich bin gefahren, ich habe gearbeitet) + bei sein / haben / Modalverben das Präteritum (ich war, ich hatte, ich konnte)",
       erklaerung: [
         "ГЛАВНОЕ ПРАВИЛО. Рассказ о прошлом в разговоре (и устный рассказ о себе – der Lebenslauf, die Tätigkeit) строится на das Perfekt (прошедшее разговорное): Wir sind nach Kasachstan gefahren. Ich habe dort als Lehrer gearbeitet. Ich bin 30 Jahre in Deutschland gewesen – так тоже можно, но короче и естественнее: Ich war …",
+        "ЧАСТОЕ ЗАБЛУЖДЕНИЕ (2026-12-18): das Perfekt НЕ значит «недавно», а das Präteritum НЕ значит «давно». Ich bin nach Hause gegangen и Ich ging nach Hause – это ОДНО И ТО ЖЕ прошлое, разница только в стиле: das Perfekt – разговорная речь (Mündlich: так рассказывают о себе), das Präteritum – письменная (Schriftlich: книги, газеты, сказки). Даже о событии 30 лет назад в разговоре говорят в Perfekt: Vor 30 Jahren bin ich nach Deutschland gekommen. Разница «недавно / с результатом» ↔ «давно, закончено» есть в АНГЛИЙСКОМ (Present Perfect ↔ Past Simple), а не в немецком. А das Plusquamperfekt – это вообще не «недавно», а «ещё раньше другого прошлого».",
         "ИСКЛЮЧЕНИЕ – sein, haben и модальные глаголы. У них в разговоре берут das Präteritum (простое прошедшее), потому что Perfekt звучит длинно: ich war (я был), ich hatte (у меня был), ich konnte (я мог), ich musste (я должен был), ich wollte (я хотел). Damals waren wir in Kasachstan. Ich hatte viel Arbeit. Ich musste früh aufstehen.",
         "ПОЭТОМУ ТРЁХ ВРЕМЁН ХВАТАЕТ: das Präsens + das Perfekt + das Futur I, и к ним маленькое добавление – war / hatte (+ модальные). В Satzlabor «ich war» открыт уже со Stufe 2 (вместе с sein + прилагательное: Ich war müde.).",
         "DAS PLUSQUAMPERFEKT (давнопрошедшее): war / hatte + das Partizip II – «ещё раньше другого прошлого события». Нужен только когда в рассказе два прошлых момента и один был раньше: Als wir nach Deutschland kamen, waren meine Eltern schon gefahren (когда мы приехали, родители уже уехали). В простом рассказе «Ich war nach Kasachstan gefahren» – ошибка по смыслу: нет второго, более позднего события. Правильно: Wir sind nach Kasachstan gefahren.",
@@ -2051,6 +2052,8 @@ window.GRAMMATIK = {
         kopf: ["was will ich sagen? · что хочу сказать", "richtig · правильно", "die Zeitform"],
         sprechen: [1],
         zeilen: [
+          ["30 лет назад я приехал в Германию (рассказываю)", "Vor 30 Jahren bin ich nach Deutschland gekommen.", "das Perfekt – auch für „lange her“"],
+          ["то же самое в книге / в газете", "Vor 30 Jahren kam er nach Deutschland.", "das Präteritum – geschrieben"],
           ["мы (тогда) поехали в Казахстан", "Wir sind nach Kasachstan gefahren.", "das Perfekt (sein + gefahren)"],
           ["тогда мы были в Казахстане", "Damals waren wir in Kasachstan.", "das Präteritum von sein"],
           ["я работал учителем", "Ich habe als Lehrer gearbeitet.", "das Perfekt (haben + gearbeitet)"],
@@ -2065,7 +2068,7 @@ window.GRAMMATIK = {
         { de: "Ich habe dort als Lehrer gearbeitet.", en: "I worked there as a teacher.", ru: "Я работал там учителем.", hinweis: "das Perfekt" },
         { de: "Ich war Lehrer.", en: "I was a teacher.", ru: "Я был учителем.", hinweis: "das Präteritum von sein · ohne Artikel vor dem Beruf (EN: a teacher)" }
       ],
-      merke: "Erzählen = das Perfekt + war / hatte (+ konnte, musste, wollte). Das Plusquamperfekt (war gefahren) nur für „noch früher als ein anderes Ereignis“. · ¹ Gleichbedeutend: das Perfekt ≈ die vollendete Gegenwart · das Präteritum = das Imperfekt (alter Name) ≈ die einfache Vergangenheit · das Plusquamperfekt = die Vorvergangenheit"
+      merke: "Perfekt ≠ „neulich“, Präteritum ≠ „lange her“: gleiche Vergangenheit – Perfekt = gesprochen, Präteritum = geschrieben. Erzählen = das Perfekt + war / hatte (+ konnte, musste, wollte). Das Plusquamperfekt (war gefahren) nur für „noch früher als ein anderes Ereignis“. · ¹ Gleichbedeutend: das Perfekt ≈ die vollendete Gegenwart · das Präteritum = das Imperfekt (alter Name) ≈ die einfache Vergangenheit · das Plusquamperfekt = die Vorvergangenheit"
     },
     {
       id: "de-imperativ",

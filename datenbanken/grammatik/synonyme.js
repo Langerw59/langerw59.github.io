@@ -90,10 +90,10 @@ window.GRAMMATIK_SYNONYME = [
 window.GRAMMATIK_SYNONYME_MEHR = {
   "Präsens": { wann: "Сейчас, всегда, регулярно – и очень часто о будущем (со словом morgen).",
     bsp: [["Ich gehe nach Hause.", "Я иду домой."], ["Morgen gehe ich nach Hause.", "Завтра я пойду домой."]], regel: "zeitform-zeitbezug" },
-  "Präteritum": { wann: "Прошедшее время ОДНИМ словом (ging, machte). Так пишут в книгах, газетах, сказках («Es war einmal …»). В разговоре – почти только war, hatte и модальные (wollte, konnte).",
+  "Präteritum": { wann: "НЕ «давно»! То же прошлое, что Perfekt, только письменный стиль. Прошедшее время ОДНИМ словом (ging, machte). Так пишут в книгах, газетах, сказках («Es war einmal …»). В разговоре – почти только war, hatte и модальные (wollte, konnte).",
     bsp: [["Ich ging nach Hause.", "Я пошёл домой. (в рассказе, в книге)"], ["Gestern war ich zu Hause.", "Вчера я был дома. (так говорят и в разговоре)"]], regel: "de-vergangenheit-erzaehlen" },
-  "Perfekt": { wann: "ГЛАВНОЕ прошедшее время в разговоре: haben / sein на 2-м месте + das Partizip II в самом конце.",
-    bsp: [["Ich bin nach Hause gegangen.", "Я пошёл домой."], ["Ich habe Kaffee getrunken.", "Я выпил кофе."]], regel: "de-vergangenheit-erzaehlen" },
+  "Perfekt": { wann: "НЕ «недавно»! Так рассказывают о любом прошлом, хоть 30 лет назад. ГЛАВНОЕ прошедшее время в разговоре: haben / sein на 2-м месте + das Partizip II в самом конце.",
+    bsp: [["Ich bin nach Hause gegangen.", "Я пошёл домой."], ["Vor 30 Jahren bin ich nach Deutschland gekommen.", "30 лет назад я приехал в Германию."]], regel: "de-vergangenheit-erzaehlen" },
   "Plusquamperfekt": { wann: "Прошлое ДО другого прошлого: сначала случилось одно, потом другое. hatte / war + das Partizip II. Встречается редко.",
     bsp: [["Als du kamst, war ich schon nach Hause gegangen.", "Когда ты пришёл, я уже ушёл домой. (сначала ушёл я, потом пришёл ты)"], ["Ich hatte schon gegessen, als er anrief.", "Я уже поел, когда он позвонил."]], regel: "de-vergangenheit-erzaehlen" },
   "Futur II": { wann: "К какому-то моменту в будущем дело будет УЖЕ сделано. werde + das Partizip II + haben / sein. Очень редко.",
