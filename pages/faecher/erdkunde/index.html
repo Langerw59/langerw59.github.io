@@ -12,6 +12,8 @@
          Bedienung ohne Maus: Box wählen + Enter = Start, Enter = Gewusst, noch einmal Enter = Weiter, N = Nicht gewusst.
          2026-12-18 (abends): pro Land mehrere Fragen (die Hauptstadt, der Fluss, das Gebirge, der höchste Berg)
          + „Wo liegt der Berg?“ mit 3 Antworten zur Auswahl (Taste 1/2/3); auf der Karte die Hauptstadt und der Berg.
+         2026-12-18 (spät): ein Land = eine Karte – die Fragen kommen nacheinander (die Hauptstadt → der Fluss → …),
+         danach das Ergebnis des Landes und automatisch das nächste Land; die Box gilt für das ganze Land.
          Die Daten: laender.json (neue Karte = ein neuer Eintrag; neuer Kontinent = neues „deck“).
          Die Stimmen: audio/index.json (MP3, erzeugt mit tools/make_audio_erdkunde.py); fehlt eine Datei → Browser-Stimme.
      RU: Карточки стран как в Sprachführer: страна → столица, континент, река, горы, высшая точка,
@@ -75,6 +77,11 @@ h1{font-size:1.5em;margin:6px 0 2px}
 .lage dl{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:4px 12px;margin:0}
 .lage dt{color:var(--soft);font-size:.9em}.lage dd{margin:0}
 .lage.gefragt{border-color:var(--acc);background:var(--accsoft)}
+.schritte{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
+.schritt{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82em;color:var(--soft)}
+.schritt.jetzt{border-color:var(--acc);color:var(--ink);font-weight:700;background:var(--accsoft)}
+.schritt.ok{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.schritt.nok{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
 @media (max-width:560px){.zeilen{grid-template-columns:1fr}.zeilen .lab{margin-top:6px}}
 </style>
 </head>
@@ -97,7 +104,7 @@ h1{font-size:1.5em;margin:6px 0 2px}
     <div class="start">
       <button class="knopf" id="los">▶ Start</button>
       <button class="knopf leise" id="zuruecksetzen" title="alle Karten dieser Sprache wieder in Box 1">↺ von vorn</button>
-      <span class="tipp">Box wählen + Enter = Start · Enter = Gewusst · noch einmal Enter = Weiter · N = Nicht gewusst · bei „Wo liegt …?“: 1, 2, 3</span>
+      <span class="tipp">Box wählen + Enter = Start · Enter = Gewusst · noch einmal Enter = Weiter · N = Nicht gewusst · ein Land = alle Fragen nacheinander · bei „Wo liegt …?“: 1, 2, 3</span>
     </div>
   </section>
 
@@ -184,15 +191,35 @@ h1{font-size:1.5em;margin:6px 0 2px}
     chips("#decks", DECKS.map((d) => [d.id, (d.emoji || "") + " " + d.name]), "deck", boxenZeigen);
   }
 
-  const imDeck = () => FRAGEN.filter((q) => q.k.deck === st.deck && (st.typ === "alle" || q.typ === st.typ));
+  // ---------- 2026-12-18 (spät): ein Land = eine Karte, die Fragen kommen nacheinander ----------
+  // RU: одна страна = одна карточка; вопросы (столица, река, горы, гора, где гора) идут по порядку,
+  //     потом итог по стране и автоматически следующая страна. Box считается для всей страны.
+  const kartenId = (k) => k.id + ":" + st.typ;
+  function boxDerKarte(c) {
+    const m = st.boxen[st.sprache] || {};
+    if (m[c.id]) return m[c.id];
+    if (st.typ === "alle") { // alter Lernstand (pro Frage) → kleinste Box
+      const alt = c.fragen.map((q) => m[q.id]).filter(Boolean);
+      if (alt.length === c.fragen.length) return Math.min.apply(null, alt);
+    }
+    return 1;
+  }
+  const imDeck = () => {
+    const liste = [];
+    LAENDER.filter((k) => k.deck === st.deck).forEach((k) => {
+      const fragen = FRAGEN.filter((q) => q.k === k && (st.typ === "alle" || q.typ === st.typ));
+      if (fragen.length) liste.push({ id: kartenId(k), k, fragen, nr: fragen[0].nr });
+    });
+    return liste;
+  };
   function boxenZeigen() {
     const karten = imDeck(), el = $("#boxen"); el.innerHTML = "";
-    const zahl = (b) => karten.filter((q) => boxVon(q.id) === b).length;
+    const zahl = (b) => karten.filter((c) => boxDerKarte(c) === b).length;
     if (!zahl(st.box)) { const erste = [1, 2, 3, 4, 5, 6, 7, 8].find((b) => zahl(b)); if (erste) st.box = erste; }
     for (let b = 1; b <= 8; b++) {
       const n = zahl(b), k = document.createElement("button");
       k.className = "box" + (st.box === b ? " an" : ""); k.disabled = !n;
-      k.innerHTML = `<b>Box ${b}${b === 8 ? " ⭐" : ""}</b><small>${n} ${n === 1 ? "Frage" : "Fragen"}</small>`;
+      k.innerHTML = `<b>Box ${b}${b === 8 ? " ⭐" : ""}</b><small>${n} ${n === 1 ? "Land" : "Länder"}</small>`;
       k.onclick = () => { st.box = b; speichern(); boxenZeigen(); };
       el.appendChild(k);
     }
@@ -201,11 +228,11 @@ h1{font-size:1.5em;margin:6px 0 2px}
   // ---------- das Lernen ----------
   let sitzung = null;
   function starten() {
-    let karten = imDeck().filter((q) => boxVon(q.id) === st.box);
+    let karten = imDeck().filter((c) => boxDerKarte(c) === st.box);
     if (!karten.length) return;
     if (st.reihe === "mix") karten = karten.sort(() => Math.random() - 0.5);
     else karten.sort((a, b) => a.nr - b.nr);
-    sitzung = { karten, i: 0, umgedreht: false, bewertet: false, gewusst: 0, nicht: 0 };
+    sitzung = { karten, i: 0, j: 0, erg: [], umgedreht: false, bewertet: false, gewusst: 0, nicht: 0, laenderGut: 0, gesprochen: "" };
     $("#auswahl").hidden = true; $("#lernen").hidden = false;
     karteZeigen();
   }
@@ -235,53 +262,83 @@ h1{font-size:1.5em;margin:6px 0 2px}
       case "haupt": return st.richtung === "land"
         ? { o: k.land, symbol: k.flagge, frage: "Wie heißt die Hauptstadt?", antwort: k.hauptstadt }
         : { o: k.hauptstadt, symbol: "🏙️", frage: "Welches Land? – die Hauptstadt", antwort: k.land };
-      case "fluss": return { o: k.hauptstadt, symbol: "🏙️", frage: k.fluss ? "An welchem Fluss liegt die Stadt?" : "An welchem Wasser liegt die Stadt?", antwort: k.fluss || k.meer };
+      case "fluss": return { o: k.hauptstadt, symbol: "🏙️", frage: k.fluss ? "An welchem Fluss liegt die Hauptstadt?" : "An welchem Wasser liegt die Hauptstadt?", antwort: k.fluss || k.meer };
       case "gebirge": return { o: k.land, symbol: k.flagge, frage: "Welches Gebirge gibt es dort?", antwort: k.gebirge };
       case "berg": return { o: k.land, symbol: k.flagge, frage: "Wie heißt der höchste Berg?", antwort: k.berg };
       case "lage": return { o: k.berg, symbol: "🏔️", frage: "Wo liegt der Berg?", antwort: k.berg };
     }
   }
+  const TYPNAME = { haupt: "die Hauptstadt", fluss: "der Fluss", gebirge: "das Gebirge", berg: "der Berg", lage: "Wo liegt …?" };
+  const lageVon = (k) => k.berg.lage || (k.berg.lage_wie && (LAENDER.find((x) => x.id === k.berg.lage_wie) || {}).berg.lage);
+  function lageHTML(k, gefragt) {
+    const lage = lageVon(k); if (!lage) return "";
+    return `<div class="lage${gefragt ? " gefragt" : ""}"><h3>📍 Wo liegt ${esc(k.berg.de.replace(/\s*\(.*\)/, ""))}?</h3><dl>
+      <dt>das Gebirge</dt><dd>${esc(lage.gebirge)}</dd>
+      <dt>das Land / die Region</dt><dd>${esc(lage.region)}</dd>
+      <dt>die Grenze</dt><dd>${esc(lage.grenze)}</dd>
+      <dt>der Ort in der Nähe</dt><dd>${esc(lage.ort)}</dd></dl></div>`;
+  }
+  // nur die Antwort auf DIESE Frage (nichts von den nächsten Fragen verraten)
+  function antwortHTML(q, c) {
+    const k = q.k, hoehe = k.berg.hoehe ? k.berg.hoehe.toLocaleString("de-DE") + " m" : "";
+    let h = "";
+    if (q.typ === "haupt") h = st.richtung === "land" ? zeile("🏙️ die Hauptstadt", k.hauptstadt, "", true) : zeile(k.flagge + " das Land", k.land, "", true);
+    if (q.typ === "fluss") h = k.fluss ? zeile("🌊 der Fluss", k.fluss, "", true) : zeile("🌊 das Meer", k.meer, "", true);
+    if (q.typ === "gebirge") h = zeile("⛰️ das Gebirge", k.gebirge, "", true);
+    if (q.typ === "berg") h = zeile("🏔️ der höchste Berg", k.berg, hoehe, true);
+    let out = h ? `<div class="zeilen">${h}</div>` : "";
+    if (q.typ === "lage" || (q.typ === "berg" && !c.fragen.some((x) => x.typ === "lage"))) out += lageHTML(k, q.typ === "lage");
+    return out;
+  }
+  function schritte(s, c) {
+    if (c.fragen.length < 2) return "";
+    return `<div class="schritte">${c.fragen.map((q, j) => {
+      const z = s.erg[j] === true ? "✓" : s.erg[j] === false ? "✗" : j + 1;
+      const cls = s.erg[j] === true ? "ok" : s.erg[j] === false ? "nok" : (j === s.j && !s.zus ? "jetzt" : "");
+      return `<span class="schritt ${cls}">${z} ${TYPNAME[q.typ]}</span>`;
+    }).join("")}</div>`;
+  }
 
   let karteMap = null;
   function karteZeigen() {
-    const s = sitzung, q = s.karten[s.i], k = q.k, sp = st.sprache, v = vorne(q);
-    if (!s.wahl && q.typ === "lage") s.wahl = q.lage.auswahl.map((t, i) => ({ t, ok: i === 0 })).sort(() => Math.random() - 0.5);
-    let html = `<div class="karte">
-      <div class="kopf"><span>Box ${st.box} · Frage ${s.i + 1} von ${s.karten.length}</span><span>✓ ${s.gewusst} · ✗ ${s.nicht}</span></div>
-      <div class="vorne"><div class="flagge">${v.symbol}</div>
+    const s = sitzung, c = s.karten[s.i], k = c.k, sp = st.sprache;
+    if (karteMap) { karteMap.remove(); karteMap = null; }
+    const kopf = `<div class="kopf"><span>Box ${st.box} · Land ${s.i + 1} von ${s.karten.length}${!s.zus && c.fragen.length > 1 ? " · Frage " + (s.j + 1) + " von " + c.fragen.length : ""}</span><span>✓ ${s.gewusst} · ✗ ${s.nicht}</span></div>`;
+    let html = `<div class="karte">${kopf}${schritte(s, c)}`;
+
+    if (s.zus) { // ---- die Zusammenfassung des Landes ----
+      const hoehe = k.berg.hoehe ? k.berg.hoehe.toLocaleString("de-DE") + " m" : "";
+      const gut = s.erg.filter((x) => x).length, alle = s.erg.length;
+      html += `<div class="vorne"><div class="flagge">${k.flagge}</div><div class="gross">${esc(wert(k.land))}<button class="laut" data-sag="${esc(wert(k.land))}" title="vorlesen">🔊</button></div>
+        <div class="frage">${gut} von ${alle} gewusst – ${s.landGut ? "das Land kommt in Box " + Math.min(8, st.box + 1) + " 👍" : "das Land bleibt / kommt in Box 1"}</div></div>
+        <div class="zeilen">
+        ${zeile(k.flagge + " das Land", k.land)}
+        ${zeile("🏙️ die Hauptstadt", k.hauptstadt)}
+        ${zeile("🌍 der Kontinent", k.kontinent)}
+        ${k.fluss ? zeile("🌊 der Fluss", k.fluss) : ""}${k.meer ? zeile("🌊 das Meer", k.meer) : ""}
+        ${k.gebirge ? zeile("⛰️ das Gebirge", k.gebirge) : ""}
+        ${zeile("🏔️ der höchste Berg", k.berg, hoehe)}
+        </div>${lageHTML(k, false)}
+        <div class="name">🔤 <b>der Name ${esc(k.land.de.replace(/^(der|die|das) /, ""))}:</b> ${esc(k.name)}</div>
+        ${window.L ? '<div id="minikarte"></div>' : ""}
+        <div class="antwort"><button class="knopf" id="weiter">${s.i + 1 < s.karten.length ? "Nächstes Land ▶ (Enter)" : "Fertig ▶ (Enter)"}</button></div>`;
+    } else { // ---- eine Frage ----
+      const q = c.fragen[s.j], v = vorne(q);
+      if (!s.wahl && q.typ === "lage") s.wahl = q.lage.auswahl.map((t, i) => ({ t, ok: i === 0 })).sort(() => Math.random() - 0.5);
+      html += `<div class="vorne"><div class="flagge">${v.symbol}</div>
         <div class="gross">${esc(wert(v.o))}<button class="laut" data-sag="${esc(wert(v.o))}" title="vorlesen">🔊</button></div>
         <div class="frage">${v.frage}</div></div>`;
-
-    if (q.typ === "lage") {
-      html += `<div class="wahl">${s.wahl.map((w, i) => {
-        let cls = ""; if (s.bewertet) cls = w.ok ? "richtig" : (s.gewaehlt === i ? "falsch" : "");
-        return `<button data-wahl="${i}" class="${cls}" ${s.bewertet ? "disabled" : ""}><b>${i + 1}</b> · ${esc(w.t)}</button>`;
-      }).join("")}</div>`;
-    }
-
-    if (s.umgedreht) {
-      const hoehe = k.berg.hoehe ? k.berg.hoehe.toLocaleString("de-DE") + " m" : "";
-      const lage = k.berg.lage || (k.berg.lage_wie && (LAENDER.find((x) => x.id === k.berg.lage_wie) || {}).berg.lage);
-      html += `<div class="zeilen">
-        ${zeile(k.flagge + " das Land", k.land, "", q.typ === "haupt" && st.richtung === "stadt")}
-        ${zeile("🏙️ die Hauptstadt", k.hauptstadt, "", q.typ === "haupt" && st.richtung === "land")}
-        ${zeile("🌍 der Kontinent", k.kontinent)}
-        ${k.fluss ? zeile("🌊 der Fluss", k.fluss, "", q.typ === "fluss") : ""}${k.meer ? zeile("🌊 das Meer", k.meer, "", q.typ === "fluss") : ""}
-        ${k.gebirge ? zeile("⛰️ das Gebirge", k.gebirge, "", q.typ === "gebirge") : ""}
-        ${zeile("🏔️ der höchste Berg", k.berg, hoehe, q.typ === "berg")}
-      </div>`;
-      if (lage) html += `<div class="lage${q.typ === "lage" ? " gefragt" : ""}"><h3>📍 Wo liegt ${esc(k.berg.de.replace(/\s*\(.*\)/, ""))}?</h3><dl>
-        <dt>das Gebirge</dt><dd>${esc(lage.gebirge)}</dd>
-        <dt>das Land / die Region</dt><dd>${esc(lage.region)}</dd>
-        <dt>die Grenze</dt><dd>${esc(lage.grenze)}</dd>
-        <dt>der Ort in der Nähe</dt><dd>${esc(lage.ort)}</dd></dl></div>`;
-      html += `<div class="name">🔤 <b>der Name ${esc(k.land.de.replace(/^(der|die|das) /, ""))}:</b> ${esc(k.name)}</div>
-      ${window.L ? '<div id="minikarte"></div>' : ""}`;
-      html += s.bewertet
-        ? `<div class="antwort"><button class="knopf" id="weiter">Weiter ▶ (Enter)</button></div>`
-        : `<div class="antwort"><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
-    } else if (q.typ !== "lage") {
-      html += `<div class="antwort"><button class="knopf" id="umdrehen">↻ Umdrehen</button><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
+      if (q.typ === "lage") html += `<div class="wahl">${s.wahl.map((w, i) => {
+          let cls = ""; if (s.bewertet) cls = w.ok ? "richtig" : (s.gewaehlt === i ? "falsch" : "");
+          return `<button data-wahl="${i}" class="${cls}" ${s.bewertet ? "disabled" : ""}><b>${i + 1}</b> · ${esc(w.t)}</button>`;
+        }).join("")}</div>`;
+      if (s.umgedreht) html += antwortHTML(q, c);
+      const letzte = s.j + 1 >= c.fragen.length;
+      if (s.bewertet) html += `<div class="antwort"><button class="knopf" id="weiter">${letzte ? (c.fragen.length > 1 ? "Ergebnis des Landes ▶ (Enter)" : "Nächstes Land ▶ (Enter)") : "Nächste Frage ▶ (Enter)"}</button></div>`;
+      else if (s.umgedreht) html += `<div class="antwort"><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
+      else if (q.typ !== "lage") html += `<div class="antwort"><button class="knopf" id="umdrehen">↻ Umdrehen</button><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
+      // vorlesen nur, wenn sich das Wort vorne ändert (nicht fünfmal „Deutschland“)
+      if (!s.umgedreht && s.gesprochen !== wert(v.o)) { s.gesprochen = wert(v.o); setTimeout(() => sprich(wert(v.o), sp), 0); }
     }
     html += `</div><div class="start"><button class="knopf leise" id="ende">⏹ Beenden – zurück zu den Boxen</button></div>`;
     $("#lernen").innerHTML = html;
@@ -289,13 +346,12 @@ h1{font-size:1.5em;margin:6px 0 2px}
     $("#lernen").querySelectorAll("[data-sag]").forEach((b) => b.onclick = (e) => { e.preventDefault(); sprich(b.dataset.sag, sp); });
     $("#lernen").querySelectorAll("[data-wahl]").forEach((b) => b.onclick = () => waehlen(+b.dataset.wahl));
     const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
-    on("umdrehen", () => { s.umgedreht = true; karteZeigen(); sprich(wert(v.antwort), sp); });
+    on("umdrehen", () => { s.umgedreht = true; karteZeigen(); sprich(wert(vorne(c.fragen[s.j]).antwort), sp); });
     on("gewusst", () => bewerten(true)); on("nicht", () => bewerten(false));
     on("weiter", weiter); on("ende", beenden);
     if (window.QWikiVorschau) QWikiVorschau.vorbereiten($("#lernen"));
 
-    if (s.umgedreht && window.L) {
-      if (karteMap) { karteMap.remove(); karteMap = null; }
+    if (s.zus && window.L && document.getElementById("minikarte")) {
       karteMap = L.map("minikarte").setView([(k.lat + k.berg.lat) / 2, (k.lon + k.berg.lon) / 2], 4);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(karteMap);
       LAENDER.filter((a) => a.deck === k.deck && a.id !== k.id).forEach((a) => L.circleMarker([a.lat, a.lon], { radius: 4, color: "#2d7a4b", fillOpacity: 0.35, weight: 1 }).addTo(karteMap));
@@ -303,26 +359,38 @@ h1{font-size:1.5em;margin:6px 0 2px}
       const berg = L.marker([k.berg.lat, k.berg.lon], { icon: L.divIcon({ html: "🏔️", className: "", iconSize: [26, 26], iconAnchor: [13, 22] }) }).addTo(karteMap).bindTooltip(sprechText(wert(k.berg)), { permanent: true, direction: "bottom" });
       karteMap.fitBounds(L.featureGroup([stadt, berg]).getBounds().pad(0.6), { maxZoom: 7 });
     }
-    if (!s.umgedreht && !s.gesprochen) { s.gesprochen = true; sprich(wert(v.o), sp); }
   }
 
   function waehlen(i) {
-    const s = sitzung; if (!s || s.bewertet || !s.wahl || !s.wahl[i]) return;
+    const s = sitzung; if (!s || s.zus || s.bewertet || !s.wahl || !s.wahl[i]) return;
     s.gewaehlt = i; bewerten(s.wahl[i].ok);
   }
   function bewerten(gut) {
-    const s = sitzung, q = s.karten[s.i];
-    if (s.bewertet) return;
-    setzeBox(q.id, gut ? Math.min(8, boxVon(q.id) + 1) : 1);
-    gut ? s.gewusst++ : s.nicht++;
+    const s = sitzung; if (!s || s.zus || s.bewertet) return;
+    const q = s.karten[s.i].fragen[s.j];
+    s.erg[s.j] = gut; gut ? s.gewusst++ : s.nicht++;
     const warZu = !s.umgedreht;
     s.umgedreht = true; s.bewertet = true;
     karteZeigen();
     if (warZu && q.typ !== "lage") sprich(wert(vorne(q).antwort), st.sprache);
   }
+  function landAbschliessen() {
+    const s = sitzung, c = s.karten[s.i];
+    s.landGut = s.erg.every((x) => x);
+    if (s.landGut) s.laenderGut++;
+    setzeBox(c.id, s.landGut ? Math.min(8, st.box + 1) : 1);
+  }
   function weiter() {
-    const s = sitzung; stopp();
-    s.i++; s.umgedreht = false; s.bewertet = false; s.gesprochen = false; s.wahl = null; s.gewaehlt = null;
+    const s = sitzung; if (!s) return; stopp();
+    const c = s.karten[s.i];
+    s.umgedreht = false; s.bewertet = false; s.wahl = null; s.gewaehlt = null;
+    if (!s.zus) {
+      if (s.j + 1 < c.fragen.length) { s.j++; return karteZeigen(); }   // nächste Frage zum selben Land
+      landAbschliessen();
+      if (c.fragen.length > 1) { s.zus = true; return karteZeigen(); }   // Ergebnis des Landes
+    }
+    // nächstes Land
+    s.zus = false; s.i++; s.j = 0; s.erg = []; s.gesprochen = "";
     if (s.i >= s.karten.length) return ergebnis();
     karteZeigen();
   }
@@ -330,6 +398,7 @@ h1{font-size:1.5em;margin:6px 0 2px}
     const s = sitzung, n = s.gewusst + s.nicht, p = n ? Math.round(100 * s.gewusst / n) : 0;
     $("#lernen").innerHTML = `<div class="karte ergebnis"><div class="gross">${p} %</div>
       <p>✓ ${s.gewusst} gewusst · ✗ ${s.nicht} nicht gewusst</p>
+      <p>${s.laenderGut} von ${s.karten.length} ${s.karten.length === 1 ? "Land" : "Ländern"} ganz gewusst → eine Box weiter</p>
       <div class="antwort"><button class="knopf" id="ende">Zurück zu den Boxen (Enter)</button></div></div>`;
     document.getElementById("ende").onclick = beenden;
     s.fertig = true;
@@ -343,19 +412,20 @@ h1{font-size:1.5em;margin:6px 0 2px}
       e.preventDefault();
       if (!s) return starten();
       if (s.fertig) return beenden();
-      if (s.bewertet) return weiter();
+      if (s.zus || s.bewertet) return weiter();
       if (s.wahl) return; // bei „Wo liegt …?“ muss man wählen (1, 2, 3)
       return bewerten(true);
     }
-    if (s && s.wahl && !s.bewertet && /^[1-3]$/.test(e.key)) { e.preventDefault(); return waehlen(+e.key - 1); }
-    if ((e.key === "n" || e.key === "N") && s && !s.bewertet && !s.fertig && !s.wahl) { e.preventDefault(); bewerten(false); }
+    if (s && s.wahl && !s.bewertet && !s.zus && /^[1-3]$/.test(e.key)) { e.preventDefault(); return waehlen(+e.key - 1); }
+    if ((e.key === "n" || e.key === "N") && s && !s.bewertet && !s.fertig && !s.wahl && !s.zus) { e.preventDefault(); bewerten(false); }
     if (e.key === "Escape" && s) beenden();
   });
 
   $("#los").onclick = starten;
   $("#zuruecksetzen").onclick = () => {
-    if (!confirm("Alle Fragen dieser Sprache wieder in Box 1 legen?")) return;
-    imDeck().forEach((q) => { (st.boxen[st.sprache] = st.boxen[st.sprache] || {})[q.id] = 1; });
+    if (!confirm("Alle Länder dieser Sprache wieder in Box 1 legen?")) return;
+    const m = (st.boxen[st.sprache] = st.boxen[st.sprache] || {});
+    imDeck().forEach((c) => { m[c.id] = 1; c.fragen.forEach((q) => { m[q.id] = 1; }); });
     st.box = 1; speichern(); boxenZeigen();
   };
 
