@@ -114,7 +114,10 @@
       ["die Verneinung", "отрицание", { satzart: "aussage", verneinung: true }],
     ];
     const kopfP = `<tr><th>die Zeitform<br><small>время</small></th>${SPALTEN.map(([n, ru]) => `<th>${n}<br><small>${ru}</small></th>`).join("")}</tr>`;
-    const zf = Object.keys(ZF_RU).map((t) => {
+    // 2026-12-18: bis Stufe 8 nur die 3 Zeitformen des Alltags (Präsens, Perfekt, Futur I); alles ab Stufe 9
+    const stNr = Number(document.body.dataset.stufe || 9);
+    const zeitenSichtbar = Object.keys(ZF_RU).filter((t) => stNr >= 9 || ["praesens", "perfekt", "futur1"].includes(t) || t === cfg.tense);
+    const zf = zeitenSichtbar.map((t) => {
       const zeileAktiv = t === cfg.tense;
       const zellen = SPALTEN.map(([, , aend]) => {
         const x = bau(Object.assign({ tense: t }, aend));
@@ -132,7 +135,7 @@
       ["die Frage (Ja/Nein)", "вопрос «да/нет» (die Entscheidungsfrage)", { satzart: "frage", verneinung: false }],
       ["die W-Frage", "вопрос с вопросительным словом на W- (die Ergänzungsfrage)", { satzart: "wfrage", verneinung: false, fragNach: fn }],
       ["der Imperativ", "повелительное (просьба, приказ) – только du / ihr / Sie", { satzart: "imperativ", verneinung: false }],
-    ].map(([n, ru, aend]) => {
+    ].filter(([n]) => stNr >= 2 || (n !== "die W-Frage" && n !== "der Imperativ")).map(([n, ru, aend]) => {
       const x = bau(aend);
       const aktiv = aend.satzart === cfg.satzart && aend.verneinung === !!cfg.verneinung;
       return `<tr class="${aktiv ? "ek-aktiv" : ""}"><td><b>${n}</b><br><small>${ru}</small></td><td>${zelle(x)}</td></tr>`;
@@ -140,6 +143,7 @@
 
     return `<p>По столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное.${window.SL_TIPP ? window.SL_TIPP(`die Satzart (Aussage / Frage) и die Verneinung (bejaht / verneint) — два разных переключателя. Подробно: <a href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="_blank" rel="noopener">die Grammatik → die Satzart und die Verneinung</a>`) : ""}</p>
       <div style="overflow-x:auto"><table class="ek-tab"><thead>${kopfP}</thead><tbody>${zf.join("")}</tbody></table></div>
+      ${stNr < 9 ? `<p class="ek-klein">Hier nur 3 Zeitformen – das Präteritum, das Plusquamperfekt und das Futur II kommen in der Stufe 9 · остальные 3 времени – на Stufe 9.</p>` : ""}
       <!-- 2026-12-16: steht jetzt im ⓘ -->
       <p>И <b>во всех типах предложения</b> (Satzarten, вместе с W-Frage) — в выбранном времени «${esc(r.zeitform)}»:</p>
       <table class="ek-tab"><tbody>${sa.join("")}</tbody></table>

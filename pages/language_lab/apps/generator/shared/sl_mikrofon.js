@@ -79,10 +79,8 @@
         const e = C.parse[code](t);
         // 2026-12-16: Sätze, die das Satzlabor (noch) nicht bauen kann (zweites Verb, «давай/пойдём …»):
         //   nichts einstellen, sondern sofort eine Meldung (das Fenster) mit dem Gehörten + Erklärung
-        // TODO (Wunsch von Herrn Langer, 16.12.2026): sobald feststeht, in welcher Stufe «Lass uns …!» (die Aufforderung)
-        //   und das zweite Verb (gehen + Infinitiv) kommen: hier statt „in einer höheren Stufe“ die konkrete Stufe nennen
-        //   und einen Knopf „➜ zur Stufe N“ einbauen, der direkt dorthin springt (setzeStufe in de_stufen.js / en_stufen.js).
-        if (!e.fehler && (e.zweites || e.einladung)) {
+        // 2026-12-18: die konkrete Stufe nennen + Knopf „➜ zur Stufe N“ (C.stufeFuer / C.zuStufe / C.aktuelleStufe von der Seite)
+        if (!e.fehler && (e.zweites || e.einladung || e.modal)) {
           const v2 = e.zweites ? e.zweites.inf : "";
           const gross = (w) => w.charAt(0).toUpperCase() + w.slice(1);
           let erkl = "";
@@ -90,8 +88,22 @@
             <p class="mic-m-satz">Lass uns ${esc(v2 ? v2 + " " : "")}${esc(e.inf)}!<br>${esc(gross(e.inf))} wir${v2 ? " " + esc(v2) : ""}!</p>`;
           if (e.zweites) erkl += `<p>Das zweite Verb «${esc(e.zweites.ru)}» (<b>${esc(v2)}</b>) baut das Satzlabor noch nicht ein · второй глагол пока не встраивается.</p>` +
             (!e.einladung && e.inf === "gehen" ? `<p>So sagt man: <b>… gehen ${esc(v2)}</b> (gehen + der Infinitiv, z. B. Wir gehen essen.)</p>` : "");
-          meldung(t, erkl + `<p class="mic-m-klein">Das kommt in einer höheren Stufe · это будет на более высоком уровне. Скажите другое предложение.</p>`);
-          status.innerHTML = `⚠ gehört: «${esc(t)}» – noch nicht in dieser Stufe.`;
+          // 2026-12-18: das Modalverb – den fertigen Satz zeigen (die Seite liefert e.modal.satz)
+          if (e.modal) erkl += `<p>«${esc(e.modal.ru)}» – это <b>das Modalverb</b> (модальный глагол) <b>${esc(e.modal.inf)}</b> (${esc(e.modal.bedeutung)}). По-немецки:</p>
+            <p class="mic-m-satz">${esc(e.modal.satz)}</p>
+            <p>Das Modalverb auf Platz 2, das zweite Verb (der Infinitiv) ganz am Ende – die Satzklammer · рамка: модальный глагол на 2-м месте, второй глагол – в самом конце.</p>`;
+          const st = C.stufeFuer ? C.stufeFuer(e) : null;
+          if (st) {
+            const jetzt = C.aktuelleStufe ? C.aktuelleStufe() : 0;
+            erkl += `<p>📌 Das gehört zur <b>Stufe ${st.nr}</b>: ${esc(st.titel)} · это <b>Stufe ${st.nr}</b>.</p>` +
+              (st.regel ? `<p><a href="/pages/language_lab/grammatik/index.html#${esc(st.regel)}" target="quantura_regel">📐 die Regel lesen ↗</a></p>` : "") +
+              `<p class="mic-m-klein">Den Satz mit zwei Verben baut das Satzlabor noch nicht ein · такое предложение Satzlabor пока не собирает – скажите другое предложение.</p>`;
+            meldung(t, erkl, jetzt && jetzt < st.nr && C.zuStufe ? { text: `➜ zur Stufe ${st.nr}`, tun: () => C.zuStufe(st.nr) } : null);
+            status.innerHTML = `⚠ gehört: «${esc(t)}» – das ist Stufe ${st.nr}.`;
+          } else {
+            meldung(t, erkl + `<p class="mic-m-klein">Das kommt in einer höheren Stufe · это будет на более высоком уровне. Скажите другое предложение.</p>`);
+            status.innerHTML = `⚠ gehört: «${esc(t)}» – noch nicht in dieser Stufe.`;
+          }
           return true;
         }
         const ok = !e.fehler && C.setze(e);
@@ -113,7 +125,7 @@
       return false;
     }
     // 2026-12-16: die Meldung – ein Fenster in der Mitte, Enter / Esc / OK = schließen
-    function meldung(gehoert, html) {
+    function meldung(gehoert, html, extra) {
       const alt = document.querySelector(".mic-m-hg"); if (alt) alt.remove();
       const hg = document.createElement("div");
       hg.className = "mic-m-hg";
@@ -121,12 +133,15 @@
         <div class="mic-m-kopf">⚠ Gehört · услышано:</div>
         <div class="mic-m-gehoert">«${esc(gehoert)}»</div>
         <div class="mic-m-text">${html}</div>
-        <button type="button" class="mic-btn mic-m-ok">OK</button></div>`;
+        ${extra ? `<button type="button" class="mic-btn mic-m-extra">${esc(extra.text)}</button> ` : ""}<button type="button" class="mic-btn mic-m-ok">OK</button></div>`;
       document.body.appendChild(hg);
       const zu = () => { hg.remove(); document.removeEventListener("keydown", taste, true); };
       const taste = (ev) => { if (ev.key === "Enter" || ev.key === "Escape") { ev.preventDefault(); zu(); } };
       document.addEventListener("keydown", taste, true);
-      hg.addEventListener("click", (ev) => { if (ev.target === hg || ev.target.closest(".mic-m-ok")) zu(); });
+      hg.addEventListener("click", (ev) => {
+        if (ev.target.closest(".mic-m-extra")) { zu(); extra.tun(); return; }
+        if (ev.target === hg || ev.target.closest(".mic-m-ok")) zu();
+      });
       hg.querySelector(".mic-m-ok").focus();
     }
     const api = { verarbeite };

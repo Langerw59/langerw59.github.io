@@ -29,12 +29,12 @@
       warum_ru: "Только 3 времени – их хватает почти для всей разговорной речи. О прошлом рассказывают в Perfekt; исключение – sein: «ich war» (со Stufe 2). Книжные и редкие времена – на Stufe 9." },
     { nr: 2, kurz: "sein + wie?", titel: "sein + das Adjektiv · hier / dort",
       ru: "«быть» + какой? (прилагательное без окончания) · где? (наречие места)",
-      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu · der Imperativ (повелительное наклонение: Komm! Sei ruhig!)",
-      bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner. · Sei ruhig! · Beruhig dich!" },
-    { nr: 3, kurz: "Wohin? Wo?", titel: "Wohin? / Wo? – die Präposition des Ortes",
-      ru: "куда? / где? – предлоги места",
-      neu: "die Präposition (предлог): nach, zu, in, auf, bei · die Ortsangabe (обстоятельство места)",
-      bsp: "Ich gehe nach Hause. · Ich bin zu Hause." },
+      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu · der Imperativ (повелительное наклонение: Komm! Sei ruhig!) · Lass uns …! (давай …!) – vorerst nur in der Grammatik",
+      bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner. · Sei ruhig! · Beruhig dich! · Lass uns essen!" },
+    { nr: 3, kurz: "Wohin? Wo?", titel: "Wohin? / Wo? – die Präposition des Ortes · das Modalverb",
+      ru: "куда? / где? – предлоги места · хочу / могу + второй глагол",
+      neu: "die Präposition (предлог): nach, zu, in, auf, bei · die Ortsangabe (обстоятельство места) · das Modalverb + das zweite Verb (модальный глагол: Ich will nach Hause gehen – die Satzklammer) – vorerst nur in der Grammatik",
+      bsp: "Ich gehe nach Hause. · Ich bin zu Hause. · Ich will nach Hause gehen." },
     { nr: 4, kurz: "Wen? Was?", titel: "Wen? / Was? – das Akkusativobjekt",
       ru: "кого? что? – прямое дополнение, винительный падеж",
       neu: "der Akkusativ (винительный падеж) · der Artikel im Akkusativ: den, einen · kein statt nicht ein",
@@ -556,7 +556,7 @@
       `<div>💬 <b>Beispiel:</b> <i>${esc(s.bsp)}</i></div>` +
       (s.warum ? `<div style="margin-top:4px">❓ <b>Warum nur so wenig?</b> ${window.SL_KNOPF ? window.SL_KNOPF(s.warum, "de") + " " + window.SL_KNOPF(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div> <a href="/pages/language_lab/grammatik/index.html#de-vergangenheit-erzaehlen" target="quantura_regel">📐 die Regel ↗</a></div>` : "") +
       (stufe > 1 ? `<div class="st-ru" style="margin-top:4px">Versteckt sind die Felder der höheren Stufen · поля следующих уровней пока скрыты.</div>` : "");
-    $("stInfo").innerHTML = `<b>Stufe ${s.nr}: ${esc(s.titel)}</b>` +
+    $("stInfo").innerHTML = `<b>Stufe ${s.nr}: ${esc(s.titel)}</b> <a href="/pages/language_lab/grammatik/index.html?paar=de&stufe=${s.nr}" target="quantura_regel" style="margin-left:8px;font-weight:700">📘 die Grammatik dieser Stufe ↗</a>` +
       (window.SL_TIPP ? window.SL_TIPP(mehr) : `<details class="st-mehr"><summary>ℹ️ mehr</summary>${mehr}</details>`);
   }
 
@@ -682,6 +682,10 @@
     stufe = Math.max(1, Math.min(9, n));
     wendeAn();
   }
+
+  // 2026-12-18: für das Mikrofon (Knopf „➜ zur Stufe N“)
+  window.SL_STUFE = { aktuell: () => stufe, setze: (n) => setzeStufe(n) };
+  window.addEventListener("hashchange", () => { const m = /^#stufe(\d)$/.exec(location.hash); if (m && E) setzeStufe(Number(m[1])); });
 
   document.addEventListener("DOMContentLoaded", () => setTimeout(init, 0));
 })();

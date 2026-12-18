@@ -19,7 +19,54 @@
   const ZEIT_NAME = { praesens: "das Präsens", perfekt: "das Perfekt", futur1: "das Futur I" };
 
   // ---------- Russisch: steht in ../shared/sl_sprache.js (SL.parseRu) ----------
-  const parseRu = (t) => window.SL.parseRu(t, (inf) => !inf.startsWith("en:"));
+  const parseRu0 = (t) => window.SL.parseRu(t, (inf) => !inf.startsWith("en:"));
+
+  // 2026-12-18: das Modalverb («хочу / могу / надо / хотел бы» + глагол) – Stufe 3.
+  //   Das Satzlabor baut noch nur EIN Verb → wir zeigen den fertigen Satz in der Meldung (das Fenster).
+  const MODAL = {
+    wollen:  { ru: "хотеть", f: ["will", "willst", "will", "wollen", "wollt", "wollen"] },
+    koennen: { inf: "können", ru: "мочь, уметь", f: ["kann", "kannst", "kann", "können", "könnt", "können"] },
+    muessen: { inf: "müssen", ru: "надо, быть должным", f: ["muss", "musst", "muss", "müssen", "müsst", "müssen"] },
+    moechten:{ inf: "möchten", ru: "хотел бы (вежливо)", f: ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"] },
+  };
+  const RU_MODAL = [ // [Wort, Modalverb, Person (Index 0–5) oder null]
+    ["хочу", "wollen", 0], ["хочешь", "wollen", 1], ["хочет", "wollen", 2], ["хотим", "wollen", 3], ["хотите", "wollen", 4], ["хотят", "wollen", 5],
+    ["могу", "koennen", 0], ["можешь", "koennen", 1], ["может", "koennen", 2], ["можем", "koennen", 3], ["можете", "koennen", 4], ["могут", "koennen", 5],
+    ["умею", "koennen", 0], ["умеешь", "koennen", 1], ["умеет", "koennen", 2],
+    ["должен", "muessen", null], ["должна", "muessen", null], ["должны", "muessen", null], ["надо", "muessen", null], ["нужно", "muessen", null],
+    ["хотел", "moechten", null], ["хотела", "moechten", null], ["хотели", "moechten", null], ["хотелось", "moechten", null],
+  ];
+  const P_IDX = { ich: 0, du: 1, er: 2, sie: 2, es: 2, wir: 3, ihr: 4, sie_pl: 5, Sie_formal: 5 };
+  const P_WORT = { ich: "ich", du: "du", er: "er", sie: "sie", es: "es", wir: "wir", ihr: "ihr", sie_pl: "sie", Sie_formal: "Sie" };
+  const P_AUS_IDX = ["ich", "du", "er", "wir", "ihr", "sie_pl"];
+  function parseRu(t) {
+    const e = parseRu0(t);
+    if (!e || e.fehler) return e;
+    const w = t.toLowerCase().replace(/[.,!?;:«»"]/g, " ").split(/\s+/).filter(Boolean);
+    const hit = RU_MODAL.find(([x]) => w.includes(x));
+    if (!hit) return e;
+    const [ruWort, key, idx] = hit;
+    const m = MODAL[key];
+    // die Person: aus dem Pronomen, sonst aus der Form (хочешь → du); «мне надо» → ich
+    let person = e.person;
+    if (w.includes("мне")) person = "ich"; else if (w.includes("тебе")) person = "du"; else if (w.includes("нам")) person = "wir";
+    const hatPron = /(^|\s)(я|ты|он|она|оно|мы|вы|они|мне|тебе|нам)(\s|$)/.test(" " + w.join(" ") + " ");
+    if (!hatPron && idx != null) person = P_AUS_IDX[idx];
+    const form = m.f[P_IDX[person] != null ? P_IDX[person] : 0];
+    const pron = P_WORT[person] || "ich";
+    const MOD_INF = ["wollen", "können", "müssen", "möchten", "mögen", "dürfen", "sollen"];
+    let inf = String(e.inf || "");
+    if (MOD_INF.includes(inf) && e.zweites) inf = e.zweites.inf;
+    if (MOD_INF.includes(inf)) return e;
+    inf = inf.replace(/^sich\s+/, "");
+    const gross = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    const satz = e.frage
+      ? `${gross(form)} ${pron}${e.neg ? " nicht" : ""} ${inf}?`
+      : `${gross(pron)} ${form}${e.neg ? " nicht" : ""} ${inf}.`;
+    e.modal = { ru: ruWort, inf: m.inf || key, bedeutung: m.ru, satz };
+    e.zweites = null; e.einladung = false;
+    return e;
+  }
 
   // ---------- Deutsch ----------
   const DE_PRON = { ich: "ich", du: "du", er: "er", es: "es", wir: "wir", ihr: "ihr" };
@@ -188,6 +235,12 @@
       tipp: "z. B. „я поеду“, „мы не работали“ · „ich werde fahren“",
       speicher: "satzlabor_mic_lang",
       ergebnis: () => ($("deSentenceOutput") ? $("deSentenceOutput").textContent : ""),
+      // 2026-12-18: «давай есть» → Stufe 2 (Lass uns …!), das zweite Verb (хочу есть) → Stufe 3 (das Modalverb)
+      stufeFuer: (e) => e.einladung && !e.modal
+        ? { nr: 2, titel: "der Imperativ · Lass uns …! (die Aufforderung)", regel: "de-lass-uns" }
+        : { nr: 3, titel: "das Modalverb + das zweite Verb (die Satzklammer)", regel: "de-modalverb" },
+      aktuelleStufe: () => (window.SL_STUFE ? window.SL_STUFE.aktuell() : 0),
+      zuStufe: (n) => { if (window.SL_STUFE) window.SL_STUFE.setze(n); },
     }) || {}, { parseRu, parseDe });
   }
 

@@ -74,6 +74,7 @@
     const k = window.SL_KNOPF;
     $("stInfo").innerHTML =
       `<b>Stufe ${s.nr}: ${esc(s.titel)}</b> <span class="st-ru">· ${esc(s.ru)}</span>` +
+      ` <a href="/pages/language_lab/grammatik/index.html?paar=en&stufe=${s.nr}" target="quantura_regel" style="margin-left:8px;font-weight:700">📘 die Grammatik dieser Stufe ↗</a>` +
       `<details class="st-mehr"><summary>ℹ️ what is new, why? · что нового и почему</summary>` +
       `<div style="margin-top:4px">✨ <b>New:</b> ${esc(s.neu)}</div><div>💬 <b>Example:</b> <i>${esc(s.bsp)}</i></div>` +
       (s.warum ? `<div style="margin-top:4px">❓ <b>Why so few?</b> ${k ? k(s.warum, "en") + " " + k(s.warum_ru, "ru") : ""} ${esc(s.warum)}<div class="st-ru">${esc(s.warum_ru)}</div></div>` : "") +
@@ -122,5 +123,6 @@
   function wendeAnStill() {
     AB.forEach(([k, ab, leeren]) => { if (stufe < ab) leeren.forEach((id) => { const x = $(id); if (x) x.value = ""; }); });
   }
+  window.addEventListener("hashchange", () => { const m = /^#stufe(\d)$/.exec(location.hash); if (m && $("enTense")) setze(Number(m[1])); });
   document.addEventListener("DOMContentLoaded", () => setTimeout(start, 0));
 })();

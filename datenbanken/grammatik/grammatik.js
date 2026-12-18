@@ -33,13 +33,13 @@ window.GRAMMATIK = {
 
   // fertige Seiten, die zur Grammatik gehören (nur Links)
   links: [
-    { thema: "verb", titel: "📝 Satzlabor: Test „das Verb + die Präposition“", titel_ru: "тест в Satzlabor: какой глагол с каким предлогом и падежом; куда? / где?",
+    { thema: "verb", paar: "de", stufe: 8, titel: "📝 Satzlabor: Test „das Verb + die Präposition“", titel_ru: "тест в Satzlabor: какой глагол с каким предлогом и падежом; куда? / где?",
       href: "/pages/language_lab/apps/generator/de/index_de.html#test" },
-    { thema: "verb", titel: "🪜 Satzlabor Stufe 1: die Tabelle nach Petrow (mit Übung)", titel_ru: "глагол: 3 времени × 3 формы, с упражнением",
+    { thema: "verb", paar: "de", stufe: 1, titel: "🪜 Satzlabor Stufe 1: die Tabelle nach Petrow (mit Übung)", titel_ru: "глагол: 3 времени × 3 формы, с упражнением",
       href: "/pages/language_lab/apps/generator/de/index_de.html#stufe1" },
-    { thema: "lesen", titel: "📏 die Leseregeln (Englisch)", titel_ru: "правила чтения: почему time – «тайм», night – «найт»",
+    { thema: "lesen", paar: "lesen", titel: "📏 die Leseregeln (Englisch)", titel_ru: "правила чтения: почему time – «тайм», night – «найт»",
       href: "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/leseregeln.html" },
-    { thema: "lesen", titel: "🔤 der Spickzettel (die Lautschrift)", titel_ru: "все значки транскрипции [ ] в одной таблице – для отдельного слова см. «Wie liest man das?» в глоссарии",
+    { thema: "lesen", paar: "lesen", titel: "🔤 der Spickzettel (die Lautschrift)", titel_ru: "все значки транскрипции [ ] в одной таблице – для отдельного слова см. «Wie liest man das?» в глоссарии",
       href: "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/spickzettel.html" }
   ],
 
@@ -2102,7 +2102,147 @@ window.GRAMMATIK = {
         { de: "Sei ruhig!", en: "Be quiet!", ru: "Тише! / Успокойся!", hinweis: "sein → sei (Ausnahme)" }
       ],
       merke: "Imperativ: das Verb zuerst, du fällt weg: du beruhigst dich → Beruhig dich! · ä → a (lass, fahr), i bleibt (gib, nimm) · sich bleibt: dich / euch / sich. · ¹ der Imperativ = die Befehlsform = imperative mood ≈ der Aufforderungssatz (Satzart) · ² das starke Verb = unregelmäßig = irregular"
+    },
+    {
+      // 2026-12-18: Stufe 1 – der Einstieg für jemanden, der gar nichts weiß
+      id: "de-satz-erste-schritte",
+      thema: "grundbegriffe",
+      sprache: "de",
+      datum: "2026-12-18",
+      titel: "der erste Schritt: der Satz, das Verb, die Person, die Zeitform",
+      titel_ru: "первый шаг: что такое предложение, глагол, лицо и время",
+      formel: "Wer? + das Verb = der kleinste Satz: Ich gehe. · Das Verb ändert sich nach der Person (ich gehe, du gehst) und nach der Zeitform (ich gehe, ich bin gegangen, ich werde gehen).",
+      erklaerung: [
+        "DER SATZ (предложение). Самое маленькое немецкое предложение – это два слова: КТО? + ЧТО ДЕЛАЕТ? Ich gehe. (Я иду.) · Er arbeitet. (Он работает.) Без глагола немецкого предложения не бывает: по-русски можно сказать «Я дома», по-немецки обязательно с глаголом: Ich bin zu Hause.",
+        "DAS VERB (глагол) – слово-действие: gehen (идти), arbeiten (работать), essen (есть). В словаре оно стоит в начальной форме – der Infinitiv (неопределённая форма, инфинитив); у немецкого инфинитива почти всегда окончание -en: geh-en, arbeit-en.",
+        "DIE PERSON (лицо). Кто делает: ich (я), du (ты), er / sie / es (он / она / оно), wir (мы), ihr (вы – несколько), sie (они), Sie (Вы – вежливо). Под каждое лицо глагол меняет окончание: ich geh-e, du geh-st, er geh-t, wir geh-en. Это изменение называется die Konjugation (спряжение), а сам процесс – konjugieren (спрягать).",
+        "DIE ZEITFORM (грамматическое время). Время показывает, КОГДА: сейчас, раньше или потом. Для начала нужны только три: das Präsens (настоящее): ich gehe · das Perfekt (прошедшее, разговорное): ich bin gegangen · das Futur I (будущее): ich werde gehen. Этого хватает почти для всего разговора. Остальные три времени (das Präteritum, das Plusquamperfekt, das Futur II) – на Stufe 9.",
+        "DREI SATZARTEN (три вида предложения) – и всё это видно в таблице Петрова в Satzlabor: die Behauptung (утверждение): Ich gehe. · die Frage (вопрос): Gehst du? – глагол на первом месте · die Verneinung (отрицание): Ich gehe nicht. – nicht в конце.",
+        "КАК УЧИТЬ. Не заучивать правила, а строить: в Satzlabor на Stufe 1 выберите Wer? и das Verb, потом время и вид предложения – справа сразу появится готовое предложение, его можно послушать."
+      ],
+      tabelle: {
+        kopf: ["die Zeitform · время", "die Behauptung", "die Frage", "die Verneinung"],
+        sprechen: [1, 2, 3],
+        sprache: "de",
+        zeilen: [
+          ["das Futur I · будущее", "Ich werde gehen.", "Wirst du gehen?", "Ich werde nicht gehen."],
+          ["das Präsens · настоящее", "Ich gehe.", "Gehst du?", "Ich gehe nicht."],
+          ["das Perfekt · прошедшее", "Ich bin gegangen.", "Bist du gegangen?", "Ich bin nicht gegangen."]
+        ]
+      },
+      beispiele: [
+        { de: "Ich gehe.", en: "I go.", ru: "Я иду.", hinweis: "Wer? ich + das Verb gehen" },
+        { de: "Er arbeitet.", en: "He works.", ru: "Он работает.", hinweis: "er → Endung -t" },
+        { de: "Wir haben gegessen.", en: "We ate.", ru: "Мы поели.", hinweis: "das Perfekt: haben + gegessen" }
+      ],
+      merke: "Wer? + das Verb = der Satz. Das Verb passt sich der Person (ich gehe, du gehst) und der Zeitform an. Für den Anfang: nur Präsens, Perfekt, Futur I."
+    },
+    {
+      // 2026-12-18: «Давай есть» → Lass uns essen! – Stufe 2 (zusammen mit dem Imperativ)
+      id: "de-lass-uns",
+      thema: "verb",
+      sprache: "de",
+      datum: "2026-12-18",
+      titel: "Lass uns essen! – die Aufforderung an „wir“ (давай …!)",
+      titel_ru: "«Давай поедим!», «Пойдём домой!» – призыв к «мы»",
+      formel: "Lass uns + … + der Infinitiv am Ende!  ·  oder: das Verb (wir-Form) + wir + …!  →  Lass uns essen! = Essen wir!",
+      erklaerung: [
+        "ЧТО ЭТО. Русское «давай(те) …!» / «пойдём …!» – это приглашение сделать что-то вместе. По-немецки это тоже der Imperativ (повелительное наклонение; ¹ = die Aufforderung – призыв), только обращённый к «мы» (wir). Поэтому он на Stufe 2, вместе с обычным Imperativ (Komm! Sei ruhig!).",
+        "ВАРИАНТ 1 – Lass uns … (разговорный, самый частый). lass – это Imperativ глагола lassen (позволять; дословно «позволь нам»), uns – «нам/нас» (das Personalpronomen im Akkusativ). Второй глагол стоит в самом конце в начальной форме – der Infinitiv: Lass uns essen! · Lass uns nach Hause gehen! Если обращаешься к нескольким – lasst uns, вежливо – lassen Sie uns.",
+        "ВАРИАНТ 2 – глагол + wir. Глагол в форме для wir ставим на первое место, сразу за ним wir: Essen wir! · Gehen wir nach Hause! Это короче и чуть энергичнее. Так же работает вежливый Imperativ: Gehen Sie!",
+        "ВНИМАНИЕ – ДВА ГЛАГОЛА. В варианте 1 в предложении два глагола: lass (спрягаемый, das finite Verb) – на 1-м месте, и essen (der Infinitiv) – в самом конце. Между ними – всё остальное. Это называется die Satzklammer (рамка предложения) – её подробно разбираем на Stufe 3 у модальных глаголов (ich will essen).",
+        "SATZLABOR. Если сказать в микрофон «Давай есть», Satzlabor покажет: Lass uns essen! / Essen wir! и кнопку «➜ zur Stufe 2»."
+      ],
+      beispiele: [
+        { de: "Lass uns essen!", en: "Let's eat!", ru: "Давай поедим!", hinweis: "lass + uns + Infinitiv am Ende" },
+        { de: "Essen wir!", en: "Let's eat!", ru: "Давай поедим!", hinweis: "Verb (wir-Form) + wir" },
+        { de: "Lass uns nach Hause gehen!", en: "Let's go home!", ru: "Пойдём домой!", hinweis: "gehen – ganz am Ende (die Satzklammer)" },
+        { de: "Gehen wir spazieren!", en: "Let's go for a walk!", ru: "Пойдём погуляем!", hinweis: "gehen + spazieren (Infinitiv)" }
+      ],
+      merke: "давай …! = Lass uns + Infinitiv (am Ende)! oder Verb + wir …! · Englisch genauso: Let's … (= let us). · ¹ die Aufforderung = der Imperativ der 1. Person Plural ≈ der Aufforderungssatz"
+    },
+    {
+      // 2026-12-18: das zweite Verb – Stufe 3
+      id: "de-modalverb",
+      thema: "verb",
+      sprache: "de",
+      datum: "2026-12-18",
+      titel: "das Modalverb + das zweite Verb: Ich will nach Hause gehen (die Satzklammer)",
+      titel_ru: "модальный глагол + второй глагол: «Я хочу пойти домой» (рамка предложения)",
+      formel: "Wer? + das Modalverb (Platz 2) + … + der Infinitiv (am Ende)  →  Ich will nach Hause gehen.",
+      erklaerung: [
+        "ЧТО ЭТО. das Modalverb (модальный глагол) не говорит, ЧТО делать, а КАК мы к этому относимся: хочу, могу, должен. Их шесть: wollen (хотеть), möchten (хотел бы – вежливо), können (мочь, уметь), müssen (быть должным, надо), dürfen (иметь разрешение, можно), sollen (следует, велено).",
+        "ПРАВИЛО – DIE SATZKLAMMER (рамка предложения). Модальный глагол спрягается (das finite Verb) и стоит на 2-м месте. Второй глагол стоит в начальной форме (der Infinitiv) – в САМОМ КОНЦЕ. Всё остальное – между ними, как в рамке: Ich WILL heute nach Hause GEHEN. По-русски «Я хочу пойти домой» – оба глагола рядом; по-немецки их разводит рамка.",
+        "ОСОБЫЕ ФОРМЫ. У модальных глаголов в ich и er/sie/es НЕТ окончания и часто меняется корень: ich will, er will · ich kann, er kann · ich muss, er muss · ich darf, er darf · ich soll, er soll · ich möchte, er möchte. (Сравните: ich gehe, er geht.)",
+        "ВОПРОС И ОТРИЦАНИЕ. Вопрос: модальный глагол на 1-е место, Infinitiv – так же в конец: Willst du nach Hause gehen? Отрицание: nicht – перед Infinitiv: Ich will nicht nach Hause gehen.",
+        "ПОЧЕМУ STUFE 3. Именно здесь появляется Wohin? (nach Hause, ins Kino) – и вместе с модальным глаголом получается ваше любимое предложение «Ich gehe nach Hause» в живом виде: Ich will / kann / muss nach Hause gehen.",
+        "БЛИЗКИЕ СЛУЧАИ. gehen + Infinitiv (Wir gehen essen. – Мы идём есть) и Lass uns …! (Stufe 2) строятся так же: второй глагол – в конце."
+      ],
+      tabelle: {
+        kopf: ["das Modalverb", "по-русски", "ich / er", "Beispiel"],
+        sprechen: 3,
+        sprache: "de",
+        zeilen: [
+          ["wollen", "хотеть", "ich will · er will", "Ich will nach Hause gehen."],
+          ["möchten", "хотел бы (вежливо)", "ich möchte · er möchte", "Ich möchte Kaffee trinken."],
+          ["können", "мочь, уметь", "ich kann · er kann", "Ich kann schwimmen."],
+          ["müssen", "быть должным, надо", "ich muss · er muss", "Ich muss arbeiten."],
+          ["dürfen", "можно (разрешено)", "ich darf · er darf", "Darf ich hier parken?"],
+          ["sollen", "следует, велено", "ich soll · er soll", "Du sollst warten."]
+        ]
+      },
+      beispiele: [
+        { de: "Ich will nach Hause gehen.", en: "I want to go home.", ru: "Я хочу пойти домой.", hinweis: "will (Platz 2) … gehen (am Ende)" },
+        { de: "Kannst du morgen kommen?", en: "Can you come tomorrow?", ru: "Ты можешь прийти завтра?", hinweis: "Frage: das Modalverb auf Platz 1" },
+        { de: "Ich muss heute nicht arbeiten.", en: "I don't have to work today.", ru: "Мне сегодня не надо работать.", hinweis: "nicht vor dem Infinitiv" }
+      ],
+      merke: "Das Modalverb auf Platz 2, das zweite Verb (Infinitiv) ganz am Ende – die Satzklammer: Ich will nach Hause gehen. · Englisch: kein Rahmen – I want to go home."
     }
-  ]
-};
+  ],
 
+  // ============================================================
+  // 2026-12-18: die Stufen – dieselben wie im Satzlabor
+  // DE: Jede Regel gehört zu einem Sprachpaar und einer Stufe.
+  //     „lesen“ = ohne Stufe (das Lesen braucht man immer).
+  // RU: Каждое правило – на своей ступени (как в Satzlabor).
+  // ============================================================
+  stufen: {
+    de: [
+      { nr: 1, titel: "Wer? + das Verb", ru: "кто? + глагол · 3 времени" },
+      { nr: 2, titel: "sein + wie? · der Imperativ", ru: "быть + какой? · повелительное · давай…!" },
+      { nr: 3, titel: "Wohin? Wo? · das Modalverb", ru: "куда? где? · хочу / могу + глагол" },
+      { nr: 4, titel: "Wen? Was? – der Akkusativ", ru: "кого? что? – винительный" },
+      { nr: 5, titel: "Wem? – der Dativ", ru: "кому? – дательный" },
+      { nr: 6, titel: "das Adjektiv vor dem Nomen", ru: "прилагательное с окончанием" },
+      { nr: 7, titel: "Wann? Wie? – TeKaMoLo", ru: "когда? как? – порядок слов" },
+      { nr: 8, titel: "das Verb mit fester Präposition", ru: "глагол + предлог (warten auf)" },
+      { nr: 9, titel: "alles: Präteritum, Genitiv, Nebensatz", ru: "всё остальное" }
+    ],
+    en: [
+      { nr: 1, titel: "Who? + the verb", ru: "кто? + глагол · 3 времени" },
+      { nr: 2, titel: "What? – the object · a / an", ru: "что? · артикль · going to" },
+      { nr: 3, titel: "Where? When? How?", ru: "где? когда? как? · порядок слов" },
+      { nr: 4, titel: "-ing · Present Perfect", ru: "длительные времена · результат" },
+      { nr: 5, titel: "all", ru: "всё остальное" }
+    ]
+  },
+  // Regel-id → [Sprachpaar, Stufe]   ("lesen" = ohne Stufe)
+  zuordnung: {
+    "de-satz-erste-schritte": ["de", 1], "satzart-verneinung": ["de", 1], "satzzeichen": ["de", 1], "gross-klein": ["de", 1],
+    "de-sein-kopula": ["de", 2], "de-adjektiv-praedikativ-attributiv": ["de", 2], "de-imperativ": ["de", 2], "de-lass-uns": ["de", 2],
+    "de-vergangenheit-erzaehlen": ["de", 2], "zeitform-zeitbezug": ["de", 2], "de-finit-infinit": ["de", 2], 
+    "de-modalverb": ["de", 3], "de-wohin-wo-denkweg": ["de", 3], "de-ins-haus-nach-hause": ["de", 3], "praeposition-als-block": ["de", 3], "de-praeposition-kasus": ["de", 3],
+    "de-artikel-finden": ["de", 4], "de-kasus-bestimmen": ["de", 4], "satzglieder-bausteine": ["de", 4],
+    "kasus-vergleich-gleichsetzung": ["de", 5],
+    "de-wortarten": ["de", 6],
+    "de-tekamolo": ["de", 7], "verbzweit-de-en": ["de", 7], "de-umstandswort": ["de", 7], "de-wortart-satzglied": ["de", 7],
+    "de-verb-mit-praeposition": ["de", 8], "de-verbarten": ["de", 8], "de-vorsilben-sinn": ["de", 8],
+    "de-genitiv": ["de", 9], "de-nebensatz-relativsatz-deshalb": ["de", 9], "de-nominalisierung": ["de", 9], "de-wortarten-namen": ["de", 9], "de-konjugieren-deklinieren": ["de", 9],
+    "en-pronomen": ["en", 1], "en-be": ["en", 1], "en-do-formen": ["en", 1], "en-past-simple": ["en", 1], "en-it-hurts": ["en", 1], "en-was-tired": ["en", 1],
+    "en-a-an": ["en", 2], "en-this-that": ["en", 2], "en-nullartikel-there-is": ["en", 2], "en-zukunft-will-goingto-ing": ["en", 2], "moechte-would-like": ["en", 2],
+    "vergleich-wortstellung": ["en", 3], "en-good-well": ["en", 3],
+    "en-ing": ["en", 4],
+    "en-phrasal-verb": ["en", 5], "en-will-would": ["en", 5],
+    "de-laute": ["lesen", 0]
+  }
+};
