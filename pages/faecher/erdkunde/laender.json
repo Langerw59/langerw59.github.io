@@ -2,7 +2,7 @@
  "meta": {
   "titel": "die Länder-Karteikarten",
   "erstellt": "2026-12-18",
-  "info": "Ein Eintrag = eine Karte. Felder in de/en/it; wiki = Titel des deutschen Wikipedia-Artikels (die anderen Sprachen findet die Seite selbst über Wikidata).",
+  "info": "Ein Eintrag = eine Karte. Felder in de/en/it; wiki = Titel des deutschen Wikipedia-Artikels (die anderen Sprachen findet die Seite selbst über Wikidata). berg.lage = „Wo liegt der Berg?“ (auswahl[0] = richtig). Fragen pro Land: die Hauptstadt, der Fluss, das Gebirge, der höchste Berg, wo liegt er.",
   "decks": [
    {
     "id": "europa",
@@ -51,7 +51,20 @@
     "en": "Zugspitze",
     "it": "Zugspitze",
     "wiki": "Zugspitze",
-    "hoehe": 2962
+    "hoehe": 2962,
+    "lat": 47.421,
+    "lon": 10.985,
+    "lage": {
+     "gebirge": "das Wettersteingebirge (die Alpen)",
+     "region": "Deutschland, Bayern",
+     "grenze": "direkt an der Grenze zu Österreich (Tirol)",
+     "ort": "Garmisch-Partenkirchen",
+     "auswahl": [
+      "in Bayern, an der Grenze zu Österreich",
+      "in Baden-Württemberg, am Bodensee",
+      "in Österreich, in Tirol"
+     ]
+    }
    },
    "name": "von althochdeutsch „diutisc“ = „zum Volk gehörig“ (diot = das Volk).",
    "nr": 1,
@@ -96,7 +109,20 @@
     "en": "Mont Blanc",
     "it": "il Monte Bianco",
     "wiki": "Mont_Blanc",
-    "hoehe": 4805
+    "hoehe": 4805,
+    "lat": 45.833,
+    "lon": 6.865,
+    "lage": {
+     "gebirge": "das Mont-Blanc-Massiv (die Alpen)",
+     "region": "Frankreich (Haute-Savoie) und Italien (das Aostatal)",
+     "grenze": "genau auf der Grenze Frankreich – Italien",
+     "ort": "Chamonix 🇫🇷 / Courmayeur 🇮🇹",
+     "auswahl": [
+      "auf der Grenze Frankreich – Italien",
+      "auf der Grenze Frankreich – Schweiz",
+      "in den Pyrenäen, an der Grenze zu Spanien"
+     ]
+    }
    },
    "name": "„das Reich der Franken“ – ein germanischer Stamm; frank = „frei, kühn“.",
    "nr": 2,
@@ -142,7 +168,10 @@
     "it": "il Monte Bianco",
     "wiki": "Mont_Blanc",
     "hoehe": 4805,
-    "hinweis": "an der Grenze zu Frankreich"
+    "hinweis": "an der Grenze zu Frankreich",
+    "lat": 45.833,
+    "lon": 6.865,
+    "lage_wie": "fr"
    },
    "name": "vermutlich von oskisch „Víteliú“ = „das Land der Kälber (Rinder)“.",
    "nr": 3,
@@ -188,7 +217,20 @@
     "it": "il Teide",
     "wiki": "Teide",
     "hoehe": 3715,
-    "hinweis": "auf der Insel Teneriffa"
+    "hinweis": "auf der Insel Teneriffa",
+    "lat": 28.272,
+    "lon": -16.642,
+    "lage": {
+     "gebirge": "ein Vulkan – kein Gebirge",
+     "region": "Teneriffa (die Kanarischen Inseln)",
+     "grenze": "im Atlantik, vor der Küste Afrikas",
+     "ort": "der Nationalpark Teide",
+     "auswahl": [
+      "auf Teneriffa (die Kanarischen Inseln)",
+      "auf Mallorca (die Balearen)",
+      "in den Pyrenäen"
+     ]
+    }
    },
    "name": "lateinisch „Hispania“; Herkunft unsicher – oft gedeutet als phönizisch „das Land der Klippschliefer“ (die Seefahrer hielten die Kaninchen dafür).",
    "nr": 4,
@@ -234,7 +276,20 @@
     "it": "il Monte Pico",
     "wiki": "Ponta_do_Pico",
     "hoehe": 2351,
-    "hinweis": "ein Vulkan auf den Azoren"
+    "hinweis": "ein Vulkan auf den Azoren",
+    "lat": 38.468,
+    "lon": -28.4,
+    "lage": {
+     "gebirge": "ein Vulkan – kein Gebirge",
+     "region": "die Insel Pico (die Azoren)",
+     "grenze": "mitten im Atlantik",
+     "ort": "Madalena",
+     "auswahl": [
+      "auf den Azoren, mitten im Atlantik",
+      "auf Madeira",
+      "in der Serra da Estrela"
+     ]
+    }
    },
    "name": "lateinisch „Portus Cale“ = „der Hafen von Cale“ – heute die Stadt Porto.",
    "nr": 5,
@@ -276,7 +331,20 @@
     "it": "il Vaalserberg",
     "wiki": "Vaalserberg",
     "hoehe": 322,
-    "hinweis": "ein flaches Land – ganz nah bei Aachen"
+    "hinweis": "ein flaches Land – ganz nah bei Aachen",
+    "lat": 50.754,
+    "lon": 6.021,
+    "lage": {
+     "gebirge": "kein Gebirge – ein Hügel",
+     "region": "die Provinz Limburg",
+     "grenze": "am Dreiländereck Niederlande – Belgien – Deutschland",
+     "ort": "Vaals, bei Aachen",
+     "auswahl": [
+      "am Dreiländereck bei Aachen (Limburg)",
+      "an der Nordsee bei Den Helder",
+      "bei Amsterdam"
+     ]
+    }
    },
    "name": "„die niederen (tief liegenden) Lande“ – ein Viertel liegt unter dem Meeresspiegel.",
    "nr": 6,
@@ -322,7 +390,20 @@
     "en": "Signal de Botrange",
     "it": "il Signal de Botrange",
     "wiki": "Signal_de_Botrange",
-    "hoehe": 694
+    "hoehe": 694,
+    "lat": 50.501,
+    "lon": 6.093,
+    "lage": {
+     "gebirge": "das Hohe Venn (die Ardennen)",
+     "region": "Ostbelgien, die Provinz Lüttich",
+     "grenze": "nahe der Grenze zu Deutschland (die Eifel)",
+     "ort": "Eupen / Malmedy",
+     "auswahl": [
+      "im Hohen Venn, nahe der Grenze zu Deutschland",
+      "an der Küste bei Ostende",
+      "bei Brüssel"
+     ]
+    }
    },
    "name": "nach dem keltischen Stamm der Belger (lateinisch Belgae), den schon Julius Caesar beschrieb.",
    "nr": 7,
@@ -367,7 +448,20 @@
     "en": "Grossglockner",
     "it": "il Grossglockner",
     "wiki": "Großglockner",
-    "hoehe": 3798
+    "hoehe": 3798,
+    "lat": 47.075,
+    "lon": 12.694,
+    "lage": {
+     "gebirge": "die Hohen Tauern (die Alpen)",
+     "region": "an der Grenze Kärnten – Tirol (Osttirol)",
+     "grenze": "mitten in Österreich – keine Landesgrenze",
+     "ort": "Heiligenblut (die Großglockner-Hochalpenstraße)",
+     "auswahl": [
+      "in den Hohen Tauern (Kärnten / Tirol)",
+      "bei Wien im Wienerwald",
+      "an der Grenze zu Bayern bei Salzburg"
+     ]
+    }
    },
    "name": "althochdeutsch „Ostarrîchi“ (Urkunde von 996) = „das östliche Reich“.",
    "nr": 8,
@@ -413,7 +507,20 @@
     "en": "Dufourspitze",
     "it": "la Punta Dufour",
     "wiki": "Dufourspitze",
-    "hoehe": 4634
+    "hoehe": 4634,
+    "lat": 45.937,
+    "lon": 7.867,
+    "lage": {
+     "gebirge": "das Monte-Rosa-Massiv (die Walliser Alpen)",
+     "region": "der Kanton Wallis",
+     "grenze": "nahe der Grenze zu Italien",
+     "ort": "Zermatt",
+     "auswahl": [
+      "im Wallis bei Zermatt, nahe Italien",
+      "im Berner Oberland bei Interlaken",
+      "in Graubünden bei St. Moritz"
+     ]
+    }
    },
    "name": "nach dem Kanton Schwyz – einem der drei Gründungskantone (1291).",
    "nr": 9,
@@ -459,7 +566,20 @@
     "en": "Rysy",
     "it": "il Rysy",
     "wiki": "Rysy",
-    "hoehe": 2499
+    "hoehe": 2499,
+    "lat": 49.179,
+    "lon": 20.088,
+    "lage": {
+     "gebirge": "die Hohe Tatra (die Karpaten)",
+     "region": "Südpolen",
+     "grenze": "genau auf der Grenze Polen – Slowakei",
+     "ort": "Zakopane",
+     "auswahl": [
+      "in der Tatra, an der Grenze zur Slowakei",
+      "im Riesengebirge, an der Grenze zu Tschechien",
+      "an der Ostsee bei Danzig"
+     ]
+    }
    },
    "name": "nach dem Stamm der Polanen; „pole“ = „das Feld“ → „die Feldbewohner“.",
    "nr": 10,
@@ -504,7 +624,20 @@
     "en": "Sněžka",
     "it": "lo Sněžka",
     "wiki": "Schneekoppe",
-    "hoehe": 1603
+    "hoehe": 1603,
+    "lat": 50.736,
+    "lon": 15.74,
+    "lage": {
+     "gebirge": "das Riesengebirge (die Sudeten)",
+     "region": "Nordböhmen",
+     "grenze": "genau auf der Grenze Tschechien – Polen",
+     "ort": "Pec pod Sněžkou 🇨🇿 / Karpacz 🇵🇱",
+     "auswahl": [
+      "im Riesengebirge, an der Grenze zu Polen",
+      "im Böhmerwald, an der Grenze zu Bayern",
+      "bei Prag"
+     ]
+    }
    },
    "name": "nach dem slawischen Stamm der Tschechen (Čechové).",
    "nr": 11,
@@ -550,7 +683,20 @@
     "en": "Kékes",
     "it": "il Kékes",
     "wiki": "Kékes",
-    "hoehe": 1014
+    "hoehe": 1014,
+    "lat": 47.873,
+    "lon": 20.01,
+    "lage": {
+     "gebirge": "die Mátra",
+     "region": "Nordungarn, ca. 90 km nordöstlich von Budapest",
+     "grenze": "keine Landesgrenze",
+     "ort": "Gyöngyös",
+     "auswahl": [
+      "in der Mátra, nordöstlich von Budapest",
+      "am Plattensee (der Balaton)",
+      "an der Grenze zu Österreich"
+     ]
+    }
    },
    "name": "wohl von turksprachig „On-Ogur“ = „zehn Pfeile“ (zehn Stämme).",
    "nr": 12,
@@ -596,7 +742,20 @@
     "en": "Ben Nevis",
     "it": "il Ben Nevis",
     "wiki": "Ben_Nevis",
-    "hoehe": 1345
+    "hoehe": 1345,
+    "lat": 56.797,
+    "lon": -5.004,
+    "lage": {
+     "gebirge": "die Grampian Mountains (die Highlands)",
+     "region": "Schottland",
+     "grenze": "keine Landesgrenze",
+     "ort": "Fort William",
+     "auswahl": [
+      "in Schottland, bei Fort William",
+      "in Wales (Snowdonia)",
+      "in England (der Lake District)"
+     ]
+    }
    },
    "name": "England + Schottland + Wales + Nordirland; „Britannien“ nach den keltischen Briten.",
    "nr": 13,
@@ -643,7 +802,20 @@
     "it": "il Mytikas",
     "wiki": "Mytikas",
     "hoehe": 2918,
-    "hinweis": "der höchste Gipfel des Olymp"
+    "hinweis": "der höchste Gipfel des Olymp",
+    "lat": 40.086,
+    "lon": 22.359,
+    "lage": {
+     "gebirge": "das Olymp-Massiv",
+     "region": "Nordgriechenland, südwestlich von Thessaloniki",
+     "grenze": "keine Landesgrenze – nahe am Meer",
+     "ort": "Litochoro",
+     "auswahl": [
+      "im Norden, südwestlich von Thessaloniki",
+      "auf der Insel Kreta",
+      "bei Athen"
+     ]
+    }
    },
    "name": "lateinisch „Graeci“; die Griechen selbst sagen „Hellas“ (Ελλάς).",
    "nr": 14,
@@ -687,7 +859,20 @@
     "it": "il Møllehøj",
     "wiki": "Møllehøj",
     "hoehe": 171,
-    "hinweis": "ein flaches Land"
+    "hinweis": "ein flaches Land",
+    "lat": 56.0,
+    "lon": 9.8,
+    "lage": {
+     "gebirge": "kein Gebirge – ein Hügel",
+     "region": "Ostjütland, südwestlich von Aarhus",
+     "grenze": "keine Landesgrenze",
+     "ort": "Skanderborg",
+     "auswahl": [
+      "in Jütland, bei Aarhus",
+      "auf Seeland, bei Kopenhagen",
+      "auf Bornholm"
+     ]
+    }
    },
    "name": "„die Mark (das Grenzland) der Dänen“.",
    "nr": 15,
@@ -735,7 +920,20 @@
     "it": "l'Elbrus",
     "wiki": "Elbrus",
     "hoehe": 5642,
-    "hinweis": "im Kaukasus – der höchste Berg Europas"
+    "hinweis": "im Kaukasus – der höchste Berg Europas",
+    "lat": 43.355,
+    "lon": 42.439,
+    "lage": {
+     "gebirge": "der Kaukasus (ein erloschener Vulkan)",
+     "region": "Südrussland (Kabardino-Balkarien)",
+     "grenze": "nahe der Grenze zu Georgien",
+     "ort": "Terskol",
+     "auswahl": [
+      "im Kaukasus, nahe der Grenze zu Georgien",
+      "im Ural",
+      "auf der Halbinsel Kamtschatka"
+     ]
+    }
    },
    "name": "nach der „Rus“ – wohl von altnordisch „die Ruderer“ (die Waräger).",
    "nr": 16,
