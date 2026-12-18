@@ -2151,7 +2151,7 @@ window.GRAMMATIK = {
         "ВАРИАНТ 1 – Lass uns … (разговорный, самый частый). lass – это Imperativ глагола lassen (позволять; дословно «позволь нам»), uns – «нам/нас» (das Personalpronomen im Akkusativ). Второй глагол стоит в самом конце в начальной форме – der Infinitiv: Lass uns essen! · Lass uns nach Hause gehen! Если обращаешься к нескольким – lasst uns, вежливо – lassen Sie uns.",
         "ВАРИАНТ 2 – глагол + wir. Глагол в форме для wir ставим на первое место, сразу за ним wir: Essen wir! · Gehen wir nach Hause! Это короче и чуть энергичнее. Так же работает вежливый Imperativ: Gehen Sie!",
         "ВНИМАНИЕ – ДВА ГЛАГОЛА. В варианте 1 в предложении два глагола: lass (спрягаемый, das finite Verb) – на 1-м месте, и essen (der Infinitiv) – в самом конце. Между ними – всё остальное. Это называется die Satzklammer (рамка предложения) – её подробно разбираем на Stufe 3 у модальных глаголов (ich will essen).",
-        "SATZLABOR. Если сказать в микрофон «Давай есть», Satzlabor покажет: Lass uns essen! / Essen wir! и кнопку «➜ zur Stufe 2»."
+        "SATZLABOR. Со Stufe 2 в списке Satzart есть «Lass uns …! – давай …! (wir)»: выберите глагол – Satzlabor соберёт Lass uns essen! и покажет разбор. Если сказать в микрофон «Давай есть» на Stufe 1, окно предложит кнопку «➜ zur Stufe 2 – Satz bauen»."
       ],
       beispiele: [
         { de: "Lass uns essen!", en: "Let's eat!", ru: "Давай поедим!", hinweis: "lass + uns + Infinitiv am Ende" },
@@ -2176,6 +2176,7 @@ window.GRAMMATIK = {
         "ОСОБЫЕ ФОРМЫ. У модальных глаголов в ich и er/sie/es НЕТ окончания и часто меняется корень: ich will, er will · ich kann, er kann · ich muss, er muss · ich darf, er darf · ich soll, er soll · ich möchte, er möchte. (Сравните: ich gehe, er geht.)",
         "ВОПРОС И ОТРИЦАНИЕ. Вопрос: модальный глагол на 1-е место, Infinitiv – так же в конец: Willst du nach Hause gehen? Отрицание: nicht – перед Infinitiv: Ich will nicht nach Hause gehen.",
         "ПОЧЕМУ STUFE 3. Именно здесь появляется Wohin? (nach Hause, ins Kino) – и вместе с модальным глаголом получается ваше любимое предложение «Ich gehe nach Hause» в живом виде: Ich will / kann / muss nach Hause gehen.",
+        "SATZLABOR. Со Stufe 3 под глаголом есть поле «das Modalverb» (wollen, möchten, können, müssen, dürfen, sollen). Или скажите в микрофон «я хочу ехать домой» – Satzlabor соберёт Ich will nach Hause fahren. Пока только в Präsens.",
         "БЛИЗКИЕ СЛУЧАИ. gehen + Infinitiv (Wir gehen essen. – Мы идём есть) и Lass uns …! (Stufe 2) строятся так же: второй глагол – в конце."
       ],
       tabelle: {

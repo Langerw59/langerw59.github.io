@@ -120,7 +120,8 @@
     const g2 = [];
     const nimm = (n, grund) => g2.push([n, grund]);
     nimm(1, "Wer? + das Verb");
-    if (cfg.satzart === "imperativ") nimm(2, "der Imperativ (повелительное)");
+    if (cfg.satzart === "imperativ") nimm(2, cfg.impWir ? "Lass uns …! (давай …!)" : "der Imperativ (повелительное)");
+    if (cfg.modal) nimm(3, "das Modalverb + der Infinitiv");
     if (cfg.satzart === "wfrage") nimm(2, "die W-Frage");
     // die Satzglieder aus dem fertigen Satz (gilt auch für eingegebene Sätze)
     const seg = (r && r.segmente) || [];
@@ -215,7 +216,15 @@
 
     // 2026-12-16: der Imperativ – nur du / ihr / Sie, immer „jetzt“ (keine Zeitform)
     const imp = cfg.satzart === "imperativ";
-    if (imp) {
+    // 2026-12-18: Lass uns …! (die Aufforderung an „wir“) – Stufe 2
+    const impWir = imp && (cfg.impWir || (cfg.subj.pronomen && cfg.subj.pronomen.id === "wir"));
+    if (imp && cfg.modal) cfg = Object.assign({}, cfg, { modal: "" });
+    // 2026-12-18: das Modalverb – vorerst nur im Präsens (Ich will gehen.)
+    if (cfg.modal && cfg.tense !== "praesens") {
+      hinweise.push("Mit dem Modalverb hier nur das Präsens (Ich will gehen). Die Vergangenheit (ich wollte gehen) kommt später. / С модальным глаголом пока только настоящее время.");
+      cfg = Object.assign({}, cfg, { tense: "praesens" });
+    }
+    if (imp && !impWir) {
       const pid = cfg.subj.pronomen && cfg.subj.pronomen.id;
       if (!["du", "ihr", "Sie_formal"].includes(pid))
         return { fehler: "Der Imperativ geht nur mit du, ihr oder Sie – bitte bei „Wer?“ wählen. / Повелительное наклонение — только для du, ihr или Sie." };
@@ -227,6 +236,10 @@
     const wfrage = cfg.satzart === "wfrage";
     const fragNach = wfrage ? cfg.fragNach : null;
     if (wfrage && !fragNach) return { fehler: "Bitte wählen: Wonach wird gefragt?" };
+    if (impWir) {
+      const wir = arr(g("DE_PRONOUNS")).find((p) => p.id === "wir");
+      if (wir) cfg = Object.assign({}, cfg, { subj: { pronomen: wir }, tense: "praesens" });
+    }
 
     // ---- Subjekt ----
     let subjText, key, subjInfo;
@@ -266,7 +279,24 @@
         : `⚠ Achtung: „${inf0}“ bildet das Perfekt mit „haben“: „ich habe ${p2}“, nicht „ich bin ${p2}“. / Внимание: «${inf0}» — не глагол движения (или есть Akkusativobjekt), поэтому «haben»: «ich habe ${p2}».`);
     }
     const pr = praedikat(verb, cfg.tense, key, hv.aux);
-    if (imp) pr.finit = imperativForm(verb, key);
+    if (imp && !impWir) pr.finit = imperativForm(verb, key);
+    // 2026-12-18: zwei Verben – das erste (lass / das Modalverb) vorne, das zweite (der Infinitiv) ganz am Ende
+    const infOhneSich = verbInf(verb).replace(/^sich\s+/, "");
+    const MODAL_F = {
+      "wollen":  { ich: "will", du: "willst", er: "will", wir: "wollen", ihr: "wollt", sie: "wollen" },
+      "möchten": { ich: "möchte", du: "möchtest", er: "möchte", wir: "möchten", ihr: "möchtet", sie: "möchten" },
+      "können":  { ich: "kann", du: "kannst", er: "kann", wir: "können", ihr: "könnt", sie: "können" },
+      "müssen":  { ich: "muss", du: "musst", er: "muss", wir: "müssen", ihr: "müsst", sie: "müssen" },
+      "dürfen":  { ich: "darf", du: "darfst", er: "darf", wir: "dürfen", ihr: "dürft", sie: "dürfen" },
+      "sollen":  { ich: "soll", du: "sollst", er: "soll", wir: "sollen", ihr: "sollt", sie: "sollen" },
+    };
+    let altWir = "";
+    if (impWir) {
+      altWir = capFirst(formen(verb.praesens || verb.presens, "wir") || infOhneSich);
+      pr.finit = "lass"; pr.rechts = [infOhneSich]; pr.auxInf = null;
+    } else if (cfg.modal && MODAL_F[cfg.modal]) {
+      pr.finit = MODAL_F[cfg.modal][key] || cfg.modal; pr.rechts = [infOhneSich]; pr.auxInf = null;
+    }
     if (!pr.finit) return { fehler: "Für dieses Verb fehlt die Form in der Datenbank." };
 
     // ---- Satzglieder als Segmente ----
@@ -384,14 +414,19 @@
     if (S.pobj) mittel.push(S.pobj); // das Präpositionalobjekt steht meist am Ende des Mittelfelds
     if (S.pkv) mittel.push(S.pkv); // das Prädikativ steht am Ende des Mittelfelds (Er war gestern nicht müde.)
 
-    const finit = seg(pr.finit, "pred", "finites Verb (2. Stelle)");
-    const rechts = pr.rechts.map((r, i) =>
+    const finit = seg(pr.finit, "pred", cfg.modal ? `das Modalverb „${cfg.modal}“ – finit, 2. Stelle (модальный глагол спрягается)` : "finites Verb (2. Stelle)");
+    const rechts = (impWir || cfg.modal) ? [seg(pr.rechts[0], "pred", `der Infinitiv „${pr.rechts[0]}“ – ganz am Satzende (второй глагол в начальной форме – в самом конце: die Satzklammer)`)] : pr.rechts.map((r, i) =>
       seg(r, "pred", pr.rechts.length === 2 && i === 1 ? "Hilfsverb im Infinitiv" : (r === verbInf(verb) ? "Infinitiv" : (verb.trennbar && r === verb.prefix ? `abgetrennte Vorsilbe „${r}-“ (das trennbare Verb ${verbInf(verb)}) – steht am Satzende, ist KEINE Präposition` : "Partizip II")))
     );
 
     // ---- Felder: Vorfeld | linke Klammer | Mittelfeld | rechte Klammer ----
     let vorfeld = [], mf = [];
-    if (imp) {
+    if (impWir) {
+      // 2026-12-18: Lass uns nach Hause gehen! – lass (1. Stelle) + uns + … + der Infinitiv (am Ende)
+      vorfeld = [];
+      mf = [seg("uns", "subj", "uns = „wir“ im Akkusativ (lass uns – дословно «позволь нам»)"), ...mittel];
+      finit.info = "finites Verb (1. Stelle) – lass: der Imperativ von lassen (позволять) · Lass uns …! = давай …!";
+    } else if (imp) {
       // 2026-12-16: Beruhig dich! · Beruhigt euch! · Beruhigen Sie sich! – du / ihr fallen weg
       vorfeld = [];
       mf = key === "sie" ? [S.subj, ...mittel] : mittel;
@@ -410,6 +445,11 @@
     const alle = [...vorfeld, finit, ...mf, ...rechts];
     let text = alle.map((s) => s.text).join(" ");
     text = capFirst(text) + (imp ? "!" : cfg.satzart === "aussage" ? "." : "?");
+    if (impWir) {
+      const pref = verb.trennbar && verb.prefix ? [verb.prefix] : [];
+      const alt = [altWir, "wir", ...mittel.map((x) => x.text), ...pref].join(" ") + "!";
+      hinweise.push(`Auch möglich (тоже можно): ${alt} – das Verb (wir-Form) + wir.`);
+    }
 
     // ---- Hinweise ----
     const inf = verbInf(verb);
@@ -434,6 +474,8 @@
       hv,           // Hilfsverb-Wahl (immer), für Erklärungen
       kein: kein || pkvKein, // Verneinung mit „kein“?
       imperativ: imp,
+      impWir,             // 2026-12-18: Lass uns …!
+      modal: cfg.modal || "", // 2026-12-18: das Modalverb (für die Erklärung)
     };
   }
 
@@ -719,6 +761,8 @@
       satzart: $("sgSatzart").value === "verneinung" ? "aussage" : $("sgSatzart").value.startsWith("imperativ") ? "imperativ" : $("sgSatzart").value,
       verneinung: $("sgSatzart").value === "verneinung" || $("sgSatzart").value === "imperativ-nicht" || $("sgNeg").checked,
       tense: $("sgZeitform").value,
+      impWir: $("sgSatzart").value === "imperativ-wir",
+      modal: $("sgModal") && !$("sgModal").closest(".stufe-zu") ? $("sgModal").value : "",
       subj,
       verb: $("sgVerb").value === "" ? null : verbs[Number($("sgVerb").value)] || null,
       auxOverride: $("sgAux").value,
@@ -1103,7 +1147,13 @@
     $("sgPobjWahl").addEventListener("change", updatePobjInfo);
     $("deGenerateBtn").addEventListener("click", () => generieren(true));
     // 2026-12-16: der Satz erscheint sofort, sobald Wer? und Verb gewählt sind (ohne „Satz erzeugen“)
-    ["sgSubj", "sgVerb", "sgSatzart", "sgZeitform"].forEach((id) => $(id).addEventListener("change", () => {
+    // 2026-12-18: Lass uns …! → Wer? = wir (automatisch)
+    $("sgSatzart").addEventListener("change", () => {
+      if ($("sgSatzart").value !== "imperativ-wir") return;
+      const i = arr(g("DE_PRONOUNS")).findIndex((p) => p.id === "wir");
+      if (i >= 0 && $("sgSubj").value !== "p:" + i) $("sgSubj").value = "p:" + i;
+    });
+    ["sgSubj", "sgVerb", "sgSatzart", "sgZeitform", "sgModal"].forEach((id) => $(id) && $(id).addEventListener("change", () => {
       if ($("sgSubj").value && $("sgVerb").value) setTimeout(() => $("deGenerateBtn").click(), 0);
     }));
     $("deClearBtn").addEventListener("click", () => {

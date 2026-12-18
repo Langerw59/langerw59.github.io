@@ -93,7 +93,22 @@
             <p class="mic-m-satz">${esc(e.modal.satz)}</p>
             <p>Das Modalverb auf Platz 2, das zweite Verb (der Infinitiv) ganz am Ende – die Satzklammer · рамка: модальный глагол на 2-м месте, второй глагол – в самом конце.</p>`;
           const st = C.stufeFuer ? C.stufeFuer(e) : null;
-          if (st) {
+          const kann = st && C.kannBauen && C.kannBauen(e) && C.baue;
+          const jetzt0 = C.aktuelleStufe ? C.aktuelleStufe() : 0;
+          // 2026-12-18: schon in der richtigen Stufe → einfach bauen (Felder + Satz + Erklärung)
+          if (kann && jetzt0 >= st.nr) {
+            if (C.baue(e)) {
+              status.innerHTML = `✔ gehört: «${esc(t)}» → Stufe ${st.nr}: ${esc(st.titel)}`;
+              if (C.ergebnis) setTimeout(() => { const s2 = C.ergebnis(); if (s2) status.innerHTML += `<div class="mic-satz">➜ ${esc(s2)}</div>`; }, 150);
+              return true;
+            }
+          }
+          if (kann) {
+            erkl += `<p>📌 Das gehört zur <b>Stufe ${st.nr}</b>: ${esc(st.titel)}. Sie sind in Stufe ${jetzt0} · вы на Stufe ${jetzt0}, а это <b>Stufe ${st.nr}</b>.</p>
+              <p>Drücken Sie unten – das Satzlabor wechselt zur Stufe ${st.nr}, baut den Satz und erklärt ihn · нажмите кнопку: Satzlabor перейдёт на Stufe ${st.nr}, соберёт предложение и покажет разбор.</p>`;
+            meldung(t, erkl, { text: `➜ zur Stufe ${st.nr} – Satz bauen`, tun: () => { C.zuStufe(st.nr); setTimeout(() => { if (C.baue(e) && C.ergebnis) setTimeout(() => { const s2 = C.ergebnis(); if (s2) status.innerHTML = `✔ gehört: «${esc(t)}» → Stufe ${st.nr}<div class="mic-satz">➜ ${esc(s2)}</div>`; }, 150); }, 50); } });
+            status.innerHTML = `⚠ gehört: «${esc(t)}» – das ist Stufe ${st.nr}.`;
+          } else if (st) {
             const jetzt = C.aktuelleStufe ? C.aktuelleStufe() : 0;
             erkl += `<p>📌 Das gehört zur <b>Stufe ${st.nr}</b>: ${esc(st.titel)} · это <b>Stufe ${st.nr}</b>.</p>` +
               (st.regel ? `<p><a href="/pages/language_lab/grammatik/index.html#${esc(st.regel)}" target="quantura_regel">📐 die Regel lesen ↗</a></p>` : "") +

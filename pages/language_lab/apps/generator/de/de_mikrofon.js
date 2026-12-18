@@ -64,6 +64,7 @@
       ? `${gross(form)} ${pron}${e.neg ? " nicht" : ""} ${inf}?`
       : `${gross(pron)} ${form}${e.neg ? " nicht" : ""} ${inf}.`;
     e.modal = { ru: ruWort, inf: m.inf || key, bedeutung: m.ru, satz };
+    e.inf = inf; e.person = person;
     e.zweites = null; e.einladung = false;
     return e;
   }
@@ -207,8 +208,10 @@
     subj.value = "p:" + pi;
     verb.value = String(vi);
     zf.value = e.zeit;
-    sa.value = e.imperativ ? (e.neg ? "imperativ-nicht" : "imperativ") : e.frage ? "frage" : e.neg ? "verneinung" : "aussage";
-    if (e.imperativ) zf.value = "praesens";
+    sa.value = e.einladung ? "imperativ-wir" : e.imperativ ? (e.neg ? "imperativ-nicht" : "imperativ") : e.frage ? "frage" : e.neg ? "verneinung" : "aussage";
+    if (e.imperativ || e.einladung || e.modal) zf.value = "praesens";
+    // 2026-12-18: das Modalverb (Stufe 3)
+    if ($("sgModal")) { $("sgModal").value = e.modal ? e.modal.inf : ""; $("sgModal").dispatchEvent(new Event("change", { bubbles: true })); }
     if (neg) neg.checked = !!(e.frage && e.neg && !e.imperativ);
     [subj, verb, zf].forEach((x) => x.dispatchEvent(new Event("change", { bubbles: true })));
     sa.dispatchEvent(new Event("change", { bubbles: true }));
@@ -240,6 +243,9 @@
         ? { nr: 2, titel: "der Imperativ · Lass uns …! (die Aufforderung)", regel: "de-lass-uns" }
         : { nr: 3, titel: "das Modalverb + das zweite Verb (die Satzklammer)", regel: "de-modalverb" },
       aktuelleStufe: () => (window.SL_STUFE ? window.SL_STUFE.aktuell() : 0),
+      // 2026-12-18: diese Sätze kann das Satzlabor jetzt bauen (in der passenden Stufe)
+      kannBauen: (e) => !!e.modal || (e.einladung && !e.zweites),
+      baue: (e) => setzeFelder(e),
       zuStufe: (n) => { if (window.SL_STUFE) window.SL_STUFE.setze(n); },
     }) || {}, { parseRu, parseDe });
   }

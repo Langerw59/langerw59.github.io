@@ -29,11 +29,11 @@
       warum_ru: "Только 3 времени – их хватает почти для всей разговорной речи. О прошлом рассказывают в Perfekt; исключение – sein: «ich war» (со Stufe 2). Книжные и редкие времена – на Stufe 9." },
     { nr: 2, kurz: "sein + wie?", titel: "sein + das Adjektiv · hier / dort",
       ru: "«быть» + какой? (прилагательное без окончания) · где? (наречие места)",
-      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu · der Imperativ (повелительное наклонение: Komm! Sei ruhig!) · Lass uns …! (давай …!) – vorerst nur in der Grammatik",
+      neu: "das Adjektiv ohne Endung (prädikativ – именная часть сказуемого) · das Adverb des Ortes (наречие места: hier, dort) – das Feld „Wo?“ kommt dazu · der Imperativ (повелительное наклонение: Komm! Sei ruhig!) · Lass uns …! (давай …!)",
       bsp: "Ich bin müde. · Er ist nicht hier. · Ich bin Rentner. · Sei ruhig! · Beruhig dich! · Lass uns essen!" },
     { nr: 3, kurz: "Wohin? Wo?", titel: "Wohin? / Wo? – die Präposition des Ortes · das Modalverb",
       ru: "куда? / где? – предлоги места · хочу / могу + второй глагол",
-      neu: "die Präposition (предлог): nach, zu, in, auf, bei · die Ortsangabe (обстоятельство места) · das Modalverb + das zweite Verb (модальный глагол: Ich will nach Hause gehen – die Satzklammer) – vorerst nur in der Grammatik",
+      neu: "die Präposition (предлог): nach, zu, in, auf, bei · die Ortsangabe (обстоятельство места) · das Modalverb + das zweite Verb (модальный глагол: Ich will nach Hause gehen – die Satzklammer)",
       bsp: "Ich gehe nach Hause. · Ich bin zu Hause. · Ich will nach Hause gehen." },
     { nr: 4, kurz: "Wen? Was?", titel: "Wen? / Was? – das Akkusativobjekt",
       ru: "кого? что? – прямое дополнение, винительный падеж",
@@ -63,14 +63,14 @@
 
   // ab welcher Stufe ist ein Feld sichtbar?
   const AB = {
-    "@sgOrt": 2, sgPkvBox: 2,
+    "@sgOrt": 2, sgPkvBox: 2, sgModalZeile: 3,
     sgAkkBox: 4, sgDatBox: 5, sgPobjBox: 8, sgGenBox: 9,
     "@sgZeit": 7, "@sgWie": 7,
     sgSubjAdj: 6, sgDatAdj: 6, sgAkkAdj: 6, sgPobjAdj: 6, sgGenAdj: 9,
   };
   // Werte, die beim Verstecken geleert werden
   const LEEREN = {
-    "@sgOrt": ["sgOrt"], sgPkvBox: ["sgPkvNomen", "sgPkvAdj"],
+    sgModalZeile: ["sgModal"], "@sgOrt": ["sgOrt"], sgPkvBox: ["sgPkvNomen", "sgPkvAdj"],
     sgAkkBox: ["sgAkkNomen"], sgDatBox: ["sgDatNomen"], sgPobjBox: ["sgPobjNomen"], sgGenBox: ["sgGenNomen"],
     "@sgZeit": ["sgZeit"], "@sgWie": ["sgWie"],
     sgSubjAdj: ["sgSubjAdj"], sgDatAdj: ["sgDatAdj"], sgAkkAdj: ["sgAkkAdj"], sgPobjAdj: ["sgPobjAdj"], sgGenAdj: ["sgGenAdj"],

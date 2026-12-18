@@ -116,7 +116,8 @@
     const kopfP = `<tr><th>die Zeitform<br><small>время</small></th>${SPALTEN.map(([n, ru]) => `<th>${n}<br><small>${ru}</small></th>`).join("")}</tr>`;
     // 2026-12-18: bis Stufe 8 nur die 3 Zeitformen des Alltags (Präsens, Perfekt, Futur I); alles ab Stufe 9
     const stNr = Number(document.body.dataset.stufe || 9);
-    const zeitenSichtbar = Object.keys(ZF_RU).filter((t) => stNr >= 9 || ["praesens", "perfekt", "futur1"].includes(t) || t === cfg.tense);
+    const zeitenSichtbar = cfg.modal ? ["praesens"] // 2026-12-18: mit dem Modalverb vorerst nur das Präsens
+      : Object.keys(ZF_RU).filter((t) => stNr >= 9 || ["praesens", "perfekt", "futur1"].includes(t) || t === cfg.tense);
     const zf = zeitenSichtbar.map((t) => {
       const zeileAktiv = t === cfg.tense;
       const zellen = SPALTEN.map(([, , aend]) => {
@@ -135,7 +136,7 @@
       ["die Frage (Ja/Nein)", "вопрос «да/нет» (die Entscheidungsfrage)", { satzart: "frage", verneinung: false }],
       ["die W-Frage", "вопрос с вопросительным словом на W- (die Ergänzungsfrage)", { satzart: "wfrage", verneinung: false, fragNach: fn }],
       ["der Imperativ", "повелительное (просьба, приказ) – только du / ihr / Sie", { satzart: "imperativ", verneinung: false }],
-    ].filter(([n]) => stNr >= 2 || (n !== "die W-Frage" && n !== "der Imperativ")).map(([n, ru, aend]) => {
+    ].filter(([n]) => (stNr >= 2 || (n !== "die W-Frage" && n !== "der Imperativ")) && !(cfg.modal && n === "der Imperativ")).map(([n, ru, aend]) => {
       const x = bau(aend);
       const aktiv = aend.satzart === cfg.satzart && aend.verneinung === !!cfg.verneinung;
       return `<tr class="${aktiv ? "ek-aktiv" : ""}"><td><b>${n}</b><br><small>${ru}</small></td><td>${zelle(x)}</td></tr>`;
@@ -143,7 +144,7 @@
 
     return `<p>По столбцам — <b>die Frage · die Behauptung · die Verneinung</b>. Жёлтым — выбранное.${window.SL_TIPP ? window.SL_TIPP(`die Satzart (Aussage / Frage) и die Verneinung (bejaht / verneint) — два разных переключателя. Подробно: <a href="/pages/language_lab/grammatik/index.html#satzart-verneinung" target="_blank" rel="noopener">die Grammatik → die Satzart und die Verneinung</a>`) : ""}</p>
       <div style="overflow-x:auto"><table class="ek-tab"><thead>${kopfP}</thead><tbody>${zf.join("")}</tbody></table></div>
-      ${stNr < 9 ? `<p class="ek-klein">Hier nur 3 Zeitformen – das Präteritum, das Plusquamperfekt und das Futur II kommen in der Stufe 9 · остальные 3 времени – на Stufe 9.</p>` : ""}
+      ${cfg.modal ? `<p class="ek-klein">Mit dem Modalverb hier nur das Präsens – die Vergangenheit (ich wollte …) kommt später · с модальным глаголом пока только настоящее время.</p>` : stNr < 9 ? `<p class="ek-klein">Hier nur 3 Zeitformen – das Präteritum, das Plusquamperfekt und das Futur II kommen in der Stufe 9 · остальные 3 времени – на Stufe 9.</p>` : ""}
       <!-- 2026-12-16: steht jetzt im ⓘ -->
       <p>И <b>во всех типах предложения</b> (Satzarten, вместе с W-Frage) — в выбранном времени «${esc(r.zeitform)}»:</p>
       <table class="ek-tab"><tbody>${sa.join("")}</tbody></table>
@@ -506,7 +507,11 @@
     let tabOffen = true;
     try { tabOffen = localStorage.getItem("satzlabor_tabelle_zu") !== "1"; } catch (e) { /* egal */ }
     if (!r.analyse) add(`Все Zeitformen и Satzarten — это же предложение`, teilUebersicht(cfg, r), tabOffen, "tabelle");
-    if (r.modal) add(`Modalverb «${esc(r.modal)}» — модальный глагол`, `<div class="ek-merke"><b>Modalverben</b> (модальные глаголы): können (мочь, уметь), müssen (должен), wollen (хотеть), dürfen (можно), sollen (следует), mögen (нравиться).<br>
+    if (r.impWir) add(`Lass uns …! — давай …! (die Aufforderung an „wir“)`, `<div class="ek-merke"><b>Lass uns</b> + … + <b>der Infinitiv</b> (в самом конце)! — это der Imperativ для «мы»: lass = повелительное от lassen (позволять), uns = «нам/нас».<br>
+      ${de(r.text)} · тоже можно: глагол (форма для wir) + wir — ${de((r.hinweise.find((h) => h.startsWith("Auch möglich")) || "").replace(/^Auch möglich \(тоже можно\): /, "").replace(/ – das Verb.*$/, ""))}<br>
+      Два глагола: <b>lass</b> на 1-м месте, второй глагол — в конце (die Satzklammer, рамка).
+      <a href="/pages/language_lab/grammatik/index.html#de-lass-uns" target="quantura_regel">📐 die Regel ↗</a></div>`, true);
+    if (r.modal) add(`Modalverb «${esc(r.modal)}» — модальный глагол`, `<div class="ek-merke"><a href="/pages/language_lab/grammatik/index.html#de-modalverb" target="quantura_regel" style="float:right">📐 die Regel ↗</a><b>Modalverben</b> (модальные глаголы): können (мочь, уметь), müssen (должен), wollen (хотеть), dürfen (можно), sollen (следует), mögen (нравиться).<br>
       Модальный глагол спрягается и стоит на 2-м месте, а основной глагол — <b>в Infinitiv в самом конце</b>: ${de("Ich will heute nicht arbeiten.")}<br>
       Внимание: у können, müssen, wollen, dürfen для <b>ich</b> и <b>er</b> одинаковая форма <u>без окончания</u>: ${de("ich kann, er kann")}.</div>`, true);
     if (r.passiv) add(`Passiv — страдательный залог`, `<div class="ek-merke"><b>Passiv</b> = <b>werden</b> (2-е место) + <b>Partizip II</b> (в конце). Важно не «кто делает», а «что с предметом происходит»:
@@ -522,7 +527,25 @@
     if (cfg.verneinung) add(`Verneinung — отрицание: nicht или kein?`, teilVerneinung(cfg, r), false, "neg");
     add(`Порядок в середине предложения (Mittelfeld)`, teilMittelfeld(cfg, r), false);
 
-    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung${window.SL_TIPP ? window.SL_TIPP("Объяснение по шагам – für alle, die mehr wissen wollen · для тех, кто хочет подробнее") : ""}</div>
+    // 2026-12-18: nur die Regeln, die man für GENAU diesen Satz braucht (Links in die Grammatik)
+    const regeln = [];
+    const r1 = (id, name) => { if (!regeln.some((x) => x[0] === id)) regeln.push([id, name]); };
+    if (r.impWir) r1("de-lass-uns", "Lass uns …!");
+    else if (r.imperativ) r1("de-imperativ", "der Imperativ");
+    else r1("satzart-verneinung", "die Satzart, die Verneinung, die Zeitform");
+    if (r.modal) r1("de-modalverb", "das Modalverb");
+    if (cfg.pkv) r1("de-sein-kopula", "das Verb sein");
+    if (cfg.tense === "perfekt") r1("de-vergangenheit-erzaehlen", "das Perfekt");
+    if (cfg.ort && /\s/.test(cfg.ort.text || "")) r1("de-wohin-wo-denkweg", "Wohin? oder Wo?");
+    if (cfg.akk || cfg.dat) r1("de-kasus-bestimmen", "den Fall bestimmen");
+    if (cfg.pobj) r1("de-verb-mit-praeposition", "das Verb mit Präposition");
+    if (cfg.zeit || cfg.art) r1("de-tekamolo", "TeKaMoLo");
+    if (cfg.gen) r1("de-genitiv", "der Genitiv");
+    if (cfg.verb && (cfg.verb.reflexiv || cfg.verb.trennbar)) r1("de-verbarten", cfg.verb.reflexiv ? "das reflexive Verb" : "das trennbare Verb");
+    const regelZeile = `<div class="ek-regeln" style="margin:4px 0 8px">📐 <b>Die Regeln zu diesem Satz</b> <small>правила для этого предложения</small>: ` +
+      regeln.map(([id, n]) => `<a href="/pages/language_lab/grammatik/index.html#${id}" target="quantura_regel" style="display:inline-block;margin:2px 4px;padding:1px 9px;border:1px solid #1f6feb;border-radius:999px;text-decoration:none">${esc(n)} ↗</a>`).join("") + `</div>`;
+
+    return `<div class="ek-wrap" id="ekWrap"><div class="ek-titel">📘 Erklärung${window.SL_TIPP ? window.SL_TIPP("Объяснение по шагам – für alle, die mehr wissen wollen · для тех, кто хочет подробнее") : ""}</div>${regelZeile}
       <div class="ek-knoepfe"><button type="button" class="btn ek-alle" data-auf="1">все открыть</button>
       <button type="button" class="btn ek-alle" data-auf="0">все закрыть</button></div>
       ${bloecke.join("")}</div>`;
