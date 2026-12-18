@@ -426,9 +426,11 @@
         box.append(kopf, feld, start);
         let i = 0, richtig = 0;
         const mischen = (a) => a.map((x, k) => [Math.random(), x, k]).sort((p, q) => p[0] - q[0]).map((x) => [x[1], x[2]]);
+        const stdLang = (id.startsWith("en-") || id === "moechte-would-like") ? "en" : "de";
         function zeige() {
           feld.innerHTML = "";
           const q = fragen[i];
+          const lang = q.lang || stdLang;
           feld.appendChild(el("div", "gr-test-nr", "Frage " + (i + 1) + " von " + fragen.length));
           feld.appendChild(el("div", "gr-test-f", q.f));
           if (q.ru) feld.appendChild(el("div", "gr-test-ru", q.ru));
@@ -448,13 +450,13 @@
               rueck.innerHTML = "";
               rueck.appendChild(el("div", ok ? "gr-test-ja" : "gr-test-nein", ok ? "✔ Richtig! · верно" : "✗ Leider falsch · неверно"));
               const z = el("div", "gr-test-satz"); const sb = el("b", null, "🔊 " + satz); sb.style.cursor = "pointer";
-              sb.addEventListener("click", (e2) => { e2.stopPropagation(); sprich(satz, "de", z); });
+              sb.addEventListener("click", (e2) => { e2.stopPropagation(); sprich(satz, lang, z); });
               z.appendChild(sb); rueck.appendChild(z);
               if (q.warum) rueck.appendChild(el("div", "gr-test-warum", "💡 " + q.warum));
               const w = el("button", "gr-mehr", i < fragen.length - 1 ? "Weiter ➜" : "Ergebnis ➜"); w.type = "button";
               w.addEventListener("click", (e2) => { e2.stopPropagation(); i++; if (i < fragen.length) zeige(); else ende(); });
               rueck.appendChild(w);
-              setTimeout(() => sprich(satz, "de", z), 200);
+              setTimeout(() => sprich(satz, lang, z), 200);
             });
             opts.appendChild(b);
           });
