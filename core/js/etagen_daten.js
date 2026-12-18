@@ -89,6 +89,9 @@ window.Q_ETAGEN = [
     { t:"die Technik", r:[
       ["⚙️ die Technik – Übersicht","/pages/faecher/technik/index.html","wie Maschinen funktionieren"],
       ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer, der Test"]]},
+    /* 2026-12-18: die Erdkunde – die Länder-Karteikarten / RU: география – карточки стран */
+    { t:"die Erdkunde", r:[
+      ["🌍 die Länder-Karteikarten","/pages/faecher/erdkunde/index.html","das Land, die Hauptstadt, der Fluss, das Gebirge – DE, EN, IT","","neu"]]},
     { t:"die Astronomie", r:[
       ["🔭 die Astronomie – Übersicht","/pages/faecher/astronomie/index.html","der Himmel für alle – Liebhaber-Astronomie","","neu"],
       ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
@@ -174,7 +177,8 @@ window.Q_SPIELE = [
   ["💥", "die Kanonenkugel", "die Physik", "die Simulation", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf"],
   ["🍽️", "das Abendessen-Spiel", "die Ernährung", "das Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level"],
   ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],
-  ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"]
+  ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"],
+  ["🌍", "die Länder-Karteikarten", "die Erdkunde", "die Karteikarten", "/pages/faecher/erdkunde/index.html", "Hauptstädte, Flüsse, Gebirge – DE, EN, IT"]
 ];
 
 /* 2026-11-25: Keller geleert. Gelöscht (in der GitHub-Historie noch vorhanden): Bibliothek, Projekte,

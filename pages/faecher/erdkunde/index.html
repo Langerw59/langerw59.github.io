@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>die Länder-Karteikarten – die Erdkunde – Quantura</title>
+<!-- 2026-12-18: die Erdkunde – die Länder-Karteikarten (mit Claude)
+     DE: Karteikarten wie im Sprachführer (Box 1–8): das Land → die Hauptstadt, der Kontinent,
+         der Fluss, das Gebirge, der höchste Berg, die Herkunft des Namens.
+         Sprache wählbar: Deutsch / English / Italiano (der Lernstand ist pro Sprache getrennt).
+         Bilder nur als Wikipedia-Vorschau (Grundsatz „der Wegweiser“), Sprachausgabe überall.
+         Bedienung ohne Maus: Box wählen + Enter = Start, Enter = Gewusst, noch einmal Enter = Weiter, N = Nicht gewusst.
+         Die Daten: laender.json (neue Karte = ein neuer Eintrag; neuer Kontinent = neues „deck“).
+         Die Stimmen: audio/index.json (MP3, erzeugt mit tools/make_audio_erdkunde.py); fehlt eine Datei → Browser-Stimme.
+     RU: Карточки стран как в Sprachführer: страна → столица, континент, река, горы, высшая точка,
+         происхождение названия. Языки DE/EN/IT, озвучка, картинки – окошко Википедии. -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="/core/js/core_init.js" defer></script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f6f1,#0f1a14);--panel:light-dark(#ffffff,#16251d);--ink:light-dark(#17301f,#e6f1ea);
+--soft:light-dark(#566b5d,#a6bcae);--line:light-dark(#cfe0d4,#2a4434);--acc:light-dark(#2d7a4b,#6cd39a);
+--accsoft:light-dark(#e2f2e8,#1c3a28);--gold:#e0a91b;--ok:light-dark(#1f7a3d,#5fd38a);--okbg:light-dark(#e3f4e8,#143a25);
+--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe6e4,#3e1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:1.5em;margin:6px 0 2px}
+.unter{color:var(--soft);margin:0 0 12px}
+.leiste{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.leiste b{font-size:.85em;color:var(--soft);font-weight:600}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:.95em;cursor:pointer}
+.chip.an{background:var(--acc);border-color:var(--acc);color:#fff}
+.boxen{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0}
+.box{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer;text-align:center}
+.box b{display:block;font-size:1.05em}.box small{color:var(--soft)}
+.box.an{border-color:var(--acc);background:var(--accsoft)}
+.box:disabled{opacity:.45;cursor:default}
+.start{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.knopf{border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#fff}
+.knopf.leise{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.knopf.gut{background:var(--ok)}.knopf.schlecht{background:var(--bad)}
+.tipp{color:var(--soft);font-size:.88em}
+.karte{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:18px 20px;margin:12px 0}
+.kopf{display:flex;justify-content:space-between;color:var(--soft);font-size:.88em;gap:8px;flex-wrap:wrap}
+.vorne{text-align:center;padding:22px 0 10px}
+.vorne .flagge{font-size:3.2em;line-height:1}
+.vorne .gross{font-size:2em;font-weight:800;margin:6px 0 0}
+.vorne .frage{color:var(--soft);margin-top:4px}
+.laut{border:1px solid var(--line);background:var(--accsoft);color:var(--ink);border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:1em;vertical-align:middle;margin-left:6px}
+.zeilen{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:8px 14px;margin:14px 0 6px;align-items:baseline}
+.zeilen .lab{color:var(--soft);font-size:.9em}
+.zeilen .wert{font-weight:650}
+.zeilen .wert a{color:var(--acc)}
+.zeilen .de{display:block;font-weight:400;color:var(--soft);font-size:.85em}
+.zeilen .hin{display:block;font-weight:400;color:var(--soft);font-size:.85em;font-style:italic}
+.name{border-top:1px dashed var(--line);margin-top:10px;padding-top:10px;font-size:.95em}
+#minikarte{height:230px;border-radius:12px;border:1px solid var(--line);margin-top:12px;z-index:0}
+.antwort{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ergebnis{text-align:center;padding:20px}
+.ergebnis .gross{font-size:2.2em;font-weight:800;color:var(--acc)}
+@media (max-width:560px){.zeilen{grid-template-columns:1fr}.zeilen .lab{margin-top:6px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>🌍 die Länder-Karteikarten</h1>
+  <p class="unter">die Erdkunde – das Land, die Hauptstadt, der Fluss, das Gebirge. Bilder: Wort antippen → die Wikipedia-Vorschau.</p>
+
+  <div class="leiste" id="einstellungen">
+    <span><b>die Sprache:</b> <span id="sprachen"></span></span>
+    <span><b>die Richtung:</b> <span id="richtungen"></span></span>
+    <span><b>die Reihenfolge:</b> <span id="reihen"></span></span>
+    <span><b>das Tempo:</b> <span id="tempi"></span></span>
+  </div>
+
+  <section id="auswahl">
+    <div class="leiste"><b>der Kontinent:</b> <span id="decks"></span></div>
+    <div class="boxen" id="boxen"></div>
+    <div class="start">
+      <button class="knopf" id="los">▶ Start</button>
+      <button class="knopf leise" id="zuruecksetzen" title="alle Karten dieser Sprache wieder in Box 1">↺ von vorn</button>
+      <span class="tipp">Box wählen + Enter = Start · Enter = Gewusst · noch einmal Enter = Weiter · N = Nicht gewusst</span>
+    </div>
+  </section>
+
+  <section id="lernen" hidden></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const KEY = "q_erdkunde_v1";
+  const SPRACHEN = [["de", "🇩🇪 Deutsch"], ["en", "🇬🇧 English"], ["it", "🇮🇹 Italiano"]];
+  const LANGTAG = { de: "de-DE", en: "en-US", it: "it-IT" };
+  const TEMPO = { langsam: 0.75, normal: 0.95, schnell: 1.1 };
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- der Lernstand (wird über das Benutzerkonto automatisch abgeglichen) ----------
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+  st = Object.assign({ sprache: "de", richtung: "land", reihe: "reihe", tempo: "normal", deck: "europa", box: 1, boxen: {} }, st);
+  const speichern = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
+  const boxVon = (id) => ((st.boxen[st.sprache] || {})[id]) || 1;
+  const setzeBox = (id, b) => { (st.boxen[st.sprache] = st.boxen[st.sprache] || {})[id] = b; speichern(); };
+
+  let DATEN = [], DECKS = [], audioIdx = {};
+
+  // ---------- die Stimme: zuerst MP3, sonst die beste Browser-Stimme ----------
+  const sprechText = (t) => String(t || "").replace(/\s*\([^)]*\)/g, "").normalize("NFC").replace(/\s+/g, " ").trim();
+  let aud = null;
+  function stopp() { try { aud && aud.pause(); } catch (_) {} try { speechSynthesis.cancel(); } catch (_) {} }
+  function stimme(sp) {
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    const passend = vs.filter((v) => (v.lang || "").toLowerCase().startsWith(sp));
+    return passend.find((v) => /natural|neural|online|premium|enhanced|google/i.test(v.name)) || passend[0] || null;
+  }
+  function sprich(text, sp) {
+    const t = sprechText(text); if (!t) return;
+    stopp();
+    const f = audioIdx[sp] && audioIdx[sp][t];
+    if (f) {
+      aud = new Audio("audio/" + f); aud.playbackRate = TEMPO[st.tempo] / 0.95;
+      aud.play().catch(() => synth(t, sp)); return;
+    }
+    synth(t, sp);
+  }
+  function synth(t, sp) {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = LANGTAG[sp]; const v = stimme(sp); if (v) u.voice = v;
+    u.rate = TEMPO[st.tempo];
+    speechSynthesis.speak(u);
+  }
+  if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+
+  // ---------- die Einstellungen ----------
+  function chips(ziel, liste, feld, nachher) {
+    const el = $(ziel); el.innerHTML = "";
+    liste.forEach(([wert, text]) => {
+      const b = document.createElement("button");
+      b.className = "chip" + (st[feld] === wert ? " an" : ""); b.textContent = text;
+      b.onclick = () => { st[feld] = wert; speichern(); chips(ziel, liste, feld, nachher); nachher && nachher(); };
+      el.appendChild(b);
+    });
+  }
+  function einstellungenZeigen() {
+    chips("#sprachen", SPRACHEN, "sprache", () => { if (sitzung) beenden(); else boxenZeigen(); }); // neue Sprache = eigener Lernstand
+    chips("#richtungen", [["land", "das Land → die Hauptstadt"], ["stadt", "die Hauptstadt → das Land"]], "richtung", () => { if (sitzung) karteZeigen(); });
+    chips("#reihen", [["reihe", "der Reihe nach"], ["mix", "gemischt"]], "reihe");
+    chips("#tempi", [["langsam", "langsam"], ["normal", "normal"], ["schnell", "schnell"]], "tempo");
+    chips("#decks", DECKS.map((d) => [d.id, (d.emoji || "") + " " + d.name]), "deck", boxenZeigen);
+  }
+
+  const imDeck = () => DATEN.filter((k) => k.deck === st.deck);
+  function boxenZeigen() {
+    const karten = imDeck(), el = $("#boxen"); el.innerHTML = "";
+    const zahl = (b) => karten.filter((k) => boxVon(k.id) === b).length;
+    if (!zahl(st.box)) { const erste = [1, 2, 3, 4, 5, 6, 7, 8].find((b) => zahl(b)); if (erste) st.box = erste; }
+    for (let b = 1; b <= 8; b++) {
+      const n = zahl(b), k = document.createElement("button");
+      k.className = "box" + (st.box === b ? " an" : ""); k.disabled = !n;
+      k.innerHTML = `<b>Box ${b}${b === 8 ? " ⭐" : ""}</b><small>${n} ${n === 1 ? "Karte" : "Karten"}</small>`;
+      k.onclick = () => { st.box = b; speichern(); boxenZeigen(); };
+      el.appendChild(k);
+    }
+  }
+
+  // ---------- das Lernen ----------
+  let sitzung = null; // { karten:[], i, umgedreht, gewusst, nicht }
+  function starten() {
+    let karten = imDeck().filter((k) => boxVon(k.id) === st.box);
+    if (!karten.length) return;
+    if (st.reihe === "mix") karten = karten.sort(() => Math.random() - 0.5);
+    else karten.sort((a, b) => a.nr - b.nr);
+    sitzung = { karten, i: 0, umgedreht: false, bewertet: false, gewusst: 0, nicht: 0 };
+    $("#auswahl").hidden = true; $("#lernen").hidden = false;
+    karteZeigen();
+  }
+  function beenden() {
+    stopp(); sitzung = null;
+    $("#lernen").hidden = true; $("#auswahl").hidden = false; boxenZeigen();
+  }
+
+  const wert = (o) => (o ? o[st.sprache] || o.de : "");
+  function wikiLink(o, text) {
+    if (!o) return "";
+    const t = esc(text || wert(o));
+    return o.wiki ? `<a data-wiki="${esc(o.wiki)}" data-wiki-sp="${st.sprache}">${t}</a>` : t;
+  }
+  function zeile(lab, o, zusatz) {
+    if (!o) return "";
+    const deText = st.sprache !== "de" ? `<span class="de">🇩🇪 ${esc(o.de)}</span>` : "";
+    const hin = o.hinweis ? `<span class="hin">${esc(o.hinweis)}</span>` : "";
+    return `<div class="lab">${lab}</div><div class="wert">${wikiLink(o)}${zusatz ? " " + esc(zusatz) : ""}
+      <button class="laut" data-sag="${esc(wert(o))}" title="vorlesen">🔊</button>${deText}${hin}</div>`;
+  }
+
+  let karteMap = null;
+  function karteZeigen() {
+    const s = sitzung, k = s.karten[s.i], sp = st.sprache;
+    const vorneObj = st.richtung === "land" ? k.land : k.hauptstadt;
+    const frage = st.richtung === "land" ? "Wie heißt die Hauptstadt?" : "Welches Land? – die Hauptstadt";
+    let html = `<div class="karte">
+      <div class="kopf"><span>Box ${st.box} · Karte ${s.i + 1} von ${s.karten.length}</span><span>✓ ${s.gewusst} · ✗ ${s.nicht}</span></div>
+      <div class="vorne"><div class="flagge">${st.richtung === "land" ? k.flagge : "🏙️"}</div>
+        <div class="gross">${esc(wert(vorneObj))}<button class="laut" data-sag="${esc(wert(vorneObj))}" title="vorlesen">🔊</button></div>
+        <div class="frage">${frage}</div></div>`;
+    if (s.umgedreht) {
+      const berg = k.berg ? (k.berg.hoehe ? k.berg.hoehe.toLocaleString("de-DE") + " m" : "") : "";
+      html += `<div class="zeilen">
+        ${zeile(st.richtung === "land" ? "🏙️ die Hauptstadt" : k.flagge + " das Land", st.richtung === "land" ? k.hauptstadt : k.land)}
+        ${zeile(st.richtung === "land" ? k.flagge + " das Land" : "🏙️ die Hauptstadt", st.richtung === "land" ? k.land : k.hauptstadt)}
+        ${zeile("🌍 der Kontinent", k.kontinent)}
+        ${k.fluss ? zeile("🌊 der Fluss", k.fluss) : ""}${k.meer ? zeile("🌊 das Meer", k.meer) : ""}
+        ${k.gebirge ? zeile("⛰️ das Gebirge", k.gebirge) : ""}
+        ${zeile("🏔️ der höchste Berg", k.berg, berg)}
+      </div>
+      <div class="name">🔤 <b>der Name ${esc(k.land.de.replace(/^(der|die|das) /, ""))}:</b> ${esc(k.name)}</div>
+      ${window.L ? '<div id="minikarte"></div>' : ""}`;
+      html += s.bewertet
+        ? `<div class="antwort"><button class="knopf" id="weiter">Weiter ▶ (Enter)</button></div>`
+        : `<div class="antwort"><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
+    } else {
+      html += `<div class="antwort"><button class="knopf" id="umdrehen">↻ Umdrehen</button><button class="knopf gut" id="gewusst">✓ Gewusst (Enter)</button><button class="knopf schlecht" id="nicht">✗ Nicht gewusst (N)</button></div>`;
+    }
+    html += `</div><div class="start"><button class="knopf leise" id="ende">⏹ Beenden – zurück zu den Boxen</button></div>`;
+    $("#lernen").innerHTML = html;
+
+    $("#lernen").querySelectorAll("[data-sag]").forEach((b) => b.onclick = (e) => { e.preventDefault(); sprich(b.dataset.sag, sp); });
+    const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+    on("umdrehen", () => { s.umgedreht = true; karteZeigen(); sprich(wert(st.richtung === "land" ? k.hauptstadt : k.land), sp); });
+    on("gewusst", () => bewerten(true)); on("nicht", () => bewerten(false));
+    on("weiter", weiter); on("ende", beenden);
+    if (window.QWikiVorschau) QWikiVorschau.vorbereiten($("#lernen"));
+
+    if (s.umgedreht && window.L) {
+      if (karteMap) { karteMap.remove(); karteMap = null; }
+      karteMap = L.map("minikarte", { zoomControl: true, attributionControl: true }).setView([k.lat, k.lon], 4);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 12, attribution: "© OpenStreetMap" }).addTo(karteMap);
+      imDeck().forEach((a) => L.circleMarker([a.lat, a.lon], { radius: a.id === k.id ? 9 : 4, color: a.id === k.id ? "#e0a91b" : "#2d7a4b", fillOpacity: a.id === k.id ? 0.9 : 0.4, weight: 2 })
+        .addTo(karteMap).bindTooltip(wert(a.hauptstadt), { permanent: a.id === k.id, direction: "top" }));
+    }
+    if (!s.umgedreht && !s.gesprochen) { s.gesprochen = true; sprich(wert(vorneObj), sp); }
+  }
+
+  function bewerten(gut) {
+    const s = sitzung, k = s.karten[s.i];
+    if (s.bewertet) return;
+    const alt = boxVon(k.id);
+    setzeBox(k.id, gut ? Math.min(8, alt + 1) : 1);
+    gut ? s.gewusst++ : s.nicht++;
+    const warZu = !s.umgedreht;
+    s.umgedreht = true; s.bewertet = true;
+    karteZeigen();
+    if (warZu) sprich(wert(st.richtung === "land" ? k.hauptstadt : k.land), st.sprache);
+  }
+  function weiter() {
+    const s = sitzung; stopp();
+    s.i++; s.umgedreht = false; s.bewertet = false; s.gesprochen = false;
+    if (s.i >= s.karten.length) return ergebnis();
+    karteZeigen();
+  }
+  function ergebnis() {
+    const s = sitzung, n = s.gewusst + s.nicht, p = n ? Math.round(100 * s.gewusst / n) : 0;
+    $("#lernen").innerHTML = `<div class="karte ergebnis"><div class="gross">${p} %</div>
+      <p>✓ ${s.gewusst} gewusst · ✗ ${s.nicht} nicht gewusst</p>
+      <div class="antwort"><button class="knopf" id="ende">Zurück zu den Boxen (Enter)</button></div></div>`;
+    document.getElementById("ende").onclick = beenden;
+    s.fertig = true;
+  }
+
+  // ---------- die Tastatur ----------
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input,textarea,select") || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (!sitzung) return starten();
+      if (sitzung.fertig) return beenden();
+      if (sitzung.bewertet) return weiter();
+      return bewerten(true);
+    }
+    if ((e.key === "n" || e.key === "N") && sitzung && !sitzung.bewertet && !sitzung.fertig) { e.preventDefault(); bewerten(false); }
+    if (e.key === "Escape" && sitzung) beenden();
+  });
+
+  $("#los").onclick = starten;
+  $("#zuruecksetzen").onclick = () => {
+    if (!confirm("Alle Karten dieser Sprache wieder in Box 1 legen?")) return;
+    imDeck().forEach((k) => { (st.boxen[st.sprache] = st.boxen[st.sprache] || {})[k.id] = 1; });
+    st.box = 1; speichern(); boxenZeigen();
+  };
+
+  // ---------- die Daten laden ----------
+  Promise.all([
+    fetch("laender.json").then((r) => r.json()),
+    fetch("audio/index.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+  ]).then(([d, a]) => {
+    DATEN = d.items; DECKS = d.meta.decks; audioIdx = a || {};
+    if (!DECKS.some((x) => x.id === st.deck)) st.deck = DECKS[0].id;
+    einstellungenZeigen(); boxenZeigen();
+  }).catch(() => { $("#boxen").textContent = "Die Karten konnten nicht geladen werden."; });
+})();
+</script>
+</body>
+</html>

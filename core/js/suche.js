@@ -63,6 +63,7 @@
     "/pages/faecher/wegweiser": "Links Videos Simulationen Wegweiser",
     "/pages/faecher/glossar": "Fachwörter Wörterbuch Fachbegriffe",
     "/pages/faecher/erfinder-quiz": "Erfinder Erfindung Karte Quiz Geschichte",
+    "/pages/faecher/erdkunde": "Erdkunde Geografie Geographie Länder Land Hauptstadt Hauptstädte Fluss Flüsse Gebirge Berg Berge Kontinent Europa Karteikarten Karte Weltkarte",
     // 14.12.2026: Stichwörter für die Informatik und die Überlebenskunst / RU: ключевые слова для информатики и выживания
     "/pages/faecher/informatik": "Informatik Computer Rechner Programmieren Programm Webseite Internetseite Homepage HTML CSS JavaScript Code Web",
     "/pages/faecher/ueberlebenskunst": "Überlebenskunst Überleben Notfall Wildnis Wald Feuer Survival Draußen Natur Wasser Trinkwasser Kompass Orientierung Unterkunft Zelt Meer Zitronenbatterie Dynamo",

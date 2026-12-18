@@ -9,6 +9,7 @@
        Benutzung im HTML:
          <a data-wiki="Charles_Augustin_de_Coulomb">Coulomb</a>
          (Titel = deutscher Wikipedia-Artikel, wie in der Adresse de.wikipedia.org/wiki/…)
+         2026-12-18: data-wiki-sp="en" / "it" → Vorschau aus der englischen/italienischen Wikipedia
    RU: Окошко-предпросмотр Википедии: навести мышь → фото, имя, годы жизни,
        2–3 предложения. Клик → статья в новой вкладке. На iPhone: 1-е касание – окошко.
    Wird automatisch von core_init.js geladen.
@@ -68,29 +69,47 @@
     } catch (_) { return ""; }
   };
 
+  // 2026-12-18: Artikel nicht gefunden (falscher Titel) → bei Wikipedia nach dem Titel suchen
+  //   RU: если статьи с таким названием нет – ищем похожую через поиск Википедии
+  const summaryUrl = (t) => "https://de.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t);
+  async function deutschHolen(titel) {
+    try { return await json(summaryUrl(titel)); }
+    catch (fehler) {
+      const suche = async (q) => {
+        const r = await json("https://de.wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=1&search=" + encodeURIComponent(q));
+        return r && r[1] && r[1][0];
+      };
+      const roh = titel.replace(/_/g, " ");
+      const gefunden = (await suche(roh)) || (await suche(roh.replace(/\s*\([^)]*\)\s*$/, "")));
+      if (!gefunden) throw fehler;
+      return json(summaryUrl(gefunden));
+    }
+  }
+
   // Daten holen: deutscher Artikel (Bild) + Wikidata (Lebensjahre, russischer Titel) + ggf. russischer Artikel
   async function laden(titel, sp) {
     const key = titel + "|" + sp;
     if (cache[key]) return cache[key];
     cache[key] = (async () => {
-      const de = await json("https://de.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(titel));
+      const de = await deutschHolen(titel);
       const d = { name: de.title, besch: de.description || "", auszug: de.extract || "",
         bild: (de.thumbnail && de.thumbnail.source) || "", url: (de.content_urls && de.content_urls.desktop.page) || ("https://de.wikipedia.org/wiki/" + encodeURIComponent(titel)),
         jahre: "", quelle: "de.wikipedia.org" };
       if (de.wikibase_item) {
         try {
-          const wd = await json("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|sitelinks&sitefilter=ruwiki&ids=" + de.wikibase_item);
+          const wd = await json("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|sitelinks&sitefilter=" + (sp === "de" ? "ruwiki" : sp + "wiki") + "&ids=" + de.wikibase_item);
           const e = wd.entities[de.wikibase_item];
           const istMensch = e.claims && e.claims.P31 && e.claims.P31.some((c) => c.mainsnak.datavalue && c.mainsnak.datavalue.value.id === "Q5");
           if (istMensch) {
             const g = jahr(e.claims.P569), t = jahr(e.claims.P570);
             if (g) d.jahre = "(" + g + "–" + (t || "") + ")";
           }
-          if (sp === "ru" && e.sitelinks && e.sitelinks.ruwiki) {
-            const ru = await json("https://ru.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(e.sitelinks.ruwiki.title));
+          // 2026-12-18: nicht nur Russisch – jede Sprache (data-wiki-sp="en"/"it" an den Länder-Karteikarten)
+          if (sp !== "de" && e.sitelinks && e.sitelinks[sp + "wiki"]) {
+            const ru = await json("https://" + sp + ".wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(e.sitelinks[sp + "wiki"].title));
             d.name = ru.title || d.name; d.besch = ru.description || ""; d.auszug = ru.extract || d.auszug;
             if (ru.thumbnail && ru.thumbnail.source) d.bild = ru.thumbnail.source;
-            d.url = (ru.content_urls && ru.content_urls.desktop.page) || d.url; d.quelle = "ru.wikipedia.org";
+            d.url = (ru.content_urls && ru.content_urls.desktop.page) || d.url; d.quelle = sp + ".wikipedia.org";
           }
         } catch (_) { /* ohne Lebensjahre weiter */ }
       }
@@ -112,7 +131,7 @@
     bauen();
     clearTimeout(timerZu);
     offenFuer = link;
-    const sp = sprache();
+    const sp = link.dataset.wikiSp || sprache();
     const weiter = sp === "ru" ? "читать в Википедии ↗" : "weiterlesen bei Wikipedia ↗";
     fenster.className = "kein-erklaerer qw-ohnebild";
     fenster.innerHTML = `<div class="qw-text"><div class="qw-name">${esc(link.textContent)}</div><div class="qw-besch">${sp === "ru" ? "загружается …" : "wird geladen …"}</div></div>`;

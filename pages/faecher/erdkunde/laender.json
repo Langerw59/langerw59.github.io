@@ -1,0 +1,745 @@
+{
+ "meta": {
+  "titel": "die Länder-Karteikarten",
+  "erstellt": "2026-12-18",
+  "info": "Ein Eintrag = eine Karte. Felder in de/en/it; wiki = Titel des deutschen Wikipedia-Artikels (die anderen Sprachen findet die Seite selbst über Wikidata).",
+  "decks": [
+   {
+    "id": "europa",
+    "name": "Europa",
+    "emoji": "🌍"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "de",
+   "flagge": "🇩🇪",
+   "lat": 52.52,
+   "lon": 13.405,
+   "land": {
+    "de": "Deutschland",
+    "en": "Germany",
+    "it": "la Germania",
+    "wiki": "Deutschland"
+   },
+   "hauptstadt": {
+    "de": "Berlin",
+    "en": "Berlin",
+    "it": "Berlino",
+    "wiki": "Berlin"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Spree",
+    "en": "Spree",
+    "it": "la Sprea",
+    "wiki": "Spree"
+   },
+   "gebirge": {
+    "de": "die Alpen",
+    "en": "Alps",
+    "it": "le Alpi",
+    "wiki": "Alpen"
+   },
+   "berg": {
+    "de": "die Zugspitze",
+    "en": "Zugspitze",
+    "it": "Zugspitze",
+    "wiki": "Zugspitze",
+    "hoehe": 2962
+   },
+   "name": "von althochdeutsch „diutisc“ = „zum Volk gehörig“ (diot = das Volk).",
+   "nr": 1,
+   "deck": "europa"
+  },
+  {
+   "id": "fr",
+   "flagge": "🇫🇷",
+   "lat": 48.857,
+   "lon": 2.352,
+   "land": {
+    "de": "Frankreich",
+    "en": "France",
+    "it": "la Francia",
+    "wiki": "Frankreich"
+   },
+   "hauptstadt": {
+    "de": "Paris",
+    "en": "Paris",
+    "it": "Parigi",
+    "wiki": "Paris"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Seine",
+    "en": "Seine",
+    "it": "la Senna",
+    "wiki": "Seine"
+   },
+   "gebirge": {
+    "de": "die Alpen",
+    "en": "Alps",
+    "it": "le Alpi",
+    "wiki": "Alpen"
+   },
+   "berg": {
+    "de": "der Mont Blanc",
+    "en": "Mont Blanc",
+    "it": "il Monte Bianco",
+    "wiki": "Mont_Blanc",
+    "hoehe": 4805
+   },
+   "name": "„das Reich der Franken“ – ein germanischer Stamm; frank = „frei, kühn“.",
+   "nr": 2,
+   "deck": "europa"
+  },
+  {
+   "id": "it",
+   "flagge": "🇮🇹",
+   "lat": 41.903,
+   "lon": 12.496,
+   "land": {
+    "de": "Italien",
+    "en": "Italy",
+    "it": "l'Italia",
+    "wiki": "Italien"
+   },
+   "hauptstadt": {
+    "de": "Rom",
+    "en": "Rome",
+    "it": "Roma",
+    "wiki": "Rom"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "der Tiber",
+    "en": "Tiber",
+    "it": "il Tevere",
+    "wiki": "Tiber"
+   },
+   "gebirge": {
+    "de": "der Apennin",
+    "en": "Apennines",
+    "it": "gli Appennini",
+    "wiki": "Apennin"
+   },
+   "berg": {
+    "de": "der Mont Blanc",
+    "en": "Mont Blanc",
+    "it": "il Monte Bianco",
+    "wiki": "Mont_Blanc",
+    "hoehe": 4805,
+    "hinweis": "an der Grenze zu Frankreich"
+   },
+   "name": "vermutlich von oskisch „Víteliú“ = „das Land der Kälber (Rinder)“.",
+   "nr": 3,
+   "deck": "europa"
+  },
+  {
+   "id": "es",
+   "flagge": "🇪🇸",
+   "lat": 40.417,
+   "lon": -3.704,
+   "land": {
+    "de": "Spanien",
+    "en": "Spain",
+    "it": "la Spagna",
+    "wiki": "Spanien"
+   },
+   "hauptstadt": {
+    "de": "Madrid",
+    "en": "Madrid",
+    "it": "Madrid",
+    "wiki": "Madrid"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "der Manzanares",
+    "en": "Manzanares",
+    "it": "il Manzanarre",
+    "wiki": "Manzanares_(Fluss)"
+   },
+   "gebirge": {
+    "de": "die Pyrenäen",
+    "en": "Pyrenees",
+    "it": "i Pirenei",
+    "wiki": "Pyrenäen"
+   },
+   "berg": {
+    "de": "der Teide",
+    "en": "Mount Teide",
+    "it": "il Teide",
+    "wiki": "Teide",
+    "hoehe": 3715,
+    "hinweis": "auf der Insel Teneriffa"
+   },
+   "name": "lateinisch „Hispania“; Herkunft unsicher – oft gedeutet als phönizisch „das Land der Klippschliefer“ (die Seefahrer hielten die Kaninchen dafür).",
+   "nr": 4,
+   "deck": "europa"
+  },
+  {
+   "id": "pt",
+   "flagge": "🇵🇹",
+   "lat": 38.722,
+   "lon": -9.139,
+   "land": {
+    "de": "Portugal",
+    "en": "Portugal",
+    "it": "il Portogallo",
+    "wiki": "Portugal"
+   },
+   "hauptstadt": {
+    "de": "Lissabon",
+    "en": "Lisbon",
+    "it": "Lisbona",
+    "wiki": "Lissabon"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "der Tejo",
+    "en": "Tagus",
+    "it": "il Tago",
+    "wiki": "Tejo"
+   },
+   "gebirge": {
+    "de": "die Serra da Estrela",
+    "en": "Serra da Estrela",
+    "it": "la Serra da Estrela",
+    "wiki": "Serra_da_Estrela"
+   },
+   "berg": {
+    "de": "der Pico",
+    "en": "Mount Pico",
+    "it": "il Monte Pico",
+    "wiki": "Ponta_do_Pico",
+    "hoehe": 2351,
+    "hinweis": "ein Vulkan auf den Azoren"
+   },
+   "name": "lateinisch „Portus Cale“ = „der Hafen von Cale“ – heute die Stadt Porto.",
+   "nr": 5,
+   "deck": "europa"
+  },
+  {
+   "id": "nl",
+   "flagge": "🇳🇱",
+   "lat": 52.373,
+   "lon": 4.89,
+   "land": {
+    "de": "die Niederlande",
+    "en": "the Netherlands",
+    "it": "i Paesi Bassi",
+    "wiki": "Niederlande"
+   },
+   "hauptstadt": {
+    "de": "Amsterdam",
+    "en": "Amsterdam",
+    "it": "Amsterdam",
+    "wiki": "Amsterdam",
+    "hinweis": "„der Damm an der Amstel“ – die Regierung sitzt aber in Den Haag"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Amstel",
+    "en": "Amstel",
+    "it": "l'Amstel",
+    "wiki": "Amstel"
+   },
+   "gebirge": null,
+   "berg": {
+    "de": "der Vaalserberg",
+    "en": "Vaalserberg",
+    "it": "il Vaalserberg",
+    "wiki": "Vaalserberg",
+    "hoehe": 322,
+    "hinweis": "ein flaches Land – ganz nah bei Aachen"
+   },
+   "name": "„die niederen (tief liegenden) Lande“ – ein Viertel liegt unter dem Meeresspiegel.",
+   "nr": 6,
+   "deck": "europa"
+  },
+  {
+   "id": "be",
+   "flagge": "🇧🇪",
+   "lat": 50.847,
+   "lon": 4.357,
+   "land": {
+    "de": "Belgien",
+    "en": "Belgium",
+    "it": "il Belgio",
+    "wiki": "Belgien"
+   },
+   "hauptstadt": {
+    "de": "Brüssel",
+    "en": "Brussels",
+    "it": "Bruxelles",
+    "wiki": "Brüssel"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Senne",
+    "en": "Senne",
+    "it": "la Senne",
+    "wiki": "Senne_(Fluss)",
+    "hinweis": "fließt heute unter der Stadt"
+   },
+   "gebirge": {
+    "de": "die Ardennen",
+    "en": "Ardennes",
+    "it": "le Ardenne",
+    "wiki": "Ardennen"
+   },
+   "berg": {
+    "de": "das Signal de Botrange",
+    "en": "Signal de Botrange",
+    "it": "il Signal de Botrange",
+    "wiki": "Signal_de_Botrange",
+    "hoehe": 694
+   },
+   "name": "nach dem keltischen Stamm der Belger (lateinisch Belgae), den schon Julius Caesar beschrieb.",
+   "nr": 7,
+   "deck": "europa"
+  },
+  {
+   "id": "at",
+   "flagge": "🇦🇹",
+   "lat": 48.208,
+   "lon": 16.373,
+   "land": {
+    "de": "Österreich",
+    "en": "Austria",
+    "it": "l'Austria",
+    "wiki": "Österreich"
+   },
+   "hauptstadt": {
+    "de": "Wien",
+    "en": "Vienna",
+    "it": "Vienna",
+    "wiki": "Wien"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Donau",
+    "en": "Danube",
+    "it": "il Danubio",
+    "wiki": "Donau"
+   },
+   "gebirge": {
+    "de": "die Alpen",
+    "en": "Alps",
+    "it": "le Alpi",
+    "wiki": "Alpen"
+   },
+   "berg": {
+    "de": "der Großglockner",
+    "en": "Grossglockner",
+    "it": "il Grossglockner",
+    "wiki": "Großglockner",
+    "hoehe": 3798
+   },
+   "name": "althochdeutsch „Ostarrîchi“ (Urkunde von 996) = „das östliche Reich“.",
+   "nr": 8,
+   "deck": "europa"
+  },
+  {
+   "id": "ch",
+   "flagge": "🇨🇭",
+   "lat": 46.948,
+   "lon": 7.447,
+   "land": {
+    "de": "die Schweiz",
+    "en": "Switzerland",
+    "it": "la Svizzera",
+    "wiki": "Schweiz"
+   },
+   "hauptstadt": {
+    "de": "Bern",
+    "en": "Bern",
+    "it": "Berna",
+    "wiki": "Bern",
+    "hinweis": "offiziell „die Bundesstadt“ – eine Hauptstadt im Gesetz hat die Schweiz nicht"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Aare",
+    "en": "Aare",
+    "it": "l'Aar",
+    "wiki": "Aare"
+   },
+   "gebirge": {
+    "de": "die Alpen",
+    "en": "Alps",
+    "it": "le Alpi",
+    "wiki": "Alpen"
+   },
+   "berg": {
+    "de": "die Dufourspitze",
+    "en": "Dufourspitze",
+    "it": "la Punta Dufour",
+    "wiki": "Dufourspitze",
+    "hoehe": 4634
+   },
+   "name": "nach dem Kanton Schwyz – einem der drei Gründungskantone (1291).",
+   "nr": 9,
+   "deck": "europa"
+  },
+  {
+   "id": "pl",
+   "flagge": "🇵🇱",
+   "lat": 52.23,
+   "lon": 21.012,
+   "land": {
+    "de": "Polen",
+    "en": "Poland",
+    "it": "la Polonia",
+    "wiki": "Polen"
+   },
+   "hauptstadt": {
+    "de": "Warschau",
+    "en": "Warsaw",
+    "it": "Varsavia",
+    "wiki": "Warschau"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Weichsel",
+    "en": "Vistula",
+    "it": "la Vistola",
+    "wiki": "Weichsel"
+   },
+   "gebirge": {
+    "de": "die Tatra",
+    "en": "Tatra Mountains",
+    "it": "i Monti Tatra",
+    "wiki": "Tatra",
+    "hinweis": "ein Teil der Karpaten"
+   },
+   "berg": {
+    "de": "die Meeraugspitze (Rysy)",
+    "en": "Rysy",
+    "it": "il Rysy",
+    "wiki": "Rysy",
+    "hoehe": 2499
+   },
+   "name": "nach dem Stamm der Polanen; „pole“ = „das Feld“ → „die Feldbewohner“.",
+   "nr": 10,
+   "deck": "europa"
+  },
+  {
+   "id": "cz",
+   "flagge": "🇨🇿",
+   "lat": 50.075,
+   "lon": 14.437,
+   "land": {
+    "de": "Tschechien",
+    "en": "Czechia",
+    "it": "la Repubblica Ceca",
+    "wiki": "Tschechien"
+   },
+   "hauptstadt": {
+    "de": "Prag",
+    "en": "Prague",
+    "it": "Praga",
+    "wiki": "Prag"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Moldau",
+    "en": "Vltava",
+    "it": "la Moldava",
+    "wiki": "Moldau_(Fluss)"
+   },
+   "gebirge": {
+    "de": "das Riesengebirge",
+    "en": "Giant Mountains",
+    "it": "i Monti dei Giganti",
+    "wiki": "Riesengebirge"
+   },
+   "berg": {
+    "de": "die Schneekoppe",
+    "en": "Sněžka",
+    "it": "lo Sněžka",
+    "wiki": "Schneekoppe",
+    "hoehe": 1603
+   },
+   "name": "nach dem slawischen Stamm der Tschechen (Čechové).",
+   "nr": 11,
+   "deck": "europa"
+  },
+  {
+   "id": "hu",
+   "flagge": "🇭🇺",
+   "lat": 47.498,
+   "lon": 19.04,
+   "land": {
+    "de": "Ungarn",
+    "en": "Hungary",
+    "it": "l'Ungheria",
+    "wiki": "Ungarn"
+   },
+   "hauptstadt": {
+    "de": "Budapest",
+    "en": "Budapest",
+    "it": "Budapest",
+    "wiki": "Budapest",
+    "hinweis": "Buda + Pest – zwei Städte an beiden Ufern der Donau, 1873 vereint"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Donau",
+    "en": "Danube",
+    "it": "il Danubio",
+    "wiki": "Donau"
+   },
+   "gebirge": {
+    "de": "die Mátra",
+    "en": "Mátra Mountains",
+    "it": "i Monti Mátra",
+    "wiki": "Mátra"
+   },
+   "berg": {
+    "de": "der Kékes",
+    "en": "Kékes",
+    "it": "il Kékes",
+    "wiki": "Kékes",
+    "hoehe": 1014
+   },
+   "name": "wohl von turksprachig „On-Ogur“ = „zehn Pfeile“ (zehn Stämme).",
+   "nr": 12,
+   "deck": "europa"
+  },
+  {
+   "id": "gb",
+   "flagge": "🇬🇧",
+   "lat": 51.507,
+   "lon": -0.128,
+   "land": {
+    "de": "das Vereinigte Königreich",
+    "en": "the United Kingdom",
+    "it": "il Regno Unito",
+    "wiki": "Vereinigtes_Königreich"
+   },
+   "hauptstadt": {
+    "de": "London",
+    "en": "London",
+    "it": "Londra",
+    "wiki": "London"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "die Themse",
+    "en": "Thames",
+    "it": "il Tamigi",
+    "wiki": "Themse"
+   },
+   "gebirge": {
+    "de": "die Grampian Mountains",
+    "en": "Grampian Mountains",
+    "it": "i Monti Grampiani",
+    "wiki": "Grampian_Mountains",
+    "hinweis": "in Schottland"
+   },
+   "berg": {
+    "de": "der Ben Nevis",
+    "en": "Ben Nevis",
+    "it": "il Ben Nevis",
+    "wiki": "Ben_Nevis",
+    "hoehe": 1345
+   },
+   "name": "England + Schottland + Wales + Nordirland; „Britannien“ nach den keltischen Briten.",
+   "nr": 13,
+   "deck": "europa"
+  },
+  {
+   "id": "gr",
+   "flagge": "🇬🇷",
+   "lat": 37.984,
+   "lon": 23.728,
+   "land": {
+    "de": "Griechenland",
+    "en": "Greece",
+    "it": "la Grecia",
+    "wiki": "Griechenland"
+   },
+   "hauptstadt": {
+    "de": "Athen",
+    "en": "Athens",
+    "it": "Atene",
+    "wiki": "Athen"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": {
+    "de": "der Kifisos",
+    "en": "Cephissus",
+    "it": "il Cefiso",
+    "wiki": "Kifisos_(Attika)"
+   },
+   "gebirge": {
+    "de": "der Olymp",
+    "en": "Mount Olympus",
+    "it": "il Monte Olimpo",
+    "wiki": "Olymp",
+    "hinweis": "der Berg der Götter"
+   },
+   "berg": {
+    "de": "der Mytikas",
+    "en": "Mytikas",
+    "it": "il Mytikas",
+    "wiki": "Mytikas",
+    "hoehe": 2918,
+    "hinweis": "der höchste Gipfel des Olymp"
+   },
+   "name": "lateinisch „Graeci“; die Griechen selbst sagen „Hellas“ (Ελλάς).",
+   "nr": 14,
+   "deck": "europa"
+  },
+  {
+   "id": "dk",
+   "flagge": "🇩🇰",
+   "lat": 55.676,
+   "lon": 12.568,
+   "land": {
+    "de": "Dänemark",
+    "en": "Denmark",
+    "it": "la Danimarca",
+    "wiki": "Dänemark"
+   },
+   "hauptstadt": {
+    "de": "Kopenhagen",
+    "en": "Copenhagen",
+    "it": "Copenaghen",
+    "wiki": "Kopenhagen",
+    "hinweis": "København = „der Kaufmannshafen“"
+   },
+   "kontinent": {
+    "de": "Europa",
+    "en": "Europe",
+    "it": "Europa"
+   },
+   "fluss": null,
+   "meer": {
+    "de": "der Öresund",
+    "en": "Øresund",
+    "it": "l'Øresund",
+    "wiki": "Øresund",
+    "hinweis": "kein großer Fluss – Kopenhagen liegt am Meer"
+   },
+   "gebirge": null,
+   "berg": {
+    "de": "der Møllehøj",
+    "en": "Møllehøj",
+    "it": "il Møllehøj",
+    "wiki": "Møllehøj",
+    "hoehe": 171,
+    "hinweis": "ein flaches Land"
+   },
+   "name": "„die Mark (das Grenzland) der Dänen“.",
+   "nr": 15,
+   "deck": "europa"
+  },
+  {
+   "id": "ru",
+   "flagge": "🇷🇺",
+   "lat": 55.756,
+   "lon": 37.617,
+   "land": {
+    "de": "Russland",
+    "en": "Russia",
+    "it": "la Russia",
+    "wiki": "Russland"
+   },
+   "hauptstadt": {
+    "de": "Moskau",
+    "en": "Moscow",
+    "it": "Mosca",
+    "wiki": "Moskau",
+    "hinweis": "benannt nach dem Fluss"
+   },
+   "kontinent": {
+    "de": "Europa und Asien",
+    "en": "Europe and Asia",
+    "it": "Europa e Asia"
+   },
+   "fluss": {
+    "de": "die Moskwa",
+    "en": "Moskva",
+    "it": "la Moscova",
+    "wiki": "Moskwa_(Fluss)"
+   },
+   "gebirge": {
+    "de": "der Ural",
+    "en": "Ural Mountains",
+    "it": "i Monti Urali",
+    "wiki": "Ural_(Gebirge)",
+    "hinweis": "die Grenze zwischen Europa und Asien"
+   },
+   "berg": {
+    "de": "der Elbrus",
+    "en": "Mount Elbrus",
+    "it": "l'Elbrus",
+    "wiki": "Elbrus",
+    "hoehe": 5642,
+    "hinweis": "im Kaukasus – der höchste Berg Europas"
+   },
+   "name": "nach der „Rus“ – wohl von altnordisch „die Ruderer“ (die Waräger).",
+   "nr": 16,
+   "deck": "europa"
+  }
+ ]
+}
