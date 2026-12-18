@@ -107,6 +107,18 @@
       .gr-lesen { margin-top: 22px; border: 1px dashed var(--border-subtle, #afb8c1); border-radius: 12px; padding: 8px 12px; }
       .gr-lesen > summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
       .gr-lesen > summary small { font-weight: 400; color: var(--text-muted, #59636e); }
+      /* 2026-12-18: eine Regel nach der anderen, in Teilen, mit 🔊 */
+      body:not(.alle-modus) .nur-alle { display: none !important; }
+      .gr-wahl .gr-lupe { margin-left: auto; font-size: 1.3rem; padding: 4px 12px; border-radius: 10px; border: 1px solid var(--border-subtle, #afb8c1); background: var(--bg-surface, #fff); cursor: pointer; }
+      .gr-schritt-kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 6px; font-weight: 700; }
+      .gr-punkte { display: inline-flex; gap: 6px; }
+      .gr-punkte button { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent, #1f6feb); background: transparent; padding: 0; cursor: pointer; }
+      .gr-punkte button.an { background: var(--accent, #1f6feb); }
+      .gr-teil-zu { display: none !important; }
+      .gr-mehr { font: inherit; cursor: pointer; margin: 10px 0 2px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--accent, #1f6feb); background: rgba(31,111,235,.08); color: inherit; font-weight: 600; }
+      .gr-laut { font-size: .85rem; cursor: pointer; border: none; background: none; padding: 0 4px; opacity: .7; }
+      .gr-laut:hover { opacity: 1; }
+      .gr-weiter .gr-haupt { background: var(--accent, #1f6feb); color: #fff; font-weight: 700; }
       .gr-weiter { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
       .gr-weiter button { font: inherit; cursor: pointer; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--accent, #1f6feb); background: transparent; color: inherit; }
     </style>
@@ -117,10 +129,6 @@
     <main class="page-wrapper">
       <div class="card gr-wrap">
         <h1>📐 Die Grammatik – Грамматика</h1>
-        <p class="gr-sub">
-          Alle Regeln an einem Ort: Deutsch · English · Русский. Auf ein Beispiel tippen – es wird vorgelesen.<br />
-          <small>Все правила в одном месте. Нажмите на пример – он прозвучит.</small>
-        </p>
         <div class="gr-wahl">
           <label>das Sprachpaar <small>языковая пара</small>
             <select id="grPaar">
@@ -131,21 +139,21 @@
           <label>die Stufe <small>ступень – как в Satzlabor</small>
             <select id="grStufe"></select>
           </label>
+          <button type="button" id="grSucheKnopf" class="gr-lupe" title="Suchen · поиск">🔎</button>
         </div>
         <div class="gr-stufeninfo" id="grStufenInfo"></div>
-        <div class="gr-knoepfe">
+        <div class="gr-knoepfe nur-alle">
           <button type="button" id="grAlleAuf">▾ Alle öffnen</button>
           <button type="button" id="grAlleZu">▴ Alle schließen</button>
           <button type="button" id="grNurKern">★ nur der Kern / только ядро</button>
-          <a href="../tagestest/index.html" style="display:inline-block;margin-left:6px;font-weight:700">📝 der Tagestest (15 Min.) →</a>
         </div>
-        <div class="gr-suche">
+        <div class="gr-suche" id="grSucheBox" hidden>
           <input type="search" id="grSuche" placeholder="🔎 Suchen: Wort oder Regel (z. B. forgot, this, Komma, Perfekt) …" autocomplete="off" />
           <div id="grTreffer"></div>
         </div>
-        <div class="gr-kernbox" id="grKernBox"></div>
+        <div class="gr-kernbox nur-alle" id="grKernBox"></div>
         <div id="grInhalt"><p class="gr-leer">Lädt … / загрузка …</p></div>
-        <p class="gr-fuss">Neue Regel? В любом чате с Claude скажите «в грамматику» – правило появится на своей ступени. · Daten: /datenbanken/grammatik/grammatik.js</p>
+        <p class="gr-fuss"><a href="../tagestest/index.html">📝 der Tagestest (15 Min.)</a> · Neue Regel? В любом чате с Claude скажите «в грамматику» – правило появится на своей ступени. · Daten: /datenbanken/grammatik/grammatik.js</p>
       </div>
     </main>
 
@@ -170,7 +178,7 @@
         try {
           speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = lang === "de" ? "de-DE" : "en-US"; u.rate = 0.85;
+          u.lang = lang === "de" ? "de-DE" : lang === "ru" ? "ru-RU" : "en-US"; u.rate = 0.85;
           u.onend = fertig; u.onerror = fertig;
           speechSynthesis.speak(u);
         } catch (_) { fertig(); }
@@ -354,8 +362,51 @@
         sel.value = stufe;
       }
 
-      function bauen() {
+      let regelNr = 0;
+      // 2026-12-18: eine Regel in Teile schneiden – zuerst nur die Formel + der erste Absatz; „mehr ▾“ zeigt den nächsten Teil
+      function inTeile(karte) {
+        const body = karte.querySelector(".gr-body");
+        if (!body) return;
+        const kinder = [...body.children];
+        const teile = [[]];
+        let absaetze = 0;
+        kinder.forEach((k) => {
+          const istP = k.tagName === "P" && !k.classList.contains("gr-def-de") && !k.classList.contains("gr-def-ru");
+          if (istP) {
+            absaetze++;
+            // 🔊 zu jedem Absatz (Russisch)
+            const lb = el("button", "gr-laut", "🔊"); lb.type = "button"; lb.title = "vorlesen · прослушать";
+            lb.addEventListener("click", (ev) => { ev.stopPropagation(); sprich(k.textContent.replace("🔊", ""), "ru", k); });
+            k.insertBefore(lb, k.firstChild);
+            // je 2 Absätze ein Teil (der erste Teil: Formel + 1 Absatz)
+            if (absaetze === 2 || (absaetze > 2 && absaetze % 2 === 0)) teile.push([]);
+          } else if (k.classList.contains("gr-tab-wrap") || k.tagName === "H4") {
+            if (teile[teile.length - 1].some((x) => x.tagName === "P") || absaetze === 0) { if (!teile[teile.length - 1].some((x) => x.classList && (x.classList.contains("gr-tab-wrap") || x.tagName === "H4"))) teile.push([]); }
+          } else if (k.classList.contains("gr-bsp")) {
+            teile.push([]);
+          }
+          teile[teile.length - 1].push(k);
+        });
+        const voll = teile.filter((t) => t.length);
+        if (voll.length < 2) return;
+        voll.forEach((t, i) => { if (i > 0) t.forEach((k) => k.classList.add("gr-teil-zu")); });
+        let offen = 1;
+        const mehr = el("button", "gr-mehr"); mehr.type = "button";
+        const text = () => { mehr.textContent = "mehr ▾ · Teil " + (offen + 1) + " von " + voll.length; };
+        text();
+        mehr.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          voll[offen].forEach((k) => k.classList.remove("gr-teil-zu"));
+          offen++;
+          if (offen >= voll.length) mehr.remove(); else { text(); body.appendChild(mehr); }
+        });
+        body.appendChild(mehr);
+      }
+
+      function bauen(nachOben) {
         const G = window.GRAMMATIK;
+        document.body.classList.toggle("alle-modus", stufe === "alle");
+        if (nachOben) setTimeout(() => $("grStufenInfo").scrollIntoView({ behavior: "smooth", block: "start" }), 30);
         const inhalt = $("grInhalt");
         if (!G) { inhalt.innerHTML = '<p class="gr-leer">Daten fehlen / нет данных.</p>'; return; }
         inhalt.innerHTML = "";
@@ -390,15 +441,32 @@
           ueben.href = SATZLABOR[paar] + "#stufe" + s.nr; ueben.target = "quantura_satzlabor";
           info.append(el("b", null, "Stufe " + s.nr + ": " + s.titel), el("span", "ru", s.ru), ueben);
           const regeln = regelnVon(s.nr);
-          regeln.forEach((r) => inhalt.appendChild(regelKarte(r)));
-          const l = linksVon(s.nr); if (l.length) inhalt.appendChild(linkBox(l));
+          const l = linksVon(s.nr);
           if (!regeln.length && !l.length) inhalt.appendChild(el("p", "gr-leer", "Noch leer – пока пусто."));
-          // weiter / zurück
+          // 2026-12-18: eine Regel nach der anderen (Regel 1 von N), darin Teil für Teil
+          if (regelNr >= regeln.length) regelNr = Math.max(0, regeln.length - 1);
+          if (regeln.length) {
+            const kopf = el("div", "gr-schritt-kopf");
+            kopf.appendChild(document.createTextNode("Regel " + (regelNr + 1) + " von " + regeln.length + " "));
+            const pk = el("span", "gr-punkte");
+            regeln.forEach((r, i) => { const d = el("button"); d.type = "button"; d.title = r.titel; if (i === regelNr) d.className = "an"; d.addEventListener("click", () => { regelNr = i; bauen(); }); pk.appendChild(d); });
+            kopf.appendChild(pk);
+            inhalt.appendChild(kopf);
+            const karte = regelKarte(regeln[regelNr]);
+            karte.classList.add("offen");
+            inTeile(karte);
+            inhalt.appendChild(karte);
+          }
           const w = el("div", "gr-weiter");
-          const vor = liste.find((x) => x.nr === s.nr - 1), nach = liste.find((x) => x.nr === s.nr + 1);
-          if (vor) { const b = el("button", null, "← Stufe " + vor.nr); b.type = "button"; b.addEventListener("click", () => setze(paar, String(vor.nr), true)); w.appendChild(b); }
-          if (nach) { const b = el("button", null, "Stufe " + nach.nr + " →"); b.type = "button"; b.addEventListener("click", () => setze(paar, String(nach.nr), true)); w.appendChild(b); }
+          const knopf = (txt, fn, haupt) => { const b = el("button", haupt ? "gr-haupt" : null, txt); b.type = "button"; b.addEventListener("click", fn); w.appendChild(b); };
+          if (regelNr > 0) knopf("← Zurück", () => { regelNr--; bauen(true); });
+          if (regelNr < regeln.length - 1) knopf("Weiter ➜ " + regeln[regelNr + 1].titel.split(" – ")[0].split(":")[0], () => { regelNr++; bauen(true); }, true);
+          else {
+            const nach = liste.find((x) => x.nr === s.nr + 1);
+            if (nach) knopf("Stufe " + nach.nr + " ➜ " + nach.titel, () => setze(paar, String(nach.nr), true), true);
+          }
           inhalt.appendChild(w);
+          if (regelNr === regeln.length - 1 && l.length) inhalt.appendChild(linkBox(l));
         }
 
         // das Lesen – ohne Stufe, immer da (zugeklappt)
@@ -430,7 +498,7 @@
       }
 
       function setze(p, s, nachOben) {
-        paar = p; stufe = s;
+        paar = p; stufe = s; regelNr = 0;
         schreib(K_PAAR, paar); schreib(K_STUFE + paar, stufe);
         $("grPaar").value = paar;
         fuelleStufen();
@@ -441,6 +509,12 @@
       function geheZu(id) {
         const z = zuordnung(id);
         if (z && z[0] !== "lesen" && (z[0] !== paar || (stufe !== "alle" && Number(stufe) !== z[1]))) setze(z[0], String(z[1]));
+        if (z && z[0] !== "lesen" && stufe !== "alle") {
+          const ORD = Object.keys(window.GRAMMATIK.zuordnung || {});
+          const ids = window.GRAMMATIK.regeln.filter((r) => { const q = zuordnung(r.id); return q && q[0] === paar && q[1] === Number(stufe); }).sort((a, b) => ORD.indexOf(a.id) - ORD.indexOf(b.id)).map((r) => r.id);
+          const i = ids.indexOf(id);
+          if (i >= 0 && i !== regelNr) { regelNr = i; bauen(); }
+        }
         const k = document.getElementById(id);
         if (!k) return;
         const d = k.closest("details"); if (d) d.open = true;
@@ -527,6 +601,7 @@
         });
       }
       $("grSuche").addEventListener("input", suchen);
+      $("grSucheKnopf").addEventListener("click", () => { const b = $("grSucheBox"); b.hidden = !b.hidden; if (!b.hidden) $("grSuche").focus(); });
 
       $("grNurKern").addEventListener("click", () => {
         const an = document.body.classList.toggle("nur-kern");
