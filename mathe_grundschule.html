@@ -387,7 +387,10 @@
 
       // bei der Auswahl (mcq) prüft schon das Antippen – der Knopf „Prüfen“ nur bei der Eingabe
       if(t.type==='mcq') controls.append(btnHint, btnExplain, btnNext); else controls.append(btnCheck, btnHint, btnExplain, btnNext);
-      if(inputEl) inputEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter') pruefen(); });
+      // 2026-12-19: ohne Maus – Enter = prüfen; nach „Richtig!“ noch einmal Enter = weiter (wie im Sprachführer)
+      if(inputEl) inputEl.addEventListener('keydown', (e)=>{ if(e.key!=='Enter') return; e.preventDefault(); if(state.geloest) btnNext.click(); else pruefen(); });
+      // bei der Auswahl: nach „Richtig!“ führt Enter weiter
+      if(!inputEl) card.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && state.geloest){ e.preventDefault(); btnNext.click(); } });
       card.appendChild(controls);
       card.appendChild(fb);
       return card;
@@ -497,6 +500,9 @@
             if(idx>=arr.length) zeigeErgebnis(); else renderCurrent();
           });
           body.appendChild(card);
+          // der Cursor steht gleich im Antwortfeld (keine Maus nötig) / курсор сразу в поле ответа
+          const feld=card.querySelector('input');
+          if(feld) setTimeout(()=>feld.focus(), 50); else { const b1=card.querySelector('.choices button'); if(b1) setTimeout(()=>b1.focus(), 50); }
         };
         const zeigeErgebnis=()=>{
           const richtig=ergebnis.filter(Boolean).length, n=arr.length;
@@ -524,6 +530,7 @@
             ctl.appendChild(bZu);
           }
           renderList();
+          const bLetzt=ctl.querySelector('button:last-child'); if(bLetzt) setTimeout(()=>bLetzt.focus(), 50);
         };
         renderCurrent();
       }catch(err){
