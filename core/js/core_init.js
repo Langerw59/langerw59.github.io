@@ -94,6 +94,19 @@
     document.head.appendChild(s);
   })();
 
+  // DE: die Themenwahl (2026-12-19) – Klapp-Knopf „das Thema ▾“ in der Seite,
+  //     nur auf Seiten mit <body data-themenwahl>.
+  // RU: выбор темы внутри страницы (только где есть data-themenwahl).
+  (function ensureThemenwahl() {
+    const src = "/core/js/themenwahl.js";
+    if (!document.body || !document.body.hasAttribute("data-themenwahl")) return;
+    if (window.__Q_THEMENWAHL__ || document.querySelector(`script[src="${src}"]`)) return;
+    const s = document.createElement("script");
+    s.src = src;
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+
   // DE: Seite ohne Kopfleiste? → automatisch oben einsetzen.
   //     Ausschalten pro Seite: <body data-kein-kopf>
   // RU: если на странице нет шапки – вставляем её сами (сверху).
