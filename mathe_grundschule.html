@@ -506,16 +506,16 @@
       btnVor.className='vorlesen-knopf';
       const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🗣️ an' : '🤐 aus'; btnVor.setAttribute('aria-label', 'Vorlesen ' + (vorlesenAn()?'an':'aus')); btnVor.title='Vorlesen: die Stimme liest die Aufgaben vor'; };
       vorText();
-      btnVor.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','vorlesen', vorlesenAn()?'aus':'an'); vorText(); if(!vorlesenAn()) speechSynthesis.cancel(); });
+      btnVor.addEventListener('click', ()=>{ teamSchreiben('vorlesen', vorlesenAn()?'aus':'an'); vorText(); if(!vorlesenAn()) speechSynthesis.cancel(); });
       // 2026-12-19: getrennt schaltbar – die Stimme (Vorlesen) und die Töne (Ding, Fanfare)
       const btnTon=document.createElement('button'); btnTon.className='vorlesen-knopf'; btnTon.title='die Töne (richtig, falsch, Ziel)';
       const tonText=()=>{ btnTon.textContent = toeneAn() ? '🔔 an' : '🔕 aus'; btnTon.setAttribute('aria-label', 'Töne ' + (toeneAn()?'an':'aus')); };
       tonText();
-      btnTon.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','toene', toeneAn()?'aus':'an'); tonText(); });
+      btnTon.addEventListener('click', ()=>{ teamSchreiben('toene', toeneAn()?'aus':'an'); tonText(); });
       const btnHg=document.createElement('button'); btnHg.className='vorlesen-knopf'; btnHg.title='der Hintergrund um das Spiel';
       const hgText=()=>{ btnHg.textContent = hintergrundAn() ? '🖼️ an' : '⬜ aus'; btnHg.setAttribute('aria-label', 'Hintergrund ' + (hintergrundAn()?'an':'aus')); };
       hgText();
-      btnHg.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','hintergrund', hintergrundAn()?'aus':'an'); hgText(); teamAnwenden(TIERE[tierNr()]); });
+      btnHg.addEventListener('click', ()=>{ teamSchreiben('hintergrund', hintergrundAn()?'aus':'an'); hgText(); teamAnwenden(TIERE[tierNr()]); });
       const rechts=document.createElement('div'); rechts.append(btnVor, btnTon, btnHg, btnClose);
       head.appendChild(rechts);
       panel.appendChild(head);
@@ -710,8 +710,8 @@
       card.appendChild(g);
     }
 
-    function hintergrundAn(){ return !window.Lernstand || Lernstand.laden('primarstufe','hintergrund','an')==='an'; }
-    function toeneAn(){ return !window.Lernstand || Lernstand.laden('primarstufe','toene','an')==='an'; }
+    function hintergrundAn(){ return teamLesen('hintergrund','an')==='an'; }
+    function toeneAn(){ return teamLesen('toene','an')==='an'; }
 
     // der Name des Kindes in Lob und Ergebnis (falls eingegeben)
     function mitName(){ const n = teamLesen('name',''); return n ? ', ' + n : ''; }
@@ -719,13 +719,15 @@
     // 2026-12-19: Name und Team – ein Gast nur für diese Sitzung (jedes Neuladen = neue Begrüßung),
     // mit offenem Privatbereich (PIN) dauerhaft im Lernstand-Speicher. Die Sterne bleiben immer gespeichert.
     // RU: гость выбирает заново при каждой загрузке; владелец (PIN) – сохраняется. Звёзды сохраняются всегда.
-    const SITZUNG = { gefragt:false, name:'', tier:'🐇' };
-    function istGast(){ return !window.Q_PRIVAT; }
+    const SITZUNG = { gefragt:false, name:'', tier:'🐇', vorlesen:'an', toene:'an', hintergrund:'an' };
+    // Anmeldung gibt es noch nicht – bis dahin ist jeder ein Gast (der PIN-Privatbereich zählt hier nicht).
+    // Später: window.Q_BENUTZER = angemeldeter Benutzer → dann wird alles dauerhaft gespeichert.
+    function istGast(){ return !window.Q_BENUTZER; }
     function teamLesen(k, ersatz){ return istGast() ? (SITZUNG[k] ?? ersatz) : (window.Lernstand ? Lernstand.laden('primarstufe', k, ersatz) : ersatz); }
     function teamSchreiben(k, w){ if(istGast()) SITZUNG[k]=w; else if(window.Lernstand) Lernstand.speichern('primarstufe', k, w); }
 
     // 2026-12-19: Vorlesen an/aus (Standard: an – Erstklässler lesen noch nicht gut); im Lernstand-Speicher
-    function vorlesenAn(){ return audioAvailable() && (!window.Lernstand || Lernstand.laden('primarstufe','vorlesen','an')==='an'); }
+    function vorlesenAn(){ return audioAvailable() && teamLesen('vorlesen','an')==='an'; }
 
     // 2026-12-19: kleine Töne ohne Dateien (Web Audio) / короткие звуки без файлов
     const Ton = (function(){
