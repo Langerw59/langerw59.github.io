@@ -2,41 +2,55 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Funktionen</title>
+    <title>die Funktionen – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Funktionen nach Klassen gestuft (Seitenvorlage: dosieren). Die in der
+         Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: тема по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../assets/thema.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Funktionen</p>
-        <h1>Mathematik – Funktionen</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Funktionen</p>
+        <h1>die Funktionen</h1>
+        <p>Eine Funktion ordnet jedem <code>x</code> genau ein <code>y</code> zu. Man zeichnet sie als Graph im Koordinatensystem.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Funktionen ordnen jeder Zahl aus dem Definitionsbereich genau einen Wert zu. Grundbegriffe: Steigung, y-Achsenabschnitt, Graph.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="8" data-klassen="8">
+          <summary><span class="gl-kl">Klasse 8</span>die lineare Funktion</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel"><code>y = m · x + b</code> &nbsp;(m = die Steigung, b = der y-Achsenabschnitt)</p>
+            <p class="gl-weg"><code>y = 2x + 1</code>: bei <code>x = 0</code> ist <code>y = 1</code>; ein Schritt nach rechts ⇒ zwei nach oben. Der Graph ist eine Gerade.</p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li>Linear: <code>f(x) = 2x + 1</code></li>
-            <li>Quadratisch: <code>f(x) = x^2 - 4</code></li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="9" data-klassen="9">
+          <summary><span class="gl-kl">Klasse 9</span>die quadratische Funktion – die Parabel</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel"><code>y = x²</code> – die Normalparabel; <code>y = x² − 4</code> ist um 4 nach unten verschoben.</p>
+            <p class="gl-weg">die Nullstellen von <code>y = x² − 4</code>: <code>x = 2</code> und <code>x = −2</code> (siehe <a href="gleichungen.html">die Gleichungen, Klasse 9</a>)</p>
+            <p>das Beispiel im Alltag: Eine geworfene Kugel fliegt auf einer Parabel. <a href="../../physik-oberstufe/kanonenkugel_physik.html">💥 → die Kanonenkugel (Simulation)</a></p>
+          </div>
+        </details>
 
-        <!-- 2026-12-19: Beispiel aus der Physik / пример из физики -->
-        <section class="card" style="margin-top: 10px">
-          <h2>das Beispiel: die Parabel im Alltag</h2>
-          <p>Eine geworfene Kugel fliegt auf einer Parabel (der schräge Wurf).</p>
-          <p><a href="../../physik-oberstufe/kanonenkugel_physik.html">💥 → die Kanonenkugel (Simulation)</a></p>
-        </section>
+        <details class="gl-stufe" data-klasse="10" data-klassen="10">
+          <summary><span class="gl-kl">Klasse 10</span>die Exponentialfunktion</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel"><code>y = a · bˣ</code> – das Wachstum um denselben Faktor in jedem Schritt.</p>
+            <p class="gl-weg">1 000 € mit 3 % Zinseszins: <code>y = 1000 · 1,03ˣ</code> ⇒ nach 10 Jahren ≈ 1 344 €<br>
+              <a href="../../mathematik/finanzmathematik/sparbuch.html">🐷 → das Sparbuch</a></p>
+          </div>
+        </details>
+
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>

@@ -2,34 +2,59 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Statistik</title>
+    <title>die Statistik – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Statistik nach Klassen gestuft (Seitenvorlage: dosieren). Die in der
+         Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: тема по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../assets/thema.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Statistik</p>
-        <h1>Mathematik – Statistik</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Statistik</p>
+        <h1>die Statistik</h1>
+        <p>Die Statistik sammelt Daten und fasst sie mit wenigen Zahlen und Diagrammen zusammen.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Statistik untersucht Daten: zentrale Lage (Mittelwerte) und Streuung. Diagramme helfen, Daten anschaulich darzustellen.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="5" data-klassen="5">
+          <summary><span class="gl-kl">Klasse 5</span>die Strichliste und das Diagramm</summary>
+          <div class="gl-inhalt">
+            <p>Daten zählen (die Strichliste) und zeigen: das Säulendiagramm, das Kreisdiagramm.</p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li>Mittelwert (arithmetisch): Summe der Werte / Anzahl.</li>
-            <li>Diagramme: Säulendiagramm, Liniendiagramm, Kreisdiagramm.</li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="6" data-klassen="6">
+          <summary><span class="gl-kl">Klasse 6</span>der Mittelwert</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel">der Mittelwert (der Durchschnitt) = die Summe aller Werte / die Anzahl</p>
+            <p class="gl-weg">Noten 2, 3, 1, 4, 3 ⇒ <code>13 / 5 = 2,6</code></p>
+          </div>
+        </details>
+
+        <details class="gl-stufe" data-klasse="7" data-klassen="7">
+          <summary><span class="gl-kl">Klasse 7</span>der Median und die Spannweite</summary>
+          <div class="gl-inhalt">
+            <p class="gl-weg">der Median: der mittlere Wert der sortierten Liste – 1, 2, <b>3</b>, 3, 4 ⇒ 3<br>die Spannweite: der größte − der kleinste Wert ⇒ <code>4 − 1 = 3</code></p>
+          </div>
+        </details>
+
+        <details class="gl-stufe" data-klasse="8" data-klassen="8">
+          <summary><span class="gl-kl">Klasse 8</span>die Wahrscheinlichkeit</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel"><code>P = günstige Fälle / mögliche Fälle</code></p>
+            <p class="gl-weg">ein Würfel, eine 6 ⇒ <code>P = 1/6 ≈ 17 %</code></p>
+          </div>
+        </details>
+
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>

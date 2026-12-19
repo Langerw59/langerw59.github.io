@@ -1,0 +1,12 @@
+/* 2026-12-19: gemeinsames Aussehen der Themen-Seiten (nach Klassen gestuft) / общий вид страниц тем */
+.gl-stufe{border:1px solid var(--border-subtle);border-radius:14px;margin:12px 0;background:var(--bg-surface)}
+.gl-stufe>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;font-size:18px;font-weight:700}
+.gl-stufe>summary::-webkit-details-marker{display:none}
+.gl-stufe>summary::after{content:"▸";margin-left:auto;color:var(--text-muted)}
+.gl-stufe[open]>summary::after{content:"▾"}
+.gl-kl{flex-shrink:0;min-width:84px;text-align:center;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:14px}
+.gl-inhalt{padding:0 18px 14px}
+.gl-inhalt code{font-size:17px}
+.gl-regel{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
+.gl-weg{line-height:1.9}
+main.page-wrapper>.card{width:100%;max-width:1000px;margin-left:auto;margin-right:auto;box-sizing:border-box}

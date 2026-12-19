@@ -11,18 +11,7 @@
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
     <script src="../../../../core/js/lernstand.js"></script>
-    <style>
-      .gl-stufe{border:1px solid var(--border-subtle);border-radius:14px;margin:12px 0;background:var(--bg-surface)}
-      .gl-stufe>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;font-size:18px;font-weight:700}
-      .gl-stufe>summary::-webkit-details-marker{display:none}
-      .gl-stufe>summary::after{content:"▸";margin-left:auto;color:var(--text-muted)}
-      .gl-stufe[open]>summary::after{content:"▾"}
-      .gl-kl{flex-shrink:0;min-width:84px;text-align:center;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:14px}
-      .gl-inhalt{padding:0 18px 14px}
-      .gl-inhalt code{font-size:17px}
-      .gl-regel{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
-      .gl-weg{line-height:1.9}
-    </style>
+    <link rel="stylesheet" href="../assets/thema.css" />
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
@@ -70,14 +59,6 @@
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
-    <script>
-      // die in der Sekundarstufe I gewählte Klasse aufklappen; sonst Klasse 7
-      (function () {
-        const k = window.Lernstand ? Lernstand.laden("schulmathe", "klasse", "alle") : "alle";
-        const teile = Array.from(document.querySelectorAll(".gl-stufe"));
-        const ziel = teile.find((d) => d.dataset.klasse === k) || teile[0];
-        if (ziel) ziel.open = true;
-      })();
-    </script>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>

@@ -2,34 +2,46 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Prozentrechnung</title>
+    <title>die Prozentrechnung – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Prozentrechnung nach Klassen gestuft (Seitenvorlage: dosieren). Die in der
+         Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: тема по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../assets/thema.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Prozentrechnung</p>
-        <h1>Mathematik – Prozentrechnung</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Prozentrechnung</p>
+        <h1>die Prozentrechnung</h1>
+        <p>Prozent heißt „von Hundert“ (lat. <i>pro centum</i>): <code>1 % = 1/100</code>.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Zusammenhang von Grundwert, Prozentsatz und Prozentwert: <code>P = G · p/100</code>.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="7" data-klassen="7">
+          <summary><span class="gl-kl">Klasse 7</span>der Grundwert, der Prozentsatz, der Prozentwert</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel"><code>W = G · p / 100</code> &nbsp;(der Prozentwert = der Grundwert · der Prozentsatz / 100)</p>
+            <p class="gl-weg">20 % von 80 € ⇒ <code>80 · 20 / 100 = 16 €</code><br>12 € von 48 € sind ⇒ <code>12 / 48 · 100 = 25 %</code></p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li>10% von 200 sind 20.</li>
-            <li>Wenn 30 der Prozentwert ist und 150 der Grundwert, dann sind das 20%.</li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="8" data-klassen="8">
+          <summary><span class="gl-kl">Klasse 8</span>die Zinsrechnung</summary>
+          <div class="gl-inhalt">
+            <p>Die Zinsen sind ein Prozentwert: der Zinssatz vom Kapital.</p>
+            <p class="gl-weg">1 000 € zu 3 % für ein Jahr ⇒ <code>1000 · 3 / 100 = 30 €</code> Zinsen</p>
+            <p>Mehr mit eigenen Rechnern: <a href="../../mathematik/finanzmathematik/sparbuch.html">🐷 das Sparbuch (der Zinseszins)</a> · <a href="../../mathematik/finanzmathematik/kredit.html">💳 der Kreditrechner</a></p>
+          </div>
+        </details>
+
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>

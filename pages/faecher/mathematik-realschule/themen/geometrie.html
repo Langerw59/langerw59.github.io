@@ -2,34 +2,62 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Geometrie</title>
+    <title>die Geometrie – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Geometrie nach Klassen gestuft (Seitenvorlage: dosieren). Die in der
+         Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: тема по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../assets/thema.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Geometrie</p>
-        <h1>Mathematik – Geometrie</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Geometrie</p>
+        <h1>die Geometrie</h1>
+        <p>Die Geometrie (griech. „Erdmessung“) misst Linien, Winkel, Flächen und Körper.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Grundlagen zu Winkeln, Flächen, Umfängen und Körpern. Wichtige Werkzeuge: Winkelmessung, Formeln für Dreiecke und Rechtecke.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="5" data-klassen="5">
+          <summary><span class="gl-kl">Klasse 5</span>der Winkel, der Umfang, die Fläche</summary>
+          <div class="gl-inhalt">
+            <p class="gl-weg">das Rechteck: der Umfang <code>U = 2a + 2b</code>, die Fläche <code>A = a · b</code><br>
+              Beispiel <code>a = 5 cm</code>, <code>b = 3 cm</code> ⇒ <code>U = 16 cm</code>, <code>A = 15 cm²</code></p>
+            <p class="gl-regel">der rechte Winkel = 90°, der gestreckte Winkel = 180°, der Vollwinkel = 360°</p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li>Umfang Rechteck: <code>U = 2(a + b)</code></li>
-            <li>Fläche Dreieck: <code>A = (g · h)/2</code></li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="7" data-klassen="7">
+          <summary><span class="gl-kl">Klasse 7</span>das Dreieck</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel">Die Winkelsumme im Dreieck ist immer 180°.</p>
+            <p class="gl-weg">die Fläche: <code>A = g · h / 2</code> &nbsp;(die Grundseite · die Höhe / 2)<br><code>g = 6 cm</code>, <code>h = 4 cm</code> ⇒ <code>A = 12 cm²</code></p>
+          </div>
+        </details>
+
+        <details class="gl-stufe" data-klasse="8" data-klassen="8">
+          <summary><span class="gl-kl">Klasse 8</span>der Kreis</summary>
+          <div class="gl-inhalt">
+            <p class="gl-weg">der Umfang <code>U = 2 · π · r</code>, die Fläche <code>A = π · r²</code> &nbsp;(π ≈ 3,14)<br>
+              <code>r = 10 cm</code> ⇒ <code>U ≈ 62,8 cm</code>, <code>A ≈ 314 cm²</code></p>
+          </div>
+        </details>
+
+        <details class="gl-stufe" data-klasse="9" data-klassen="9">
+          <summary><span class="gl-kl">Klasse 9</span>der Satz des Pythagoras</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel">Im rechtwinkligen Dreieck: <code>a² + b² = c²</code> &nbsp;(c = die Hypotenuse, gegenüber dem rechten Winkel)</p>
+            <p class="gl-weg"><code>a = 3</code>, <code>b = 4</code> ⇒ <code>c² = 9 + 16 = 25</code> ⇒ <code>c = 5</code></p>
+          </div>
+        </details>
+
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>

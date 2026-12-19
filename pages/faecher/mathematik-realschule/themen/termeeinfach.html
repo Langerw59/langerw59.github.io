@@ -2,34 +2,54 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Terme (einfach)</title>
+    <title>die Terme – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Terme nach Klassen gestuft (Seitenvorlage: dosieren). Die in der
+         Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: тема по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
+    <link rel="stylesheet" href="../assets/thema.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Terme (einfach)</p>
-        <h1>Mathematik – Terme (einfach)</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Terme</p>
+        <h1>die Terme</h1>
+        <p>Ein Term ist ein Rechenausdruck mit Zahlen und Variablen, z. B. <code>3x + 5</code>. Man kann ihn vereinfachen, ohne seinen Wert zu ändern.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Terme bestehen aus Zahlen, Variablen und Rechenzeichen. Ziel: vereinfachen, ausmultiplizieren, zusammenfassen.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="6" data-klassen="6">
+          <summary><span class="gl-kl">Klasse 6</span>zusammenfassen</summary>
+          <div class="gl-inhalt">
+            <p>Nur Gleiches kann man zusammenzählen: <code>x</code> zu <code>x</code>, Zahl zu Zahl.</p>
+            <p class="gl-weg"><code>3x + 2x = 5x</code><br><code>4a + 3 + 2a − 1 = 6a + 2</code></p>
+            <p class="gl-regel"><code>3x + 2y</code> bleibt so – <code>x</code> und <code>y</code> sind verschieden.</p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li>Ausmultiplizieren: <code>3(x + 2) = 3x + 6</code></li>
-            <li>Zusammenfassen: <code>2x + 3x = 5x</code></li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="7" data-klassen="7">
+          <summary><span class="gl-kl">Klasse 7</span>ausmultiplizieren und ausklammern</summary>
+          <div class="gl-inhalt">
+            <p>das Distributivgesetz: die Zahl vor der Klammer mit <b>jedem</b> Glied malnehmen.</p>
+            <p class="gl-weg"><code>3(x + 4) = 3x + 12</code><br><code>−2(a − 5) = −2a + 10</code><br>rückwärts (ausklammern): <code>6x + 9 = 3(2x + 3)</code></p>
+          </div>
+        </details>
+
+        <details class="gl-stufe" data-klasse="8" data-klassen="8">
+          <summary><span class="gl-kl">Klasse 8</span>die binomischen Formeln</summary>
+          <div class="gl-inhalt">
+            <p class="gl-weg">1. <code>(a + b)² = a² + 2ab + b²</code><br>2. <code>(a − b)² = a² − 2ab + b²</code><br>3. <code>(a + b)(a − b) = a² − b²</code></p>
+            <p class="gl-regel">Beispiel: <code>(x + 3)² = x² + 6x + 9</code></p>
+          </div>
+        </details>
+
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script src="../assets/thema.js"></script>
   </body>
 </html>
