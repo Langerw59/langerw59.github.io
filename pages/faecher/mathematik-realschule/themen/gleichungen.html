@@ -2,41 +2,82 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Mathematik – Gleichungen</title>
+    <title>die Gleichungen – die Sekundarstufe I</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Gleichungen nach Klassen gestuft (Seitenvorlage: dosieren).
+         Klasse 7: die lineare Gleichung · Klasse 8: das Gleichungssystem · Klasse 9: die quadratische Gleichung.
+         Die in der Sekundarstufe I gewählte Klasse (Lernstand-Speicher) klappt ihren Abschnitt auf.
+         RU: уравнения по классам; выбранный класс открывается сам. -->
     <link rel="stylesheet" href="../../../../core/assets/style.css" />
     <script src="../../../../core/js/core_init.js" defer></script>
+    <script src="../../../../core/js/lernstand.js"></script>
+    <style>
+      .gl-stufe{border:1px solid var(--border-subtle);border-radius:14px;margin:12px 0;background:var(--bg-surface)}
+      .gl-stufe>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px;font-size:18px;font-weight:700}
+      .gl-stufe>summary::-webkit-details-marker{display:none}
+      .gl-stufe>summary::after{content:"▸";margin-left:auto;color:var(--text-muted)}
+      .gl-stufe[open]>summary::after{content:"▾"}
+      .gl-kl{flex-shrink:0;min-width:84px;text-align:center;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);font-size:14px}
+      .gl-inhalt{padding:0 18px 14px}
+      .gl-inhalt code{font-size:17px}
+      .gl-regel{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
+      .gl-weg{line-height:1.9}
+    </style>
   </head>
   <body>
     <div data-partial="header" data-partial-path="../../../../core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › Gleichungen</p>
-        <h1>Mathematik – Gleichungen</h1>
+        <p class="hint-text"><a href="../../mathematik/index.html">die Mathematik</a> › <a href="../index.html">die Sekundarstufe I</a> › die Gleichungen</p>
+        <h1>die Gleichungen</h1>
+        <p>Eine Gleichung sagt: links und rechts ist gleich viel. Gesucht ist die Unbekannte <code>x</code>. Man rechnet auf <b>beiden Seiten dasselbe</b> (die Äquivalenzumformung), bis <code>x</code> allein steht.</p>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Erklärung</h2>
-          <p>Gleichungen stellen zwei Terme gleich. Ziel: Unbekannte finden, indem man äquivalente Umformungen anwendet.</p>
-        </section>
+        <details class="gl-stufe" data-klasse="7">
+          <summary><span class="gl-kl">Klasse 7</span>die lineare Gleichung</summary>
+          <div class="gl-inhalt">
+            <p>Das <code>x</code> kommt nur einfach vor – kein <code>x²</code>.</p>
+            <p class="gl-weg"><code>x + 2 = 4</code> &nbsp;| −2 &nbsp;⇒&nbsp; <code>x = 2</code><br>
+              <code>2x + 3 = 11</code> &nbsp;| −3 &nbsp;⇒&nbsp; <code>2x = 8</code> &nbsp;| :2 &nbsp;⇒&nbsp; <code>x = 4</code><br>
+              <code>5(x − 1) = 20</code> &nbsp;| :5 &nbsp;⇒&nbsp; <code>x − 1 = 4</code> &nbsp;| +1 &nbsp;⇒&nbsp; <code>x = 5</code></p>
+            <p class="gl-regel">die Probe: <code>x</code> einsetzen – stimmt links = rechts? <code>2·4 + 3 = 11</code> ✓</p>
+          </div>
+        </details>
 
-        <section class="card" style="margin-top: 10px">
-          <h2>Beispiele</h2>
-          <ul>
-            <li><code>2x + 3 = 11</code> ⇒ <code>2x = 8</code> ⇒ <code>x = 4</code></li>
-            <li><code>5(x − 1) = 20</code> ⇒ <code>x − 1 = 4</code> ⇒ <code>x = 5</code></li>
-          </ul>
-        </section>
+        <details class="gl-stufe" data-klasse="8">
+          <summary><span class="gl-kl">Klasse 8</span>das lineare Gleichungssystem</summary>
+          <div class="gl-inhalt">
+            <p>Zwei Unbekannte (<code>x</code> und <code>y</code>) – dafür braucht man zwei Gleichungen.</p>
+            <p class="gl-weg"><code>x + y = 10</code><br><code>x − y = 2</code><br>
+              beide addieren (das Additionsverfahren): <code>2x = 12</code> ⇒ <code>x = 6</code>, dann <code>y = 4</code></p>
+            <p class="gl-regel">Weitere Wege: das Einsetzungsverfahren, das Gleichsetzungsverfahren.</p>
+          </div>
+        </details>
 
-        <!-- 2026-12-19: der Rechner gehört zum Thema, nicht ins Menü / калькулятор – внутри темы -->
-        <section class="card" style="margin-top: 10px">
-          <h2>die quadratische Gleichung (Klasse 9)</h2>
-          <p><code>x² + px + q = 0</code> – rechnen mit der pq-Formel, mit Training.</p>
-          <p><a href="../../mathematik/quadratgleichung/index.html">🧮 → der Rechner: die quadratische Gleichung</a></p>
-        </section>
+        <details class="gl-stufe" data-klasse="9">
+          <summary><span class="gl-kl">Klasse 9</span>die quadratische Gleichung</summary>
+          <div class="gl-inhalt">
+            <p>Das <code>x</code> kommt im Quadrat vor: <code>x² + px + q = 0</code>. Meist gibt es zwei Lösungen.</p>
+            <p class="gl-weg"><code>x² − 4 = 0</code> ⇒ <code>x² = 4</code> ⇒ <code>x₁ = 2</code>, <code>x₂ = −2</code><br>
+              <code>x² + 2x − 8 = 0</code> ⇒ mit der pq-Formel: <code>x₁ = 2</code>, <code>x₂ = −4</code></p>
+            <p class="gl-regel">die pq-Formel: <code>x = −p/2 ± √((p/2)² − q)</code></p>
+            <p><a href="../../mathematik/quadratgleichung/index.html">🧮 → der Rechner: die quadratische Gleichung (mit Training)</a></p>
+          </div>
+        </details>
+
+        <p class="hint-text" style="margin-top:14px">Später, in der Oberstufe: die Exponentialgleichung, die Gleichung höheren Grades.</p>
       </div>
     </main>
 
     <div data-partial="footer" data-partial-path="../../../../core/partials/footer.html"></div>
+    <script>
+      // die in der Sekundarstufe I gewählte Klasse aufklappen; sonst Klasse 7
+      (function () {
+        const k = window.Lernstand ? Lernstand.laden("schulmathe", "klasse", "alle") : "alle";
+        const teile = Array.from(document.querySelectorAll(".gl-stufe"));
+        const ziel = teile.find((d) => d.dataset.klasse === k) || teile[0];
+        if (ziel) ziel.open = true;
+      })();
+    </script>
   </body>
 </html>
