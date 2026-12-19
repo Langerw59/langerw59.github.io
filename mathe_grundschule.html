@@ -56,6 +56,23 @@
     .audio-btn{margin-left:6px;cursor:pointer;}
     .voice-row{display:flex;align-items:center;gap:8px;margin:6px 0;}
     .lauf-kopf{display:flex;align-items:center;gap:12px;margin:10px 0 0;}
+    /* 2026-12-19: das Spiel – Himmel, Wiese, der Hase läuft zur Möhre / игра: небо, луг, зайчик бежит к морковке */
+    .panel.spiel{background:linear-gradient(#cfeaff 0%,#eaf6ff 55%,#d9f2c4 55%,#c3e8a6 100%);}
+    .spiel .task-box{background:#fff;border:0;border-radius:18px;box-shadow:0 6px 18px rgba(0,60,0,.12);}
+    .spiel .task-prompt{font-size:1.35rem;}
+    .spiel .choices{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));}
+    .spiel .choices button{font-size:1.6rem;text-align:center;min-height:64px;border-radius:16px;border:2px solid #d1d5db;}
+    .spiel .choices button.selected{border-color:#0ea5e9;}
+    .spiel .gs-input{font-size:1.6rem;width:160px;text-align:center;}
+    .task-bild{font-size:2.6rem;letter-spacing:6px;text-align:center;margin:10px 0 14px;line-height:1.3;}
+    .rennbahn{position:relative;height:64px;margin:6px 4px 2px;border-radius:32px;background:repeating-linear-gradient(90deg,#8fd16a 0 10%,#7fc35b 10% 20%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);}
+    .rennbahn .start,.rennbahn .ziel{position:absolute;top:50%;transform:translateY(-50%);font-size:1.9rem;}
+    .rennbahn .start{left:10px;} .rennbahn .ziel{right:10px;}
+    .rennbahn .hase{position:absolute;top:50%;font-size:2.4rem;transform:translate(-50%,-55%) scaleX(-1);transition:left .6s cubic-bezier(.3,1.6,.5,1);}
+    .rennbahn .hase.hopp{animation:hopp .5s;}
+    @keyframes hopp{40%{transform:translate(-50%,-95%) scaleX(-1);}}
+    .vorlesen-knopf{border:none;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600;margin-right:8px;}
+    @media (prefers-reduced-motion: reduce){.rennbahn .hase{transition:none}.rennbahn .hase.hopp{animation:none}}
     .lauf-balken{flex:1;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;}
     .lauf-balken div{height:100%;background:#0b6efd;}
     .lauf-ende{text-align:center;padding:18px 8px;}
@@ -295,6 +312,8 @@
       const audioBtn = makeAudioBtn(t.prompt_en, voice, t.prompt_de);
       prompt.appendChild(audioBtn);
       card.appendChild(prompt);
+      if(t.bild){ const b=document.createElement('div'); b.className='task-bild'; b.textContent=t.bild; b.setAttribute('aria-hidden','true'); card.appendChild(b); }
+      if(vorlesenAn()) setTimeout(()=>speakDe(t.prompt_de), 250);
 
       let inputEl=null;
       if(t.type==='mcq'){
@@ -329,7 +348,10 @@
       const pruefen = ()=>{
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
-        const ok = user && user.toString().trim().toLowerCase() === answer.toString().trim().toLowerCase();
+        const glatt = (x)=>x.toString().replace(/\s+/g,'').toLowerCase();
+        const ok = !!user && glatt(user) === glatt(answer);
+        if(ok) Ton.richtig(); else Ton.falsch();
+        if(ok && !state.geloest){ state.geloest=true; card.dispatchEvent(new CustomEvent('geloest',{ bubbles:true })); }
         if(state.erst===undefined){ state.erst=ok; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:ok, bubbles:true })); }
         if(ok){
           markDone(topicId, t.id);
@@ -377,7 +399,7 @@
       overlay.className='panel-overlay';
       overlay.addEventListener('click',(e)=>{ if(e.target===overlay) overlay.remove(); });
       const panel=document.createElement('div');
-      panel.className='panel';
+      panel.className='panel spiel';
       const head=document.createElement('div');
       head.className='panel-head';
       head.innerHTML = `<div><strong>die Übungen</strong> · ${topic.title_de}</div>`;
@@ -385,8 +407,24 @@
       btnClose.className='panel-close';
       btnClose.textContent='×';
       btnClose.addEventListener('click', ()=>overlay.remove());
-      head.appendChild(btnClose);
+      const btnVor=document.createElement('button');
+      btnVor.className='vorlesen-knopf';
+      const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🔊 Vorlesen: an' : '🔇 Vorlesen: aus'; };
+      vorText();
+      btnVor.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','vorlesen', vorlesenAn()?'aus':'an'); vorText(); if(!vorlesenAn()) speechSynthesis.cancel(); });
+      const rechts=document.createElement('div'); rechts.append(btnVor, btnClose);
+      head.appendChild(rechts);
       panel.appendChild(head);
+      // die Rennbahn: der Hase springt bei jeder gelösten Aufgabe ein Stück weiter
+      const bahn=document.createElement('div');
+      bahn.className='rennbahn';
+      bahn.innerHTML='<span class="start" aria-hidden="true">🚩</span><span class="hase" role="img" aria-label="der Hase">🐇</span><span class="ziel" aria-hidden="true">🥕</span>';
+      panel.appendChild(bahn);
+      const hase=bahn.querySelector('.hase');
+      let geloest=0, schritte=10;
+      const haseSetzen=(hopp)=>{ hase.style.left = `calc(48px + (100% - 110px) * ${Math.min(geloest,schritte)/schritte})`; if(hopp){ hase.classList.remove('hopp'); void hase.offsetWidth; hase.classList.add('hopp'); } };
+      haseSetzen(false);
+      panel.addEventListener('geloest', ()=>{ geloest++; haseSetzen(true); });
 
       const body=document.createElement('div');
       body.id='task-body';
@@ -428,12 +466,13 @@
         // danach das Ergebnis mit Sternen: „Wiederholen“ oder „Nächstes Thema“. Keine Endlosschleife mehr.
         // RU: один проход по всем заданиям, затем результат: повторить или следующая тема.
         let idx=0, ergebnis=[];
+        schritte=arr.length; haseSetzen(false);
         const renderCurrent=()=>{
           body.innerHTML='';
           const t=arr[idx];
           const kopf=document.createElement('div');
           kopf.className='lauf-kopf';
-          kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b><div class="lauf-balken"><div style="width:${Math.round(idx/arr.length*100)}%"></div></div>`;
+          kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b>`;
           body.appendChild(kopf);
           const card=renderTaskCard(t, voice, topic.id);
           card.addEventListener('erste-antwort', (e)=>{ ergebnis[idx]=e.detail; });
@@ -447,7 +486,9 @@
         const zeigeErgebnis=()=>{
           const richtig=ergebnis.filter(Boolean).length, n=arr.length;
           const sterne = richtig>=n*0.9 ? 3 : richtig>=n*0.6 ? 2 : richtig>0 ? 1 : 0;
-          const lob = sterne===3 ? 'Super gemacht!' : sterne===2 ? 'Gut gemacht!' : 'Weiter üben – das wird!';
+          const lob = sterne===3 ? 'Super gemacht! Der Hase hat die Möhre!' : sterne===2 ? 'Gut gemacht!' : 'Weiter üben – das wird!';
+          if(sterne>=2) Ton.ziel();
+          if(vorlesenAn()) setTimeout(()=>speakDe(lob + ' ' + richtig + ' von ' + n + ' richtig.'), 400);
           const naechstes = naechstesThema(topic.id);
           body.innerHTML = `<div class="lauf-ende">
               <div class="lauf-sterne" role="img" aria-label="${sterne} von 3 Sternen">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="${i<sterne?'#f5b301':'#e5e7eb'}" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}</div>
@@ -456,7 +497,7 @@
               <div class="controls"></div></div>`;
           const ctl=body.querySelector('.controls');
           const bWdh=document.createElement('button'); bWdh.textContent='🔁 Wiederholen'; bWdh.className='secondary';
-          bWdh.addEventListener('click', ()=>{ idx=0; ergebnis=[]; renderCurrent(); });
+          bWdh.addEventListener('click', ()=>{ idx=0; ergebnis=[]; geloest=0; haseSetzen(false); renderCurrent(); });
           ctl.appendChild(bWdh);
           if(naechstes){
             const bWeiter=document.createElement('button'); bWeiter.textContent=`Nächstes Thema: ${naechstes.title_de} →`;
@@ -475,6 +516,31 @@
         body.innerHTML='<p>Aufgaben konnten nicht geladen werden.</p>';
       }
     }
+
+    // 2026-12-19: Vorlesen an/aus (Standard: an – Erstklässler lesen noch nicht gut); im Lernstand-Speicher
+    function vorlesenAn(){ return audioAvailable() && (!window.Lernstand || Lernstand.laden('primarstufe','vorlesen','an')==='an'); }
+
+    // 2026-12-19: kleine Töne ohne Dateien (Web Audio) / короткие звуки без файлов
+    const Ton = (function(){
+      let ctx=null;
+      function spiel(noten, typ){
+        try{
+          ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+          let t=ctx.currentTime;
+          noten.forEach(([f,d])=>{
+            const o=ctx.createOscillator(), g=ctx.createGain();
+            o.type=typ||'sine'; o.frequency.value=f;
+            g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.18,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+            o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+d+0.02); t+=d*0.8;
+          });
+        }catch(e){}
+      }
+      return {
+        richtig:()=>spiel([[660,.12],[880,.18]],'triangle'),
+        falsch:()=>spiel([[300,.18],[250,.25]],'sine'),
+        ziel:()=>spiel([[523,.15],[659,.15],[784,.15],[1047,.35]],'triangle')
+      };
+    })();
 
     // das nächste Thema (in der Reihenfolge der Klassen), das schon Aufgaben hat
     function naechstesThema(id){
