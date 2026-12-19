@@ -8,6 +8,7 @@
        RU: выбрать класс, разделы свёрнуты; класс запоминается. -->
   <script src="/core/js/lernstand.js"></script>
   <script src="/assets/js/rechenrunden.js"></script>
+  <script src="/assets/js/aufgaben_grundschule.js"></script>
   <link rel="stylesheet" href="core/assets/style.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
@@ -88,6 +89,7 @@
     .spiel .team-karte .team-name{width:100%;font-size:1.2rem;text-align:left;box-sizing:border-box;}
     .team-karte{background:#fff;border-radius:18px;padding:18px 20px;max-width:640px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.3);}
     .team-karte h3{margin:6px 0 8px;}
+    .name-hinweis{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#fff4d6;color:#7a4b00;font-weight:600;}
     .team-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px;}
     .team-liste button{position:relative;height:92px;border-radius:14px;border:3px solid transparent;background:#c3e8a6 center/cover;cursor:pointer;overflow:hidden;}
     .team-liste button span{position:absolute;top:6px;left:8px;font-size:1.8rem;}
@@ -287,7 +289,7 @@
     function progressLabel(id){
       const best = window.Lernstand ? Lernstand.laden('primarstufe','sterne_'+id,0) : 0;
       if(best>0) return '★'.repeat(best)+'☆'.repeat(3-best);
-      if(window.RECHENRUNDEN && RECHENRUNDEN.ist(id)) return '🎲 neu';
+      if((window.RECHENRUNDEN && RECHENRUNDEN.ist(id)) || (window.AUFGABEN_GS && AUFGABEN_GS.hat(id) && !(tasksCache?.topics?.[id]||[]).length)) return '🎲 neu';
       const total = tasksCache?.topics?.[id]?.length || 0;
       const done = loadProgress()?.[id]?.done?.length || 0;
       if(total===0) return '–';
@@ -409,7 +411,7 @@
         if(state.gesperrt) return;
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
-        const glatt = (x)=>x.toString().replace(/\s+/g,'').replace(/\./g,'').toLowerCase().replace(/rest/g,'r');
+        const glatt = (x)=>x.toString().replace(/\s+/g,'').replace(/\./g,'').replace(/−/g,'-').toLowerCase().replace(/rest/g,'r');
         const ok = !!user && glatt(user) === glatt(answer);
         if(ok) Ton.richtig(); else Ton.falsch();
         gesicht(card, ok);
@@ -550,12 +552,26 @@
         const name=teamLesen('name','');
         w.innerHTML=`<div class="team-karte"><h3>${ersteMal?'Hallo! ':''}Wie heißt du?</h3>
           <input class="gs-input team-name" type="text" maxlength="20" placeholder="dein Name (wenn du magst)" value="${name.replace(/"/g,'')}">
+          <p class="name-hinweis" hidden></p>
           <h3>Welches Team?</h3><div class="team-liste">${TIERE.map((x,i)=>`<button type="button" data-i="${i}" class="${i===tierNr()?'an':''}" style="${x[3]?`background-image:url(/assets/img/teams/${x[3]}.jpg)`:''}"><span>${x[0]}</span><b>${x[3]?'Team '+x[1].split(' ')[1]:'die Wiese'}</b></button>`).join('')}</div>
           <div class="controls"><button type="button" class="team-los">Los geht's!</button>${ersteMal?'<button type="button" class="secondary team-spaeter">Später</button>':''}</div></div>`;
         panel.appendChild(w);
         let wahl=tierNr();
         w.querySelectorAll('.team-liste button').forEach(b=>b.addEventListener('click',()=>{ wahl=+b.dataset.i; w.querySelectorAll('.team-liste button').forEach(x=>x.classList.toggle('an',x===b)); teamAnwenden(TIERE[wahl]); w.querySelector('.team-los').focus(); }));
+        // 2026-12-19: den eigenen Namen richtig schreiben – erster Buchstabe groß, die anderen klein (Respekt vor sich selbst)
+        // RU: имя – первая буква заглавная, остальные строчные; программа мягко поправляет.
+        const nameRichtig=(n)=>n.split(/([ -])/).map(t=>/[ -]/.test(t)||!t ? t : t.charAt(0).toLocaleUpperCase('de-DE')+t.slice(1).toLocaleLowerCase('de-DE')).join('');
+        const nameHinweis=w.querySelector('.name-hinweis');
         const fertig=(speichern)=>{
+          const feldName=w.querySelector('.team-name'), roh=feldName.value.trim();
+          if(speichern && roh && roh!==nameRichtig(roh)){
+            const gut=nameRichtig(roh);
+            const warum = roh.charAt(0)!==roh.charAt(0).toLocaleUpperCase('de-DE') ? 'Dein Name beginnt mit einem großen Buchstaben.' : 'Nur der erste Buchstabe ist groß, die anderen sind klein.';
+            nameHinweis.innerHTML = `✏️ ${warum} So schreibt man ihn richtig: <b>${gut}</b> – bitte noch einmal schreiben.`;
+            nameHinweis.hidden=false; feldName.focus(); feldName.select();
+            if(vorlesenAn()) speakDe(warum + ' ' + gut);
+            return;
+          }
           SITZUNG.gefragt=true;
           if(speichern){ teamSchreiben('name', w.querySelector('.team-name').value.trim()); teamSchreiben('tier', TIERE[wahl][0]); }
           teamAnwenden(TIERE[tierNr()]); w.remove();
@@ -566,7 +582,7 @@
         };
         const begruessen=()=>{
           const n=teamLesen('name',''), t=TIERE[tierNr()];
-          const team = t[3] ? 'Team ' + t[1].split(' ')[1] : 'der Hase';
+          const team = t[3] ? 'Team ' + t[1].split(' ')[1] : 'Der Hase';
           const text = `Hallo${n?', '+n:''}! ${team} ist bereit. Los geht's!`;
           body.innerHTML = `<div class="lauf-ende"><div style="font-size:4rem">👋 ${t[0]}</div><h3>${text}</h3><div class="controls"><button type="button" class="los-knopf">Los geht's →</button></div></div>`;
           if(vorlesenAn()) speakDe(text);
@@ -609,7 +625,10 @@
 
       try{
         const data = await ensureTasks();
-        const arr = (window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) ? RECHENRUNDEN.runde(topic.id, 10) : (data.topics?.[topic.id] || []);
+        // 2026-12-19: feste Aufgaben, wenn vorhanden – sonst der Generator (aufgaben_grundschule.js), immer 10 neue
+        const neuRunde = ()=> (window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) ? RECHENRUNDEN.runde(topic.id, 10)
+          : (data.topics?.[topic.id]?.length ? data.topics[topic.id] : (window.AUFGABEN_GS ? AUFGABEN_GS.runde(topic.id, 10) : []));
+        const arr = neuRunde();
         if(!arr.length){
           body.innerHTML = '<p>Für dieses Thema gibt es noch keine Aufgaben.</p>';
           return;
@@ -681,7 +700,7 @@
               <div class="controls"></div></div>`;
           const ctl=body.querySelector('.controls');
           const bWdh=document.createElement('button'); bWdh.textContent='🔁 Wiederholen'; bWdh.className='secondary';
-          bWdh.addEventListener('click', ()=>{ if(window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) arr.splice(0, arr.length, ...RECHENRUNDEN.runde(topic.id, 10)); idx=0; ergebnis=[]; versuche=0; geloest=0; haseSetzen(false); renderCurrent(); });
+          bWdh.addEventListener('click', ()=>{ arr.splice(0, arr.length, ...neuRunde()); idx=0; ergebnis=[]; versuche=0; geloest=0; haseSetzen(false); renderCurrent(); });
           ctl.appendChild(bWdh);
           if(naechstes){
             const bWeiter=document.createElement('button'); bWeiter.textContent=`Nächstes Thema: ${naechstes.title_de} →`;
@@ -756,7 +775,7 @@
     function naechstesThema(id){
       const alle=[]; (toc?.grades||[]).forEach(g=>{ if(window.RECHENRUNDEN) RECHENRUNDEN.themen(g.id).forEach(t=>alle.push(t)); (g.units||[]).forEach(u=>(u.topics||[]).forEach(t=>alle.push(t))); });
       const i=alle.findIndex(t=>t.id===id);
-      return alle.slice(i+1).find(t=>(window.RECHENRUNDEN && RECHENRUNDEN.ist(t.id)) || (tasksCache?.topics?.[t.id]||[]).length) || null;
+      return alle.slice(i+1).find(t=>(window.RECHENRUNDEN && RECHENRUNDEN.ist(t.id)) || (window.AUFGABEN_GS && AUFGABEN_GS.hat(t.id)) || (tasksCache?.topics?.[t.id]||[]).length) || null;
     }
 
     init();
