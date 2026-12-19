@@ -56,7 +56,7 @@
     .feedback-warn{color:#b91c1c;font-weight:700;margin-top:8px;}
     .audio-btn{margin-left:6px;cursor:pointer;}
     .voice-row{display:flex;align-items:center;gap:8px;margin:6px 0;}
-    .lauf-kopf{display:flex;align-items:center;gap:12px;margin:10px 0 0;}
+    .lauf-kopf{display:flex;align-items:center;gap:12px;margin:10px 0 0;flex-wrap:wrap;}
     /* 2026-12-19: das Spiel – Himmel, Wiese, der Hase läuft zur Möhre / игра: небо, луг, зайчик бежит к морковке */
     .panel.spiel{background:linear-gradient(#cfeaff 0%,#eaf6ff 55%,#d9f2c4 55%,#c3e8a6 100%);}
     .spiel .task-box{background:#fff;border:0;border-radius:18px;box-shadow:0 6px 18px rgba(0,60,0,.12);}
@@ -397,6 +397,7 @@
       };
 
       const pruefen = ()=>{
+        if(state.gesperrt) return;
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
         const glatt = (x)=>x.toString().replace(/\s+/g,'').replace(/\./g,'').toLowerCase().replace(/rest/g,'r');
@@ -404,14 +405,33 @@
         if(ok) Ton.richtig(); else Ton.falsch();
         gesicht(card, ok);
         card.dispatchEvent(new CustomEvent(ok ? 'froh' : 'traurig', { bubbles:true }));
-        if(ok && !state.geloest){ state.geloest=true; card.dispatchEvent(new CustomEvent('geloest',{ bubbles:true })); }
+        if(ok && !state.geloest){ card.dispatchEvent(new CustomEvent('versuch',{ detail:true, bubbles:true })); state.geloest=true; card.dispatchEvent(new CustomEvent('geloest',{ bubbles:true })); }
         if(state.erst===undefined){ state.erst=ok; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:ok, bubbles:true })); }
+        // 2026-12-19: jeder Versuch zählt (auch ein Vertipper) / каждая попытка считается
+        if(!ok && !state.geloest) card.dispatchEvent(new CustomEvent('versuch',{ detail:false, bubbles:true }));
+        // 2026-12-19: höchstens 3 Versuche – danach die Lösung zeigen und weiter / максимум 3 попытки, потом решение
+        if(!ok && !state.geloest){
+          state.versuche=(state.versuche||0)+1;
+          if(state.versuche>=3){
+            state.gesperrt=true;
+            if(inputEl){ inputEl.disabled=true; }
+            card.querySelectorAll('.choices button').forEach(b=>b.disabled=true);
+            btnCheck.disabled=true;
+            fb.className='feedback-warn';
+            fb.innerHTML = `3 Versuche – schau dir die Lösung an: <b>${t.explain_de||t.answer}</b>`;
+            if(vorlesenAn()) setTimeout(()=>speakDe('Schau dir die Lösung an. ' + (t.explain_de||t.answer)), 300);
+            setTimeout(()=>btnNext.focus(), 50);
+            return;
+          }
+        }
         if(ok){
           markDone(topicId, t.id);
           applyFeedback(true, ['Richtig! Super','Toll gemacht','Richtig! Klasse','Prima'][Math.floor(Math.random()*4)] + mitName() + '!', 'Correct!');
           fb.scrollIntoView({behavior:'smooth', block:'nearest'});
         } else {
           applyFeedback(false, 'Noch nicht richtig. Versuch es noch einmal.', 'Not correct yet. Try again.');
+          if(!state.geloest && state.versuche) fb.innerHTML += ` <span style="font-weight:400">(noch ${3-state.versuche} ${3-state.versuche===1?'Versuch':'Versuche'})</span>`;
+          if(inputEl){ inputEl.select(); }
         }
       };
       state.pruefen = pruefen;
@@ -423,6 +443,7 @@
       btnExplain.addEventListener('click', ()=>{
         // die Lösung vor der Antwort angesehen = nicht beim ersten Versuch richtig
         if(state.erst===undefined){ state.erst=false; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:false, bubbles:true })); }
+        if(!state.geloest && !state.loesungGezaehlt){ state.loesungGezaehlt=true; card.dispatchEvent(new CustomEvent('versuch',{ detail:false, bubbles:true })); }
         applyFeedback(true, t.explain_de, t.explain_en);
         fb.appendChild(makeAudioBtn(t.explain_en, voice, t.explain_de));
       });
@@ -599,17 +620,18 @@
         // 2026-12-19: ein Durchgang = alle Aufgaben des Themas einmal („Aufgabe 3 von 10“),
         // danach das Ergebnis mit Sternen: „Wiederholen“ oder „Nächstes Thema“. Keine Endlosschleife mehr.
         // RU: один проход по всем заданиям, затем результат: повторить или следующая тема.
-        let idx=0, ergebnis=[];
+        let idx=0, ergebnis=[], versuche=0;
         schritte=arr.length; haseSetzen(false);
         const renderCurrent=()=>{
           body.innerHTML='';
           const t=arr[idx];
           const kopf=document.createElement('div');
           kopf.className='lauf-kopf';
-          kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b>`;
+          kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b><b class="versuch-zahl">Versuche: ${versuche}</b>`;
           body.appendChild(kopf);
           const card=renderTaskCard(t, voice, topic.id);
           card.addEventListener('erste-antwort', (e)=>{ ergebnis[idx]=e.detail; });
+          card.addEventListener('versuch', ()=>{ versuche++; const vz=body.querySelector('.versuch-zahl'); if(vz) vz.textContent='Versuche: '+versuche; });
           card.addEventListener('next-task', ()=>{
             if(ergebnis[idx]===undefined) ergebnis[idx]=false; // übersprungen
             idx++;
@@ -622,7 +644,9 @@
         };
         const zeigeErgebnis=()=>{
           const richtig=ergebnis.filter(Boolean).length, n=arr.length;
-          const sterne = richtig>=n*0.9 ? 3 : richtig>=n*0.6 ? 2 : richtig>0 ? 1 : 0;
+          // die Sterne nach den Fehlern: jeder Versuch über die Aufgabenzahl hinaus und jede nicht gelöste Aufgabe = ein Fehler
+          const fehler = Math.max(0, versuche - geloest); // jeder falsche Versuch = ein Fehler
+          const sterne = fehler<=1 ? 3 : fehler<=4 ? 2 : geloest>0 ? 1 : 0;
           const lob = sterne===3 ? 'Super gemacht' + mitName() + '! Ziel erreicht!' : sterne===2 ? 'Gut gemacht' + mitName() + '!' : 'Weiter üben' + mitName() + ' – das wird!';
           // die besten Sterne je Thema merken (gehören dem Kind, nicht dem Team)
           if(window.Lernstand && sterne > Lernstand.laden('primarstufe','sterne_'+topic.id,0)) Lernstand.speichern('primarstufe','sterne_'+topic.id,sterne);
@@ -632,11 +656,11 @@
           body.innerHTML = `<div class="lauf-ende">
               <div class="lauf-sterne" role="img" aria-label="${sterne} von 3 Sternen">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="${i<sterne?'#f5b301':'#e5e7eb'}" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}</div>
               <h3>${lob}</h3>
-              <p><b>${richtig} von ${n}</b> beim ersten Versuch richtig.</p>
+              <p><b>${richtig} von ${n}</b> beim ersten Versuch richtig · <b>${versuche}</b> Versuche für ${n} Aufgaben${fehler? ' · ' + fehler + (fehler===1?' Fehler':' Fehler') : ' · kein Fehler!'}</p>
               <div class="controls"></div></div>`;
           const ctl=body.querySelector('.controls');
           const bWdh=document.createElement('button'); bWdh.textContent='🔁 Wiederholen'; bWdh.className='secondary';
-          bWdh.addEventListener('click', ()=>{ if(window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) arr.splice(0, arr.length, ...RECHENRUNDEN.runde(topic.id, 10)); idx=0; ergebnis=[]; geloest=0; haseSetzen(false); renderCurrent(); });
+          bWdh.addEventListener('click', ()=>{ if(window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) arr.splice(0, arr.length, ...RECHENRUNDEN.runde(topic.id, 10)); idx=0; ergebnis=[]; versuche=0; geloest=0; haseSetzen(false); renderCurrent(); });
           ctl.appendChild(bWdh);
           if(naechstes){
             const bWeiter=document.createElement('button'); bWeiter.textContent=`Nächstes Thema: ${naechstes.title_de} →`;
