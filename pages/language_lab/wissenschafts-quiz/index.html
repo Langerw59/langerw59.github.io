@@ -97,10 +97,15 @@
         <p class="klein" id="modusText"></p>
 
         <div id="einstellungen">
-          <div class="wahl" id="endung"><span>die Endung</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="logie">-logie</button><button type="button" data-v="nomie">-nomie</button><button type="button" data-v="grafie">-grafie</button><button type="button" data-v="andere">-sophie, -ik …</button></div>
-          <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
-          <div class="wahl" id="laenge"><span>die Runde</span><button type="button" data-v="10" class="an">10 Fragen</button><button type="button" data-v="20">20 Fragen</button></div>
-          <div class="wahl" id="ton"><span>der Ton</span><button type="button" data-v="1" class="an">🔔 Töne an</button><button type="button" data-v="0">🔕 aus</button><button type="button" id="autoSprechen">🔊 vorlesen: an</button></div>
+          <!-- 2026-12-19: die Einstellungen als Klapp-Knöpfe in einer Zeile (core/js/klappwahl.js) / настройки – выпадающие кнопки в одну строку -->
+          <div class="kw-leiste-mitte" data-klappwahl>
+            <div class="wahl" id="endung"><span>die Endung</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="logie">-logie</button><button type="button" data-v="nomie">-nomie</button><button type="button" data-v="grafie">-grafie</button><button type="button" data-v="andere">-sophie, -ik …</button></div>
+            <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
+            <div data-klappwahl-mehr="⚙️ mehr">
+              <div class="wahl" id="laenge"><span>die Runde</span><button type="button" data-v="10" class="an">10 Fragen</button><button type="button" data-v="20">20 Fragen</button></div>
+              <div class="wahl" id="ton"><span>der Ton</span><button type="button" data-v="1" class="an">🔔 Töne an</button><button type="button" data-v="0">🔕 aus</button><button type="button" id="autoSprechen">🔊 vorlesen: an</button></div>
+            </div>
+          </div>
           <button type="button" class="start" id="start">▶ Los geht's</button>
           <p class="klein" id="rekord"></p>
         </div>

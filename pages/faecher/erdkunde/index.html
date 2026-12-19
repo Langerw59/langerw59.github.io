@@ -90,16 +90,20 @@ h1{font-size:1.5em;margin:6px 0 2px}
   <h1>🌍 die Länder-Karteikarten</h1>
   <p class="unter">die Erdkunde – das Land, die Hauptstadt, der Fluss, das Gebirge. Bilder: Wort antippen → die Wikipedia-Vorschau.</p>
 
-  <div class="leiste" id="einstellungen">
+  <!-- 2026-12-19: alle Einstellungen in EINER Zeile als Klapp-Knöpfe (core/js/klappwahl.js)
+       RU: все настройки в одной строке – выпадающие кнопки -->
+  <div class="leiste" id="einstellungen" data-klappwahl>
+    <span><b>der Kontinent:</b> <span id="decks"></span></span>
     <span><b>die Sprache:</b> <span id="sprachen"></span></span>
-    <span><b>die Richtung:</b> <span id="richtungen"></span></span>
-    <span><b>die Reihenfolge:</b> <span id="reihen"></span></span>
     <span><b>die Fragen:</b> <span id="typen"></span></span>
-    <span><b>das Tempo:</b> <span id="tempi"></span></span>
+    <span data-klappwahl-mehr="⚙️ mehr">
+      <span><b>die Richtung:</b> <span id="richtungen"></span></span>
+      <span><b>die Reihenfolge:</b> <span id="reihen"></span></span>
+      <span><b>das Tempo:</b> <span id="tempi"></span></span>
+    </span>
   </div>
 
   <section id="auswahl">
-    <div class="leiste"><b>der Kontinent:</b> <span id="decks"></span></div>
     <div class="boxen" id="boxen"></div>
     <div class="start">
       <button class="knopf" id="los">▶ Start</button>
@@ -188,7 +192,7 @@ h1{font-size:1.5em;margin:6px 0 2px}
     chips("#reihen", [["reihe", "der Reihe nach"], ["mix", "gemischt"]], "reihe");
     chips("#tempi", [["langsam", "langsam"], ["normal", "normal"], ["schnell", "schnell"]], "tempo");
     chips("#typen", TYPEN, "typ", () => { if (sitzung) beenden(); else boxenZeigen(); });
-    chips("#decks", DECKS.map((d) => [d.id, (d.emoji || "") + " " + d.name]), "deck", boxenZeigen);
+    chips("#decks", DECKS.map((d) => [d.id, (d.emoji || "") + " " + d.name]), "deck", () => { if (sitzung) beenden(); else boxenZeigen(); });
   }
 
   // ---------- 2026-12-18 (spät): ein Land = eine Karte, die Fragen kommen nacheinander ----------

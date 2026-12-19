@@ -155,14 +155,19 @@
         <p class="klein" id="modusText"></p>
 
         <div id="einstellungen">
-          <div class="wahl" id="sprache"><span>die Sprache</span><button type="button" data-v="de" class="an">🇩🇪 Deutsch</button><button type="button" data-v="en">🇬🇧 English</button></div>
-          <div class="wahl" id="art"><span>die Aufgabe</span><button type="button" data-v="mix" class="an">gemischt</button><button type="button" data-v="syn">= Synonyme</button><button type="button" data-v="ant">≠ Antonyme</button></div>
-          <div class="wahl" id="parArt"><span>die Aufgabe</span><button type="button" data-v="wahl" class="an">👆 wählen</button><button type="button" data-v="schreib">✍️ schreiben (hören)</button></div>
-          <div class="wahl" id="wortart"><span>die Wortart</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="v">die Verben</button><button type="button" data-v="a">die Adjektive</button><button type="button" data-v="n">die Nomen</button><button type="button" data-v="x">andere</button></div>
-          <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
-          <div class="wahl" id="tempo"><span>die Uhr</span><button type="button" data-v="0">ohne Uhr</button><button type="button" data-v="10" class="an">10 Sekunden</button><button type="button" data-v="6">6 Sekunden ⚡</button></div>
-          <div class="wahl" id="laenge"><span>die Runde</span><button type="button" data-v="10" class="an">10 Fragen</button><button type="button" data-v="20">20 Fragen</button></div>
-          <div class="wahl" id="ton"><span>der Ton</span><button type="button" data-v="1" class="an">🔔 Töne an</button><button type="button" data-v="0">🔕 aus</button><button type="button" id="autoSprechen" data-auto="1">🔊 Wort vorlesen: an</button></div>
+          <!-- 2026-12-19: die Einstellungen als Klapp-Knöpfe in einer Zeile (core/js/klappwahl.js) / настройки – выпадающие кнопки в одну строку -->
+          <div class="kw-leiste-mitte" data-klappwahl>
+            <div class="wahl" id="sprache"><span>die Sprache</span><button type="button" data-v="de" class="an">🇩🇪 Deutsch</button><button type="button" data-v="en">🇬🇧 English</button></div>
+            <div class="wahl" id="art"><span>die Aufgabe</span><button type="button" data-v="mix" class="an">gemischt</button><button type="button" data-v="syn">= Synonyme</button><button type="button" data-v="ant">≠ Antonyme</button></div>
+            <div class="wahl" id="parArt"><span>die Aufgabe</span><button type="button" data-v="wahl" class="an">👆 wählen</button><button type="button" data-v="schreib">✍️ schreiben (hören)</button></div>
+            <div class="wahl" id="wortart"><span>die Wortart</span><button type="button" data-v="alle" class="an">alle</button><button type="button" data-v="v">die Verben</button><button type="button" data-v="a">die Adjektive</button><button type="button" data-v="n">die Nomen</button><button type="button" data-v="x">andere</button></div>
+            <div data-klappwahl-mehr="⚙️ mehr">
+              <div class="wahl" id="stufe"><span>die Stufe</span><button type="button" data-v="1" class="an">🌱 leicht</button><button type="button" data-v="2">🌳 alle Wörter</button></div>
+              <div class="wahl" id="tempo"><span>die Uhr</span><button type="button" data-v="0">ohne Uhr</button><button type="button" data-v="10" class="an">10 Sekunden</button><button type="button" data-v="6">6 Sekunden ⚡</button></div>
+              <div class="wahl" id="laenge"><span>die Runde</span><button type="button" data-v="10" class="an">10 Fragen</button><button type="button" data-v="20">20 Fragen</button></div>
+              <div class="wahl" id="ton"><span>der Ton</span><button type="button" data-v="1" class="an">🔔 Töne an</button><button type="button" data-v="0">🔕 aus</button><button type="button" id="autoSprechen" data-auto="1">🔊 Wort vorlesen: an</button></div>
+            </div>
+          </div>
           <button type="button" class="start" id="start">▶ Los geht's</button>
           <p class="klein" id="rekord"></p>
         </div>

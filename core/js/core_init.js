@@ -366,10 +366,11 @@
 // ------------------------------------------------------------
 (function loadKompassUndErklaerer() {
   [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"], ["/core/js/wiki_vorschau.js", "__WIKI_VORSCHAU__"],
-   ["/core/js/abschnitte.js", "__Q_ABSCHNITTE__"]].forEach(([src, flag]) => {
+   ["/core/js/abschnitte.js", "__Q_ABSCHNITTE__"],
+   ["/core/js/klappwahl.js", "__Q_KLAPPWAHL__"]].forEach(([src, flag]) => {
     if (window[flag] || document.querySelector(`script[src^="${src}"]`)) return;
     const s = document.createElement("script");
-    s.src = src + "?v=20261219b";
+    s.src = src + "?v=20261219d";
     s.defer = true;
     document.head.appendChild(s);
   });

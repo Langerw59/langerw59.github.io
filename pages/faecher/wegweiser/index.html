@@ -32,10 +32,11 @@
         </p>
         <p class="hint-text">Für alle Fächer auch: <a href="/pages/faecher/erfinder-quiz/index.html">🗺️ das Erfinder-Quiz – wer hat was wo erfunden</a></p>
 
-        <div><b>das Fach:</b></div>
-        <div class="ww-filter" id="fFach"></div>
-        <div><b>die Sprache:</b></div>
-        <div class="ww-filter" id="fSprache"></div>
+        <!-- 2026-12-19: die Einstellungen als Klapp-Knöpfe in einer Zeile (core/js/klappwahl.js) / настройки – выпадающие кнопки в одну строку -->
+        <div data-klappwahl>
+          <div><b>das Fach:</b><div class="ww-filter" id="fFach"></div></div>
+          <div><b>die Sprache:</b><div class="ww-filter" id="fSprache"></div></div>
+        </div>
 
         <div id="liste" style="margin-top:12px"></div>
 

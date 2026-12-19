@@ -43,3 +43,7 @@ Jede Seite mit mindestens 3 nummerierten `<h2>` („1. Die Theorie“, „2. …
 Aus: `<body data-keine-abschnitte>` · auch ohne Nummern: `<body data-abschnitte>`.
 
 Урок по частям: видна одна часть, выбор в выпадающем меню.
+
+## die Klappwahl / выпадающие настройки (2026-12-19)
+
+Viele Knopf-Reihen (die Sprache, das Tempo, die Runde …) → eine Zeile Klapp-Knöpfe „die Sprache: Deutsch ▾“. Behälter `data-klappwahl`, Reihen mit Beschriftung zuerst (`<b>` oder `<span>`), selten Gebrauchtes in `data-klappwahl-mehr="⚙️ mehr"`. Datei: `core/js/klappwahl.js`. Im Einsatz: die Erdkunde, das Synonym-Spiel, das Wissenschafts-Quiz, der Wegweiser, das Fachglossar.
