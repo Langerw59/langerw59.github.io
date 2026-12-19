@@ -54,7 +54,7 @@
     "/pages/faecher/elektrotechnik": "Strom Spannung Elektrik Ohm Widerstand Schaltung Elektronik",
     "/pages/faecher/elektrotechnik/werkstatt": "Werkstatt Auto Fehlersuche Relais Gebläse Reparatur Autoelektrik",
     "/pages/faecher/elektrotechnik/labortagebuch": "Versuche Experimente Tagebuch Labor",
-    "/pages/faecher/physik": "Physik Experimente Versuche Mechanik",
+    "/pages/faecher/physik": "Physik Experimente Versuche Sachunterricht Mechanik Optik Akustik Wärmelehre Elektrizität Atom Kompass Zitronenbatterie",
     "/pages/faecher/chemie": "Chemie Atom Elemente Stoffe Periodensystem Molekül",
     "/pages/faecher/ernaehrung": "Essen Ernährung Nährstoffe Kalorien Magen Verdauung Ökotrophologie",
     "/pages/faecher/ernaehrung/gesundheit": "Gesundheit Schlaf Tagebuch Körper",

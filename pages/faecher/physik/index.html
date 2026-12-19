@@ -1,58 +1,316 @@
 <!DOCTYPE html>
 <html lang="de" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <title>die Physik</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- 2026-12-19: nach der Seitenvorlage – nur was es wirklich gibt, keine Platzhalter.
-         Die leeren Seiten Realschule / Oberstufe / Spannende Physik sind gelöscht (GitHub-Historie).
-         RU: только то, что есть на самом деле; пустые заглушки удалены. -->
-    <link rel="stylesheet" href="/core/assets/style.css" />
-    <script src="/core/js/core_init.js" defer></script>
-  </head>
-  <body>
-    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+<head>
+  <meta charset="utf-8" />
+  <title>die Physik</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 2026-12-19: neu nach der Seitenvorlage – wie die Mathematik nach Stufen gegliedert.
+       Nur Physik: die Elektrotechnik, die Technik und die Astronomie stehen im Menü links, nicht hier.
+       Drei Abschnitte im Klapp-Fenster (abschnitte.js, data-abschnitte): die Sekundarstufe I,
+       die Sekundarstufe II, die fertigen Simulationen. In der Sekundarstufe I die Klassen-Wahl wie in Mathe.
+       Die Kanonenkugel: die Mechanik › der schiefe Wurf (Sekundarstufe II), als erstes Beispiel.
+       Die Links zu Walter Fendt (deutsche Fassung) öffnen in einem neuen Fenster.
+       RU: физика по ступеням, как математика; только физика; пушечное ядро – в механике (бросок под углом). -->
+  <link rel="stylesheet" href="/core/assets/style.css" />
+  <script src="/core/js/core_init.js" defer></script>
+  <script src="/core/js/lernstand.js"></script>
+  <style>
+    .ph-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 6px}
+    .ph-kopf h2{margin:0 6px 0 0}
+    .ph-wahl{position:relative}
+    .ph-wahl>button{min-height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--accent-strong);background:var(--bg-surface);color:var(--accent-strong);font:inherit;font-weight:600;cursor:pointer}
+    .ph-liste{position:absolute;top:48px;left:0;z-index:20;min-width:240px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:14px;box-shadow:var(--shadow-soft);padding:6px;display:none}
+    .ph-liste.offen{display:block}
+    .ph-liste button{display:flex;flex-direction:column;width:100%;align-items:flex-start;min-height:42px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--text-main);font:inherit;text-align:left;cursor:pointer}
+    .ph-liste button:hover,.ph-liste button[aria-checked="true"]{background:var(--accent-soft)}
+    .ph-liste small{color:var(--text-muted)}
+    .ph-hinweis{color:var(--text-muted);margin:2px 0 12px}
+    .portal-card[hidden]{display:none}
+    .ph-links{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:4px}
+    .ph-links a{text-decoration:none}
+    .ph-links a:hover{text-decoration:underline}
+    .ph-eigen{font-weight:600}
+    .ph-klasse{font-size:.85em;color:var(--text-muted)}
+  </style>
+</head>
+<body data-abschnitte>
+  <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
 
-    <main class="page-wrapper">
-      <div class="card">
-        <h1>die Physik</h1>
-        <p>Die Physik steckt in vielen Fächern von Quantura. Eigene Lektionen kommen später – bis dahin: ausprobieren und die fertigen Simulationen im Wegweiser.</p>
+  <main class="page-wrapper">
+    <div class="card">
+      <h1>die Physik</h1>
+      <p>Die Physik nach Stufen – wie in der Schule. In jedem Teilgebiet: worum es geht und die fertigen Simulationen zum Ausprobieren (↗ öffnet ein neues Fenster).</p>
 
-        <section class="portal-grid">
+      <!-- ===================== die Primarstufe ===================== -->
+      <section>
+        <h2>die Primarstufe – der Sachunterricht (Klasse 1–4)</h2>
+        <p class="ph-hinweis">Einfache Versuche mit Dingen aus dem Haus: erst staunen, dann verstehen. Immer zusammen mit einem Erwachsenen.</p>
+        <div class="portal-grid">
           <article class="portal-card">
-            <h3>💥 die Kanonenkugel</h3>
-            <p class="hint-text">die Oberstufe · die Simulation</p>
-            <p>der schräge Wurf: die Höhe, die Flugzeit, die Weite – das Modell und die Größen.</p>
-            <a href="/pages/faecher/physik-oberstufe/kanonenkugel_physik.html">→ Öffnen</a>
+            <h3>🛟 Schwimmt es oder sinkt es?</h3>
+            <p><b>du brauchst:</b> eine Schüssel Wasser, einen Korken, einen Nagel, eine Knete-Kugel.</p>
+            <p><b>so geht’s:</b> Alles ins Wasser legen. Dann die Knete zu einem Boot formen – und noch einmal.</p>
+            <p><b>warum?</b> Das Wasser drückt von unten (der Auftrieb). Das Knete-Boot verdrängt mehr Wasser als die Kugel – darum schwimmt es.</p>
           </article>
           <article class="portal-card">
-            <h3>🧭 die fertigen Simulationen</h3>
-            <p>PhET, Walter Fendt, LEIFIphysik – im Wegweiser, das Fach „Physik“ wählen.</p>
+            <h3>💡 der Leiter oder der Nichtleiter?</h3>
+            <p><b>du brauchst:</b> eine Batterie (4,5 V), ein Lämpchen, zwei Kabel, Dinge zum Testen: der Löffel, der Radiergummi, die Münze, das Holz.</p>
+            <p><b>so geht’s:</b> Den Stromkreis mit dem Ding schließen. Leuchtet das Lämpchen?</p>
+            <p><b>warum?</b> Metalle lassen den Strom durch (der Leiter), Holz und Gummi nicht (der Nichtleiter, der Isolator).</p>
+          </article>
+          <article class="portal-card">
+            <h3>🍋 die Zitronenbatterie</h3>
+            <p><b>du brauchst:</b> 3–4 Zitronen, verzinkte Nägel, Kupfermünzen oder Kupferdraht, Kabel, eine kleine LED.</p>
+            <p><b>so geht’s:</b> In jede Zitrone einen Nagel und eine Münze stecken, die Zitronen hintereinander verbinden (Nagel an Münze), dann die LED anschließen.</p>
+            <p><b>warum?</b> Zwei verschiedene Metalle in Saft ergeben eine kleine Spannung. Eine Zitrone ist zu schwach – mehrere hintereinander addieren sich (die Reihenschaltung).</p>
+          </article>
+          <article class="portal-card">
+            <h3>🧭 der Kompass zum Selbermachen</h3>
+            <p><b>du brauchst:</b> eine Nähnadel, einen Magneten, ein Stück Korken, eine Schale Wasser.</p>
+            <p><b>so geht’s:</b> Die Nadel 20-mal in eine Richtung über den Magneten streichen, auf den Korken legen, im Wasser schwimmen lassen.</p>
+            <p><b>warum?</b> Die Nadel wird selbst ein kleiner Magnet und dreht sich nach Norden – die Erde ist ein großer Magnet.</p>
+          </article>
+          <article class="portal-card">
+            <h3>🔥 das Brennglas – Feuer aus Sonnenlicht</h3>
+            <p><b>nur mit einem Erwachsenen, nur draußen, ein Eimer Wasser daneben.</b></p>
+            <p><b>du brauchst:</b> eine Lupe, dunkles Papier, Sonne.</p>
+            <p><b>so geht’s:</b> Mit der Lupe das Sonnenlicht zu einem kleinen hellen Punkt sammeln – bis es raucht.</p>
+            <p><b>warum?</b> Die Linse sammelt viel Licht in einem Punkt (der Brennpunkt). Dort wird es so heiß, dass das Papier brennt. Nie in die Sonne schauen!</p>
+          </article>
+          <article class="portal-card">
+            <h3>💧 der Wasserfilter</h3>
+            <p><b>du brauchst:</b> eine abgeschnittene Plastikflasche, Watte, Sand, Kies, schmutziges Wasser.</p>
+            <p><b>so geht’s:</b> Die Flasche umgedreht: unten Watte, dann Sand, oben Kies. Das schmutzige Wasser oben eingießen.</p>
+            <p><b>warum?</b> Die Schichten halten den Schmutz fest. Aber Achtung: Das Wasser sieht sauber aus, ist aber nicht zum Trinken – Keime gehen nur durch Abkochen weg.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== die Sekundarstufe I ===================== -->
+      <section>
+        <h2>die Sekundarstufe I (Klasse 5–10)</h2>
+        <div class="ph-kopf">
+          <div class="ph-wahl">
+            <button id="phKnopf" type="button" aria-haspopup="true" aria-expanded="false">alle Klassen ▾</button>
+            <div class="ph-liste" id="phListe" role="menu"></div>
+          </div>
+          <span class="ph-hinweis" id="phHinweis" style="margin:0">Wähle die Klasse – dann siehst du nur ihre Teilgebiete.</span>
+        </div>
+
+        <div class="portal-grid" id="phThemen">
+          <article class="portal-card" data-klassen="6 9">
+            <h3>🔦 die Optik</h3>
+            <p class="ph-klasse">Klasse 6 · Klasse 9</p>
+            <p>das Licht, der Schatten, die Spiegelung, die Brechung, die Linse.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/refraction_de.htm" target="_blank" rel="noopener">die Brechung des Lichts ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/imageconverginglens_de.htm" target="_blank" rel="noopener">das Bild einer Sammellinse ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card" data-klassen="6 9">
+            <h3>🔊 die Akustik</h3>
+            <p class="ph-klasse">Klasse 6 · Klasse 9</p>
+            <p>der Schall, die Tonhöhe, die Lautstärke, das Echo, der Doppler-Effekt.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/dopplereffect_de.htm" target="_blank" rel="noopener">der Doppler-Effekt ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/beats_de.htm" target="_blank" rel="noopener">die Schwebung ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card" data-klassen="6 7 8">
+            <h3>🌡️ die Wärmelehre</h3>
+            <p class="ph-klasse">Klasse 6–8</p>
+            <p>die Temperatur, die Ausdehnung, die Aggregatzustände, die Wärmeleitung, das Teilchenmodell.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/gas3d_de.htm" target="_blank" rel="noopener">das Modell eines Gases ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card" data-klassen="7 8 10">
+            <h3>⚖️ die Mechanik</h3>
+            <p class="ph-klasse">Klasse 7–8 · Klasse 10</p>
+            <p>die Kraft, der Hebel, die Rolle, die schiefe Ebene, der Druck, der Auftrieb, die Bewegung, die Energie.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/lever_de.htm" target="_blank" rel="noopener">das Hebelgesetz ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/pulleysystem_de.htm" target="_blank" rel="noopener">der Flaschenzug ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/inclinedplane_de.htm" target="_blank" rel="noopener">die schiefe Ebene ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/buoyantforce_de.htm" target="_blank" rel="noopener">der Auftrieb ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/acceleration_de.htm" target="_blank" rel="noopener">die beschleunigte Bewegung ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card" data-klassen="6 8 9 10">
+            <h3>💡 die Elektrizitätslehre</h3>
+            <p class="ph-klasse">Klasse 6 · Klasse 8–10</p>
+            <p>der Stromkreis, der Leiter, das ohmsche Gesetz, der Magnetismus, der Motor, der Generator.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/ohmslaw_de.htm" target="_blank" rel="noopener">das ohmsche Gesetz ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/combinationresistors_de.htm" target="_blank" rel="noopener">die Reihen- und Parallelschaltung ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/magneticfieldbar_de.htm" target="_blank" rel="noopener">das Magnetfeld eines Stabmagneten ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/electricmotor_de.htm" target="_blank" rel="noopener">der Elektromotor ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/generator_de.htm" target="_blank" rel="noopener">der Generator ↗</a></li>
+              <li><a href="/pages/faecher/elektrotechnik/grundkurs/index.html">ausführlich → die Elektrotechnik</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card" data-klassen="9 10">
+            <h3>⚛️ die Atom- und Kernphysik</h3>
+            <p class="ph-klasse">Klasse 9–10</p>
+            <p>das Atommodell, die Radioaktivität, die Halbwertszeit, die Strahlung.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/lawdecay_de.htm" target="_blank" rel="noopener">das Zerfallsgesetz ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/decaychains_de.htm" target="_blank" rel="noopener">die Zerfallsreihen ↗</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== die Sekundarstufe II ===================== -->
+      <section>
+        <h2>die Sekundarstufe II (Oberstufe, Klasse 11–13)</h2>
+        <p class="ph-hinweis">Dieselben Teilgebiete – tiefer und mit Formeln, bis zum Abitur.</p>
+        <div class="portal-grid">
+          <article class="portal-card">
+            <h3>⚖️ die Mechanik</h3>
+            <p>der schiefe Wurf, die Kreisbewegung, der Stoß, die Gravitation.</p>
+            <ul class="ph-links">
+              <li><a class="ph-eigen" href="/pages/faecher/physik-oberstufe/kanonenkugel_physik.html">💥 die Kanonenkugel – der schiefe Wurf (die Anwendungsaufgabe)</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/projectile_de.htm" target="_blank" rel="noopener">der schiefe Wurf – zum Ausprobieren ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/circularmotion_de.htm" target="_blank" rel="noopener">die Kreisbewegung ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/collision_de.htm" target="_blank" rel="noopener">der elastische und der unelastische Stoß ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/keplerlaw1_de.htm" target="_blank" rel="noopener">das 1. keplersche Gesetz ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card">
+            <h3>〰️ die Schwingungen und Wellen</h3>
+            <p>das Pendel, die Resonanz, die Welle, die Interferenz.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/pendulum_de.htm" target="_blank" rel="noopener">das Fadenpendel ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/springpendulum_de.htm" target="_blank" rel="noopener">das Federpendel ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/resonance_de.htm" target="_blank" rel="noopener">die Resonanz ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/interference_de.htm" target="_blank" rel="noopener">die Interferenz ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card">
+            <h3>🧲 die Elektrodynamik</h3>
+            <p>das elektrische und das magnetische Feld, die Lorentzkraft, der Schwingkreis.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/lorentzforce_de.htm" target="_blank" rel="noopener">die Lorentzkraft ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/magneticfieldwire_de.htm" target="_blank" rel="noopener">das Magnetfeld eines geraden Leiters ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/oscillatingcircuit_de.htm" target="_blank" rel="noopener">der Schwingkreis ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card">
+            <h3>🔦 die Wellenoptik</h3>
+            <p>das Licht als Welle: der Doppelspalt, der Einzelspalt.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/doubleslit_de.htm" target="_blank" rel="noopener">der Doppelspalt ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/singleslit_de.htm" target="_blank" rel="noopener">der Einzelspalt ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card">
+            <h3>🌡️ die Thermodynamik</h3>
+            <p>die Zustandsänderungen eines Gases, der Kreisprozess, der Wirkungsgrad.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/gasprocesses_de.htm" target="_blank" rel="noopener">die Zustandsänderungen ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/carnotcycle_de.htm" target="_blank" rel="noopener">der Carnot-Kreisprozess ↗</a></li>
+            </ul>
+          </article>
+
+          <article class="portal-card">
+            <h3>⚛️ die moderne Physik</h3>
+            <p>der Fotoeffekt, das bohrsche Atommodell, die Relativitätstheorie.</p>
+            <ul class="ph-links">
+              <li><a href="https://www.walter-fendt.de/html5/phde/photoeffect_de.htm" target="_blank" rel="noopener">der Fotoeffekt ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/bohrmodel_de.htm" target="_blank" rel="noopener">das bohrsche Atommodell ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/rutherfordscattering_de.htm" target="_blank" rel="noopener">die Rutherford-Streuung ↗</a></li>
+              <li><a href="https://www.walter-fendt.de/html5/phde/timedilation_de.htm" target="_blank" rel="noopener">die Zeitdilatation ↗</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== die fertigen Simulationen ===================== -->
+      <section>
+        <h2>die fertigen Simulationen</h2>
+        <p class="ph-hinweis">Ganze Sammlungen – nicht nachbauen, was es schon gut gibt.</p>
+        <div class="portal-grid">
+          <article class="portal-card">
+            <h3>Walter Fendt – die Physik-Apps</h3>
+            <p>Über 50 kleine Simulationen, von der Mechanik bis zur Kernphysik – auf Deutsch.</p>
+            <a href="https://www.walter-fendt.de/html5/phde/" target="_blank" rel="noopener">→ alle Apps ↗</a>
+          </article>
+          <article class="portal-card">
+            <h3>LEIFIphysik</h3>
+            <p>das Grundwissen, die Versuche, die Aufgaben mit Lösungen – die Schulphysik auf Deutsch.</p>
+            <a href="https://www.leifiphysik.de" target="_blank" rel="noopener">→ LEIFIphysik ↗</a>
+          </article>
+          <article class="portal-card">
+            <h3>PhET (Universität Colorado)</h3>
+            <p>bunte, interaktive Simulationen – auch auf Deutsch.</p>
+            <a href="https://phet.colorado.edu/de/" target="_blank" rel="noopener">→ PhET ↗</a>
+          </article>
+          <article class="portal-card">
+            <h3>🧭 der Wegweiser</h3>
+            <p>alle gesammelten Links, auch Videos (z. B. Pavel Viktor) – dort das Fach „Physik“ wählen.</p>
             <a href="/pages/faecher/wegweiser/index.html">→ der Wegweiser</a>
           </article>
-        </section>
+        </div>
+      </section>
+    </div>
+  </main>
 
-        <h2 style="margin-top:22px">die Physik in den anderen Fächern</h2>
-        <section class="portal-grid">
-          <article class="portal-card">
-            <h3>⚡ die Elektrotechnik</h3>
-            <p>die Ladung, der Strom, die Spannung, der Widerstand, das ohmsche Gesetz.</p>
-            <a href="/pages/faecher/elektrotechnik/grundkurs/index.html">→ der Grundkurs</a>
-          </article>
-          <article class="portal-card">
-            <h3>⚙️ die Technik</h3>
-            <p>die Mechanik: das Zahnradgetriebe, die Übersetzung, das Drehmoment.</p>
-            <a href="/pages/faecher/technik/index.html">→ Öffnen</a>
-          </article>
-          <article class="portal-card">
-            <h3>🔭 die Astronomie</h3>
-            <p>die Optik: das Teleskop und die Vergrößerung; die Himmelsmechanik: das Swing-by.</p>
-            <a href="/pages/faecher/astronomie/index.html">→ Öffnen</a>
-          </article>
-        </section>
-      </div>
-    </main>
+  <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
+  <script>
+    (function () {
+      const KLASSEN = [
+        ["alle", "alle Klassen", ""],
+        ["5", "Klasse 5", "die Physik beginnt meist in Klasse 6"],
+        ["6", "Klasse 6", "das Licht, der Schall, die Wärme, der Stromkreis"],
+        ["7", "Klasse 7", "die Wärme, die Kraft"],
+        ["8", "Klasse 8", "die Mechanik, die Wärme, die Elektrizität"],
+        ["9", "Klasse 9", "die Optik, die Akustik, der Strom, das Atom"],
+        ["10", "Klasse 10", "die Bewegung, die Energie, die Radioaktivität"]
+      ];
+      const knopf = document.getElementById("phKnopf");
+      const liste = document.getElementById("phListe");
+      const karten = Array.from(document.querySelectorAll("#phThemen .portal-card"));
+      const hinweis = document.getElementById("phHinweis");
 
-    <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
-  </body>
+      function zeigen(k) {
+        const e = KLASSEN.find((x) => x[0] === k) || KLASSEN[0];
+        knopf.textContent = e[1] + " ▾";
+        let n = 0;
+        karten.forEach((c) => {
+          const ok = k === "alle" || c.dataset.klassen.split(" ").includes(k);
+          c.hidden = !ok; if (ok) n++;
+        });
+        hinweis.textContent = k === "alle"
+          ? "Wähle die Klasse – dann siehst du nur ihre Teilgebiete."
+          : (n ? n + " Teilgebiete für " + e[1] + "." : e[1] + ": " + e[2] + ".");
+        liste.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", b.dataset.k === k));
+        if (window.Lernstand) Lernstand.speichern("schulphysik", "klasse", k);
+      }
+      liste.innerHTML = KLASSEN.map((x) =>
+        `<button type="button" role="menuitemradio" data-k="${x[0]}"><b>${x[1]}</b>${x[2] ? `<small>${x[2]}</small>` : ""}</button>`).join("");
+      knopf.addEventListener("click", () => {
+        const auf = liste.classList.toggle("offen");
+        knopf.setAttribute("aria-expanded", auf);
+      });
+      liste.addEventListener("click", (ev) => {
+        const b = ev.target.closest("button"); if (!b) return;
+        zeigen(b.dataset.k); liste.classList.remove("offen"); knopf.setAttribute("aria-expanded", false);
+      });
+      document.addEventListener("click", (ev) => {
+        if (!ev.target.closest(".ph-wahl")) { liste.classList.remove("offen"); knopf.setAttribute("aria-expanded", false); }
+      });
+      zeigen(window.Lernstand ? Lernstand.laden("schulphysik", "klasse", "alle") : "alle");
+    })();
+  </script>
+</body>
 </html>

@@ -53,7 +53,7 @@ window.Q_ETAGEN = [
       ["🧮 die Mathematik für die Elektrotechnik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html","wenn ein Modul sie braucht"],
       ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html","eigene Versuche mit Fotos"]]},
     { t:"die Physik", r:[
-      ["🧲 die Physik","/pages/faecher/physik/index.html","die Kanonenkugel, die Simulationen, die Physik in den Fächern"]]},
+      ["🧲 die Physik","/pages/faecher/physik/index.html","nach Stufen: die Primarstufe (Versuche), die Sekundarstufe I und II, die Simulationen"]]},
     { t:"die Chemie", r:[
       ["⚗️ die Chemie","/pages/faecher/chemie/index.html","die Grundlagen – 3 Lektionen, der Atom-Baukasten"]]},
     { t:"die Ernährungswissenschaft", info:"die Ökotrophologie – Chemie und Anatomie der Ernährung", r:[
@@ -142,7 +142,7 @@ window.Q_SPIELE = [
   ["⚛️", "der Atom-Baukasten", "die Chemie", "der Baukasten", "/pages/faecher/chemie/02-atom.html#baukasten", "Protonen, Neutronen, Elektronen zusammenbauen"],
   ["🧪", "das Periodensystem", "die Chemie", "zum Ausprobieren", "/pages/faecher/chemie/03-periodensystem.html", "Elemente antippen"],
   ["⚙️", "der Zahnrad-Trainer", "die Technik", "das Spiel", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung – Trainer und Test"],
-  ["💥", "die Kanonenkugel", "die Physik", "die Simulation", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf"],
+  ["💥", "die Kanonenkugel", "die Physik", "die Anwendungsaufgabe", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schiefe Wurf"],
   ["🍽️", "das Abendessen-Spiel", "die Ernährung", "das Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level"],
   ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],
   ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"],
@@ -178,7 +178,7 @@ window.Q_UNTERSEITEN = [
   ["Vertiefung: das ohmsche Gesetz", "/pages/faecher/elektrotechnik/etage-1/03-ohmsches-gesetz.html", "gehört zu Modul 4", "die Elektrotechnik › der Grundkurs", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
   ["Fall 1 – das Gebläse läuft nur auf Stufe 4", "/pages/faecher/elektrotechnik/werkstatt/01-geblaesevorwiderstand.html", "der Vorwiderstand", "die Elektrotechnik › die Werkstatt"],
   ["Fall 2 – es klickt, aber nichts passiert (das Relais)", "/pages/faecher/elektrotechnik/werkstatt/02-relais.html", "das Relais", "die Elektrotechnik › die Werkstatt"],
-  ["💥 die Kanonenkugel (Simulation)", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf", "die Physik", "/pages/faecher/physik/index.html"],
+  ["💥 die Kanonenkugel – der schiefe Wurf", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "die Mechanik, Sekundarstufe II", "die Physik", "/pages/faecher/physik/index.html"],
   ["Lektion 1 – der Stoff, das Gemisch", "/pages/faecher/chemie/01-stoffe.html", "", "die Chemie"],
   ["Lektion 2 – das Atom", "/pages/faecher/chemie/02-atom.html", "der Atom-Baukasten", "die Chemie"],
   ["Lektion 3 – das Periodensystem", "/pages/faecher/chemie/03-periodensystem.html", "", "die Chemie"],
