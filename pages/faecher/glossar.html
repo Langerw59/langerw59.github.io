@@ -43,6 +43,13 @@
       .gr-b { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.4rem; white-space: nowrap; }
       .gr-sag { border: 1px solid var(--border-subtle, #d0d7de); background: transparent; border-radius: 999px; cursor: pointer; padding: 2px 8px; }
       .gd-leer { color: var(--text-muted, #59636e); }
+      /* 2026-12-19: das Alphabet – Buchstabe wählen, nur diese Begriffe sehen */
+      .gd-abc { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; }
+      .gd-abc button { font: 700 1rem system-ui, sans-serif; min-width: 36px; height: 36px; padding: 0 6px; cursor: pointer; border-radius: 8px; border: 1px solid var(--border-subtle, #d0d7de); background: var(--bg-surface, #fff); color: var(--text-main, #1f2328); }
+      .gd-abc button.alle { min-width: auto; padding: 0 12px; }
+      .gd-abc button.aktiv { background: var(--accent, #1f6feb); border-color: var(--accent, #1f6feb); color: #fff; }
+      .gd-abc button:disabled { opacity: .28; cursor: default; }
+      .gd-abc-titel { font-size: 1.6rem; font-weight: 800; margin: 6px 0 4px; padding-bottom: 4px; border-bottom: 2px solid var(--accent, #1f6feb); }
     </style>
   </head>
   <body data-lernzeit="Fachglossar" data-wm-sprache="de">
@@ -78,6 +85,7 @@
         <div data-sprachwahl></div>
         <div class="gd-faecher" id="gdFaecher"></div>
         <input type="search" id="gdSuche" placeholder="🔍 Begriff suchen: Summand / Vertauschungsgesetz / напряжение …" autocomplete="off" />
+        <div class="gd-abc" id="gdAbc" aria-label="das Alphabet"></div>
         <p class="gd-sub" id="gdZahl"></p>
         <div id="gdListe"></div>
       </div>
@@ -94,7 +102,10 @@
       const FAECHER = ["Alle"].concat([...new Set(G.flatMap(fl))]);
       const W = {}; G.forEach((e) => { W[e.w] = e; });
       const sagDe = (t) => (W[t] && W[t].sag) || t;
-      let fach = "Alle", offen = "";
+      let fach = "Alle", offen = "", buchst = "";
+      // der Anfangsbuchstabe ohne Artikel; Ä → A, Ö → O, Ü → U
+      const anfang = (e) => { const c = norm(e.w).charAt(0).toUpperCase(); return ({ "Ä": "A", "Ö": "O", "Ü": "U" })[c] || c; };
+      const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       function sprich(text, rate) {
         if (!text) return;
@@ -110,7 +121,7 @@
       $("gdFaecher").innerHTML = FAECHER.map((f) => `<button type="button" data-fach="${esc(f)}" class="${f === fach ? "aktiv" : ""}">${esc(f === "Alle" ? "Alle Fächer" : "die " + f)} (${f === "Alle" ? G.length : G.filter((e) => fl(e).includes(f)).length})</button>`).join("");
       $("gdFaecher").addEventListener("click", (ev) => {
         const b = ev.target.closest("[data-fach]"); if (!b) return;
-        fach = b.dataset.fach;
+        fach = b.dataset.fach; buchst = "";
         $("gdFaecher").querySelectorAll("button").forEach((x) => x.classList.toggle("aktiv", x === b));
         zeichne();
       });
@@ -118,11 +129,16 @@
       function zeichne() {
         const de = !window.QSprache || window.QSprache.get() === "de";
         const q = norm($("gdSuche").value);
-        const liste = G.filter((e) => (fach === "Alle" || fl(e).includes(fach)) &&
-          (!q || [e.w, e.auch, e.ru, e.erk, e.erk_de, e.en].concat(e.k || []).some((x) => norm(x).includes(q))));
-        $("gdZahl").textContent = liste.length + " Begriffe";
+        const imFach = G.filter((e) => fach === "Alle" || fl(e).includes(fach));
+        // das Alphabet: Zahl je Buchstabe im gewählten Fach, leere Buchstaben grau
+        const zahl = {}; imFach.forEach((e) => { const b = anfang(e); zahl[b] = (zahl[b] || 0) + 1; });
+        if (buchst && !zahl[buchst]) buchst = "";
+        $("gdAbc").innerHTML = `<button type="button" class="alle ${buchst ? "" : "aktiv"}" data-b="">Alle A–Z</button>` +
+          ABC.map((b) => `<button type="button" data-b="${b}" class="${buchst === b ? "aktiv" : ""}" ${zahl[b] ? `title="${zahl[b]} Begriffe"` : "disabled"}>${b}</button>`).join("");
+        const liste = imFach.filter((e) => (q ? [e.w, e.auch, e.ru, e.erk, e.erk_de, e.en].concat(e.k || []).some((x) => norm(x).includes(q)) : (!buchst || anfang(e) === buchst)));
+        $("gdZahl").textContent = liste.length + " Begriffe" + (buchst && !q ? " mit " + buchst : "");
         if (!liste.length) { $("gdListe").innerHTML = '<p class="gd-leer">Nichts gefunden / ничего не найдено.</p>'; return; }
-        $("gdListe").innerHTML = liste.map((e) => {
+        $("gdListe").innerHTML = (buchst && !q ? `<div class="gd-abc-titel">${buchst}</div>` : "") + liste.map((e) => {
           const h = HER[e.h] || ["", "", "#999"];
           return `<div class="gd-eintrag ${offen === e.w ? "offen" : ""}" id="w-${esc(schluessel(e))}" data-w="${esc(e.w)}">
             <div class="gd-kopf"><span class="gd-punkt" style="background:${h[2]}" title="${esc(h[0])}"></span>
@@ -160,7 +176,12 @@
         document.querySelectorAll(".gd-eintrag").forEach((x) => x.classList.toggle("offen", x.dataset.w === offen));
         if (offen) sprich(sagDe(offen));
       });
-      $("gdSuche").addEventListener("input", zeichne);
+      $("gdSuche").addEventListener("input", () => { if ($("gdSuche").value) { buchst = ""; } zeichne(); });
+      $("gdAbc").addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-b]"); if (!b || b.disabled) return;
+        buchst = b.dataset.b; $("gdSuche").value = ""; offen = "";
+        zeichne();
+      });
       document.querySelectorAll(".gr-sag").forEach((b) => b.addEventListener("click", () => sprich(b.dataset.gr)));
       if (location.hash === "#griechisch") { const d = $("griechisch"); d.open = true; d.scrollIntoView({ block: "start" }); }
 
@@ -170,7 +191,7 @@
         const q = norm(decodeURIComponent(m[1]));
         const e = G.find((x) => norm(x.w) === q || norm(x.auch) === q || (x.k || []).some((k) => norm(k) === q) || norm(x.w).startsWith(q));
         if (!e) return;
-        offen = e.w; fach = "Alle"; zeichne();
+        offen = e.w; fach = "Alle"; buchst = ""; zeichne();
         const el = document.getElementById("w-" + schluessel(e));
         if (el) el.scrollIntoView({ block: "center" });
       }
