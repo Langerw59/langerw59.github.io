@@ -284,8 +284,8 @@
   };
 
   function leisteBauen(kopf, nav, wechsel, zumMenue) {
-    const merk = (() => { try { return JSON.parse(localStorage.getItem("q_leiste_auf_v1") || "{}"); } catch (e) { return {}; } })();
-    const merken = () => { try { localStorage.setItem("q_leiste_auf_v1", JSON.stringify(merk)); } catch (e) {} };
+    const merk = (() => { try { return JSON.parse(localStorage.getItem("q_leiste_auf_v2") || "{}"); } catch (e) { return {}; } })();
+    const merken = () => { try { localStorage.setItem("q_leiste_auf_v2", JSON.stringify(merk)); } catch (e) {} };
     const link = (r) => {
       const ist = istHier(r[1]);
       const neu = r[4] === "neu" || r[5] === "neu" || r[6] === true || /^https?:/.test(r[1] || "");
@@ -335,8 +335,15 @@
     document.body.appendChild(leiste);
     document.body.classList.add("mit-leiste");
 
+    // 2026-12-19: nur merken, was man SELBST auf- oder zuklappt – Bereiche, die sich von allein öffnen
+    // (weil man gerade dort ist), sollen beim nächsten Besuch anderer Seiten nicht offen bleiben.
+    // RU: запоминаем только то, что раскрыл сам пользователь – иначе панель со временем «разрастается».
+    leiste.addEventListener("click", (ev) => {
+      const sm = ev.target.closest("summary"); if (sm && sm.parentElement) sm.parentElement.dataset.selbst = "1";
+    }, true);
     leiste.addEventListener("toggle", (ev) => {
-      const d = ev.target; if (!d.dataset || !d.dataset.k) return;
+      const d = ev.target; if (!d.dataset || !d.dataset.k || !d.dataset.selbst) return;
+      delete d.dataset.selbst;
       if (d.open) merk[d.dataset.k] = 1; else delete merk[d.dataset.k];
       merken();
     }, true);

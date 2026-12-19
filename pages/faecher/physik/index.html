@@ -2,41 +2,57 @@
 <html lang="de" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <title>Physik</title>
+    <title>die Physik</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="../../../core/assets/style.css" />
-    <script src="../../../core/js/core_init.js" defer></script>
+    <!-- 2026-12-19: nach der Seitenvorlage – nur was es wirklich gibt, keine Platzhalter.
+         Die leeren Seiten Realschule / Oberstufe / Spannende Physik sind gelöscht (GitHub-Historie).
+         RU: только то, что есть на самом деле; пустые заглушки удалены. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <script src="/core/js/core_init.js" defer></script>
   </head>
   <body>
-    <div data-partial="header" data-partial-path="../../../core/partials/header.html"></div>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
 
     <main class="page-wrapper">
       <div class="card">
-        <h1>Physik</h1>
-        <p class="hint-text">Übersicht über Physik-Bereiche (Realschule, Oberstufe, spannende Aufgaben).</p>
+        <h1>die Physik</h1>
+        <p>Die Physik steckt in vielen Fächern von Quantura. Eigene Lektionen kommen später – bis dahin: ausprobieren und die fertigen Simulationen im Wegweiser.</p>
 
         <section class="portal-grid">
           <article class="portal-card">
-            <h3>Physik – Realschule (Kl. 5–10)</h3>
-            <p>Grundlagen: Mechanik, Optik, Elektrizität, Wärmelehre … (Platzhalter).</p>
-            <a href="realschule/index.html">→ Öffnen</a>
+            <h3>💥 die Kanonenkugel</h3>
+            <p class="hint-text">die Oberstufe · die Simulation</p>
+            <p>der schräge Wurf: die Höhe, die Flugzeit, die Weite – das Modell und die Größen.</p>
+            <a href="/pages/faecher/physik-oberstufe/kanonenkugel_physik.html">→ Öffnen</a>
           </article>
-
           <article class="portal-card">
-            <h3>Physik – Oberstufe</h3>
-            <p>Vertiefung: schiefer Wurf, Energie, Felder … (Platzhalter + Kanonenkugel).</p>
-            <a href="oberstufe/index.html">→ Öffnen</a>
+            <h3>🧭 die fertigen Simulationen</h3>
+            <p>PhET, Walter Fendt, LEIFIphysik – im Wegweiser, das Fach „Physik“ wählen.</p>
+            <a href="/pages/faecher/wegweiser/index.html">→ der Wegweiser</a>
           </article>
+        </section>
 
+        <h2 style="margin-top:22px">die Physik in den anderen Fächern</h2>
+        <section class="portal-grid">
           <article class="portal-card">
-            <h3>Spannende Physik</h3>
-            <p>Experimente, Projekte, Anwendungen (in Vorbereitung).</p>
-            <a href="spannende-physik/index.html">→ Öffnen</a>
+            <h3>⚡ die Elektrotechnik</h3>
+            <p>die Ladung, der Strom, die Spannung, der Widerstand, das ohmsche Gesetz.</p>
+            <a href="/pages/faecher/elektrotechnik/grundkurs/index.html">→ der Grundkurs</a>
+          </article>
+          <article class="portal-card">
+            <h3>⚙️ die Technik</h3>
+            <p>die Mechanik: das Zahnradgetriebe, die Übersetzung, das Drehmoment.</p>
+            <a href="/pages/faecher/technik/index.html">→ Öffnen</a>
+          </article>
+          <article class="portal-card">
+            <h3>🔭 die Astronomie</h3>
+            <p>die Optik: das Teleskop und die Vergrößerung; die Himmelsmechanik: das Swing-by.</p>
+            <a href="/pages/faecher/astronomie/index.html">→ Öffnen</a>
           </article>
         </section>
       </div>
     </main>
 
-    <div data-partial="footer" data-partial-path="../../../core/partials/footer.html"></div>
+    <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
   </body>
 </html>

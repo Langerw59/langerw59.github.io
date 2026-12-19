@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     de: {
       title: "Die Geschichte einer kleinen Maus (Portfolio-Version)",
       paragraphs: [
-        "Eines Nachts bemerkte eine kleine Maus, dass der Bauer im Stall eine Mausefalle aufgestellt hatte. Sie roch den Käse und sah den gespannten Bügel – die Gefahr war nicht „irgendwo", sondern ganz nah.",
+        "Eines Nachts bemerkte eine kleine Maus, dass der Bauer im Stall eine Mausefalle aufgestellt hatte. Sie roch den Käse und sah den gespannten Bügel – die Gefahr war nicht „irgendwo“, sondern ganz nah.",
         "Sie rannte los, um die Tiere zu warnen.",
         "Zuerst das Huhn:<br>„Im Stall steht eine Mausefalle!“<br>Das Huhn antwortete gleichgültig: „Das ist dein Problem. Das geht mich nichts an.“",
         "Dann das Schaf:<br>„Da ist eine Falle – es kann etwas passieren!“<br>Das Schaf sagte ruhig: „Ich gehe nicht an Käse. Das betrifft mich nicht.“",

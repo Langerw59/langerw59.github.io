@@ -26,6 +26,26 @@
       .ke-bereich b { display:block; margin-top:2px; }
       .ke-bereich small { color:var(--text-muted); }
       .ke-bereich.an { border-color:var(--accent); background:var(--accent-soft); }
+      /* 2026-12-19 (Seitenvorlage): alle Filter in EINER Zeile als Klapp-Knöpfe – wie die Literatur
+         RU: все фильтры в одной строке – выпадающие кнопки, как в литературе */
+      .ke-leiste { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 6px; }
+      .ke-wahl { position:relative; }
+      .ke-auf { min-height:44px; padding:0 14px; border-radius:22px; border:1px solid var(--border-subtle); background:var(--bg-surface);
+                color:var(--text-main); font:inherit; cursor:pointer; white-space:nowrap; }
+      .ke-auf.gesetzt { border-color:var(--accent); color:var(--accent); font-weight:600; }
+      .ke-pop { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:500; min-width:250px; max-height:60vh; overflow:auto;
+                background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.18); padding:6px; }
+      .ke-pop.offen { display:block; }
+      .ke-pop .ke-chip, .ke-pop .ke-bereich { display:block; width:100%; text-align:left; border-radius:10px; margin:2px 0; min-height:40px;
+                border:1px solid transparent; padding:6px 11px; background:transparent; }
+      .ke-pop .ke-chip.an, .ke-pop .ke-bereich.an { background:var(--accent); color:#fff; }
+      .ke-pop .ke-chip:not(.an):hover, .ke-pop .ke-bereich:not(.an):hover { background:var(--accent-soft); }
+      .ke-pop .ke-bereich .gross { display:inline; font-size:1.1em; margin-right:6px; }
+      .ke-pop .ke-bereich b { display:inline; }
+      .ke-pop .ke-bereich small { margin-left:6px; }
+      .ke-pop .ke-bereich.an small { color:#fff; opacity:.8; }
+      .ke-leiste .ke-schalter { margin:0 0 0 auto; }
+      .ke-leiste .ke-schalter .ke-chip { min-height:44px; min-width:44px; margin:0; }
       .ke-filter { margin:6px 0; }
       .ke-filter > b { display:inline-block; min-width:92px; font-size:.9em; color:var(--text-muted); }
       .ke-chip { border:1px solid var(--border-subtle); background:var(--bg-surface); color:var(--text-main); border-radius:999px;
@@ -87,10 +107,15 @@
         <p class="hint-text">Was die Menschheit geschaffen hat – kurz gefasst, in 2–3 Sätzen. Und vor allem: <b>wo</b> man es sehen
           oder hören kann und wie weit es von Willich ist.</p>
 
-        <div class="ke-bereiche" id="bereiche"></div>
-
-        <div class="ke-filter" id="fLand"><b>das Land</b></div>
-        <div class="ke-filter" id="fMehr"><b>nur …</b></div>
+        <div class="ke-leiste">
+          <div class="ke-wahl"><button type="button" class="ke-auf" data-name="der Bereich" aria-expanded="false">der Bereich: alles ▾</button><div class="ke-pop" id="bereiche"></div></div>
+          <div class="ke-wahl"><button type="button" class="ke-auf" data-name="das Land" aria-expanded="false">das Land: alle ▾</button><div class="ke-pop" id="fLand"></div></div>
+          <div class="ke-wahl"><button type="button" class="ke-auf" data-name="nur" aria-expanded="false">nur: alle ▾</button><div class="ke-pop" id="fMehr"></div></div>
+          <div class="ke-schalter" id="schalter">
+            <button type="button" class="ke-chip" data-ansicht="karten" title="die Rasteransicht" aria-label="die Rasteransicht">▦</button>
+            <button type="button" class="ke-chip" data-ansicht="liste" title="die Listenansicht" aria-label="die Listenansicht">☰</button>
+          </div>
+        </div>
 
         <div id="karte" aria-label="die Karte"></div>
 
@@ -100,11 +125,6 @@
             <option value="hier">meinem Standort 📍</option>
           </select>
 </p>
-        <div class="ke-schalter" id="schalter">
-          <span>die Ansicht:</span>
-          <button type="button" class="ke-chip" data-ansicht="karten">▦ die Rasteransicht</button>
-          <button type="button" class="ke-chip" data-ansicht="liste">☰ die Listenansicht</button>
-        </div>
         <div class="ke-liste" id="liste"></div>
 
         <div class="ke-box" style="margin-top:20px">
@@ -164,11 +184,19 @@
         bHost.appendChild(el);
       });
 
+      // 2026-12-19: Klapp-Knopf zeigt die Wahl und schließt sich / кнопка показывает выбор и закрывается
+      function aufSetzen(host, text, gesetzt) {
+        const auf = host.parentElement.querySelector(".ke-auf");
+        auf.innerHTML = `${auf.dataset.name}: ${text} ▾`;
+        auf.classList.toggle("gesetzt", !!gesetzt);
+        host.classList.remove("offen"); auf.setAttribute("aria-expanded", "false");
+      }
       // der Bereich aus der Adresse (#mal, #arch, #mus, #mensch) – für die Links in der Seitenleiste
       function bereichWaehlen(k) {
         if (!BEREICHE[k] || k === "lit") k = "alle";
         filter.b = k;
         bHost.querySelectorAll("button.ke-bereich").forEach((x) => x.classList.toggle("an", x.dataset.b === k));
+        aufSetzen(bHost, BEREICHE[k][0] + " " + BEREICHE[k][1], k !== "alle");
         if (typeof zeigen === "function" && karteFertig) zeigen();
       }
       let karteFertig = false;
@@ -185,6 +213,7 @@
           b.addEventListener("click", () => {
             filter.land = w;
             lHost.querySelectorAll(".ke-chip").forEach((x) => x.classList.toggle("an", x === b));
+            aufSetzen(lHost, b.innerHTML.replace(/<small>.*?<\/small>/, "").trim(), w !== "");
             zeigen();
           });
           lHost.appendChild(b);
@@ -193,9 +222,24 @@
       [["unesco", "🏛️ UNESCO-Welterbe"], ["will", "☆ will ich hin"]].forEach(([k, t]) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "ke-chip"; b.innerHTML = t;
-        b.addEventListener("click", () => { filter[k] = !filter[k]; b.classList.toggle("an", filter[k]); zeigen(); });
+        b.addEventListener("click", () => {
+          filter[k] = !filter[k]; b.classList.toggle("an", filter[k]);
+          const an = [...mHost.querySelectorAll(".ke-chip.an")].map((x) => x.textContent.trim());
+          aufSetzen(mHost, an.length ? an.join(", ") : "alle", an.length);
+          zeigen();
+        });
         mHost.appendChild(b);
       });
+
+      // Klapp-Knöpfe öffnen/schließen / открыть-закрыть выпадающие списки
+      document.querySelectorAll(".ke-auf").forEach((auf) => auf.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const pop = auf.nextElementSibling, war = pop.classList.contains("offen");
+        document.querySelectorAll(".ke-pop.offen").forEach((x) => { x.classList.remove("offen"); x.previousElementSibling.setAttribute("aria-expanded", "false"); });
+        if (!war) { pop.classList.add("offen"); auf.setAttribute("aria-expanded", "true"); }
+      }));
+      document.addEventListener("click", (e) => { if (!e.target.closest(".ke-pop")) document.querySelectorAll(".ke-pop.offen").forEach((x) => { x.classList.remove("offen"); x.previousElementSibling.setAttribute("aria-expanded", "false"); }); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".ke-pop.offen").forEach((x) => x.classList.remove("offen")); });
 
       // ---- 2026-12-12: die Ansicht (Karten / Liste) und die Sprache (Deutsch / Russisch) – gemerkt, gilt auch für die Literatur ----
       // RU: вид (карточки / список) и язык текста и чтения вслух.

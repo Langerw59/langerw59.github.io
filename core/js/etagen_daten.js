@@ -53,7 +53,7 @@ window.Q_ETAGEN = [
       ["🧮 die Mathematik für die Elektrotechnik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html","wenn ein Modul sie braucht"],
       ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html","eigene Versuche mit Fotos"]]},
     { t:"die Physik", r:[
-      ["🧲 die Physik","/pages/faecher/physik/index.html","spannende Physik, Realschule, Oberstufe"]]},
+      ["🧲 die Physik","/pages/faecher/physik/index.html","die Kanonenkugel, die Simulationen, die Physik in den Fächern"]]},
     { t:"die Chemie", r:[
       ["⚗️ die Chemie","/pages/faecher/chemie/index.html","die Grundlagen – 3 Lektionen, der Atom-Baukasten"]]},
     { t:"die Ernährungswissenschaft", info:"die Ökotrophologie – Chemie und Anatomie der Ernährung", r:[
@@ -76,7 +76,7 @@ window.Q_ETAGEN = [
    ]},
  /* 2026-12-12: das Kulturerbe – eigener Bereich in der Seitenleiste (Wunsch: neben Language Lab, Fächer, Spiele)
     RU: «Культурное наследие» – отдельный раздел в боковой панели. */
- { id:"ke", kurz:"🏛️", nr:"das Kulturerbe", name:"das Kulturerbe", motto:"was die Menschheit geschaffen hat", farbe:"#8a5a2b", eingang:"/pages/faecher/kulturerbe/index.html",
+ { id:"ke", kurz:"🏛️", nr:"das Kulturerbe", name:"das Kulturerbe", motto:"was die Menschheit geschaffen hat", farbe:"#8a5a2b",  /* 2026-12-19: kein eigener „Überblick“ – „alles auf der Karte“ ist die Übersicht */
    gruppen:[
     { t:"das Kulturerbe", info:"kurz gefasst – und wo man es sehen oder hören kann", r:[
       ["🗺️ alles auf der Karte","/pages/faecher/kulturerbe/index.html#alle","die Übersicht, sortiert nach der Entfernung"],
@@ -162,6 +162,8 @@ window.Q_UNTERSEITEN = [
   ["🇩🇪⇄🇬🇧 der Sprachführer Deutsch ⇄ English", "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/index.html", "die Karteikarten, auch die Lieder", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
   ["🇷🇺→🇩🇪 der Sprachführer Russisch → Deutsch", "/pages/language_lab/apps/SprachBox_DE_RU_Leitner_PWA/talk_leitner_pwa/index.html", "dieselben Karten wie DE ⇄ EN", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
   ["✍️ das Diktat Deutsch / English", "/pages/language_lab/diktat-trainer.html", "Sätze hören und schreiben", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
+  ["📏 die Leseregeln (Englisch)", "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/leseregeln.html", "warum man warm/worm, time, good so liest", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
+  ["🔤 der Spickzettel – die Lautschrift", "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/spickzettel.html", "die IPA-Zeichen mit Beispielen", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
   ["🔧 das Satzlabor Russisch → English", "/pages/language_lab/apps/generator/en/index_en.html", "Stufen 1–5 · 🎤 say", "das Language Lab › das Satzlabor", "/pages/language_lab/apps/generator/de/index_de.html"],
   ["🧱 Level 1 – die Grundlagen", "/pages/language_lab/grundlagen/index.html", "Pronomen, sein/haben, we're/were", "das Language Lab › die Grammatik", "/pages/language_lab/grammatik/index.html"],
   ["📝 der Tagestest", "/pages/language_lab/tagestest/index.html", "15 Minuten am Tag", "das Language Lab › die Grammatik", "/pages/language_lab/grammatik/index.html"],
@@ -176,7 +178,7 @@ window.Q_UNTERSEITEN = [
   ["Vertiefung: das ohmsche Gesetz", "/pages/faecher/elektrotechnik/etage-1/03-ohmsches-gesetz.html", "gehört zu Modul 4", "die Elektrotechnik › der Grundkurs", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
   ["Fall 1 – das Gebläse läuft nur auf Stufe 4", "/pages/faecher/elektrotechnik/werkstatt/01-geblaesevorwiderstand.html", "der Vorwiderstand", "die Elektrotechnik › die Werkstatt"],
   ["Fall 2 – es klickt, aber nichts passiert (das Relais)", "/pages/faecher/elektrotechnik/werkstatt/02-relais.html", "das Relais", "die Elektrotechnik › die Werkstatt"],
-  ["💥 die Kanonenkugel (Simulation)", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf", "die Physik › die Oberstufe", "/pages/faecher/physik/index.html"],
+  ["💥 die Kanonenkugel (Simulation)", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf", "die Physik", "/pages/faecher/physik/index.html"],
   ["Lektion 1 – der Stoff, das Gemisch", "/pages/faecher/chemie/01-stoffe.html", "", "die Chemie"],
   ["Lektion 2 – das Atom", "/pages/faecher/chemie/02-atom.html", "der Atom-Baukasten", "die Chemie"],
   ["Lektion 3 – das Periodensystem", "/pages/faecher/chemie/03-periodensystem.html", "", "die Chemie"],
