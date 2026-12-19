@@ -389,7 +389,7 @@
           <div class="mic-warn">❗ Das ist <b>der Imperativ</b> (повелительное наклонение – просьба, приказ). Er kommt in <b>Stufe 2</b> – hier, in Stufe 1, gibt es ihn noch nicht.<br>
           <small><b>Warum?</b> In Stufe 1 lernt man den kleinsten Satz: <b>Wer? + das Verb</b> – die Behauptung, die Frage, die Verneinung (die Tabelle nach Petrow). Beim Imperativ fällt „Wer?“ (du, ihr) weg und es gibt keine Zeitform – das ist schon der nächste Schritt.<br>
           Почему нет? На Stufe 1 – самое маленькое предложение «кто? + глагол»: утверждение, вопрос, отрицание. В повелительном «кто?» (du, ihr) пропадает и времени нет – это уже следующий шаг.</small><br>
-          <button type="button" class="btn" onclick="var k=document.querySelectorAll('.st-knopf')[1];if(k)k.click();">🪜 zur Stufe 2 · перейти на Stufe 2</button>
+          <button type="button" class="btn" onclick="if(window.SL_STUFE){SL_STUFE.setze(2);}else{var k=document.querySelectorAll('.st-knopf')[1];if(k)k.click();}">🪜 zur Stufe 2 · перейти на Stufe 2</button>
           <a href="/pages/language_lab/grammatik/index.html#de-imperativ" target="quantura_regel">📐 die Regel ↗</a></div>` };
       }
     }

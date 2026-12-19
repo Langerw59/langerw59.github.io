@@ -70,7 +70,9 @@
   function zeichne() {
     const kn = $("stKnoepfe");
     kn.innerHTML = "";
-    STUFEN.forEach((s) => {
+    // 2026-12-19: die Stufe im Klapp-Knopf „Stufe 1 · … ▾“ (shared/sl_stufenwahl.js) / ступень в выпадающем меню
+    if (window.SL_STUFENWAHL && window.SL_STUFENWAHL({ stufen: STUFEN, aktuell: stufe, geschafft: [], setze: setze })) { /* fertig */ }
+    else STUFEN.forEach((s) => {
       // 2026-12-18: kein <button> mehr – darin darf kein Link (die Grammatik ↗) stehen
       const b = document.createElement("div");
       b.setAttribute("role", "button"); b.tabIndex = 0;

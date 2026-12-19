@@ -552,7 +552,9 @@
     if (!kn) return;
     const ok = geschafft();
     kn.innerHTML = "";
-    STUFEN.forEach((s) => {
+    // 2026-12-19: die Stufe im Klapp-Knopf „Stufe 1 · das Verb ▾“ (shared/sl_stufenwahl.js) / ступень в выпадающем меню
+    if (window.SL_STUFENWAHL && window.SL_STUFENWAHL({ stufen: STUFEN, aktuell: stufe, geschafft: ok, setze: setzeStufe })) { /* fertig */ }
+    else STUFEN.forEach((s) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "st-knopf" + (s.nr === stufe ? " st-aktiv" : "") + (ok.includes(s.nr) ? " st-ok" : "");
