@@ -22,7 +22,32 @@
   // RU: подсвечивается только нужный пункт с #якорем, а не все сразу.
   let hierHash = window.location.hash;
   const ersterAnker = {};
+  // 2026-12-19 (Seitenvorlage): im Menü stehen nur die Bereiche. Auf einer Unterseite
+  // (Lektion, Modul, Rechner …) wird der Bereich markiert, zu dem sie gehört:
+  // zuerst „gehört zu“ aus Q_UNTERSEITEN, sonst die Übersicht im selben Ordner.
+  // RU: на подстранице подсвечивается её раздел в меню.
+  let eltern;
+  const elternErster = {};
+  const elternVon = () => {
+    if (eltern !== undefined || !window.Q_ETAGEN) return eltern || null;
+    eltern = null;
+    const menue = [];
+    window.Q_ETAGEN.forEach((e) => e.gruppen.forEach((g) => g.r.forEach((r) =>
+      alle(r).forEach((u) => { if (u[1] && !/^https?:/.test(u[1])) menue.push(pfadOhneIndex(u[1])); }))));
+    if (menue.includes(hier)) return null;
+    const u = (window.Q_UNTERSEITEN || []).find((x) => x[4] && pfadOhneIndex(x[1]) === hier);
+    if (u) return (eltern = pfadOhneIndex(u[4]));
+    let best = "";
+    menue.forEach((m) => { if (m.length > 1 && m.endsWith("/") && hier.startsWith(m) && m.length > best.length) best = m; });
+    return (eltern = best || null);
+  };
   const istHier = (url) => {
+    if (url && pfadOhneIndex(url) !== hier && elternVon() && pfadOhneIndex(url) === eltern) {
+      const h = (url.match(/#.*$/) || [""])[0];
+      if (!h) return true;
+      elternErster[eltern] = elternErster[eltern] || h;
+      return h === elternErster[eltern];
+    }
     if (!url || pfadOhneIndex(url) !== hier) return false;
     const h = (url.match(/#.*$/) || [""])[0];
     if (!h) return true;
@@ -252,7 +277,8 @@
   // kleine Symbole für die Fächer und Bereiche (nur in der Seitenleiste)
   const ICO = {
     "der Sprachführer": "🗂️", "das Satzlabor": "🔧", "die Grammatik": "📐", "Lesen & Texte": "📖", "die Wörter": "🔤",
-    "die Mathematik": "➗", "die Elektrotechnik": "⚡", "die Physik": "🔭", "die Chemie": "⚗️",
+    "die Mathematik": "➗", "die Elektrotechnik": "⚡", "die Physik": "🧲", "die Chemie": "⚗️",
+    "die Erdkunde": "🌍", "die Astronomie": "🔭", "das Kulturerbe": "🏛️",
     "die Ernährungswissenschaft": "🍎", "die Anatomie": "🫀", "die Technik": "⚙️", "Für alle Fächer": "🧭",
     "Ideen und ruhende Fächer": "💤", "das Auto": "🚗", "der Alltag": "🏠", "das Lernen": "🎓"
   };
@@ -262,7 +288,7 @@
     const merken = () => { try { localStorage.setItem("q_leiste_auf_v1", JSON.stringify(merk)); } catch (e) {} };
     const link = (r) => {
       const ist = istHier(r[1]);
-      const neu = r[5] === "neu" || r[6] === true || /^https?:/.test(r[1] || "");
+      const neu = r[4] === "neu" || r[5] === "neu" || r[6] === true || /^https?:/.test(r[1] || "");
       return `<a href="${esc(r[1])}" class="sl__seite${ist ? " sl__hier" : ""}${r[3] === "idee" ? " etm__idee" : ""}"${neu ? ' target="_blank" rel="noopener"' : ""}${ist ? ' aria-current="page"' : ""}>${esc(r[0])}${neu ? " ↗" : ""}</a>`;
     };
     const ast = (key, titel, innen, hierDrin, klasse) =>
@@ -275,6 +301,13 @@
       if (e.id === "eg") continue;
       const eHier = e.gruppen.some(gruppeHier) || (e.eingang && istHier(e.eingang));
       const gruppen = (e.eingang ? link(["Überblick über die Etage", e.eingang]) : "") + e.gruppen.map((g) => {
+        // 2026-12-19 (Seitenvorlage): ein Bereich mit nur EINER Seite = ein direkter Link, kein Aufklappen
+        // RU: раздел с одной страницей – сразу ссылка, без раскрытия
+        if (g.r.length === 1 && !Array.isArray(g.r[0][4]) && g.r[0][1]) {
+          const r = g.r[0], ist = istHier(r[1]);
+          const neu = r[4] === "neu" || /^https?:/.test(r[1]);
+          return `<a href="${esc(r[1])}" class="sl__seite sl__einzel${ist ? " sl__hier" : ""}"${neu ? ' target="_blank" rel="noopener"' : ""}${ist ? ' aria-current="page"' : ""}${r[2] ? ` title="${esc(r[2])}"` : ""}><span class="sl__ico" aria-hidden="true">${ICO[g.t] || "•"}</span><span class="sl__text">${esc(g.t)}</span>${neu ? " ↗" : ""}</a>`;
+        }
         const seiten = g.r.map((r) => Array.isArray(r[4])
           ? ast(e.id + "/" + g.t + "/" + r[0], `<span class="sl__text">${esc(r[0])}</span>`, r[4].map(link).join(""), r[4].some((u) => istHier(u[1])), "sl__unter")
           : link(r)).join("");

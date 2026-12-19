@@ -12,31 +12,26 @@
    ============================================================ */
 window.Q_ETAGEN = [
  { id:"e3", kurz:"3", nr:"3. Etage", name:"das Language Lab", motto:"Sprachen lernen und verstehen", farbe:"#2f6fb3", eingang:"/pages/language_lab/index.html",
+   /* 2026-12-19: nach der Seitenvorlage – im Menü nur die Programme/Bereiche.
+      Das Sprachpaar wird erst AUF der Seite gewählt (der Sprachführer, das Satzlabor, das Glossar).
+      Einzelne Seiten stehen in Q_UNTERSEITEN (Suche + Markierung des Bereichs in der Seitenleiste).
+      RU: в меню только программы; языковая пара выбирается на самой странице. */
    gruppen:[
-    { t:"der Sprachführer", info:"die Karteikarten – Sprachpaar wählen; die Lieder sind auch Karten (🎵)", r:[
-      ["🇩🇪⇄🇬🇧 Deutsch ⇄ English","/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/index.html","die Karteikarten, auch die Lieder"],
-      ["🇷🇺→🇩🇪 Russisch → Deutsch","/pages/language_lab/apps/SprachBox_DE_RU_Leitner_PWA/talk_leitner_pwa/index.html","dieselben Karten wie DE ⇄ EN"],
-      ["✍️ das Diktat Deutsch","/pages/language_lab/diktat-trainer.html#de","Sätze hören und schreiben"],
-      ["✍️ das Diktat English","/pages/language_lab/diktat-trainer.html#en","Sätze hören und schreiben"]]},
-      /* weitere Sprachpaare (IT, ES, FR, TR) kommen später – vorerst im Keller/Archiv */
-    { t:"das Satzlabor", info:"ein Satzlabor – das Sprachpaar wählen (oben auf der Seite umschalten); den Satz bauen und sofort zerlegen", r:[
-      ["🔧 Russisch → Deutsch","/pages/language_lab/apps/generator/de/index_de.html","Stufen 1–9 · 🎤 sagen"],
-      ["🔧 Russisch → English","/pages/language_lab/apps/generator/en/index_en.html","Stufen 1–5 · 🎤 say"]]},
-    { t:"die Grammatik", info:"die Regeln, die Grundlagen (Level 1) und der tägliche Test an einem Ort", r:[
-      ["📐 die Regeln – alles zur Grammatik","/pages/language_lab/grammatik/index.html","nach Wortarten, DE und EN"],
-      ["🧱 Level 1 – die Grundlagen","/pages/language_lab/grundlagen/index.html","Pronomen, sein/haben, we're/were"],
-      ["📝 der Tagestest","/pages/language_lab/tagestest/index.html","15 Minuten am Tag"]]},
+    { t:"der Sprachführer", info:"die Karteikarten und das Diktat – das Sprachpaar auf der Seite wählen; die Lieder sind auch Karten (🎵)", r:[
+      ["🗂️ der Sprachführer","/pages/language_lab/sprachfuehrer/index.html","DE ⇄ EN, RU → DE – die Karteikarten, das Diktat"]]},
+      /* weitere Sprachpaare (IT, ES, FR, TR) kommen später – vorerst versteckt (/pages/language_lab/sprachfuehrer_auswahl/) */
+    { t:"das Satzlabor", info:"ein Satzlabor – das Sprachpaar oben auf der Seite wählen; den Satz bauen und sofort zerlegen", r:[
+      ["🔧 das Satzlabor","/pages/language_lab/apps/generator/de/index_de.html","RU → DE (Stufen 1–9), RU → EN (Stufen 1–5) · 🎤 sagen"]]},
+    { t:"die Grammatik", info:"die Regeln nach Stufen, die Grundlagen (Level 1) und der tägliche Test an einem Ort", r:[
+      ["📐 die Grammatik","/pages/language_lab/grammatik/index.html","die Regeln nach Stufen, DE und EN · 📝 Teste dich"]]},
     { t:"Lesen & Texte", info:"Texte, Geschichten und Lieder in mehreren Sprachen – lesen, hören, auswendig lernen", r:[
       ["📖 der Lese-Trainer","/pages/language_lab/lesetrainer/index.html","Der Hahn und der Fuchs …"],
       ["🐭 die Mausefalle – eine Geschichte","/stories/maus/maus_index.html","in 5 Sprachen, mit Bildern und Sprachausgabe"],
       ["📜 die Weisheiten","/pages/language_lab/weisheiten/index.html","Sprüche in 4 Sprachen"],
       ["🎵 der Lied-Trainer","/pages/language_lab/lieder/index.html","Liedtexte eingeben – lernen im Sprachführer"]]},
-    { t:"die Wörter", info:"Nachschlagen: Bedeutung, Herkunft, Geschichte", r:[
-      ["📖 das Glossar Englisch","/pages/language_lab/glossar/index.html","Wörter mit Herkunft"],
-      ["📖 das Glossar Deutsch","/pages/language_lab/glossar/de.html","Fachwörter der Grammatik"],
-      ["📜 die Etymologie – Wortgeschichte","/pages/language_lab/wortdetektiv/index.html","mit der Toponymie"],
-      ["🔁 das Synonym-Spiel","/pages/language_lab/synonym-spiel/index.html","Quiz, Paare, meine Fehler – DE und EN"],
-      ["🎓 das Wissenschafts-Quiz","/pages/language_lab/wissenschafts-quiz/index.html","die Theologie, die Ökotrophologie … – Wie heißt die Wissenschaft?"]]}
+    { t:"die Wörter", info:"Nachschlagen: Bedeutung, Herkunft, Geschichte – die Spiele dazu unter 🎮 die Spiele", r:[
+      ["📖 das Glossar","/pages/language_lab/glossar/index.html","Englisch / Deutsch – oben auf der Seite umschalten"],
+      ["📜 die Etymologie – Wortgeschichte","/pages/language_lab/wortdetektiv/index.html","mit der Toponymie und dem Wissenschafts-Quiz"]]}
    ]},
  { id:"e2", kurz:"2", nr:"2. Etage", name:"die Fächer", motto:"Wissen entdecken und vertiefen", farbe:"#2f8a5b", eingang:"/pages/faecher/index.html",
    gruppen:[
@@ -49,56 +44,32 @@ window.Q_ETAGEN = [
       ["die Sekundarstufe I (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","Realschule, Gesamtschule, Gymnasium"],
       ["die Sekundarstufe II (Oberstufe, Klasse 11–13)","/pages/faecher/mathematik/sekundarstufe-2/index.html","die Analysis, die Vektoren, die Stochastik"],
       ["💶 die Finanzmathematik","/pages/faecher/mathematik/finanzmathematik/index.html","Kredit, Sparbuch, Autokosten"]]},
-    { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
-      ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
-      ["⚡ der Grundkurs – Elektrik für die Werkstatt","","9 Module, der Reihe nach","",[
-        ["die Übersicht – alle 9 Module","/pages/faecher/elektrotechnik/grundkurs/index.html","was fertig ist, was kommt"],
-        ["Modul 1 – das Atom, das Elektron, die Ladung","/pages/faecher/elektrotechnik/grundkurs/01-atom-ladung.html"],
-        ["Vertiefung: die Ladung, der Strom, die Spannung","/pages/faecher/elektrotechnik/etage-1/01-ladung-strom-spannung.html","gehört zu Modul 2"],
-        ["Vertiefung: der Leiter und der Widerstand","/pages/faecher/elektrotechnik/etage-1/02-leiter-widerstand.html","gehört zu Modul 3"],
-        ["Vertiefung: das ohmsche Gesetz","/pages/faecher/elektrotechnik/etage-1/03-ohmsches-gesetz.html","gehört zu Modul 4"]]],
-      ["🔧 die Werkstatt – die Fehlersuche","","echte Fälle aus Auto und Haus","",[
-        ["die Übersicht – alle Fälle","/pages/faecher/elektrotechnik/werkstatt/index.html"],
-        ["Fall 1 – das Gebläse läuft nur auf Stufe 4","/pages/faecher/elektrotechnik/werkstatt/01-geblaesevorwiderstand.html"],
-        ["Fall 2 – es klickt, aber nichts passiert (das Relais)","/pages/faecher/elektrotechnik/werkstatt/02-relais.html"]]],
-      ["🧰 die Hilfsmittel","","Mathematik, Wörter, Links, Versuche","",[
-        ["🧮 die Mathematik für die Elektrotechnik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html","wenn ein Modul sie braucht"],
-        ["📘 das Fachglossar","/pages/faecher/glossar.html"],
-        ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen und Videos"],
-        ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html"]]]]},
+    /* 2026-12-19: alle Fächer nach der Seitenvorlage – im Menü nur die Bereiche;
+       die Lektionen, Module, Fälle und Simulationen stehen auf der Seite des Bereichs.
+       RU: у всех предметов в меню только разделы; уроки – на странице раздела. */
+    { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Mathematik, wenn ein Modul sie braucht", r:[
+      ["⚡ der Grundkurs – Elektrik für die Werkstatt","/pages/faecher/elektrotechnik/grundkurs/index.html","9 Module, der Reihe nach"],
+      ["🔧 die Werkstatt – die Fehlersuche","/pages/faecher/elektrotechnik/werkstatt/index.html","echte Fälle aus Auto und Haus"],
+      ["🧮 die Mathematik für die Elektrotechnik","/pages/faecher/elektrotechnik/kurs-1-mathematik/index.html","wenn ein Modul sie braucht"],
+      ["📓 mein Labortagebuch","/pages/faecher/elektrotechnik/labortagebuch.html","eigene Versuche mit Fotos"]]},
     { t:"die Physik", r:[
-      ["die Physik – Übersicht","/pages/faecher/physik/index.html"],
-      ["die Kanonenkugel (Simulation)","/pages/faecher/physik-oberstufe/kanonenkugel_physik.html"]]},
+      ["🧲 die Physik","/pages/faecher/physik/index.html","spannende Physik, Realschule, Oberstufe"]]},
     { t:"die Chemie", r:[
-      ["⚗️ die Chemie – die Grundlagen","/pages/faecher/chemie/index.html"],
-      ["Lektion 1 – der Stoff, das Gemisch","/pages/faecher/chemie/01-stoffe.html"],
-      ["Lektion 2 – das Atom","/pages/faecher/chemie/02-atom.html","der Atom-Baukasten"],
-      ["Lektion 3 – das Periodensystem","/pages/faecher/chemie/03-periodensystem.html"]]},
+      ["⚗️ die Chemie","/pages/faecher/chemie/index.html","die Grundlagen – 3 Lektionen, der Atom-Baukasten"]]},
     { t:"die Ernährungswissenschaft", info:"die Ökotrophologie – Chemie und Anatomie der Ernährung", r:[
-      ["🍎 die Ernährungswissenschaft – Übersicht","/pages/faecher/ernaehrung/index.html","der Körper von innen"],
-      ["🩺 das Gesundheitstagebuch","/pages/faecher/ernaehrung/gesundheit.html","Schlaf, Bauch, Sodbrennen – das Shorts-Barometer","privat"],
-      ["🍽️ das Abendessen-Spiel","/pages/faecher/ernaehrung/spiel-magen.html","der Magen-Simulator, 4 Level"],
-      ["🎬 der Film: Warum brennt es?","/pages/faecher/ernaehrung/film-02-sodbrennen.html","8 animierte Bilder"],
-      ["Lektion 1 – die Nährstoffe","/pages/faecher/ernaehrung/01-naehrstoffe.html","Kohlenhydrate, Eiweiße, Fette, C₆H₁₂O₆"],
-      ["Lektion 2 – der Magen und das Sodbrennen","/pages/faecher/ernaehrung/02-magen-sodbrennen.html","die Salzsäure, der pH-Wert, der Reflux"]]},
+      ["🍎 die Ernährungswissenschaft","/pages/faecher/ernaehrung/index.html","die Lektionen, das Abendessen-Spiel, der Film"]]},
     { t:"die Anatomie", r:[
-      ["🫀 die Anatomie – Übersicht","/pages/faecher/anatomie/index.html","der Körper des Menschen, das Verdauungssystem"]]},
+      ["🫀 die Anatomie","/pages/faecher/anatomie/index.html","der Körper des Menschen, das Verdauungssystem"]]},
     { t:"die Technik", r:[
-      ["⚙️ die Technik – Übersicht","/pages/faecher/technik/index.html","wie Maschinen funktionieren"],
-      ["Lektion 1 – das Zahnradgetriebe","/pages/faecher/technik/01-zahnradgetriebe.html","die Übersetzung, Aufgaben-Trainer, der Test"]]},
+      ["⚙️ die Technik","/pages/faecher/technik/index.html","wie Maschinen funktionieren – das Zahnradgetriebe"]]},
     /* 2026-12-18: die Erdkunde – die Länder-Karteikarten / RU: география – карточки стран */
     { t:"die Erdkunde", r:[
-      ["🌍 die Länder-Karteikarten","/pages/faecher/erdkunde/index.html","das Land, die Hauptstadt, der Fluss, das Gebirge – DE, EN, IT","","neu"]]},
+      ["🌍 die Erdkunde","/pages/faecher/erdkunde/index.html","die Länder-Karteikarten – DE, EN, IT","","neu"]]},
     { t:"die Astronomie", r:[
-      ["🔭 die Astronomie – Übersicht","/pages/faecher/astronomie/index.html","der Himmel für alle – Liebhaber-Astronomie","","neu"],
-      ["🌌 der Himmel über Willich","/pages/faecher/astronomie/himmel-willich.html","Sternbilder finden, Sternschnuppen"],
-      ["♈ der Tierkreis","/pages/faecher/astronomie/tierkreis.html","12 (13) Sternbilder, 🎂 Geburtstags-Rechner"],
-      ["🔭 das Teleskop","/pages/faecher/astronomie/teleskop.html","die erste Beobachtung, die Vergrößerung"],
-      ["☄️ die Rosetta-Mission","/pages/faecher/astronomie/rosetta.html","Landung auf einem Kometen, das Swing-by"]]},
+      ["🔭 die Astronomie","/pages/faecher/astronomie/index.html","der Himmel über Willich, der Tierkreis, das Teleskop, Rosetta"]]},
     { t:"Für alle Fächer", r:[
       ["🧭 der Wegweiser","/pages/faecher/wegweiser/index.html","Simulationen, Videos, Wörterbücher"],
-      ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"],
-      ["🗺️ das Erfinder-Quiz","/pages/faecher/erfinder-quiz/index.html","wer hat was wo erfunden"]]},
+      ["📘 das Fachglossar","/pages/faecher/glossar.html","Mathematik, Elektrotechnik, Chemie, Technik, Ernährung, Anatomie"]]},
     { t:"Ideen und ruhende Fächer", r:[
       ["die Überlebenskunst","/pages/faecher/ueberlebenskunst/index.html","noch leer","idee"],
       ["die Informatik (HTML, CSS, JavaScript)","/pages/faecher/informatik/index.html","ruht – 10 Web-Lektionen","idee"]]}
@@ -180,11 +151,47 @@ window.Q_SPIELE = [
 
 /* ============================================================
    DE: Unterseiten (2026-12-19) – Rechner und Aufgaben, die NICHT im Menü stehen,
-       sondern in ihrer Themen-Seite. Nur für die Suche: [Name, Pfad, Hinweis, Ort]
-   RU: подстраницы – не в меню, а внутри своей темы; только для поиска.
+       sondern in ihrer Themen-Seite. Für die Suche: [Name, Pfad, Hinweis, Ort, gehört zu]
+       „gehört zu“ = der Menüpunkt, der in der Seitenleiste markiert wird, wenn man auf
+       dieser Seite ist. Ohne „gehört zu“ gilt der Ordner: eine Seite in /…/chemie/
+       markiert automatisch den Menüpunkt /…/chemie/index.html.
+   RU: подстраницы – не в меню, а внутри своей темы; для поиска и подсветки раздела.
    ============================================================ */
 window.Q_UNTERSEITEN = [
-  ["🧮 der Rechner: die quadratische Gleichung", "/pages/faecher/mathematik/quadratgleichung/index.html", "die pq-Formel, mit Training", "die Mathematik › die Sekundarstufe I › die Gleichungen"],
+  // das Language Lab
+  ["🇩🇪⇄🇬🇧 der Sprachführer Deutsch ⇄ English", "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/index.html", "die Karteikarten, auch die Lieder", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
+  ["🇷🇺→🇩🇪 der Sprachführer Russisch → Deutsch", "/pages/language_lab/apps/SprachBox_DE_RU_Leitner_PWA/talk_leitner_pwa/index.html", "dieselben Karten wie DE ⇄ EN", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
+  ["✍️ das Diktat Deutsch / English", "/pages/language_lab/diktat-trainer.html", "Sätze hören und schreiben", "das Language Lab › der Sprachführer", "/pages/language_lab/sprachfuehrer/index.html"],
+  ["🔧 das Satzlabor Russisch → English", "/pages/language_lab/apps/generator/en/index_en.html", "Stufen 1–5 · 🎤 say", "das Language Lab › das Satzlabor", "/pages/language_lab/apps/generator/de/index_de.html"],
+  ["🧱 Level 1 – die Grundlagen", "/pages/language_lab/grundlagen/index.html", "Pronomen, sein/haben, we're/were", "das Language Lab › die Grammatik", "/pages/language_lab/grammatik/index.html"],
+  ["📝 der Tagestest", "/pages/language_lab/tagestest/index.html", "15 Minuten am Tag", "das Language Lab › die Grammatik", "/pages/language_lab/grammatik/index.html"],
+  ["📖 das Glossar Deutsch", "/pages/language_lab/glossar/de.html", "Fachwörter der Grammatik", "das Language Lab › die Wörter", "/pages/language_lab/glossar/index.html"],
+  ["🔁 das Synonym-Spiel", "/pages/language_lab/synonym-spiel/index.html", "Quiz, Paare, die Paronyme – DE und EN", "das Language Lab › die Wörter"],
+  ["🎓 das Wissenschafts-Quiz", "/pages/language_lab/wissenschafts-quiz/index.html", "Wie heißt die Wissenschaft?", "das Language Lab › die Etymologie", "/pages/language_lab/wortdetektiv/index.html"],
+  // die Fächer
+  ["⚡ die Elektrotechnik – Übersicht", "/pages/faecher/elektrotechnik/index.html", "der Grundkurs, die Werkstatt, die Mathematik", "die Fächer › die Elektrotechnik", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
+  ["Modul 1 – das Atom, das Elektron, die Ladung", "/pages/faecher/elektrotechnik/grundkurs/01-atom-ladung.html", "", "die Elektrotechnik › der Grundkurs"],
+  ["Vertiefung: die Ladung, der Strom, die Spannung", "/pages/faecher/elektrotechnik/etage-1/01-ladung-strom-spannung.html", "gehört zu Modul 2", "die Elektrotechnik › der Grundkurs", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
+  ["Vertiefung: der Leiter und der Widerstand", "/pages/faecher/elektrotechnik/etage-1/02-leiter-widerstand.html", "gehört zu Modul 3", "die Elektrotechnik › der Grundkurs", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
+  ["Vertiefung: das ohmsche Gesetz", "/pages/faecher/elektrotechnik/etage-1/03-ohmsches-gesetz.html", "gehört zu Modul 4", "die Elektrotechnik › der Grundkurs", "/pages/faecher/elektrotechnik/grundkurs/index.html"],
+  ["Fall 1 – das Gebläse läuft nur auf Stufe 4", "/pages/faecher/elektrotechnik/werkstatt/01-geblaesevorwiderstand.html", "der Vorwiderstand", "die Elektrotechnik › die Werkstatt"],
+  ["Fall 2 – es klickt, aber nichts passiert (das Relais)", "/pages/faecher/elektrotechnik/werkstatt/02-relais.html", "das Relais", "die Elektrotechnik › die Werkstatt"],
+  ["💥 die Kanonenkugel (Simulation)", "/pages/faecher/physik-oberstufe/kanonenkugel_physik.html", "der schräge Wurf", "die Physik › die Oberstufe", "/pages/faecher/physik/index.html"],
+  ["Lektion 1 – der Stoff, das Gemisch", "/pages/faecher/chemie/01-stoffe.html", "", "die Chemie"],
+  ["Lektion 2 – das Atom", "/pages/faecher/chemie/02-atom.html", "der Atom-Baukasten", "die Chemie"],
+  ["Lektion 3 – das Periodensystem", "/pages/faecher/chemie/03-periodensystem.html", "", "die Chemie"],
+  ["🍽️ das Abendessen-Spiel", "/pages/faecher/ernaehrung/spiel-magen.html", "der Magen-Simulator, 4 Level", "die Ernährungswissenschaft"],
+  ["🎬 der Film: Warum brennt es?", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "8 animierte Bilder", "die Ernährungswissenschaft"],
+  ["Lektion 1 – die Nährstoffe", "/pages/faecher/ernaehrung/01-naehrstoffe.html", "Kohlenhydrate, Eiweiße, Fette", "die Ernährungswissenschaft"],
+  ["Lektion 2 – der Magen und das Sodbrennen", "/pages/faecher/ernaehrung/02-magen-sodbrennen.html", "die Salzsäure, der pH-Wert, der Reflux", "die Ernährungswissenschaft"],
+  ["Lektion 1 – das Zahnradgetriebe", "/pages/faecher/technik/01-zahnradgetriebe.html", "die Übersetzung, Aufgaben-Trainer, der Test", "die Technik"],
+  ["🌌 der Himmel über Willich", "/pages/faecher/astronomie/himmel-willich.html", "Sternbilder finden, Sternschnuppen", "die Astronomie"],
+  ["♈ der Tierkreis", "/pages/faecher/astronomie/tierkreis.html", "12 (13) Sternbilder, 🎂 Geburtstags-Rechner", "die Astronomie"],
+  ["🔭 das Teleskop", "/pages/faecher/astronomie/teleskop.html", "die erste Beobachtung, die Vergrößerung", "die Astronomie"],
+  ["☄️ die Rosetta-Mission", "/pages/faecher/astronomie/rosetta.html", "Landung auf einem Kometen, das Swing-by", "die Astronomie"],
+  ["🗺️ das Erfinder-Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden", "die Fächer › für alle Fächer", "/pages/faecher/wegweiser/index.html"],
+  // die Mathematik (seit 2026-12-19 vormittags)
+  ["🧮 der Rechner: die quadratische Gleichung", "/pages/faecher/mathematik/quadratgleichung/index.html", "die pq-Formel, mit Training", "die Mathematik › die Sekundarstufe I › die Gleichungen", "/pages/faecher/mathematik-realschule/index.html"],
   ["💳 der Kreditrechner", "/pages/faecher/mathematik/finanzmathematik/kredit.html", "Rate, Zinsen, Tilgungsplan", "die Mathematik › die Finanzmathematik"],
   ["🐷 das Sparbuch", "/pages/faecher/mathematik/finanzmathematik/sparbuch.html", "Zinseszins, ansparen oder Kredit?", "die Mathematik › die Finanzmathematik"],
   ["🚗 die Autokosten – wann kaufen?", "/pages/faecher/mathematik/finanzmathematik/autokosten.html", "Wertverlust und Reparaturen", "die Mathematik › die Finanzmathematik"]

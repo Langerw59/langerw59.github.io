@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>der Sprachführer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: nach der Seitenvorlage – im Menü nur „der Sprachführer“,
+         das Sprachpaar wird HIER gewählt (und gemerkt), dann die Übung.
+         RU: в меню один пункт «der Sprachführer»; языковая пара выбирается здесь. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <script src="/core/js/core_init.js" defer></script>
+    <style>
+      .sf-schritt { margin: 18px 0 8px; font-weight: 700; }
+      .sf-paare { display: flex; flex-wrap: wrap; gap: 10px; }
+      .sf-paar { font: inherit; font-size: 17px; font-weight: 700; padding: 12px 18px; border-radius: 12px; cursor: pointer;
+        border: 2px solid #c9d3e3; background: #fff; color: #111827; }
+      .sf-paar[aria-pressed="true"] { border-color: #2f6fb3; background: #2f6fb3; color: #fff; }
+      .sf-paar small { display: block; font-weight: 400; font-size: 13px; opacity: .85; }
+      html[data-theme="dark"] .sf-paar { background: #0f172a; color: #e5e7eb; border-color: #334155; }
+      html[data-theme="dark"] .sf-paar[aria-pressed="true"] { background: #2f6fb3; color: #fff; border-color: #2f6fb3; }
+      .sf-start { display: inline-block; margin-top: 8px; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper">
+      <div class="card">
+        <h1>der Sprachführer</h1>
+        <p>Die Karteikarten (Box 1–8) und das Diktat. Zuerst das Sprachpaar wählen – es bleibt gemerkt.</p>
+
+        <p class="sf-schritt">1. das Sprachpaar</p>
+        <div class="sf-paare" role="group" aria-label="das Sprachpaar">
+          <button type="button" class="sf-paar" data-paar="de-en" aria-pressed="false">🇩🇪 ⇄ 🇬🇧 Deutsch ⇄ English<small>die Karten, auch die Lieder 🎵</small></button>
+          <button type="button" class="sf-paar" data-paar="ru-de" aria-pressed="false">🇷🇺 → 🇩🇪 Russisch → Deutsch<small>dieselben Karten, vorne Russisch</small></button>
+        </div>
+
+        <p class="sf-schritt">2. die Übung</p>
+        <section class="portal-grid">
+          <article class="portal-card">
+            <h3>🗂️ die Karteikarten</h3>
+            <p>umdrehen, Gewusst / Nicht gewusst – ohne Maus: Box wählen + Enter = Start, Enter = Gewusst, noch einmal Enter = Weiter.</p>
+            <a id="sf-karten" class="sf-start" href="#">→ Starten</a>
+          </article>
+          <article class="portal-card">
+            <h3>✍️ das Diktat</h3>
+            <p id="sf-diktat-text">Sätze aus den Karten hören und schreiben – nur ganz richtig beim 1. Versuch zählt.</p>
+            <a id="sf-diktat" class="sf-start" href="#">→ Starten</a>
+          </article>
+        </section>
+
+        <p class="hint-text" style="margin-top:16px">Neue Lieder als Karten: <a href="/pages/language_lab/lieder/index.html">🎵 der Lied-Trainer</a> · die Regeln dazu: <a href="/pages/language_lab/grammatik/index.html">📐 die Grammatik</a></p>
+      </div>
+    </main>
+
+    <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
+
+    <script>
+      (function () {
+        // die Ziele je Sprachpaar – RU: куда ведёт каждая пара
+        const ZIEL = {
+          "de-en": { karten: "/pages/language_lab/apps/SprachBox_DE_EN_Leitner_PWA/talk_leitner_pwa/index.html",
+                     diktat: "/pages/language_lab/diktat-trainer.html#en", diktatText: "Englische Sätze hören und schreiben (Deutsch: unten)." },
+          "ru-de": { karten: "/pages/language_lab/apps/SprachBox_DE_RU_Leitner_PWA/talk_leitner_pwa/index.html",
+                     diktat: "/pages/language_lab/diktat-trainer.html#de", diktatText: "Deutsche Sätze hören und schreiben." }
+        };
+        const K = "q_sprachpaar_sf_v1";
+        let paar = "de-en";
+        try { if (ZIEL[localStorage.getItem(K)]) paar = localStorage.getItem(K); } catch (e) {}
+        function zeigen() {
+          document.querySelectorAll(".sf-paar").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.paar === paar)));
+          const z = ZIEL[paar];
+          document.getElementById("sf-karten").href = z.karten;
+          document.getElementById("sf-diktat").href = z.diktat;
+          document.getElementById("sf-diktat-text").innerHTML = paar === "de-en"
+            ? 'Sätze aus den Karten hören und schreiben: <a href="/pages/language_lab/diktat-trainer.html#en">English</a> · <a href="/pages/language_lab/diktat-trainer.html#de">Deutsch</a>.'
+            : z.diktatText;
+        }
+        document.querySelectorAll(".sf-paar").forEach((b) => b.addEventListener("click", () => {
+          paar = b.dataset.paar;
+          try { localStorage.setItem(K, paar); } catch (e) {}
+          zeigen();
+        }));
+        zeigen();
+      })();
+    </script>
+  </body>
+</html>

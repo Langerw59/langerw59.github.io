@@ -27,3 +27,12 @@ Ausschalten pro Seite: `<body data-keine-navi>` (z. B. in den SprachBox-Karteika
 - **🎮 das Spielzimmer**: `/pages/spielzimmer.html` – alle Spiele, Filme, Baukästen an einem Ort.
 
 Компас (где я, заметки «зачем я здесь», недавние страницы), объяснялка терминов при наведении и комната игр.
+
+## die Seitenvorlage / шаблон страниц (2026-12-19)
+
+- Im Menü (Seitenleiste links) stehen **nur die Bereiche** eines Fachs – keine einzelnen Lektionen, Rechner oder Fälle. Ein Bereich mit nur einer Seite ist ein direkter Link (kein Aufklappen).
+- Das **Sprachpaar** wird auf der Seite gewählt (der Sprachführer `/pages/language_lab/sprachfuehrer/`, das Satzlabor, das Glossar), nicht im Menü.
+- Einzelne Seiten stehen auf der Seite ihres Bereichs und in `Q_UNTERSEITEN` (etagen_daten.js) – für die Suche und damit in der Seitenleiste der richtige Bereich markiert ist (`gehört zu`, sonst automatisch die Übersicht im selben Ordner).
+- Spiele stehen in `Q_SPIELE` (🎮 die Spiele) und als Link in ihrem Bereich.
+
+В меню только разделы; языковая пара – на странице; отдельные страницы – в `Q_UNTERSEITEN`.

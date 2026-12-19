@@ -510,3 +510,8 @@ html[data-theme="dark"] aside.sl .sl__etage, html[data-theme="dark"] aside.sl .s
 aside.sl { --k-bg: #ffffff; --k-rand: #d0d7e2; --k-text: #111827; --k-grau: #5b6475; --k-akzent-hell: #dbeafe; }
 html[data-theme="dark"] aside.sl { --k-bg: #0f172a; --k-rand: #1e293b; --k-text: #e5e7eb; --k-grau: #9ca3af; --k-akzent-hell: #1e293b; }
 html[data-theme="dark"] aside.sl .sl__ename { filter: brightness(1.35); }
+/* 2026-12-19 (Seitenvorlage): ein Bereich mit nur einer Seite = direkter Link, sieht aus wie die anderen Bereiche
+   RU: раздел с одной страницей выглядит как остальные разделы, но сразу открывается */
+aside.sl .sl__seite.sl__einzel { display: flex; gap: 9px; align-items: center; padding: 7px 8px; border-radius: 9px; font-size: 14.5px; font-weight: 600; }
+aside.sl .sl__seite.sl__einzel:hover { padding-left: 8px; background: color-mix(in srgb, var(--etm-farbe) 11%, transparent); }
+@media (max-width: 900px) { aside.sl .sl__seite.sl__einzel { padding: 9px 10px; font-size: 15.5px; } }
