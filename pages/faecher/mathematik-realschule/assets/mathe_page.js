@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
       Fächer: linkTo("pages/faecher/index.html"),
       // 2026-12-19: neue Namen nach der Seitenvorlage
       "die Mathematik": linkTo("pages/faecher/mathematik/index.html"),
-      "die Schulmathematik": linkTo("pages/faecher/mathematik-realschule/index.html"),
+      "die Sekundarstufe I": linkTo("pages/faecher/mathematik-realschule/index.html"),
       "Mathematik – Realschule": linkTo(
         "pages/faecher/mathematik-realschule/index.html"
       ),

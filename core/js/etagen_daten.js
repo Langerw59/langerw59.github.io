@@ -44,10 +44,10 @@ window.Q_ETAGEN = [
        Einzelne Rechner/Aufgaben stehen in ihrer Themen-Seite (Q_UNTERSEITEN, für die Suche).
        Mathe-Spaß über „die Spiele“; das Schach ist jetzt ein eigener Bereich in „die Spiele“.
        RU: в меню только разделы математики; отдельные задачи – внутри тем. */
-    { t:"die Mathematik", info:"die Bereiche – die Themen stehen in den Seiten", r:[
+    { t:"die Mathematik", info:"nach Stufen: Grundschule, Sekundarstufe I, Oberstufe", r:[
       ["die Mathematik – Übersicht","/pages/faecher/mathematik/index.html"],
-      ["die Grundschule (Klasse 1–4)","/mathe_grundschule.html"],
-      ["die Schulmathematik (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","nach Themen, die Klasse wählbar"],
+      ["die Grundschule (Klasse 1–4)","/mathe_grundschule.html","die Primarstufe"],
+      ["die Sekundarstufe I (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","Realschule, Gesamtschule, Gymnasium – nach Themen"],
       ["💶 die Finanzmathematik","/pages/faecher/mathematik/finanzmathematik/index.html","Kredit, Sparbuch, Autokosten"]]},
     { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
@@ -184,7 +184,7 @@ window.Q_SPIELE = [
    RU: подстраницы – не в меню, а внутри своей темы; только для поиска.
    ============================================================ */
 window.Q_UNTERSEITEN = [
-  ["🧮 der Rechner: die quadratische Gleichung", "/pages/faecher/mathematik/quadratgleichung/index.html", "die pq-Formel, mit Training", "die Mathematik › Klasse 5–10 › die Gleichungen"],
+  ["🧮 der Rechner: die quadratische Gleichung", "/pages/faecher/mathematik/quadratgleichung/index.html", "die pq-Formel, mit Training", "die Mathematik › die Sekundarstufe I › die Gleichungen"],
   ["💳 der Kreditrechner", "/pages/faecher/mathematik/finanzmathematik/kredit.html", "Rate, Zinsen, Tilgungsplan", "die Mathematik › die Finanzmathematik"],
   ["🐷 das Sparbuch", "/pages/faecher/mathematik/finanzmathematik/sparbuch.html", "Zinseszins, ansparen oder Kredit?", "die Mathematik › die Finanzmathematik"],
   ["🚗 die Autokosten – wann kaufen?", "/pages/faecher/mathematik/finanzmathematik/autokosten.html", "Wertverlust und Reparaturen", "die Mathematik › die Finanzmathematik"]
