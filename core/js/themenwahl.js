@@ -26,11 +26,12 @@
   const KEY = "q_themenwahl_v1";
 
   const CSS = `
-  .tw-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 16px;position:relative;z-index:30}
-  .tw-leiste .tw-wort{font-weight:600;color:var(--text-muted,#6b7280)}
+  .tw-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 12px;position:relative;z-index:30;
+    padding:8px 10px;border-radius:14px;border:1px solid var(--border-subtle,#d0d7e2);background:var(--bg-surface,#fff);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .tw-leiste .tw-wort{font-weight:600;color:var(--text-muted,#5b6475);font-size:.92em}
   .tw-wahl{position:relative}
-  .tw-knopf{min-height:46px;max-width:min(78vw,560px);padding:0 18px;border-radius:23px;border:2px solid var(--accent-strong,#1d4ed8);
-    background:var(--bg-surface,#fff);color:var(--accent-strong,#1d4ed8);font:inherit;font-size:1.05em;font-weight:700;cursor:pointer;
+  .tw-knopf{min-height:42px;max-width:min(78vw,560px);padding:0 14px;border-radius:10px;border:2px solid var(--accent,#2f6fb3);
+    background:var(--bg-surface,#fff);color:var(--text-main,#111827);font:inherit;font-size:1.05em;font-weight:700;cursor:pointer;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
   .tw-zahl{color:var(--text-muted,#6b7280);font-size:.95em}
   .tw-liste{position:absolute;top:52px;left:0;min-width:min(300px,88vw);max-width:92vw;max-height:70vh;overflow:auto;
@@ -44,14 +45,15 @@
   .tw-liste hr{border:0;border-top:1px solid var(--border-subtle,#d1d5db);margin:4px 6px}
   .tw-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:22px 0 8px;
     padding-top:12px;border-top:1px dashed var(--border-subtle,#d1d5db)}
-  .tw-unten button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent-strong,#1d4ed8);
+  .tw-unten button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--accent-strong,#1d4ed8);
     background:var(--bg-surface,#fff);color:var(--accent-strong,#1d4ed8);font:inherit;font-weight:600;cursor:pointer;max-width:46%;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tw-unten button[hidden]{display:none}
   .tw-unten button[data-r="1"]{margin-left:auto}
   [data-tw-aus]{display:none !important}
   html[data-theme="dark"] .tw-knopf,html[data-theme="dark"] .tw-unten button{background:#0f172a;color:#93c5fd;border-color:#93c5fd}
-  html[data-theme="dark"] .tw-liste{background:#0f172a;border-color:#334155}
+  html[data-theme="dark"] .tw-liste,html[data-theme="dark"] .tw-leiste{background:#0f172a;border-color:#334155}
+  html[data-theme="dark"] .tw-knopf{color:#e5e7eb}
   html[data-theme="dark"] .tw-liste button{color:#e5e7eb}
   html[data-theme="dark"] .tw-liste button:hover,html[data-theme="dark"] .tw-liste button[aria-checked="true"]{background:#1e3a5f}
   @media print{.tw-leiste,.tw-unten{display:none}[data-tw-aus]{display:revert !important}}`;
@@ -92,6 +94,9 @@
   function einrichten() {
     const body = document.body;
     if (!body || !body.hasAttribute("data-themenwahl") || document.querySelector(".tw-leiste")) return;
+    // Hat die Seite schon „der Abschnitt ▾“ (abschnitte.js, nummerierte Lektionen)? → nicht doppelt.
+    // RU: если на странице уже есть меню «der Abschnitt» (abschnitte.js) – второе не строим.
+    if (document.querySelector(".ab-leiste, .ab-teil")) return;
     const root = document.querySelector("[data-themenwahl-bereich]") || document.querySelector("main") || body;
 
     // 1) die Themen finden / найти темы
@@ -235,8 +240,8 @@
   // Manche Seiten bauen ihre Abschnitte erst nach dem Laden (fetch) → noch ein paar Mal versuchen.
   // RU: некоторые страницы строят разделы позже (fetch) → пробуем ещё несколько раз.
   function versuchen() {
-    einrichten();
-    [400, 1200, 3000].forEach((ms) => setTimeout(() => { if (!document.querySelector(".tw-leiste")) einrichten(); }, ms));
+    // zuerst abschnitte.js den Vortritt lassen / сначала даём отработать abschnitte.js
+    [350, 1200, 3000].forEach((ms) => setTimeout(() => { if (!document.querySelector(".tw-leiste")) einrichten(); }, ms));
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", versuchen);
   else versuchen();

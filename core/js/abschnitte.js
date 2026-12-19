@@ -16,6 +16,7 @@
   function start() {
     const body = document.body;
     if (!body || body.hasAttribute("data-keine-abschnitte") || body.hasAttribute("data-kein-kopf")) return;
+    if (document.querySelector(".tw-leiste")) return; // 2026-12-19: die Themenwahl ist schon da / уже есть выбор темы
     const mitNummer = (h) => /^\s*\d+\s*[.·)]/.test(h.textContent);
     const alleH2 = [...document.querySelectorAll("main h2, .page-wrapper h2")].filter((h) => !h.closest(".ab-teil, aside, header, footer, details, .kopf2"));
     // die Überschriften müssen im selben Behälter stehen (der Inhalt der Lektion)
