@@ -94,6 +94,24 @@
     .team-liste button b{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.85);padding:3px;font-size:.9rem;}
     .team-liste button.an{border-color:#0b6efd;box-shadow:0 0 0 3px rgba(11,110,253,.3);}
     .panel.spiel{position:relative;}
+    .team-bild{display:none;}
+    /* 2026-12-19: die Spielwelt – ganzer Bildschirm, fröhlich / весь экран – игровой мир */
+    .panel-overlay.spielwelt{background:linear-gradient(#7ec8ff,#bfe6ff 60%,#9be07a 60%,#6cc24a);overflow:hidden;}
+    .panel-overlay.spielwelt::before{content:"";position:absolute;inset:-30px;background:var(--welt) center/cover no-repeat;filter:blur(14px) brightness(.85) saturate(1.3);}
+    .panel-overlay.spielwelt::after{content:"☁️  ☁️      ☁️";position:absolute;top:4%;left:0;right:0;font-size:3rem;opacity:.85;white-space:pre;text-align:center;pointer-events:none;}
+    .panel-overlay.spielwelt>.panel{position:relative;z-index:1;border:6px solid #fff;border-radius:26px;}
+    .spiel .task-prompt{font-size:2rem;}
+    .spiel .gs-input{font-size:2rem;width:200px;}
+    .spiel .controls button{font-size:1.1rem;padding:12px 18px;border-radius:14px;}
+    .spiel .lauf-kopf b{font-size:1.15rem;background:#fff;border-radius:999px;padding:4px 14px;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+    .panel.spiel.mit-bild{max-width:1240px;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);column-gap:18px;align-content:start;}
+    .panel.spiel.mit-bild>*{grid-column:2;}
+    .panel.spiel.mit-bild>.team-bild{display:block;grid-column:1;grid-row:1 / span 20;min-height:520px;border-radius:16px;background:center/cover no-repeat;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+    .panel.spiel.mit-bild>.team-wahl{grid-column:auto;}
+    @media (max-width:820px){
+      .panel.spiel.mit-bild{display:block;}
+      .panel.spiel.mit-bild>.team-bild{min-height:0;height:150px;margin-bottom:10px;}
+    }
     .vorlesen-knopf{border:none;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600;margin-right:8px;}
     @media (prefers-reduced-motion: reduce){.rennbahn .hase{transition:none}.rennbahn .hase.hopp,.rennbahn .hase.zittern,.rennbahn .ziel,.gesicht{animation:none}}
     .lauf-balken{flex:1;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;}
@@ -345,7 +363,8 @@
       prompt.appendChild(audioBtn);
       card.appendChild(prompt);
       if(t.bild){ const b=document.createElement('div'); b.className='task-bild'; b.textContent=t.bild; b.setAttribute('aria-hidden','true'); card.appendChild(b); }
-      if(vorlesenAn()) setTimeout(()=>speakDe(t.prompt_de), 250);
+      card.dataset.vorlesen = t.prompt_de;
+      if(vorlesenAn()) setTimeout(()=>{ if(!document.querySelector('.team-wahl')) speakDe(t.prompt_de); }, 250);
 
       let inputEl=null;
       if(t.type==='mcq'){
@@ -472,9 +491,15 @@
       // RU: команда – только «костюм», меняется в любой момент; прогресс остаётся у ребёнка.
       const teamAnwenden=(n)=>{
         bahn.querySelector('.hase').textContent=n[0]; bahn.querySelector('.hase').setAttribute('aria-label',n[1]); bahn.querySelector('.ziel').textContent=n[2];
-        panel.style.background = n[3] ? `linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30)), url(/assets/img/teams/${n[3]}.jpg) center/cover` : '';
+        // 2026-12-19: das Bild nicht mehr verdeckt im Hintergrund, sondern groß daneben (Wunsch)
+        panel.classList.toggle('mit-bild', !!n[3]);
+        // der ganze Bildschirm wird zur Spielwelt: das Team-Bild verschwommen dahinter, sonst ein fröhlicher Himmel
+        const ov=panel.parentElement; if(ov){ ov.classList.add('spielwelt'); ov.style.setProperty('--welt', n[3] ? `url(/assets/img/teams/${n[3]}.jpg)` : 'none'); }
+        teamBild.style.backgroundImage = n[3] ? `url(/assets/img/teams/${n[3]}.jpg)` : '';
+        teamBild.setAttribute('aria-label', n[3] ? 'das Bild von Team ' + n[1].split(' ')[1] : '');
         btnTier.textContent = '🎨 ' + (n[3] ? 'Team ' + n[1].split(' ')[1] : 'das Team');
       };
+      const teamBild=document.createElement('div'); teamBild.className='team-bild'; teamBild.setAttribute('role','img'); panel.prepend(teamBild);
       const btnTier=document.createElement('button'); btnTier.className='vorlesen-knopf'; btnTier.title='das Team und das Bild wählen';
       btnTier.addEventListener('click',()=>teamWahl());
       rechts.prepend(btnTier);
@@ -490,6 +515,7 @@
         let wahl=tierNr();
         w.querySelectorAll('.team-liste button').forEach(b=>b.addEventListener('click',()=>{ wahl=+b.dataset.i; w.querySelectorAll('.team-liste button').forEach(x=>x.classList.toggle('an',x===b)); teamAnwenden(TIERE[wahl]); }));
         const fertig=(speichern)=>{
+          setTimeout(()=>{ const c=panel.querySelector('.task-box'); if(c && c.dataset.vorlesen && vorlesenAn()) speakDe(c.dataset.vorlesen); }, 200);
           if(window.Lernstand){ Lernstand.speichern('primarstufe','teamGefragt','ja'); if(speichern){ Lernstand.speichern('primarstufe','name', w.querySelector('.team-name').value.trim()); Lernstand.speichern('primarstufe','tier',TIERE[wahl][0]); } }
           teamAnwenden(TIERE[tierNr()]); w.remove();
           const feld=panel.querySelector('.task-box input'); if(feld) feld.focus();
