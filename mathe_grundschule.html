@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mathematik · Grundschule (Klasse 1–4)</title>
+  <title>die Primarstufe (Grundschule, Klasse 1–4)</title>
+  <!-- 2026-12-19: Seitenvorlage – die Klasse wählen, die Bereiche zugeklappt (keine Überdosis); Klasse im Lernstand-Speicher.
+       RU: выбрать класс, разделы свёрнуты; класс запоминается. -->
+  <script src="/core/js/lernstand.js"></script>
   <link rel="stylesheet" href="core/assets/style.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
@@ -19,6 +22,13 @@
     .gs-list { margin:0; padding:0; list-style:none; display:grid; gap:.75rem; }
     .gs-domain { border:1px solid #e5e7eb; border-radius:12px; padding:1rem 1.2rem; background:#fff; }
     .gs-domain h3 { margin:0 0 .4rem; font-size:1.05rem; color:#0f172a; }
+    details.gs-domain { padding:0; }
+    details.gs-domain > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 16px; font-weight:700; font-size:1.05rem; }
+    details.gs-domain > summary::-webkit-details-marker { display:none; }
+    details.gs-domain > summary small { font-weight:400; color:#6b7280; }
+    details.gs-domain > summary::after { content:"▸"; margin-left:auto; color:#6b7280; }
+    details.gs-domain[open] > summary::after { content:"▾"; }
+    details.gs-domain > div { padding:0 14px 12px; display:grid; gap:6px; }
     .gs-unit { margin:.35rem 0 .1rem; font-weight:600; color:#111827; }
     .gs-topic { position:relative; margin:.2rem 0; padding:.65rem .75rem; border-radius:10px; border:1px solid #e5e7eb; cursor:pointer; transition:all .15s ease; background:#f9fafb; text-align:left; }
     .gs-topic:hover, .gs-topic:focus { border-color:var(--gs-accent); box-shadow:0 6px 18px rgba(11,110,253,0.12); outline:none; background:#fff; }
@@ -57,14 +67,13 @@
   <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
   <main class="gs-shell" id="app">
     <section class="gs-card gs-header">
-      <p class="pill">Mathematik · Grundschule</p>
-      <h1>Mathematik · Grundschule (Klasse 1–4)</h1>
-      <p>Stoffsammlung als Lernfahrplan. Wähle eine Klasse, filtere Themen und öffne Details. Aufgaben folgen.</p>
+      <p class="hint-text"><a href="/pages/faecher/mathematik/index.html">die Mathematik</a> › die Primarstufe</p>
+      <h1>die Primarstufe</h1>
+      <p>die Grundschule, Klasse 1–4. Wähle die Klasse – dann einen Bereich.</p>
       <div class="gs-controls" aria-label="Filter">
         <label for="gradeSelect">Klasse:</label>
         <select id="gradeSelect" class="gs-select" aria-label="Klasse wählen"></select>
-        <label for="topicSearch">Suche:</label>
-        <input id="topicSearch" class="gs-input" type="search" placeholder="Thema suchen …" autocomplete="off" />
+        <input id="topicSearch" class="gs-input" type="search" placeholder="🔍 Thema suchen …" aria-label="Thema suchen" autocomplete="off" />
       </div>
     </section>
 
@@ -119,6 +128,7 @@
         opt.value=g.id;
         opt.textContent=g.title_de || g.id || 'Klasse';
         if(idx===0) opt.selected=true;
+        if(window.Lernstand && Lernstand.laden('primarstufe','klasse','')===g.id) opt.selected=true;
         gradeSelect.appendChild(opt);
       });
     }
@@ -140,10 +150,11 @@
         );
         if(!visibleTopics.length) return;
 
-        const card=document.createElement('article');
+        const card=document.createElement('details');
         card.className='gs-domain';
+        if(query) card.open=true;
         const domainTitle = domain.title_de || unit.domain || 'Bereich';
-        card.innerHTML = `<h3>${domainTitle}</h3><div class="gs-unit">${unit.title_de||''}</div>`;
+        card.innerHTML = `<summary>${domainTitle} <small>${unit.title_de||''} · ${visibleTopics.length} Themen</small></summary>`;
 
         const list=document.createElement('div');
         visibleTopics.forEach(topic=>{
@@ -160,9 +171,6 @@
           badge.textContent=progressLabel(topic.id);
           if(isTopicDone(topic.id)) badge.classList.add('done');
           btn.appendChild(badge);
-          const hint=document.createElement('small');
-          hint.textContent = `${grade.title_de || ''} · ${domainTitle}`.trim();
-          btn.appendChild(hint);
           btn.addEventListener('click', ()=>showDetail(topic, grade, domainTitle, unit));
           list.appendChild(btn);
           matches.push(topic);
@@ -188,7 +196,7 @@
       openExercises(topic);
     }
 
-    gradeSelect.addEventListener('change', renderList);
+    gradeSelect.addEventListener('change', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','klasse',gradeSelect.value); renderList(); });
     topicSearch.addEventListener('input', renderList);
 
     // Progress helpers

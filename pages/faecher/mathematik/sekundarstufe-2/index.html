@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>die Sekundarstufe II (Oberstufe, Klasse 11–13)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 2026-12-19: die Sekundarstufe II nach der Seitenvorlage: die Stufe wählen (EF, Q1, Q2),
+         drei Gebiete, jeder Abschnitt zugeklappt. Die Wahl merkt sich der Lernstand-Speicher.
+         RU: старшая ступень – выбрать год (EF, Q1, Q2), три области, блоки свёрнуты. -->
+    <link rel="stylesheet" href="/core/assets/style.css" />
+    <link rel="stylesheet" href="/pages/faecher/mathematik-realschule/assets/thema.css" />
+    <script src="/core/js/core_init.js" defer></script>
+    <script src="/core/js/lernstand.js"></script>
+    <style>
+      .s2-wahl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+      .s2-wahl button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-main);font:inherit;cursor:pointer}
+      .s2-wahl button[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff;font-weight:600}
+      .s2-gebiet{margin:22px 0 4px;font-size:1.25rem}
+      .s2-gebiet[hidden],.gl-stufe[hidden]{display:none}
+    </style>
+  </head>
+  <body>
+    <div data-partial="header" data-partial-path="/core/partials/header.html"></div>
+
+    <main class="page-wrapper">
+      <div class="card">
+        <p class="hint-text"><a href="/pages/faecher/mathematik/index.html">die Mathematik</a> › die Sekundarstufe II</p>
+        <h1>die Sekundarstufe II</h1>
+        <p>die Oberstufe, Klasse 11–13 – bis zum Abitur. In NRW: die Einführungsphase (EF) und die Qualifikationsphase (Q1, Q2).</p>
+        <div class="s2-wahl" role="group" aria-label="die Stufe wählen">
+          <button type="button" data-k="alle">alle</button>
+          <button type="button" data-k="11">EF · Klasse 11</button>
+          <button type="button" data-k="12">Q1 · Klasse 12</button>
+          <button type="button" data-k="13">Q2 · Klasse 13</button>
+        </div>
+
+        <h2 class="s2-gebiet" data-gebiet="analysis">die Analysis</h2>
+        <details class="gl-stufe" data-g="analysis" data-klasse="11">
+          <summary><span class="gl-kl">EF · 11</span>die Folgen</summary>
+          <div class="gl-inhalt">
+            <p>Eine Folge ist eine Reihe von Zahlen nach einer Regel.</p>
+            <p class="gl-weg">die arithmetische Folge (+3): 2, 5, 8, 11 …<br>die geometrische Folge (·2): 1, 2, 4, 8 …<br>
+              die Fibonacci-Folge: 1, 1, 2, 3, 5, 8, 13 … – jede Zahl ist die Summe der zwei davor</p>
+            <p class="gl-regel"><code>aₙ = aₙ₋₁ + aₙ₋₂</code> &nbsp;(Leonardo von Pisa, genannt Fibonacci, um 1202)</p>
+          </div>
+        </details>
+        <details class="gl-stufe" data-g="analysis" data-klasse="11">
+          <summary><span class="gl-kl">EF · 11</span>die Ableitung</summary>
+          <div class="gl-inhalt">
+            <p>Die Ableitung <code>f′(x)</code> ist die Steigung des Graphen an der Stelle <code>x</code> (die Steigung der Tangente).</p>
+            <p class="gl-regel">die Potenzregel: <code>f(x) = xⁿ</code> ⇒ <code>f′(x) = n · xⁿ⁻¹</code></p>
+            <p class="gl-weg"><code>f(x) = x²</code> ⇒ <code>f′(x) = 2x</code> ⇒ bei <code>x = 3</code> ist die Steigung 6</p>
+          </div>
+        </details>
+        <details class="gl-stufe" data-g="analysis" data-klasse="12">
+          <summary><span class="gl-kl">Q1 · 12</span>die Kurvendiskussion</summary>
+          <div class="gl-inhalt">
+            <p>Wo ist der Graph am höchsten oder am tiefsten? Dort ist die Steigung null: <code>f′(x) = 0</code>.</p>
+            <p class="gl-weg"><code>f(x) = x³ − 3x</code> ⇒ <code>f′(x) = 3x² − 3 = 0</code> ⇒ <code>x = 1</code> oder <code>x = −1</code><br>
+              der Hochpunkt <code>(−1 | 2)</code>, der Tiefpunkt <code>(1 | −2)</code></p>
+          </div>
+        </details>
+        <details class="gl-stufe" data-g="analysis" data-klasse="12">
+          <summary><span class="gl-kl">Q1 · 12</span>das Integral</summary>
+          <div class="gl-inhalt">
+            <p>Das Integral misst die Fläche unter dem Graphen – die Umkehrung der Ableitung.</p>
+            <p class="gl-regel"><code>∫ xⁿ dx = xⁿ⁺¹ / (n + 1)</code></p>
+            <p class="gl-weg">die Fläche unter <code>y = x²</code> von 0 bis 2: <code>2³/3 − 0 = 8/3 ≈ 2,67</code></p>
+          </div>
+        </details>
+
+        <h2 class="s2-gebiet" data-gebiet="geometrie">die analytische Geometrie</h2>
+        <details class="gl-stufe" data-g="geometrie" data-klasse="12">
+          <summary><span class="gl-kl">Q1 · 12</span>der Vektor</summary>
+          <div class="gl-inhalt">
+            <p>Ein Vektor ist ein Pfeil mit Länge und Richtung, z. B. <code>v = (3, 4)</code>: 3 nach rechts, 4 nach oben.</p>
+            <p class="gl-weg">die Länge (der Betrag): <code>|v| = √(3² + 4²) = √25 = 5</code> – der Satz des Pythagoras</p>
+          </div>
+        </details>
+        <details class="gl-stufe" data-g="geometrie" data-klasse="13">
+          <summary><span class="gl-kl">Q2 · 13</span>die Gerade im Raum</summary>
+          <div class="gl-inhalt">
+            <p class="gl-regel">die Geradengleichung: <code>x = a + t · b</code> &nbsp;(a = der Stützvektor, b = der Richtungsvektor)</p>
+            <p class="gl-weg">durch den Punkt <code>(1, 0, 2)</code> in Richtung <code>(2, 1, 0)</code>: bei <code>t = 1</code> ist man bei <code>(3, 1, 2)</code></p>
+          </div>
+        </details>
+
+        <h2 class="s2-gebiet" data-gebiet="stochastik">die Stochastik</h2>
+        <details class="gl-stufe" data-g="stochastik" data-klasse="13">
+          <summary><span class="gl-kl">Q2 · 13</span>die Binomialverteilung</summary>
+          <div class="gl-inhalt">
+            <p>Ein Versuch mit zwei Ausgängen (Treffer / kein Treffer) wird n-mal wiederholt.</p>
+            <p class="gl-regel"><code>P(k Treffer) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ</code></p>
+            <p class="gl-weg">dreimal eine Münze, genau zweimal Kopf: <code>3 · (1/2)³ = 3/8 = 37,5 %</code></p>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <div data-partial="footer" data-partial-path="/core/partials/footer.html"></div>
+    <script>
+      (function () {
+        const knoepfe = Array.from(document.querySelectorAll(".s2-wahl button"));
+        const teile = Array.from(document.querySelectorAll(".gl-stufe"));
+        const gebiete = Array.from(document.querySelectorAll(".s2-gebiet"));
+        function zeigen(k) {
+          knoepfe.forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
+          teile.forEach((d) => { d.hidden = k !== "alle" && d.dataset.klasse !== k; d.open = false; });
+          gebiete.forEach((h) => { h.hidden = !teile.some((d) => d.dataset.g === h.dataset.gebiet && !d.hidden); });
+          if (window.Lernstand) Lernstand.speichern("oberstufe", "klasse", k);
+        }
+        knoepfe.forEach((b) => b.addEventListener("click", () => zeigen(b.dataset.k)));
+        zeigen(window.Lernstand ? Lernstand.laden("oberstufe", "klasse", "alle") : "alle");
+      })();
+    </script>
+  </body>
+</html>

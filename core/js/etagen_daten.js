@@ -44,10 +44,10 @@ window.Q_ETAGEN = [
        Einzelne Rechner/Aufgaben stehen in ihrer Themen-Seite (Q_UNTERSEITEN, für die Suche).
        Mathe-Spaß über „die Spiele“; das Schach ist jetzt ein eigener Bereich in „die Spiele“.
        RU: в меню только разделы математики; отдельные задачи – внутри тем. */
-    { t:"die Mathematik", info:"nach Stufen: Grundschule, Sekundarstufe I, Oberstufe", r:[
-      ["die Mathematik – Übersicht","/pages/faecher/mathematik/index.html"],
-      ["die Grundschule (Klasse 1–4)","/mathe_grundschule.html","die Primarstufe"],
-      ["die Sekundarstufe I (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","Realschule, Gesamtschule, Gymnasium – nach Themen"],
+    { t:"die Mathematik", info:"nach Stufen – wie in der Schule", r:[
+      ["die Primarstufe (Grundschule, Klasse 1–4)","/mathe_grundschule.html"],
+      ["die Sekundarstufe I (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","Realschule, Gesamtschule, Gymnasium"],
+      ["die Sekundarstufe II (Oberstufe, Klasse 11–13)","/pages/faecher/mathematik/sekundarstufe-2/index.html","die Analysis, die Vektoren, die Stochastik"],
       ["💶 die Finanzmathematik","/pages/faecher/mathematik/finanzmathematik/index.html","Kredit, Sparbuch, Autokosten"]]},
     { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
