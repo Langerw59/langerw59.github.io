@@ -7,6 +7,7 @@
   <!-- 2026-12-19: Seitenvorlage – die Klasse wählen, die Bereiche zugeklappt (keine Überdosis); Klasse im Lernstand-Speicher.
        RU: выбрать класс, разделы свёрнуты; класс запоминается. -->
   <script src="/core/js/lernstand.js"></script>
+  <script src="/assets/js/rechenrunden.js"></script>
   <link rel="stylesheet" href="core/assets/style.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
@@ -167,7 +168,10 @@
       tocWrap.innerHTML = '';
 
       const matches = [];
-      grade.units.forEach(unit=>{
+      // 2026-12-19: die Rechenrunden (früher Mathe-Spaß) als erster Bereich der Klasse
+      const rrUnit = window.RECHENRUNDEN ? [{ domain:'rr', title_de:'immer neue Aufgaben', topics: RECHENRUNDEN.themen(grade.id) }] : [];
+      if(!domainMap.has('rr')) domainMap.set('rr',{ id:'rr', title_de:'🎲 die Rechenrunden' });
+      rrUnit.concat(grade.units).forEach(unit=>{
         const domain = domainMap.get(unit.domain) || {};
         const visibleTopics = (unit.topics||[]).filter(t=>
           !query || (t.title_de||'').toLowerCase().includes(query)
@@ -232,6 +236,7 @@
       return p && p.done && p.done.length>= (tasksCache?.topics?.[id]?.length || 0) && (tasksCache?.topics?.[id]?.length || 0)>0;
     }
     function progressLabel(id){
+      if(window.RECHENRUNDEN && RECHENRUNDEN.ist(id)) return '🎲 neu';
       const total = tasksCache?.topics?.[id]?.length || 0;
       const done = loadProgress()?.[id]?.done?.length || 0;
       if(total===0) return '–';
@@ -254,6 +259,9 @@
     const EN = false;
     function speakDe(text){
       if(!audioAvailable()) return;
+      // Rechenzeichen so vorlesen, wie man sie spricht / знаки читать словами
+      text = String(text).replace(/\(Schreibe[^)]*\)/,'').replace(/ : /g,' geteilt durch ').replace(/ · /g,' mal ')
+        .replace(/ − /g,' minus ').replace(/ \+ /g,' plus ').replace(/= \?/g,'gleich wie viel?');
       const u=new SpeechSynthesisUtterance(text); u.lang='de-DE';
       speechSynthesis.cancel(); speechSynthesis.speak(u);
     }
@@ -348,7 +356,7 @@
       const pruefen = ()=>{
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
-        const glatt = (x)=>x.toString().replace(/\s+/g,'').toLowerCase();
+        const glatt = (x)=>x.toString().replace(/\s+/g,'').replace(/\./g,'').toLowerCase().replace(/rest/g,'r');
         const ok = !!user && glatt(user) === glatt(answer);
         if(ok) Ton.richtig(); else Ton.falsch();
         if(ok && !state.geloest){ state.geloest=true; card.dispatchEvent(new CustomEvent('geloest',{ bubbles:true })); }
@@ -418,7 +426,14 @@
       // die Rennbahn: der Hase springt bei jeder gelösten Aufgabe ein Stück weiter
       const bahn=document.createElement('div');
       bahn.className='rennbahn';
-      bahn.innerHTML='<span class="start" aria-hidden="true">🚩</span><span class="hase" role="img" aria-label="der Hase">🐇</span><span class="ziel" aria-hidden="true">🥕</span>';
+      // 2026-12-19: das Kind wählt sein Tier (die Tiere aus dem früheren Mathe-Spaß) / ребёнок выбирает зверька
+      const TIERE=[['🐇','der Hase','🥕'],['🐯','der Tiger','🍖'],['🐼','der Panda','🎋'],['🐸','der Frosch','🪰'],['🐧','der Pinguin','🐟'],['🐿️','das Eichhörnchen','🌰']];
+      const tierNr=()=>Math.max(0,TIERE.findIndex(x=>x[0]===(window.Lernstand?Lernstand.laden('primarstufe','tier','🐇'):'🐇')));
+      const t0=TIERE[tierNr()];
+      bahn.innerHTML=`<span class="start" aria-hidden="true">🚩</span><span class="hase" role="img" aria-label="${t0[1]}">${t0[0]}</span><span class="ziel" aria-hidden="true">${t0[2]}</span>`;
+      const btnTier=document.createElement('button'); btnTier.className='vorlesen-knopf'; btnTier.title='ein anderes Tier'; btnTier.textContent=t0[0]+' ↻';
+      btnTier.addEventListener('click',()=>{ const n=TIERE[(tierNr()+1)%TIERE.length]; if(window.Lernstand) Lernstand.speichern('primarstufe','tier',n[0]); bahn.querySelector('.hase').textContent=n[0]; bahn.querySelector('.hase').setAttribute('aria-label',n[1]); bahn.querySelector('.ziel').textContent=n[2]; btnTier.textContent=n[0]+' ↻'; });
+      rechts.prepend(btnTier);
       panel.appendChild(bahn);
       const hase=bahn.querySelector('.hase');
       let geloest=0, schritte=10;
@@ -435,7 +450,7 @@
 
       try{
         const data = await ensureTasks();
-        const arr = data.topics?.[topic.id] || [];
+        const arr = (window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) ? RECHENRUNDEN.runde(topic.id, 10) : (data.topics?.[topic.id] || []);
         if(!arr.length){
           body.innerHTML = '<p>Für dieses Thema gibt es noch keine Aufgaben.</p>';
           return;
@@ -486,7 +501,7 @@
         const zeigeErgebnis=()=>{
           const richtig=ergebnis.filter(Boolean).length, n=arr.length;
           const sterne = richtig>=n*0.9 ? 3 : richtig>=n*0.6 ? 2 : richtig>0 ? 1 : 0;
-          const lob = sterne===3 ? 'Super gemacht! Der Hase hat die Möhre!' : sterne===2 ? 'Gut gemacht!' : 'Weiter üben – das wird!';
+          const lob = sterne===3 ? 'Super gemacht! Ziel erreicht!' : sterne===2 ? 'Gut gemacht!' : 'Weiter üben – das wird!';
           if(sterne>=2) Ton.ziel();
           if(vorlesenAn()) setTimeout(()=>speakDe(lob + ' ' + richtig + ' von ' + n + ' richtig.'), 400);
           const naechstes = naechstesThema(topic.id);
@@ -497,7 +512,7 @@
               <div class="controls"></div></div>`;
           const ctl=body.querySelector('.controls');
           const bWdh=document.createElement('button'); bWdh.textContent='🔁 Wiederholen'; bWdh.className='secondary';
-          bWdh.addEventListener('click', ()=>{ idx=0; ergebnis=[]; geloest=0; haseSetzen(false); renderCurrent(); });
+          bWdh.addEventListener('click', ()=>{ if(window.RECHENRUNDEN && RECHENRUNDEN.ist(topic.id)) arr.splice(0, arr.length, ...RECHENRUNDEN.runde(topic.id, 10)); idx=0; ergebnis=[]; geloest=0; haseSetzen(false); renderCurrent(); });
           ctl.appendChild(bWdh);
           if(naechstes){
             const bWeiter=document.createElement('button'); bWeiter.textContent=`Nächstes Thema: ${naechstes.title_de} →`;
@@ -544,9 +559,9 @@
 
     // das nächste Thema (in der Reihenfolge der Klassen), das schon Aufgaben hat
     function naechstesThema(id){
-      const alle=[]; (toc?.grades||[]).forEach(g=>(g.units||[]).forEach(u=>(u.topics||[]).forEach(t=>alle.push(t))));
+      const alle=[]; (toc?.grades||[]).forEach(g=>{ if(window.RECHENRUNDEN) RECHENRUNDEN.themen(g.id).forEach(t=>alle.push(t)); (g.units||[]).forEach(u=>(u.topics||[]).forEach(t=>alle.push(t))); });
       const i=alle.findIndex(t=>t.id===id);
-      return alle.slice(i+1).find(t=>(tasksCache?.topics?.[t.id]||[]).length) || null;
+      return alle.slice(i+1).find(t=>(window.RECHENRUNDEN && RECHENRUNDEN.ist(t.id)) || (tasksCache?.topics?.[t.id]||[]).length) || null;
     }
 
     init();
