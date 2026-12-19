@@ -495,10 +495,15 @@
       btnClose.addEventListener('click', ()=>overlay.remove());
       const btnVor=document.createElement('button');
       btnVor.className='vorlesen-knopf';
-      const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🔊 Vorlesen: an' : '🔇 Vorlesen: aus'; };
+      const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🗣️ Vorlesen: an' : '🤐 Vorlesen: aus'; btnVor.title='die Stimme liest die Aufgaben vor'; };
       vorText();
       btnVor.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','vorlesen', vorlesenAn()?'aus':'an'); vorText(); if(!vorlesenAn()) speechSynthesis.cancel(); });
-      const rechts=document.createElement('div'); rechts.append(btnVor, btnClose);
+      // 2026-12-19: getrennt schaltbar – die Stimme (Vorlesen) und die Töne (Ding, Fanfare)
+      const btnTon=document.createElement('button'); btnTon.className='vorlesen-knopf'; btnTon.title='die Töne (richtig, falsch, Ziel)';
+      const tonText=()=>{ btnTon.textContent = toeneAn() ? '🔔 Töne: an' : '🔕 Töne: aus'; };
+      tonText();
+      btnTon.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','toene', toeneAn()?'aus':'an'); tonText(); });
+      const rechts=document.createElement('div'); rechts.append(btnVor, btnTon, btnClose);
       head.appendChild(rechts);
       panel.appendChild(head);
       // die Rennbahn: der Hase springt bei jeder gelösten Aufgabe ein Stück weiter
@@ -691,6 +696,8 @@
       card.appendChild(g);
     }
 
+    function toeneAn(){ return !window.Lernstand || Lernstand.laden('primarstufe','toene','an')==='an'; }
+
     // der Name des Kindes in Lob und Ergebnis (falls eingegeben)
     function mitName(){ const n = teamLesen('name',''); return n ? ', ' + n : ''; }
 
@@ -709,6 +716,7 @@
     const Ton = (function(){
       let ctx=null;
       function spiel(noten, typ){
+        if(!toeneAn()) return;
         try{
           ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
           let t=ctx.currentTime;
