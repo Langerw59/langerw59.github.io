@@ -66,14 +66,25 @@
     .spiel .choices button.selected{border-color:#0ea5e9;}
     .spiel .gs-input{font-size:1.6rem;width:160px;text-align:center;}
     .task-bild{font-size:2.6rem;letter-spacing:6px;text-align:center;margin:10px 0 14px;line-height:1.3;}
-    .rennbahn{position:relative;height:64px;margin:6px 4px 2px;border-radius:32px;background:repeating-linear-gradient(90deg,#8fd16a 0 10%,#7fc35b 10% 20%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08);}
-    .rennbahn .start,.rennbahn .ziel{position:absolute;top:50%;transform:translateY(-50%);font-size:1.9rem;}
+    .rennbahn{position:relative;height:88px;margin:6px 4px 2px;border-radius:44px;background:linear-gradient(#ffe066 0 14%,transparent 14%),repeating-linear-gradient(90deg,#4cd137 0 10%,#44bd32 10% 20%);border:4px solid #fff;box-shadow:0 6px 0 #2f9e2a,0 10px 18px rgba(0,80,0,.25);overflow:visible;}
+    .rennbahn .blume{position:absolute;bottom:2px;font-size:1.1rem;opacity:.9;}
+    .rennbahn .start,.rennbahn .ziel{position:absolute;top:50%;transform:translateY(-50%);font-size:2.6rem;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25));}
+    .rennbahn .ziel{animation:wackeln 1.6s ease-in-out infinite;}
+    @keyframes wackeln{50%{transform:translateY(-50%) rotate(12deg) scale(1.1);}}
     .rennbahn .start{left:10px;} .rennbahn .ziel{right:10px;}
-    .rennbahn .hase{position:absolute;top:50%;font-size:2.4rem;transform:translate(-50%,-55%) scaleX(-1);transition:left .6s cubic-bezier(.3,1.6,.5,1);}
+    .rennbahn .hase{position:absolute;top:50%;font-size:3.4rem;transform:translate(-50%,-55%) scaleX(-1);transition:left .6s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 4px 3px rgba(0,0,0,.3));z-index:2;}
+    .rennbahn .hase.zittern{animation:zittern .5s;}
+    @keyframes zittern{20%,60%{transform:translate(-58%,-55%) scaleX(-1) rotate(-8deg);}40%,80%{transform:translate(-42%,-55%) scaleX(-1) rotate(8deg);}}
+    .rennbahn .sprech{position:absolute;top:-34px;font-size:2rem;transform:translateX(-50%);opacity:0;transition:opacity .2s;z-index:3;}
+    .rennbahn .sprech.da{opacity:1;}
+    .gesicht{position:absolute;right:16px;top:10px;font-size:3.6rem;animation:plopp .9s ease-out forwards;pointer-events:none;}
+    @keyframes plopp{0%{transform:scale(.2);opacity:0}25%{transform:scale(1.25);opacity:1}45%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-14px)}}
+    .spiel .task-box{position:relative;}
+    .feedback-ok{font-size:1.3rem;} .feedback-warn{font-size:1.15rem;}
     .rennbahn .hase.hopp{animation:hopp .5s;}
     @keyframes hopp{40%{transform:translate(-50%,-95%) scaleX(-1);}}
     .vorlesen-knopf{border:none;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600;margin-right:8px;}
-    @media (prefers-reduced-motion: reduce){.rennbahn .hase{transition:none}.rennbahn .hase.hopp{animation:none}}
+    @media (prefers-reduced-motion: reduce){.rennbahn .hase{transition:none}.rennbahn .hase.hopp,.rennbahn .hase.zittern,.rennbahn .ziel,.gesicht{animation:none}}
     .lauf-balken{flex:1;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;}
     .lauf-balken div{height:100%;background:#0b6efd;}
     .lauf-ende{text-align:center;padding:18px 8px;}
@@ -359,11 +370,13 @@
         const glatt = (x)=>x.toString().replace(/\s+/g,'').replace(/\./g,'').toLowerCase().replace(/rest/g,'r');
         const ok = !!user && glatt(user) === glatt(answer);
         if(ok) Ton.richtig(); else Ton.falsch();
+        gesicht(card, ok);
+        card.dispatchEvent(new CustomEvent(ok ? 'froh' : 'traurig', { bubbles:true }));
         if(ok && !state.geloest){ state.geloest=true; card.dispatchEvent(new CustomEvent('geloest',{ bubbles:true })); }
         if(state.erst===undefined){ state.erst=ok; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:ok, bubbles:true })); }
         if(ok){
           markDone(topicId, t.id);
-          applyFeedback(true, 'Richtig!', 'Correct!');
+          applyFeedback(true, ['Richtig! Super!','Toll gemacht!','Richtig! Klasse!','Prima!'][Math.floor(Math.random()*4)], 'Correct!');
           fb.scrollIntoView({behavior:'smooth', block:'nearest'});
         } else {
           applyFeedback(false, 'Noch nicht richtig. Versuch es noch einmal.', 'Not correct yet. Try again.');
@@ -381,7 +394,14 @@
         applyFeedback(true, t.explain_de, t.explain_en);
         fb.appendChild(makeAudioBtn(t.explain_en, voice, t.explain_de));
       });
+      // 2026-12-19: „Weiter“ erst nach einer Antwort – steht etwas im Feld, wird zuerst geprüft
       btnNext.addEventListener('click', ()=>{
+        if(state.erst===undefined){
+          if(inputEl && inputEl.value.trim()){ pruefen(); return; }
+          fb.className='feedback-warn'; fb.textContent = t.type==='mcq' ? 'Tippe zuerst eine Antwort an.' : 'Schreibe zuerst deine Antwort.';
+          if(inputEl) inputEl.focus();
+          return;
+        }
         card.dispatchEvent(new CustomEvent('next-task', { bubbles:true }));
       });
 
@@ -438,11 +458,18 @@
       btnTier.addEventListener('click',()=>{ const n=TIERE[(tierNr()+1)%TIERE.length]; if(window.Lernstand) Lernstand.speichern('primarstufe','tier',n[0]); bahn.querySelector('.hase').textContent=n[0]; bahn.querySelector('.hase').setAttribute('aria-label',n[1]); bahn.querySelector('.ziel').textContent=n[2]; btnTier.textContent=n[0]+' ↻'; });
       rechts.prepend(btnTier);
       panel.appendChild(bahn);
+      [18,34,52,70,86].forEach((x,i)=>{ const b=document.createElement('span'); b.className='blume'; b.setAttribute('aria-hidden','true'); b.textContent=['🌼','🌷','🌸','🌻','🌼'][i]; b.style.left=x+'%'; bahn.appendChild(b); });
+      const sprech=document.createElement('span'); sprech.className='sprech'; sprech.setAttribute('aria-hidden','true'); bahn.appendChild(sprech);
       const hase=bahn.querySelector('.hase');
       let geloest=0, schritte=10;
-      const haseSetzen=(hopp)=>{ hase.style.left = `calc(48px + (100% - 110px) * ${Math.min(geloest,schritte)/schritte})`; if(hopp){ hase.classList.remove('hopp'); void hase.offsetWidth; hase.classList.add('hopp'); } };
+      const haseSetzen=(hopp)=>{ hase.style.left = `calc(78px + (100% - 150px) * ${Math.min(geloest,schritte)/schritte})`; if(hopp){ hase.classList.remove('hopp'); void hase.offsetWidth; hase.classList.add('hopp'); } };
       haseSetzen(false);
       panel.addEventListener('geloest', ()=>{ geloest++; haseSetzen(true); });
+      // das Tier freut sich oder ist traurig / зверёк радуется или грустит
+      let sprechTimer=null;
+      const sagen=(z)=>{ sprech.textContent=z; sprech.style.left=hase.style.left; sprech.classList.add('da'); clearTimeout(sprechTimer); sprechTimer=setTimeout(()=>sprech.classList.remove('da'),1200); };
+      panel.addEventListener('froh', ()=>sagen(['😊','😄','🥳','😍'][Math.floor(Math.random()*4)]));
+      panel.addEventListener('traurig', ()=>{ sagen('😢'); hase.classList.remove('zittern'); void hase.offsetWidth; hase.classList.add('zittern'); });
 
       const body=document.createElement('div');
       body.id='task-body';
@@ -539,6 +566,14 @@
       }
     }
 
+    // 2026-12-19: großes Gesicht in der Aufgabe: froh oder traurig / большой смайлик: доволен или грустит
+    function gesicht(card, ok){
+      card.querySelectorAll('.gesicht').forEach(g=>g.remove());
+      const g=document.createElement('div'); g.className='gesicht'; g.setAttribute('aria-hidden','true');
+      g.textContent = ok ? ['😀','🤩','😊','👍'][Math.floor(Math.random()*4)] : '😟';
+      card.appendChild(g);
+    }
+
     // 2026-12-19: Vorlesen an/aus (Standard: an – Erstklässler lesen noch nicht gut); im Lernstand-Speicher
     function vorlesenAn(){ return audioAvailable() && (!window.Lernstand || Lernstand.laden('primarstufe','vorlesen','an')==='an'); }
 
@@ -558,8 +593,8 @@
         }catch(e){}
       }
       return {
-        richtig:()=>spiel([[660,.12],[880,.18]],'triangle'),
-        falsch:()=>spiel([[300,.18],[250,.25]],'sine'),
+        richtig:()=>spiel([[784,.10],[988,.10],[1319,.22]],'triangle'),
+        falsch:()=>spiel([[392,.22],[370,.22],[311,.45]],'sawtooth'),
         ziel:()=>spiel([[523,.15],[659,.15],[784,.15],[1047,.35]],'triangle')
       };
     })();
