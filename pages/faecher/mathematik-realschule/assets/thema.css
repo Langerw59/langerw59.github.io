@@ -9,4 +9,5 @@
 .gl-inhalt code{font-size:17px}
 .gl-regel{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
 .gl-weg{line-height:1.9}
-main.page-wrapper>.card{width:100%;max-width:1000px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+main.page-wrapper{width:100%;box-sizing:border-box}
+main.page-wrapper>.card{width:100%;box-sizing:border-box}
