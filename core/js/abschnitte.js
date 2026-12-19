@@ -18,19 +18,42 @@
     if (!body || body.hasAttribute("data-keine-abschnitte") || body.hasAttribute("data-kein-kopf")) return;
     if (document.querySelector(".tw-leiste")) return; // 2026-12-19: die Themenwahl ist schon da / уже есть выбор темы
     const mitNummer = (h) => /^\s*\d+\s*[.·)]/.test(h.textContent);
+    // 2026-12-19: Übersichtsseiten mit „Etage 1 – …“, „Etage 2 – …“: jede Etage (und jeder Block danach) ein Abschnitt
+    // RU: обзорные страницы с «Etage 1, 2»: виден один этаж, остальные свёрнуты
+    const istEtage = (h) => /^\s*(Etage|Stufe|Teil|Kapitel)\s+\d/i.test(h.textContent);
     const alleH2 = [...document.querySelectorAll("main h2, .page-wrapper h2")].filter((h) => !h.closest(".ab-teil, aside, header, footer, details, .kopf2"));
     // die Überschriften müssen im selben Behälter stehen (der Inhalt der Lektion)
+    // steht die Überschrift ganz oben in einem Kasten (<section>, .et-box …), zählt der ganze Kasten als Anfang
+    // RU: если заголовок первым стоит в блоке, началом части считается весь блок
+    const marke = new Map();
+    const markeVon = (h) => {
+      let el = h;
+      while (el.parentElement && el.parentElement.firstElementChild === el &&
+             el.parentElement.matches("section, article, div.et-box, div.et-etage, div.box, div.ke-box") &&
+             !el.parentElement.matches("main, .card, .page-wrapper")) el = el.parentElement;
+      return el;
+    };
     const gruppen = new Map();
-    alleH2.forEach((h) => { const p = h.parentElement; if (!gruppen.has(p)) gruppen.set(p, []); gruppen.get(p).push(h); });
-    let behaelter = null, kopf = [];
+    alleH2.forEach((h) => { const m = markeVon(h); marke.set(h, m); const p = m.parentElement; if (!gruppen.has(p)) gruppen.set(p, []); gruppen.get(p).push(h); });
+    let behaelter = null, kopf = [], art = "lektion";
     gruppen.forEach((hs, p) => {
-      const passend = body.hasAttribute("data-abschnitte") ? hs : hs.filter(mitNummer);
-      if (passend.length > kopf.length) { kopf = passend; behaelter = p; }
+      let passend = hs.filter(mitNummer), a = "lektion";
+      if (body.hasAttribute("data-abschnitte")) { passend = hs; a = "seite"; }
+      else if (hs.filter(istEtage).length >= 2) { passend = hs; a = "etage"; }
+      else if (passend.length < 3) passend = [];
+      if (passend.length > kopf.length) { kopf = passend; behaelter = p; art = a; }
     });
-    if (!behaelter || kopf.length < 3) return;
+    if (!behaelter || kopf.length < 2) return;
 
     // innerText: nur der sichtbare Text (bei <span data-sp="de">…</span><span data-sp="ru">…</span> nur die gewählte Sprache)
-    const titel = kopf.map((h) => (h.innerText || h.textContent).replace(/\s+/g, " ").trim());
+    const titel = kopf.map((h) => {
+      const k = h.cloneNode(true);
+      // zweisprachige Überschriften (<span data-sp="de">/<span data-sp="ru">): im Menü nur Deutsch
+      if (k.querySelector('[data-sp="de"]')) k.querySelectorAll('[data-sp]:not([data-sp="de"])').forEach((x) => x.remove());
+      return k.textContent.replace(/\s+/g, " ").trim();
+    });
+    const ueberschriften = kopf;
+    kopf = kopf.map((h) => marke.get(h));
 
     // ---- die Abschnitte bilden: alles von einer Überschrift bis zur nächsten ----
     // die Navigation am Ende (← Übersicht · Nächste Lektion →) bleibt immer sichtbar
@@ -52,7 +75,7 @@
     // ---- die Leiste oben ----
     const leiste = document.createElement("div");
     leiste.className = "ab-leiste";
-    leiste.innerHTML = `<label class="ab-name" for="ab-wahl">der Abschnitt:</label>
+    leiste.innerHTML = `<label class="ab-name" for="ab-wahl">${art === "etage" ? "die Etage:" : "der Abschnitt:"}</label>
       <select id="ab-wahl" class="ab-wahl" aria-label="den Abschnitt wählen">${titel.map((t, i) => `<option value="${i}">${t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</option>`).join("")}</select>
       <button type="button" class="ab-knopf" data-schritt="-1" title="der vorige Abschnitt" aria-label="der vorige Abschnitt">◀</button>
       <span class="ab-zahl"></span>
@@ -70,7 +93,7 @@
       const fuss = document.createElement("div");
       fuss.className = "ab-fuss";
       fuss.innerHTML = (i > 0 ? `<button type="button" class="ab-knopf ab-zurueck" data-geh="${i - 1}">◀ ${titel[i - 1]}</button>` : "<span></span>") +
-        (i < teile.length - 1 ? `<button type="button" class="ab-knopf ab-weiter" data-geh="${i + 1}">Weiter: ${titel[i + 1]} ▶</button>` : `<span class="ab-ende">✓ das Ende der Lektion</span>`);
+        (i < teile.length - 1 ? `<button type="button" class="ab-knopf ab-weiter" data-geh="${i + 1}">Weiter: ${titel[i + 1]} ▶</button>` : `<span class="ab-ende">✓ ${art === "lektion" ? "das Ende der Lektion" : "das Ende der Seite"}</span>`);
       sec.appendChild(fuss);
     });
 
@@ -131,8 +154,9 @@
     }, true);
 
     if (!zumAnker(true)) {
-      let gemerkt = 0;
-      try { gemerkt = +(localStorage.getItem(K) || 0); } catch (e) {}
+      // ohne Gemerktes: bei Etagen-Seiten mit der 1. Etage beginnen (nicht mit einem Vorspann-Block)
+      let gemerkt = art === "etage" ? Math.max(0, ueberschriften.findIndex(istEtage)) : 0;
+      try { const g = localStorage.getItem(K); if (g !== null) gemerkt = +g; } catch (e) {}
       zeigen(isFinite(gemerkt) ? gemerkt : 0, false);
     }
 

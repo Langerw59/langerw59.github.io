@@ -369,7 +369,7 @@
    ["/core/js/abschnitte.js", "__Q_ABSCHNITTE__"]].forEach(([src, flag]) => {
     if (window[flag] || document.querySelector(`script[src^="${src}"]`)) return;
     const s = document.createElement("script");
-    s.src = src + "?v=20261219";
+    s.src = src + "?v=20261219b";
     s.defer = true;
     document.head.appendChild(s);
   });
