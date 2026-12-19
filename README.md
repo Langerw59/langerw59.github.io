@@ -36,3 +36,10 @@ Ausschalten pro Seite: `<body data-keine-navi>` (z. B. in den SprachBox-Karteika
 - Spiele stehen in `Q_SPIELE` (🎮 die Spiele) und als Link in ihrem Bereich.
 
 В меню только разделы; языковая пара – на странице; отдельные страницы – в `Q_UNTERSEITEN`.
+
+## die Abschnitte / части урока (2026-12-19)
+
+Jede Seite mit mindestens 3 nummerierten `<h2>` („1. Die Theorie“, „2. …“) zeigt automatisch oben das Menü „der Abschnitt ▾“ mit ◀ ▶ – sichtbar ist nur ein Abschnitt, unten „Weiter: …“, „☰ alle zeigen“ zeigt alles (Suchen/Drucken). Der zuletzt offene Abschnitt wird gemerkt, `#anker` öffnet seinen Abschnitt. Datei: `core/js/abschnitte.js`.
+Aus: `<body data-keine-abschnitte>` · auch ohne Nummern: `<body data-abschnitte>`.
+
+Урок по частям: видна одна часть, выбор в выпадающем меню.

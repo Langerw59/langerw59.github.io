@@ -352,10 +352,11 @@
 // 2026-12-10: dazu die Wikipedia-Vorschau (Links mit data-wiki: Bild, Lebensjahre, 2–3 Sätze)
 // ------------------------------------------------------------
 (function loadKompassUndErklaerer() {
-  [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"], ["/core/js/wiki_vorschau.js", "__WIKI_VORSCHAU__"]].forEach(([src, flag]) => {
+  [["/core/js/kompass.js", "__Q_KOMPASS__"], ["/core/js/begriff_erklaerer.js", "__BEGRIFF_ERKLAERER__"], ["/core/js/wiki_vorschau.js", "__WIKI_VORSCHAU__"],
+   ["/core/js/abschnitte.js", "__Q_ABSCHNITTE__"]].forEach(([src, flag]) => {
     if (window[flag] || document.querySelector(`script[src^="${src}"]`)) return;
     const s = document.createElement("script");
-    s.src = src + "?v=20261203";
+    s.src = src + "?v=20261219";
     s.defer = true;
     document.head.appendChild(s);
   });
