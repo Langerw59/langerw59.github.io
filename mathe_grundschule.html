@@ -484,7 +484,7 @@
       // 2026-12-19: das Kind wählt sein Tier (die Tiere aus dem früheren Mathe-Spaß) / ребёнок выбирает зверька
       // [Tier, Name, Ziel, Team-Bild] – die Bilder aus dem früheren Mathe-Spaß (/assets/img/teams/)
       const TIERE=[['🐇','der Hase','🥕',''],['🐯','der Tiger','🍖','tiger'],['🐼','der Panda','🎋','panda'],['🐸','der Frosch','🪰','frosch'],['🐧','der Pinguin','🐟','pinguin'],['🐿️','das Eichhörnchen','🌰','eichhoernchen']];
-      const tierNr=()=>Math.max(0,TIERE.findIndex(x=>x[0]===(window.Lernstand?Lernstand.laden('primarstufe','tier','🐇'):'🐇')));
+      const tierNr=()=>Math.max(0,TIERE.findIndex(x=>x[0]===teamLesen('tier','🐇')));
       const t0=TIERE[tierNr()];
       bahn.innerHTML=`<span class="start" aria-hidden="true">🚩</span><span class="hase" role="img" aria-label="${t0[1]}">${t0[0]}</span><span class="ziel" aria-hidden="true">${t0[2]}</span>`;
       // 2026-12-19: das Team (nur ein „Kostüm“ – jederzeit wechselbar; der Lernstand bleibt beim Kind)
@@ -506,19 +506,32 @@
       const teamWahl=(ersteMal)=>{
         panel.querySelectorAll('.team-wahl').forEach(x=>x.remove());
         const w=document.createElement('div'); w.className='team-wahl';
-        const name=(window.Lernstand?Lernstand.laden('primarstufe','name',''):'');
+        const name=teamLesen('name','');
         w.innerHTML=`<div class="team-karte"><h3>${ersteMal?'Hallo! ':''}Wie heißt du?</h3>
           <input class="gs-input team-name" type="text" maxlength="20" placeholder="dein Name (wenn du magst)" value="${name.replace(/"/g,'')}">
           <h3>Welches Team?</h3><div class="team-liste">${TIERE.map((x,i)=>`<button type="button" data-i="${i}" class="${i===tierNr()?'an':''}" style="${x[3]?`background-image:url(/assets/img/teams/${x[3]}.jpg)`:''}"><span>${x[0]}</span><b>${x[3]?'Team '+x[1].split(' ')[1]:'die Wiese'}</b></button>`).join('')}</div>
           <div class="controls"><button type="button" class="team-los">Los geht's!</button>${ersteMal?'<button type="button" class="secondary team-spaeter">Später</button>':''}</div></div>`;
         panel.appendChild(w);
         let wahl=tierNr();
-        w.querySelectorAll('.team-liste button').forEach(b=>b.addEventListener('click',()=>{ wahl=+b.dataset.i; w.querySelectorAll('.team-liste button').forEach(x=>x.classList.toggle('an',x===b)); teamAnwenden(TIERE[wahl]); }));
+        w.querySelectorAll('.team-liste button').forEach(b=>b.addEventListener('click',()=>{ wahl=+b.dataset.i; w.querySelectorAll('.team-liste button').forEach(x=>x.classList.toggle('an',x===b)); teamAnwenden(TIERE[wahl]); w.querySelector('.team-los').focus(); }));
         const fertig=(speichern)=>{
-          setTimeout(()=>{ const c=panel.querySelector('.task-box'); if(c && c.dataset.vorlesen && vorlesenAn()) speakDe(c.dataset.vorlesen); }, 200);
-          if(window.Lernstand){ Lernstand.speichern('primarstufe','teamGefragt','ja'); if(speichern){ Lernstand.speichern('primarstufe','name', w.querySelector('.team-name').value.trim()); Lernstand.speichern('primarstufe','tier',TIERE[wahl][0]); } }
+          SITZUNG.gefragt=true;
+          if(speichern){ teamSchreiben('name', w.querySelector('.team-name').value.trim()); teamSchreiben('tier', TIERE[wahl][0]); }
           teamAnwenden(TIERE[tierNr()]); w.remove();
+          // beim ersten Mal: die Begrüßung, erst danach die erste Aufgabe / сначала приветствие, потом задание
+          if(ersteMal && startAufgaben){ begruessen(); return; }
+          const c=panel.querySelector('.task-box'); if(c && c.dataset.vorlesen && vorlesenAn()) setTimeout(()=>speakDe(c.dataset.vorlesen),200);
           const feld=panel.querySelector('.task-box input'); if(feld) feld.focus();
+        };
+        const begruessen=()=>{
+          const n=teamLesen('name',''), t=TIERE[tierNr()];
+          const team = t[3] ? 'Team ' + t[1].split(' ')[1] : 'der Hase';
+          const text = `Hallo${n?', '+n:''}! ${team} ist bereit. Los geht's!`;
+          body.innerHTML = `<div class="lauf-ende"><div style="font-size:4rem">👋 ${t[0]}</div><h3>${text}</h3><div class="controls"><button type="button" class="los-knopf">Los geht's →</button></div></div>`;
+          if(vorlesenAn()) speakDe(text);
+          const b=body.querySelector('.los-knopf');
+          b.addEventListener('click',()=>{ const f=startAufgaben; startAufgaben=null; if(f) f(); });
+          setTimeout(()=>b.focus(),50);
         };
         w.querySelector('.team-los').addEventListener('click',()=>fertig(true));
         const sp=w.querySelector('.team-spaeter'); if(sp) sp.addEventListener('click',()=>fertig(false));
@@ -526,7 +539,13 @@
         setTimeout(()=>w.querySelector('.team-name').focus(),50);
       };
       teamAnwenden(t0);
-      if(!window.Lernstand || Lernstand.laden('primarstufe','teamGefragt','')!=='ja') setTimeout(()=>teamWahl(true), 300);
+      // 2026-12-19: ein Gast wählt bei jedem Neuladen der Seite neu (Begrüßung + Team); die Aufgabe kommt erst danach
+      let startAufgaben=null;
+      const teamZuerst = !SITZUNG.gefragt;
+      if(teamZuerst) teamWahl(true);
+      // ein Klick auf das große Bild = das nächste Team (Bild wechseln)
+      teamBild.style.cursor='pointer'; teamBild.title='Klick: ein anderes Team';
+      teamBild.addEventListener('click',()=>{ let i=tierNr(); do{ i=(i+1)%TIERE.length; }while(!TIERE[i][3]); teamSchreiben('tier',TIERE[i][0]); teamAnwenden(TIERE[i]); });
       panel.appendChild(bahn);
       [18,34,52,70,86].forEach((x,i)=>{ const b=document.createElement('span'); b.className='blume'; b.setAttribute('aria-hidden','true'); b.textContent=['🌼','🌷','🌸','🌻','🌼'][i]; b.style.left=x+'%'; bahn.appendChild(b); });
       const sprech=document.createElement('span'); sprech.className='sprech'; sprech.setAttribute('aria-hidden','true'); bahn.appendChild(sprech);
@@ -631,7 +650,7 @@
           renderList();
           const bLetzt=ctl.querySelector('button:last-child'); if(bLetzt) setTimeout(()=>bLetzt.focus(), 50);
         };
-        renderCurrent();
+        if(teamZuerst && panel.querySelector('.team-wahl')) startAufgaben=()=>renderCurrent(); else renderCurrent();
       }catch(err){
         console.error(err);
         body.innerHTML='<p>Aufgaben konnten nicht geladen werden.</p>';
@@ -647,7 +666,15 @@
     }
 
     // der Name des Kindes in Lob und Ergebnis (falls eingegeben)
-    function mitName(){ const n = window.Lernstand ? Lernstand.laden('primarstufe','name','') : ''; return n ? ', ' + n : ''; }
+    function mitName(){ const n = teamLesen('name',''); return n ? ', ' + n : ''; }
+
+    // 2026-12-19: Name und Team – ein Gast nur für diese Sitzung (jedes Neuladen = neue Begrüßung),
+    // mit offenem Privatbereich (PIN) dauerhaft im Lernstand-Speicher. Die Sterne bleiben immer gespeichert.
+    // RU: гость выбирает заново при каждой загрузке; владелец (PIN) – сохраняется. Звёзды сохраняются всегда.
+    const SITZUNG = { gefragt:false, name:'', tier:'🐇' };
+    function istGast(){ return !window.Q_PRIVAT; }
+    function teamLesen(k, ersatz){ return istGast() ? (SITZUNG[k] ?? ersatz) : (window.Lernstand ? Lernstand.laden('primarstufe', k, ersatz) : ersatz); }
+    function teamSchreiben(k, w){ if(istGast()) SITZUNG[k]=w; else if(window.Lernstand) Lernstand.speichern('primarstufe', k, w); }
 
     // 2026-12-19: Vorlesen an/aus (Standard: an – Erstklässler lesen noch nicht gut); im Lernstand-Speicher
     function vorlesenAn(){ return audioAvailable() && (!window.Lernstand || Lernstand.laden('primarstufe','vorlesen','an')==='an'); }
