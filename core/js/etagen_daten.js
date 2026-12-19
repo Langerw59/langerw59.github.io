@@ -40,18 +40,15 @@ window.Q_ETAGEN = [
    ]},
  { id:"e2", kurz:"2", nr:"2. Etage", name:"die Fächer", motto:"Wissen entdecken und vertiefen", farbe:"#2f8a5b", eingang:"/pages/faecher/index.html",
    gruppen:[
-    { t:"die Mathematik", r:[
+    /* 2026-12-19: die Mathematik nach der Seitenvorlage – im Menü nur die Bereiche.
+       Einzelne Rechner/Aufgaben stehen in ihrer Themen-Seite (Q_UNTERSEITEN, für die Suche).
+       Mathe-Spaß über „die Spiele“; das Schach ist jetzt ein eigener Bereich in „die Spiele“.
+       RU: в меню только разделы математики; отдельные задачи – внутри тем. */
+    { t:"die Mathematik", info:"die Bereiche – die Themen stehen in den Seiten", r:[
       ["die Mathematik – Übersicht","/pages/faecher/mathematik/index.html"],
-      ["🐯 Mathe-Spaß – das Level-System","/math_module/index.html","öffnet in neuem Fenster ↗","","neu"],
-      ["♞ Schach-Spaß – Schach für Anfänger","/schach_module/index.html","Figuren, Felder, Springer-Rundreise","","neu"],
-      ["die Grundschule (Klasse 1–4) – die Themen","/mathe_grundschule.html"],
-      ["die Realschule (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html"],
-      ["💶 die Finanzmathematik","","Kredit, Sparbuch, Autokosten","",[
-        ["💶 Übersicht und Wegweiser","/pages/faecher/mathematik/finanzmathematik/index.html","fertige Rechner, Wörter, Formeln"],
-        ["💳 der Kreditrechner","/pages/faecher/mathematik/finanzmathematik/kredit.html","Rate, Zinsen, Tilgungsplan"],
-        ["🐷 das Sparbuch","/pages/faecher/mathematik/finanzmathematik/sparbuch.html","Zinseszins, ansparen oder Kredit?"],
-        ["🚗 die Autokosten – wann kaufen?","/pages/faecher/mathematik/finanzmathematik/autokosten.html","Wertverlust und Reparaturen"]]],
-      ["🧮 der Rechner: die quadratische Gleichung","/pages/faecher/mathematik/quadratgleichung/index.html"]]},
+      ["die Grundschule (Klasse 1–4)","/mathe_grundschule.html"],
+      ["die Schulmathematik (Klasse 5–10)","/pages/faecher/mathematik-realschule/index.html","nach Themen, die Klasse wählbar"],
+      ["💶 die Finanzmathematik","/pages/faecher/mathematik/finanzmathematik/index.html","Kredit, Sparbuch, Autokosten"]]},
     { t:"die Elektrotechnik", info:"ein Weg: der Grundkurs – dann die Werkstatt; die Hilfsmittel, wenn man sie braucht", r:[
       ["⚡ die Elektrotechnik – Übersicht","/pages/faecher/elektrotechnik/index.html"],
       ["⚡ der Grundkurs – Elektrik für die Werkstatt","","9 Module, der Reihe nach","",[
@@ -165,7 +162,7 @@ window.Q_ETAGEN = [
    ============================================================ */
 window.Q_SPIELE = [
   ["🐯", "Mathe-Spaß", "die Mathematik", "das Spiel", "/math_module/index.html", "das Level-System, mit Sternen", true],
-  ["♞", "Schach-Spaß", "die Mathematik", "das Spiel", "/schach_module/index.html", "Figuren, Springer-Rundreise, Blindschach", true],
+  ["♞", "Schach-Spaß", "das Schach", "das Spiel", "/schach_module/index.html", "Figuren, Springer-Rundreise, Blindschach", true],
   ["🔁", "das Synonym-Spiel", "die Sprachen", "das Spiel", "/pages/language_lab/synonym-spiel/index.html", "Quiz, Paare, meine Fehler – DE und EN"],
   ["🎓", "das Wissenschafts-Quiz", "die Sprachen", "das Quiz", "/pages/language_lab/wissenschafts-quiz/index.html", "die Theologie, die Astronomie … – mit Wortwurzeln"],
   ["📝", "der Tagestest", "die Sprachen", "das Quiz", "/pages/language_lab/tagestest/index.html", "15 Minuten am Tag"],
@@ -179,6 +176,18 @@ window.Q_SPIELE = [
   ["🎬", "der Film: Warum brennt es?", "die Ernährung", "der Film", "/pages/faecher/ernaehrung/film-02-sodbrennen.html", "das Sodbrennen in 8 Bildern"],
   ["🗺️", "das Erfinder-Quiz", "für alle Fächer", "das Quiz", "/pages/faecher/erfinder-quiz/index.html", "wer hat was wo erfunden – mit Karte"],
   ["🌍", "die Länder-Karteikarten", "die Erdkunde", "die Karteikarten", "/pages/faecher/erdkunde/index.html", "Hauptstädte, Flüsse, Gebirge – DE, EN, IT"]
+];
+
+/* ============================================================
+   DE: Unterseiten (2026-12-19) – Rechner und Aufgaben, die NICHT im Menü stehen,
+       sondern in ihrer Themen-Seite. Nur für die Suche: [Name, Pfad, Hinweis, Ort]
+   RU: подстраницы – не в меню, а внутри своей темы; только для поиска.
+   ============================================================ */
+window.Q_UNTERSEITEN = [
+  ["🧮 der Rechner: die quadratische Gleichung", "/pages/faecher/mathematik/quadratgleichung/index.html", "die pq-Formel, mit Training", "die Mathematik › Klasse 5–10 › die Gleichungen"],
+  ["💳 der Kreditrechner", "/pages/faecher/mathematik/finanzmathematik/kredit.html", "Rate, Zinsen, Tilgungsplan", "die Mathematik › die Finanzmathematik"],
+  ["🐷 das Sparbuch", "/pages/faecher/mathematik/finanzmathematik/sparbuch.html", "Zinseszins, ansparen oder Kredit?", "die Mathematik › die Finanzmathematik"],
+  ["🚗 die Autokosten – wann kaufen?", "/pages/faecher/mathematik/finanzmathematik/autokosten.html", "Wertverlust und Reparaturen", "die Mathematik › die Finanzmathematik"]
 ];
 
 /* 2026-11-25: Keller geleert. Gelöscht (in der GitHub-Historie noch vorhanden): Bibliothek, Projekte,

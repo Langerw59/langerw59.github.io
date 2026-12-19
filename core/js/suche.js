@@ -119,6 +119,8 @@
       else dazu(r[0], r[1], r[2], ort, r[4] === "neu");
     })));
     (window.Q_SPIELE || []).forEach((s) => dazu(`${s[0]} ${s[1]}`, s[4], s[5], `🎮 die Spiele › ${s[2]}`, s[6]));
+    // 2026-12-19: Unterseiten (nicht im Menü, aber auffindbar) / подстраницы для поиска
+    (window.Q_UNTERSEITEN || []).forEach((u) => dazu(u[0], u[1], u[2], u[3]));
     return liste;
   }
 

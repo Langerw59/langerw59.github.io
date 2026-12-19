@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ? new URL(document.currentScript.src, window.location.href)
     : new URL("assets/mathe/mathe_page.js", window.location.href);
   const projectRoot = scriptUrl.href.replace(/assets\/mathe\/mathe_page\.js$/, "");
-  const linkTo = (relativePath) => new URL(relativePath, projectRoot).href;
+  // 2026-12-19: Links ab der Wurzel der Seite (vorher kaputt: currentScript ist hier null)
+  const linkTo = (relativePath) => "/" + relativePath;
 
   // Breadcrumb
   const bc = document.querySelector(".mathe-breadcrumb");
@@ -12,6 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const parts = raw.split("|").map((p) => p.trim()).filter(Boolean);
     const map = {
       Fächer: linkTo("pages/faecher/index.html"),
+      // 2026-12-19: neue Namen nach der Seitenvorlage
+      "die Mathematik": linkTo("pages/faecher/mathematik/index.html"),
+      "die Schulmathematik": linkTo("pages/faecher/mathematik-realschule/index.html"),
       "Mathematik – Realschule": linkTo(
         "pages/faecher/mathematik-realschule/index.html"
       ),
