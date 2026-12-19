@@ -55,6 +55,13 @@
     .feedback-warn{color:#b91c1c;font-weight:700;margin-top:8px;}
     .audio-btn{margin-left:6px;cursor:pointer;}
     .voice-row{display:flex;align-items:center;gap:8px;margin:6px 0;}
+    .lauf-kopf{display:flex;align-items:center;gap:12px;margin:10px 0 0;}
+    .lauf-balken{flex:1;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;}
+    .lauf-balken div{height:100%;background:#0b6efd;}
+    .lauf-ende{text-align:center;padding:18px 8px;}
+    .lauf-ende .controls{justify-content:center;}
+    .lauf-sterne{font-size:3rem;color:#f5b301;letter-spacing:6px;font-family:'Segoe UI Symbol','DejaVu Sans',Arial,sans-serif;font-variant-emoji:text;}
+    .lauf-sterne span{color:#e5e7eb;}
     @media (max-width: 720px){
       .gs-shell { padding:1rem; }
       .gs-controls { flex-direction:column; align-items:flex-start; }
@@ -323,6 +330,7 @@
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
         const ok = user && user.toString().trim().toLowerCase() === answer.toString().trim().toLowerCase();
+        if(state.erst===undefined){ state.erst=ok; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:ok, bubbles:true })); }
         if(ok){
           markDone(topicId, t.id);
           applyFeedback(true, 'Richtig!', 'Correct!');
@@ -338,6 +346,8 @@
         fb.appendChild(makeAudioBtn(t.hint_en, voice, t.hint_de));
       });
       btnExplain.addEventListener('click', ()=>{
+        // die Lösung vor der Antwort angesehen = nicht beim ersten Versuch richtig
+        if(state.erst===undefined){ state.erst=false; card.dispatchEvent(new CustomEvent('erste-antwort',{ detail:false, bubbles:true })); }
         applyFeedback(true, t.explain_de, t.explain_en);
         fb.appendChild(makeAudioBtn(t.explain_en, voice, t.explain_de));
       });
@@ -414,22 +424,63 @@
           }
         }
 
-        let idx=0;
+        // 2026-12-19: ein Durchgang = alle Aufgaben des Themas einmal („Aufgabe 3 von 10“),
+        // danach das Ergebnis mit Sternen: „Wiederholen“ oder „Nächstes Thema“. Keine Endlosschleife mehr.
+        // RU: один проход по всем заданиям, затем результат: повторить или следующая тема.
+        let idx=0, ergebnis=[];
         const renderCurrent=()=>{
           body.innerHTML='';
           const t=arr[idx];
+          const kopf=document.createElement('div');
+          kopf.className='lauf-kopf';
+          kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b><div class="lauf-balken"><div style="width:${Math.round(idx/arr.length*100)}%"></div></div>`;
+          body.appendChild(kopf);
           const card=renderTaskCard(t, voice, topic.id);
+          card.addEventListener('erste-antwort', (e)=>{ ergebnis[idx]=e.detail; });
           card.addEventListener('next-task', ()=>{
-            idx = (idx+1) % arr.length;
-            renderCurrent();
+            if(ergebnis[idx]===undefined) ergebnis[idx]=false; // übersprungen
+            idx++;
+            if(idx>=arr.length) zeigeErgebnis(); else renderCurrent();
           });
           body.appendChild(card);
+        };
+        const zeigeErgebnis=()=>{
+          const richtig=ergebnis.filter(Boolean).length, n=arr.length;
+          const sterne = richtig>=n*0.9 ? 3 : richtig>=n*0.6 ? 2 : richtig>0 ? 1 : 0;
+          const lob = sterne===3 ? 'Super gemacht!' : sterne===2 ? 'Gut gemacht!' : 'Weiter üben – das wird!';
+          const naechstes = naechstesThema(topic.id);
+          body.innerHTML = `<div class="lauf-ende">
+              <div class="lauf-sterne" role="img" aria-label="${sterne} von 3 Sternen">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="${i<sterne?'#f5b301':'#e5e7eb'}" d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>`).join('')}</div>
+              <h3>${lob}</h3>
+              <p><b>${richtig} von ${n}</b> beim ersten Versuch richtig.</p>
+              <div class="controls"></div></div>`;
+          const ctl=body.querySelector('.controls');
+          const bWdh=document.createElement('button'); bWdh.textContent='🔁 Wiederholen'; bWdh.className='secondary';
+          bWdh.addEventListener('click', ()=>{ idx=0; ergebnis=[]; renderCurrent(); });
+          ctl.appendChild(bWdh);
+          if(naechstes){
+            const bWeiter=document.createElement('button'); bWeiter.textContent=`Nächstes Thema: ${naechstes.title_de} →`;
+            bWeiter.addEventListener('click', ()=>{ overlay.remove(); openExercises(naechstes); });
+            ctl.appendChild(bWeiter);
+          } else {
+            const bZu=document.createElement('button'); bZu.textContent='Fertig – zurück zu den Themen';
+            bZu.addEventListener('click', ()=>overlay.remove());
+            ctl.appendChild(bZu);
+          }
+          renderList();
         };
         renderCurrent();
       }catch(err){
         console.error(err);
         body.innerHTML='<p>Aufgaben konnten nicht geladen werden.</p>';
       }
+    }
+
+    // das nächste Thema (in der Reihenfolge der Klassen), das schon Aufgaben hat
+    function naechstesThema(id){
+      const alle=[]; (toc?.grades||[]).forEach(g=>(g.units||[]).forEach(u=>(u.topics||[]).forEach(t=>alle.push(t))));
+      const i=alle.findIndex(t=>t.id===id);
+      return alle.slice(i+1).find(t=>(tasksCache?.topics?.[t.id]||[]).length) || null;
     }
 
     init();
