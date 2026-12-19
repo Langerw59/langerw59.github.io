@@ -421,6 +421,8 @@
             fb.innerHTML = `3 Versuche – schau dir die Lösung an: <b>${t.explain_de||t.answer}</b>`;
             if(vorlesenAn()) setTimeout(()=>speakDe('Schau dir die Lösung an. ' + (t.explain_de||t.answer)), 300);
             setTimeout(()=>btnNext.focus(), 50);
+            // nach 3 Fehlversuchen: die Lösung kurz zeigen, dann automatisch die nächste Aufgabe (Wunsch)
+            setTimeout(()=>{ if(card.isConnected) btnNext.click(); }, 3500);
             return;
           }
         }
