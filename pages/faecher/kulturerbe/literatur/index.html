@@ -26,6 +26,19 @@
                  padding:5px 11px; margin:3px 2px; font:inherit; font-size:.92em; cursor:pointer; }
       .wl-chip.an { background:var(--accent); border-color:var(--accent); color:#fff; }
       .wl-chip small { opacity:.7; }
+      /* 2026-12-19: Seitenvorlage – alle Filter in EINER Zeile als Klapp-Knöpfe (statt drei Reihen) */
+      .wl-leiste { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 6px; }
+      .wl-leiste .wl-suche { flex:1 1 260px; margin:0; min-height:44px; }
+      .wl-wahl { position:relative; }
+      .wl-auf { min-height:44px; padding:0 14px; border-radius:22px; border:1px solid var(--border-subtle); background:var(--bg-surface);
+                color:var(--text-main); font:inherit; font-size:.95em; cursor:pointer; white-space:nowrap; }
+      .wl-auf.gesetzt { border-color:var(--accent); color:var(--accent); font-weight:600; }
+      .wl-pop { display:none; position:absolute; top:calc(100% + 6px); left:0; z-index:40; min-width:250px; max-height:60vh; overflow:auto;
+                background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:14px; box-shadow:var(--shadow-soft); padding:6px; }
+      .wl-pop.offen { display:block; }
+      .wl-pop .wl-chip { display:block; width:100%; text-align:left; border-radius:10px; margin:2px 0; min-height:40px; border-color:transparent; }
+      .wl-pop .wl-chip:not(.an):hover { background:var(--accent-soft); }
+      .wl-leiste .wl-schalter .wl-chip { min-height:44px; min-width:44px; margin:0; }
       .wl-anzahl { color:var(--text-muted); margin:10px 0 4px; }
       .wl-liste { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px; margin-top:8px; }
       .wl-karte { border:1px solid var(--border-subtle); border-radius:14px; padding:14px 16px 12px; background:var(--bg-surface);
@@ -90,16 +103,16 @@
 
         <div class="wl-stand"><span id="stand">…</span><div class="wl-balken"><div id="balken"></div></div>
         </div>
-        <div class="wl-schalter" id="schalter">
-          <span>die Ansicht:</span>
-          <button type="button" class="wl-chip" data-ansicht="karten">▦ die Rasteransicht</button>
-          <button type="button" class="wl-chip" data-ansicht="liste">☰ die Listenansicht</button>
+        <div class="wl-leiste">
+          <input type="search" class="wl-suche" id="suche" placeholder="🔍 Titel oder Autor (z. B. Faust, Strugazki)" aria-label="die Suche" />
+          <div class="wl-wahl"><button type="button" class="wl-auf" data-name="das Land" aria-expanded="false">das Land: alle ▾</button><div class="wl-pop" id="fLand"></div></div>
+          <div class="wl-wahl"><button type="button" class="wl-auf" data-name="die Gattung" aria-expanded="false">die Gattung: alle ▾</button><div class="wl-pop" id="fGattung"></div></div>
+          <div class="wl-wahl"><button type="button" class="wl-auf" data-name="mein Stand" aria-expanded="false">mein Stand: alle ▾</button><div class="wl-pop" id="fStand"></div></div>
+          <div class="wl-schalter" id="schalter" style="display:flex;gap:4px">
+            <button type="button" class="wl-chip" data-ansicht="karten" title="die Rasteransicht" aria-label="die Rasteransicht">▦</button>
+            <button type="button" class="wl-chip" data-ansicht="liste" title="die Listenansicht" aria-label="die Listenansicht">☰</button>
+          </div>
         </div>
-
-        <input type="search" class="wl-suche" id="suche" placeholder="🔍 die Suche: Titel oder Autor (z. B. Faust, Strugazki, Holmes)" aria-label="die Suche" />
-        <div class="wl-filter" id="fLand"><b>das Land</b></div>
-        <div class="wl-filter" id="fGattung"><b>die Gattung</b></div>
-        <div class="wl-filter" id="fStand"><b>mein Stand</b></div>
 
         <details class="wl-box wl-gattungen">
           <summary>📘 Was bedeuten die Gattungen? – und woher kommen die Wörter</summary>
@@ -176,6 +189,12 @@
           b.addEventListener("click", () => {
             filter[schluessel] = wert;
             host.querySelectorAll(".wl-chip").forEach((x) => x.classList.toggle("an", x === b));
+            // 2026-12-19: Klapp-Knopf zeigt die Wahl und schließt sich / кнопка показывает выбор
+            const auf = host.parentElement.querySelector(".wl-auf");
+            const kurz = b.innerHTML.replace(/<small>.*?<\/small>/, "").trim();
+            auf.innerHTML = `${auf.dataset.name}: ${kurz} ▾`;
+            auf.classList.toggle("gesetzt", wert !== "");
+            host.classList.remove("offen"); auf.setAttribute("aria-expanded", "false");
             zeigen();
           });
           host.appendChild(b);
@@ -190,6 +209,17 @@
           .map((k) => [k, `${GATTUNGEN[k][0]} <small>${zaehl((w) => w.g === k)}</small>`])), "g");
       chips(document.getElementById("fStand"),
         [["", "alle"], ["kenne", "✓ kenne ich"], ["will", "☆ will ich"], ["neu", "noch nicht"]], "st");
+
+      // 2026-12-19: Klapp-Knöpfe öffnen/schließen / открыть-закрыть выпадающие списки
+      document.querySelectorAll(".wl-auf").forEach((auf) => auf.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const pop = auf.nextElementSibling, warOffen = pop.classList.contains("offen");
+        document.querySelectorAll(".wl-pop.offen").forEach((x) => { x.classList.remove("offen"); x.previousElementSibling.setAttribute("aria-expanded", "false"); });
+        if (!warOffen) { pop.classList.add("offen"); auf.setAttribute("aria-expanded", "true"); }
+      }));
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".wl-wahl")) document.querySelectorAll(".wl-pop.offen").forEach((x) => { x.classList.remove("offen"); x.previousElementSibling.setAttribute("aria-expanded", "false"); });
+      });
 
       // Erklärung der Gattungen
       document.getElementById("gattungListe").innerHTML = Object.keys(GATTUNGEN).map((k) =>
