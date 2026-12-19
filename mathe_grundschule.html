@@ -97,8 +97,15 @@
     .team-bild{display:none;}
     /* 2026-12-19: die Spielwelt – ganzer Bildschirm, fröhlich / весь экран – игровой мир */
     .panel-overlay.spielwelt{background:linear-gradient(#7ec8ff,#bfe6ff 60%,#9be07a 60%,#6cc24a);overflow:hidden;}
-    .panel-overlay.spielwelt::before{content:"";position:absolute;inset:-30px;background:var(--welt) center/cover no-repeat;filter:blur(14px) brightness(.85) saturate(1.3);}
-    .panel-overlay.spielwelt::after{content:"☁️  ☁️      ☁️";position:absolute;top:4%;left:0;right:0;font-size:3rem;opacity:.85;white-space:pre;text-align:center;pointer-events:none;}
+    /* 2026-12-19: klare Farb-Welten je Team statt verschwommenem Bild; „🖼️ Hintergrund: aus“ = ruhig hell */
+    .panel-overlay.spielwelt::after{content:var(--deko,"☁️     ☁️          ☁️");position:absolute;top:3%;left:0;right:0;font-size:2.6rem;opacity:.9;white-space:pre;text-align:center;pointer-events:none;}
+    .panel-overlay.spielwelt.welt-tiger{background:linear-gradient(#ffb347,#ffcc80 55%,#7cc35a 55%,#4f9e3a);--deko:"🌴      ☀️      🏰      🌴";}
+    .panel-overlay.spielwelt.welt-panda{background:linear-gradient(#b7f0a8,#e3ffd9 55%,#6fbf4a 55%,#3f8f2e);--deko:"🎋      🌸      🎋      🌸      🎋";}
+    .panel-overlay.spielwelt.welt-frosch{background:linear-gradient(#9fe3ff,#d6f6ff 55%,#4fb8c9 55%,#2f8f7a);--deko:"🪷      🌿      🪷      🌿";}
+    .panel-overlay.spielwelt.welt-pinguin{background:linear-gradient(#1d2b64,#5b7fd6 55%,#e9f4ff 55%,#c9e2f7);--deko:"❄️    ✨    ❄️    ✨    ❄️";}
+    .panel-overlay.spielwelt.welt-eichhoernchen{background:linear-gradient(#ffd08a,#ffe9c4 55%,#c98a3d 55%,#8f5a24);--deko:"🍂      🌰      🍁      🌰      🍂";}
+    .panel-overlay.spielwelt.welt-ruhig{background:#eef3f8;}
+    .panel-overlay.spielwelt.welt-ruhig::after{content:none;}
     .panel-overlay.spielwelt>.panel{position:relative;z-index:1;border:6px solid #fff;border-radius:26px;}
     .spiel .task-prompt{font-size:2rem;}
     .spiel .gs-input{font-size:2rem;width:200px;}
@@ -112,6 +119,8 @@
       .panel.spiel.mit-bild{display:block;}
       .panel.spiel.mit-bild>.team-bild{min-height:0;height:150px;margin-bottom:10px;}
     }
+    .spiel .panel-head{flex-wrap:wrap;row-gap:6px;}
+    .spiel .panel-head>div:last-child{display:flex;gap:6px;align-items:center;margin-left:auto;}
     .vorlesen-knopf{border:none;background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:600;margin-right:8px;}
     @media (prefers-reduced-motion: reduce){.rennbahn .hase{transition:none}.rennbahn .hase.hopp,.rennbahn .hase.zittern,.rennbahn .ziel,.gesicht{animation:none}}
     .lauf-balken{flex:1;height:8px;border-radius:4px;background:#e5e7eb;overflow:hidden;}
@@ -495,15 +504,19 @@
       btnClose.addEventListener('click', ()=>overlay.remove());
       const btnVor=document.createElement('button');
       btnVor.className='vorlesen-knopf';
-      const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🗣️ Vorlesen: an' : '🤐 Vorlesen: aus'; btnVor.title='die Stimme liest die Aufgaben vor'; };
+      const vorText=()=>{ btnVor.textContent = vorlesenAn() ? '🗣️ an' : '🤐 aus'; btnVor.setAttribute('aria-label', 'Vorlesen ' + (vorlesenAn()?'an':'aus')); btnVor.title='Vorlesen: die Stimme liest die Aufgaben vor'; };
       vorText();
       btnVor.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','vorlesen', vorlesenAn()?'aus':'an'); vorText(); if(!vorlesenAn()) speechSynthesis.cancel(); });
       // 2026-12-19: getrennt schaltbar – die Stimme (Vorlesen) und die Töne (Ding, Fanfare)
       const btnTon=document.createElement('button'); btnTon.className='vorlesen-knopf'; btnTon.title='die Töne (richtig, falsch, Ziel)';
-      const tonText=()=>{ btnTon.textContent = toeneAn() ? '🔔 Töne: an' : '🔕 Töne: aus'; };
+      const tonText=()=>{ btnTon.textContent = toeneAn() ? '🔔 an' : '🔕 aus'; btnTon.setAttribute('aria-label', 'Töne ' + (toeneAn()?'an':'aus')); };
       tonText();
       btnTon.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','toene', toeneAn()?'aus':'an'); tonText(); });
-      const rechts=document.createElement('div'); rechts.append(btnVor, btnTon, btnClose);
+      const btnHg=document.createElement('button'); btnHg.className='vorlesen-knopf'; btnHg.title='der Hintergrund um das Spiel';
+      const hgText=()=>{ btnHg.textContent = hintergrundAn() ? '🖼️ an' : '⬜ aus'; btnHg.setAttribute('aria-label', 'Hintergrund ' + (hintergrundAn()?'an':'aus')); };
+      hgText();
+      btnHg.addEventListener('click', ()=>{ if(window.Lernstand) Lernstand.speichern('primarstufe','hintergrund', hintergrundAn()?'aus':'an'); hgText(); teamAnwenden(TIERE[tierNr()]); });
+      const rechts=document.createElement('div'); rechts.append(btnVor, btnTon, btnHg, btnClose);
       head.appendChild(rechts);
       panel.appendChild(head);
       // die Rennbahn: der Hase springt bei jeder gelösten Aufgabe ein Stück weiter
@@ -522,7 +535,7 @@
         // 2026-12-19: das Bild nicht mehr verdeckt im Hintergrund, sondern groß daneben (Wunsch)
         panel.classList.toggle('mit-bild', !!n[3]);
         // der ganze Bildschirm wird zur Spielwelt: das Team-Bild verschwommen dahinter, sonst ein fröhlicher Himmel
-        const ov=panel.parentElement; if(ov){ ov.classList.add('spielwelt'); ov.style.setProperty('--welt', n[3] ? `url(/assets/img/teams/${n[3]}.jpg)` : 'none'); }
+        const ov=panel.parentElement; if(ov){ ov.className = 'panel-overlay spielwelt ' + (!hintergrundAn() ? 'welt-ruhig' : n[3] ? 'welt-' + n[3] : ''); }
         teamBild.style.backgroundImage = n[3] ? `url(/assets/img/teams/${n[3]}.jpg)` : '';
         teamBild.setAttribute('aria-label', n[3] ? 'das Bild von Team ' + n[1].split(' ')[1] : '');
         btnTier.textContent = '🎨 ' + (n[3] ? 'Team ' + n[1].split(' ')[1] : 'das Team');
@@ -572,8 +585,7 @@
       const teamZuerst = !SITZUNG.gefragt;
       if(teamZuerst) teamWahl(true);
       // ein Klick auf das große Bild = das nächste Team (Bild wechseln)
-      teamBild.style.cursor='pointer'; teamBild.title='Klick: ein anderes Team';
-      teamBild.addEventListener('click',()=>{ let i=tierNr(); do{ i=(i+1)%TIERE.length; }while(!TIERE[i][3]); teamSchreiben('tier',TIERE[i][0]); teamAnwenden(TIERE[i]); });
+      // 2026-12-19: das Team wird VOR dem Spiel gewählt – während der Runde kein Wechsel (Wunsch)
       panel.appendChild(bahn);
       [18,34,52,70,86].forEach((x,i)=>{ const b=document.createElement('span'); b.className='blume'; b.setAttribute('aria-hidden','true'); b.textContent=['🌼','🌷','🌸','🌻','🌼'][i]; b.style.left=x+'%'; bahn.appendChild(b); });
       const sprech=document.createElement('span'); sprech.className='sprech'; sprech.setAttribute('aria-hidden','true'); bahn.appendChild(sprech);
@@ -634,6 +646,7 @@
           const t=arr[idx];
           const kopf=document.createElement('div');
           kopf.className='lauf-kopf';
+          btnTier.hidden = true; // kein Teamwechsel während der Runde
           kopf.innerHTML=`<b>Aufgabe ${idx+1} von ${arr.length}</b><b class="versuch-zahl">Versuche: ${versuche}</b>`;
           body.appendChild(kopf);
           const card=renderTaskCard(t, voice, topic.id);
@@ -650,6 +663,7 @@
           if(feld) setTimeout(()=>feld.focus(), 50); else { const b1=card.querySelector('.choices button'); if(b1) setTimeout(()=>b1.focus(), 50); }
         };
         const zeigeErgebnis=()=>{
+          btnTier.hidden = false; // nach der Runde darf das Team gewechselt werden
           const richtig=ergebnis.filter(Boolean).length, n=arr.length;
           // die Sterne nach den Fehlern: jeder Versuch über die Aufgabenzahl hinaus und jede nicht gelöste Aufgabe = ein Fehler
           const fehler = Math.max(0, versuche - geloest); // jeder falsche Versuch = ein Fehler
@@ -696,6 +710,7 @@
       card.appendChild(g);
     }
 
+    function hintergrundAn(){ return !window.Lernstand || Lernstand.laden('primarstufe','hintergrund','an')==='an'; }
     function toeneAn(){ return !window.Lernstand || Lernstand.laden('primarstufe','toene','an')==='an'; }
 
     // der Name des Kindes in Lob und Ergebnis (falls eingegeben)
