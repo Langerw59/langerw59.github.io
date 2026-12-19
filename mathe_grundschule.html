@@ -38,7 +38,7 @@
     .gs-empty { padding:.75rem 1rem; color:#6b7280; }
     .gs-detail { border:1px dashed #cbd5e1; border-radius:12px; padding:1rem 1.2rem; background:#f8fafc; margin-top:.75rem; }
     .pill { display:inline-flex; align-items:center; gap:.35rem; background:#eef2ff; color:#312e81; padding:.35rem .65rem; border-radius:999px; font-size:.9rem; }
-    .panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:2200;padding:12px;}
+    .panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;z-index:100000;padding:12px;}
     .panel{background:#fff;max-width:960px;width:100%;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,0.25);padding:16px;max-height:90vh;overflow:auto;}
     .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
     .panel-close{border:none;background:#e5e7eb;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;}
@@ -188,11 +188,10 @@
     }
 
     function showDetail(topic, grade, domainTitle, unit){
-      detail.hidden=false;
+      // 2026-12-19: keine Detail-Karte mehr (Thema-ID war nur technisch) – die Übungen öffnen direkt
       detailTitle.textContent = topic.title_de;
       detailMeta.textContent = `${grade.title_de || grade.id} · ${domainTitle}${unit?.title_de? ' · '+unit.title_de : ''}`;
       detailInfo.textContent = `Thema-ID: ${topic.id}`;
-      detail.scrollIntoView({ behavior:'smooth', block:'nearest' });
       openExercises(topic);
     }
 
@@ -225,6 +224,16 @@
       return tasksCache;
     }
 
+    // 2026-12-19: vorerst NUR Deutsch (Wunsch: für Kinder sonst zu viel). Später: ein englischer Modus
+    // mit deutscher Übersetzung – dann EN = true setzen (die englischen Texte stehen schon in den Daten).
+    // RU: пока только немецкий; английский режим – позже, переключателем EN.
+    const EN = false;
+    function speakDe(text){
+      if(!audioAvailable()) return;
+      const u=new SpeechSynthesisUtterance(text); u.lang='de-DE';
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    function sprich(de, en, voice){ if(EN) speakEn(en, voice); else speakDe(de); }
     function audioAvailable(){ return typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined'; }
     function speakEn(text, voice){
       if(!audioAvailable()) return;
@@ -235,14 +244,14 @@
       speechSynthesis.speak(u);
     }
 
-    function makeAudioBtn(text, voice){
+    function makeAudioBtn(text, voice, de){
       const btn=document.createElement('button');
       btn.type='button';
       btn.className='audio-btn';
-      btn.title = audioAvailable()? 'Play English audio' : 'Audio nicht verfügbar';
+      btn.title = audioAvailable()? 'Anhören' : 'Ton nicht verfügbar';
       btn.textContent='🔊';
       if(!audioAvailable()) btn.style.display='none';
-      btn.addEventListener('click', (e)=>{ e.stopPropagation(); speakEn(text, voice); });
+      btn.addEventListener('click', (e)=>{ e.stopPropagation(); sprich(de ?? text, text, voice); });
       return btn;
     }
 
@@ -254,14 +263,15 @@
         const btn=document.createElement('button');
         btn.type='button';
         const rowDe=document.createElement('div'); rowDe.textContent=de;
-        const rowEn=document.createElement('div'); rowEn.className='en-text'; rowEn.textContent=en;
-        const aud=makeAudioBtn(en, voice); rowEn.appendChild(aud);
-        btn.append(rowDe,rowEn);
+        btn.append(rowDe);
+        if(EN){ const rowEn=document.createElement('div'); rowEn.className='en-text'; rowEn.textContent=en; btn.append(rowEn); }
         btn.addEventListener('click', ()=>{
           wrap.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
           btn.classList.add('selected');
-          state.selected = t.answerIsIndex ? String(idx) : (t.answer || '').trim();
+          // 2026-12-19: Fehler korrigiert – vorher wurde immer die richtige Antwort gespeichert
+          state.selected = t.answerIsIndex ? String(idx) : de.trim();
           state.selectedText = de;
+          if(state.pruefen) state.pruefen(); // Antippen = gleich prüfen (einfacher für Kinder)
         });
         wrap.appendChild(btn);
       });
@@ -274,8 +284,8 @@
       card.className='task-box';
       const prompt=document.createElement('div');
       prompt.className='task-prompt';
-      prompt.innerHTML = `DE: ${t.prompt_de}<br><span class="en-text">EN: ${t.prompt_en}</span>`;
-      const audioBtn = makeAudioBtn(t.prompt_en, voice);
+      prompt.innerHTML = EN ? `${t.prompt_en}<br><span class="en-text">${t.prompt_de}</span>` : `${t.prompt_de}`;
+      const audioBtn = makeAudioBtn(t.prompt_en, voice, t.prompt_de);
       prompt.appendChild(audioBtn);
       card.appendChild(prompt);
 
@@ -285,7 +295,7 @@
       } else {
         inputEl=document.createElement('input');
         inputEl.type='text';
-        inputEl.placeholder='Antwort / Answer';
+        inputEl.placeholder='die Antwort';
         inputEl.className='gs-input';
         card.appendChild(inputEl);
       }
@@ -294,22 +304,22 @@
       const controls=document.createElement('div');
       controls.className='controls';
       const btnCheck=document.createElement('button');
-      btnCheck.textContent='Prüfen / Check';
+      btnCheck.textContent='Prüfen';
       const btnHint=document.createElement('button');
-      btnHint.textContent='Tipp / Hint';
+      btnHint.textContent='der Tipp';
       btnHint.className='secondary';
       const btnExplain=document.createElement('button');
-      btnExplain.textContent='Lösung erklären / Explain';
+      btnExplain.textContent='die Lösung';
       btnExplain.className='secondary';
       const btnNext=document.createElement('button');
-      btnNext.textContent='Nächste / Next';
+      btnNext.textContent='Weiter →';
 
       const applyFeedback=(ok, msgDe, msgEn)=>{
         fb.className = ok ? 'feedback-ok' : 'feedback-warn';
-        fb.innerHTML = `DE: ${msgDe}<br>EN: ${msgEn}`;
+        fb.innerHTML = EN ? `${msgEn}<br><span class="en-text">${msgDe}</span>` : msgDe;
       };
 
-      btnCheck.addEventListener('click', ()=>{
+      const pruefen = ()=>{
         const answer = t.answer || '';
         const user = t.type==='mcq' ? (state.selected ?? '') : (inputEl?.value||'').trim();
         const ok = user && user.toString().trim().toLowerCase() === answer.toString().trim().toLowerCase();
@@ -318,22 +328,26 @@
           applyFeedback(true, 'Richtig!', 'Correct!');
           fb.scrollIntoView({behavior:'smooth', block:'nearest'});
         } else {
-          applyFeedback(false, 'Noch nicht richtig. Versuch es erneut.', 'Not correct yet. Try again.');
+          applyFeedback(false, 'Noch nicht richtig. Versuch es noch einmal.', 'Not correct yet. Try again.');
         }
-      });
+      };
+      state.pruefen = pruefen;
+      btnCheck.addEventListener('click', pruefen);
       btnHint.addEventListener('click', ()=>{
         applyFeedback(false, t.hint_de, t.hint_en);
-        fb.appendChild(makeAudioBtn(t.hint_en, voice));
+        fb.appendChild(makeAudioBtn(t.hint_en, voice, t.hint_de));
       });
       btnExplain.addEventListener('click', ()=>{
         applyFeedback(true, t.explain_de, t.explain_en);
-        fb.appendChild(makeAudioBtn(t.explain_en, voice));
+        fb.appendChild(makeAudioBtn(t.explain_en, voice, t.explain_de));
       });
       btnNext.addEventListener('click', ()=>{
         card.dispatchEvent(new CustomEvent('next-task', { bubbles:true }));
       });
 
-      controls.append(btnCheck, btnHint, btnExplain, btnNext);
+      // bei der Auswahl (mcq) prüft schon das Antippen – der Knopf „Prüfen“ nur bei der Eingabe
+      if(t.type==='mcq') controls.append(btnHint, btnExplain, btnNext); else controls.append(btnCheck, btnHint, btnExplain, btnNext);
+      if(inputEl) inputEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter') pruefen(); });
       card.appendChild(controls);
       card.appendChild(fb);
       return card;
@@ -356,7 +370,7 @@
       panel.className='panel';
       const head=document.createElement('div');
       head.className='panel-head';
-      head.innerHTML = `<div><strong>Übungen / Exercises</strong> · ${topic.title_de}</div>`;
+      head.innerHTML = `<div><strong>die Übungen</strong> · ${topic.title_de}</div>`;
       const btnClose=document.createElement('button');
       btnClose.className='panel-close';
       btnClose.textContent='×';
@@ -375,11 +389,11 @@
         const data = await ensureTasks();
         const arr = data.topics?.[topic.id] || [];
         if(!arr.length){
-          body.innerHTML = '<p>Noch keine Aufgaben / No exercises yet.</p>';
+          body.innerHTML = '<p>Für dieses Thema gibt es noch keine Aufgaben.</p>';
           return;
         }
         let voice=null;
-        if(audioAvailable()){
+        if(EN && audioAvailable()){
           const allVoices = speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
           if(allVoices.length){
             voice = allVoices.find(v=>/US|GB|en/i.test(v.lang)) || allVoices[0];
